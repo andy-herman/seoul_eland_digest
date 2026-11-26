@@ -3,6 +3,8 @@ import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import MatchArticleHeader from "../../components/MatchArticleHeader.astro";
 import { withBase } from "../../lib/paths";
+import { reviewDescription, reviewTitle } from "../../lib/matchMeta";
+import MatchLinks from "../../components/MatchLinks.astro";
 
 export async function getStaticPaths() {
   const digests = await getCollection("digests");
@@ -16,17 +18,11 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const slug = entry.id.replace(/\.md$/, "");
 
-const dateStr = entry.data.date.toLocaleDateString("en-US", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-  timeZone: "UTC",
-});
 ---
 
 <BaseLayout
-  title={`Round ${entry.data.round} — ${entry.data.opponent}`}
-  description={`Seoul E-Land FC ${entry.data.result} ${entry.data.opponent}, ${dateStr}.`}
+  title={reviewTitle(entry.data.round, entry.data.opponent, entry.data.venue, entry.data.result, "en")}
+  description={reviewDescription(entry.data, entry.body, "en")}
   ogType="article"
   publishedDate={entry.data.date.toISOString()}
 >
@@ -47,6 +43,8 @@ const dateStr = entry.data.date.toLocaleDateString("en-US", {
       </div>
     </div>
   </article>
+
+  <MatchLinks locale="en" round={entry.data.round} opponent={entry.data.opponent} current="review" />
 
   <nav class="mx-auto mt-10 max-w-5xl border-t pt-6" style="border-color: var(--color-rule);">
     <a href={withBase("/")} class="text-sm font-black no-underline transition-colors hover:text-white" style="color: var(--color-gold-light);">

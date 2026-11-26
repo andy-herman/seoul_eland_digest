@@ -6,6 +6,7 @@ import TranslateButton from "../../../components/TranslateButton.astro";
 import { getOfficialRosterWithPhotos, type OfficialPlayerWithPhoto } from "../../../lib/officialRoster";
 import { getKoreanNationality, getKoreanPosition } from "../../../lib/playerLocalisation";
 import { withBase } from "../../../lib/paths";
+import { playerMeta } from "../../../lib/playerMeta";
 import { fixtures, type MatchFixture } from "../../../data/matches";
 import { getPlayerProfileKo } from "../../../data/playerProfilesKo";
 
@@ -35,7 +36,7 @@ const { player, entry, koDigestIds } = Astro.props as {
 };
 const position = getKoreanPosition(player.position);
 const nationality = getKoreanNationality(player.nationality);
-const title = `${player.korName} · 서울 이랜드`;
+const { title, description: pageDescription } = playerMeta(player, position, "ko");
 const birthday = player.birthday
   ? new Date(player.birthday).toLocaleDateString("ko-KR", {
       year: "numeric",
@@ -108,7 +109,7 @@ const num = (value: number | undefined) => (value == null ? "-" : value.toLocale
 <BaseLayout
   lang="ko"
   title={title}
-  description={`${player.korName}, 서울 이랜드의 ${position}입니다.`}
+  description={pageDescription}
 >
   <article class="mx-auto max-w-5xl">
     <header class="supporter-panel overflow-hidden rounded-[2rem]">

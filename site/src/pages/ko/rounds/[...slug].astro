@@ -4,6 +4,7 @@ import { safeGetCollection } from "../../../lib/safeContent";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import MatchArticleHeader from "../../../components/MatchArticleHeader.astro";
 import { withBase } from "../../../lib/paths";
+import MatchLinks from "../../../components/MatchLinks.astro";
 import { koDigestMeta } from "../../../lib/koDigestMeta";
 
 export async function getStaticPaths() {
@@ -46,6 +47,8 @@ const { title: pageTitle, description: pageDescription } = koDigestMeta(entry);
       </div>
     </div>
   </article>
+
+  <MatchLinks locale="ko" round={entry.data.round} opponent={entry.data.opponent} current="review" />
 
   <nav class="mx-auto mt-10 max-w-5xl border-t pt-6" style="border-color: var(--color-rule);">
     <a href={withBase("/ko")} class="text-sm font-black no-underline transition-colors hover:text-white" style="color: var(--color-gold-light);">

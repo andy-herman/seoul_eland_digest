@@ -7,6 +7,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import { byeRounds, fixtures, scheduleSections, season, sourceUrl, team, type MatchFixture } from "../data/matches";
 import { getTeamInitials, getTeamLogo } from "../lib/teamLogos";
 import { withBase } from "../lib/paths";
+import { clip, fixtureLine } from "../lib/matchMeta";
 import { getPreMatchPreviewForRound } from "../lib/prematchPreviews";
 
 const digests = await getCollection("digests");
@@ -25,6 +26,8 @@ const nextMatchPreview = nextMatch ? getPreMatchPreviewForRound(nextMatch.round)
 const wins = playedMatches.filter((match) => match.result.startsWith("W")).length;
 const draws = playedMatches.filter((match) => match.result.startsWith("D")).length;
 const losses = playedMatches.filter((match) => match.result.startsWith("L")).length;
+const nextLine = nextMatch ? `Next: ${fixtureLine(nextMatch.opponent, nextMatch.venue, "en")}, ${new Date(`${nextMatch.date}T12:00:00Z`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" })}, ${nextMatch.time} KST.` : "";
+const pageDescription = clip(`${nextLine ? `${nextLine} ` : ""}Every ${season} Seoul E-Land FC fixture and result in K League 2: ${wins} wins, ${draws} draws, ${losses} defeats, with reports and previews.`, 160);
 const publishedSections = scheduleSections.map((section) => ({
   ...section,
   matches: schedule.filter(
@@ -81,8 +84,8 @@ function getScore(score?: number) {
 ---
 
 <BaseLayout
-  title="Seoul E-Land Matches"
-  description="Full Seoul E-Land FC match schedule, results, upcoming fixtures, and match report links."
+  title={`Seoul E-Land FC Fixtures and Results ${season} | K League 2`}
+  description={pageDescription}
 >
   <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
     <div class="relative grid gap-6 p-5 sm:gap-8 sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:p-10">

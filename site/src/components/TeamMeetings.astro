@@ -1,0 +1,44 @@
+---
+// Every 2026 meeting between Seoul E-Land and one club, newest first: the
+// round reports with their scores and the previews. Team pages are English-only.
+import { safeGetCollection } from "../lib/safeContent";
+import { getPreMatchPreviews } from "../lib/prematchPreviews";
+import { withBase } from "../lib/paths";
+import { fixtureLine, scoreLine, teamKey } from "../lib/matchMeta";
+
+interface Props {
+  team: string;
+}
+
+const key = teamKey(Astro.props.team);
+const reviews = (await safeGetCollection("digests"))
+  .filter((entry) => teamKey(entry.data.opponent) === key)
+  .map((entry) => ({
+    round: Number(entry.data.round),
+    order: 1,
+    href: withBase(`/rounds/${entry.id.replace(/\.md$/, "").toLowerCase()}`),
+    label: `Round ${entry.data.round} report: ${scoreLine(entry.data.opponent, entry.data.venue, entry.data.result, "en")}`,
+  }));
+const previews = getPreMatchPreviews("en")
+  .filter((preview) => preview.data.kind !== "season" && preview.data.opponent && teamKey(preview.data.opponent) === key)
+  .map((preview) => ({
+    round: Number(preview.data.round),
+    order: 0,
+    href: withBase(`/previews/${preview.slug}`),
+    label: `Round ${preview.data.round} preview: ${fixtureLine(preview.data.opponent, preview.data.venue_for_seoul, "en")}`,
+  }));
+const items = [...reviews, ...previews].sort((a, b) => b.round - a.round || b.order - a.order);
+---
+
+{items.length > 0 && (
+  <section class="mt-8">
+    <h2 class="eyebrow">Seoul E-Land meetings in 2026</h2>
+    <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+      {items.map((item) => (
+        <li>
+          <a href={item.href} class="text-sm font-bold no-underline transition-colors hover:text-white" style="color: var(--color-gold-light);">{item.label}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

@@ -3,6 +3,8 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
 import KoreanButton from "../../../components/KoreanButton.astro";
 import { withBase } from "../../../lib/paths";
+import MatchLinks from "../../../components/MatchLinks.astro";
+import { previewDescription, previewTitle } from "../../../lib/matchMeta";
 import {
   getPreMatchPreviews,
   renderPreviewMarkdown,
@@ -27,11 +29,15 @@ interface Props {
 const { preview, hasEnglish } = Astro.props;
 const previewHtml = renderPreviewMarkdown(preview.body, preview);
 const isSeason = preview.data.kind === "season";
+// The h1 keeps the editorial title; the search title names both clubs and the round.
+const matchPreview = !isSeason && preview.data.round && preview.data.opponent;
+const pageTitle = matchPreview ? previewTitle(preview.data.round, preview.data.opponent, preview.data.venue_for_seoul, "pt") : preview.title;
+const pageDescription = matchPreview ? previewDescription(preview.data, preview.description, "pt") : preview.description;
 ---
 
 <BaseLayout
-  title={preview.title}
-  description={preview.description}
+  title={pageTitle}
+  description={pageDescription}
   lang="pt"
   ogType="article"
   publishedDate={preview.data.date ? `${preview.data.date}T00:00:00Z` : undefined}
@@ -70,6 +76,10 @@ const isSeason = preview.data.kind === "season";
 
     <div class="prose-eland digest-body preview-body" set:html={previewHtml} />
   </article>
+
+  {!isSeason && preview.data.round && preview.data.opponent && (
+    <MatchLinks locale="pt" round={preview.data.round} opponent={preview.data.opponent} current="preview" />
+  )}
 
   <nav class="mx-auto mt-10 max-w-5xl border-t pt-6" style="border-color: var(--color-rule);">
     <a href={withBase("/pt/previews")} class="text-sm font-black no-underline transition-colors hover:text-white" style="color: var(--color-gold-light);">

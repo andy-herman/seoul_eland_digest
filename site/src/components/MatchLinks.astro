@@ -1,0 +1,105 @@
+---
+// Links from a round review or preview to the rest of that match (its preview
+// or review, the rounds either side) and to every other meeting with the same
+// club. Readers asking "Yongin vs Seoul" land on whichever meeting Google
+// picked; this takes them, and crawlers, to the others.
+import { safeGetCollection } from "../lib/safeContent";
+import { getPreMatchPreviews } from "../lib/prematchPreviews";
+import { withBase } from "../lib/paths";
+import { enTeam, fixtureLine, scoreLine, teamKey, type MatchLocale } from "../lib/matchMeta";
+import { koTeam } from "../lib/teamNamesKo";
+
+interface Props {
+  locale: MatchLocale;
+  round: number | string;
+  opponent: string;
+  current: "review" | "preview";
+}
+
+const { locale, opponent, current } = Astro.props;
+const round = Number(Astro.props.round);
+const prefix = locale === "en" ? "" : `/${locale}`;
+const collection = locale === "en" ? "digests" : locale === "pt" ? "digestsPt" : "digestsKo";
+
+type Item = { round: number; kind: "review" | "preview"; href: string; label: string; key: string };
+
+const reviews: Item[] = (await safeGetCollection(collection)).map((entry) => {
+  const id = entry.id.replace(/\.md$/, "").toLowerCase();
+  const r = Number(entry.data.round);
+  const line = scoreLine(entry.data.opponent, entry.data.venue, entry.data.result, locale);
+  return {
+    round: r,
+    kind: "review" as const,
+    href: withBase(`${prefix}/rounds/${id}`),
+    key: teamKey(entry.data.opponent),
+    label: locale === "ko" ? `${r}라운드 리뷰: ${line}` : locale === "pt" ? `Rodada ${r}: ${line}` : `Round ${r} report: ${line}`,
+  };
+});
+
+const previews: Item[] = getPreMatchPreviews(locale)
+  .filter((preview) => preview.data.kind !== "season" && preview.data.round && preview.data.opponent)
+  .map((preview) => {
+    const r = Number(preview.data.round);
+    const line = fixtureLine(preview.data.opponent, preview.data.venue_for_seoul, locale);
+    return {
+      round: r,
+      kind: "preview" as const,
+      href: withBase(`${prefix}/previews/${preview.slug}`),
+      key: teamKey(preview.data.opponent),
+      label: locale === "ko" ? `${r}라운드 프리뷰: ${line}` : locale === "pt" ? `Prévia da rodada ${r}: ${line}` : `Round ${r} preview: ${line}`,
+    };
+  });
+
+const byRound = (list: Item[], r: number) => list.find((item) => item.round === r);
+const thisMatch: Item[] = [];
+const counterpart = current === "review" ? byRound(previews, round) : byRound(reviews, round);
+if (counterpart) thisMatch.push(counterpart);
+const earlier = reviews.filter((item) => item.round < round).sort((a, b) => b.round - a.round)[0];
+if (earlier) thisMatch.push(earlier);
+if (current === "review") {
+  const later = [...reviews, ...previews].filter((item) => item.round > round).sort((a, b) => a.round - b.round || (a.kind === "review" ? -1 : 1))[0];
+  if (later) thisMatch.push(later);
+}
+
+const key = teamKey(opponent);
+const shown = new Set(thisMatch.map((item) => item.href));
+const meetings = [...reviews, ...previews]
+  .filter((item) => item.key === key && item.round !== round && !shown.has(item.href))
+  .sort((a, b) => a.round - b.round || (a.kind === "preview" ? -1 : 1));
+
+const opponentName = locale === "ko" ? koTeam(opponent, "full") : enTeam(opponent);
+const headings = {
+  en: { match: "More on this match", meetings: `Other meetings with ${opponentName}` },
+  pt: { match: "Mais sobre esta rodada", meetings: `Outros jogos contra o ${opponentName}` },
+  ko: { match: "이 경기 더 보기", meetings: `${opponentName}전 다른 경기` },
+}[locale];
+---
+
+{(thisMatch.length > 0 || meetings.length > 0) && (
+  <section class="mx-auto mt-10 max-w-5xl border-t pt-6" style="border-color: var(--color-rule);" aria-label={headings.match}>
+    {thisMatch.length > 0 && (
+      <>
+        <h2 class="text-xs font-black uppercase tracking-[0.18em]" style="color: var(--color-gold);">{headings.match}</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+          {thisMatch.map((item) => (
+            <li>
+              <a href={item.href} class="text-sm font-bold no-underline transition-colors hover:text-white" style="color: var(--color-gold-light);">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    {meetings.length > 0 && (
+      <>
+        <h2 class="mt-6 text-xs font-black uppercase tracking-[0.18em]" style="color: var(--color-gold);">{headings.meetings}</h2>
+        <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+          {meetings.map((item) => (
+            <li>
+              <a href={item.href} class="text-sm font-bold no-underline transition-colors hover:text-white" style="color: var(--color-gold-light);">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </section>
+)}

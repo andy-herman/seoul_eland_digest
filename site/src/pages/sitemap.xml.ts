@@ -82,67 +82,78 @@ const STATIC_PATHS = [
 export async function GET(context: APIContext) {
   const site = (context.site ?? new URL("https://seoulelanddigest.com")).href.replace(/\/$/, "");
 
+  const lastmods = new Map<string, string>();
   const paths: string[] = [...STATIC_PATHS];
+  // lastmod only where we know it: the date in a piece's frontmatter (articles
+  // move it forward when they are refreshed). Never later than the build, since
+  // previews are dated by their match day.
+  const today = new Date().toISOString().slice(0, 10);
+  const add = (path: string, date?: Date | string) => {
+    paths.push(path);
+    if (!date) return;
+    const day = (date instanceof Date ? date.toISOString() : String(date)).slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(day)) lastmods.set(path, day > today ? today : day);
+  };
 
   const digests = await getCollection("digests");
   for (const digest of digests) {
-    paths.push(`/rounds/${digest.id.replace(/\.md$/, "")}`);
+    add(`/rounds/${digest.id.replace(/\.md$/, "")}`, digest.data.date);
   }
   const digestsPt = await getCollection("digestsPt");
   for (const digest of digestsPt) {
-    paths.push(`/pt/rounds/${digest.id.replace(/\.md$/, "")}`);
+    add(`/pt/rounds/${digest.id.replace(/\.md$/, "")}`, digest.data.date);
   }
   const digestsKo = await safeGetCollection("digestsKo");
   for (const digest of digestsKo) {
-    paths.push(`/ko/rounds/${digest.id.replace(/\.md$/, "")}`);
+    add(`/ko/rounds/${digest.id.replace(/\.md$/, "")}`, digest.data.date);
   }
 
   for (const preview of getPreMatchPreviews("en")) {
-    paths.push(`/previews/${preview.slug}`);
+    add(`/previews/${preview.slug}`, preview.data.date);
   }
   for (const preview of getPreMatchPreviews("pt")) {
-    paths.push(`/pt/previews/${preview.slug}`);
+    add(`/pt/previews/${preview.slug}`, preview.data.date);
   }
   for (const preview of getPreMatchPreviews("ko")) {
-    paths.push(`/ko/previews/${preview.slug}`);
+    add(`/ko/previews/${preview.slug}`, preview.data.date);
   }
 
   const guides = await getCollection("guides");
   for (const guide of guides) {
-    paths.push(`/guides/${guide.id.replace(/\.md$/, "")}`);
+    add(`/guides/${guide.id.replace(/\.md$/, "")}`, guide.data.date);
   }
   const guidesPt = await getCollection("guidesPt");
   for (const guide of guidesPt) {
-    paths.push(`/pt/guides/${guide.id.replace(/\.md$/, "")}`);
+    add(`/pt/guides/${guide.id.replace(/\.md$/, "")}`, guide.data.date);
   }
   const guidesKo = await safeGetCollection("guidesKo");
   for (const guide of guidesKo) {
-    paths.push(`/ko/guides/${guide.id.replace(/\.md$/, "")}`);
+    add(`/ko/guides/${guide.id.replace(/\.md$/, "")}`, guide.data.date);
   }
   const articles = await getCollection("articles");
   for (const article of articles) {
-    paths.push(`/articles/${article.id.replace(/\.md$/, "")}`);
+    add(`/articles/${article.id.replace(/\.md$/, "")}`, article.data.date);
   }
   const articlesPt = await getCollection("articlesPt");
   for (const article of articlesPt) {
-    paths.push(`/pt/articles/${article.id.replace(/\.md$/, "")}`);
+    add(`/pt/articles/${article.id.replace(/\.md$/, "")}`, article.data.date);
   }
   const articlesKo = await safeGetCollection("articlesKo");
   for (const article of articlesKo) {
-    paths.push(`/ko/articles/${article.id.replace(/\.md$/, "")}`);
+    add(`/ko/articles/${article.id.replace(/\.md$/, "")}`, article.data.date);
   }
 
   const koreanCup = await getCollection("koreanCup");
   for (const article of koreanCup) {
-    paths.push(`/korean-cup/${article.id.replace(/\.md$/, "")}`);
+    add(`/korean-cup/${article.id.replace(/\.md$/, "")}`, article.data.date);
   }
   const koreanCupPt = await getCollection("koreanCupPt");
   for (const article of koreanCupPt) {
-    paths.push(`/pt/korean-cup/${article.id.replace(/\.md$/, "")}`);
+    add(`/pt/korean-cup/${article.id.replace(/\.md$/, "")}`, article.data.date);
   }
   const koreanCupKo = await safeGetCollection("koreanCupKo");
   for (const article of koreanCupKo) {
-    paths.push(`/ko/korean-cup/${article.id.replace(/\.md$/, "")}`);
+    add(`/ko/korean-cup/${article.id.replace(/\.md$/, "")}`, article.data.date);
   }
 
   const places = await getCollection("places");
@@ -164,7 +175,10 @@ export async function GET(context: APIContext) {
   }
 
   const urls = [...new Set(paths)]
-    .map((path) => `  <url><loc>${site}${path}</loc></url>`)
+    .map((path) => {
+      const lastmod = lastmods.get(path);
+      return `  <url><loc>${site}${path}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`;
+    })
     .join("\n");
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

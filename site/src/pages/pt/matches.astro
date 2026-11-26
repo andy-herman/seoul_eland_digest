@@ -7,6 +7,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { byeRounds, fixtures, scheduleSections, season, sourceUrl, team, type MatchFixture } from "../../data/matches";
 import { getTeamInitials, getTeamLogo } from "../../lib/teamLogos";
 import { withBase } from "../../lib/paths";
+import { clip, fixtureLine } from "../../lib/matchMeta";
 import { getPreMatchPreviewForRound } from "../../lib/prematchPreviews";
 
 const digests = await getCollection("digestsPt");
@@ -25,6 +26,8 @@ const nextMatchPreview = nextMatch ? getPreMatchPreviewForRound(nextMatch.round,
 const wins = playedMatches.filter((match) => match.result.startsWith("W")).length;
 const draws = playedMatches.filter((match) => match.result.startsWith("D")).length;
 const losses = playedMatches.filter((match) => match.result.startsWith("L")).length;
+const nextLine = nextMatch ? `Próximo jogo: ${fixtureLine(nextMatch.opponent, nextMatch.venue, "pt")}, ${new Date(`${nextMatch.date}T12:00:00Z`).toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })}, ${nextMatch.time} (Coreia).` : "";
+const pageDescription = clip(`${nextLine ? `${nextLine} ` : ""}Todos os jogos do Seoul E-Land FC na K League 2 de ${season}: ${wins} vitórias, ${draws} empates e ${losses} derrotas, com análises e prévias.`, 160);
 const publishedSections = scheduleSections.map((section) => ({
   ...section,
   matches: schedule.filter(
@@ -85,8 +88,8 @@ function getScore(score?: number) {
 ---
 
 <BaseLayout
-  title="Partidas do Seoul E-Land"
-  description="Calendário, resultados, próximos jogos e prévia em português do Seoul E-Land FC."
+  title={`Jogos do Seoul E-Land FC em ${season}: calendário e resultados`}
+  description={pageDescription}
   lang="pt"
 >
   <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">

@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getTeamProfiles, type TeamProfile } from "../../lib/teamProfiles";
 import { withBase } from "../../lib/paths";
+import TeamMeetings from "../../components/TeamMeetings.astro";
 
 export function getStaticPaths() {
   return getTeamProfiles().map((team) => ({
@@ -14,8 +15,8 @@ const { team } = Astro.props as { team: TeamProfile };
 ---
 
 <BaseLayout
-  title={`${team.name} — Seoul E-Land Digest`}
-  description={`${team.name} context for Seoul E-Land supporters.`}
+  title={team.category === "club" ? `${team.name} vs Seoul E-Land FC: 2026 Results and Opponent Guide` : `${team.name}: Guide for Seoul E-Land Supporters`}
+  description={team.category === "club" ? `${team.summary} Every 2026 meeting with Seoul E-Land FC, with match reports and previews.` : `${team.summary}`}
 >
   <article class="mx-auto max-w-4xl">
     <header class="supporter-panel overflow-hidden rounded-[2rem]">
@@ -50,6 +51,8 @@ const { team } = Astro.props as { team: TeamProfile };
         </p>
       </div>
     </section>
+
+    {team.category === "club" && <TeamMeetings team={team.name} />}
   </article>
 
   <nav class="mx-auto mt-10 max-w-4xl border-t pt-6" style="border-color: var(--color-rule);">
