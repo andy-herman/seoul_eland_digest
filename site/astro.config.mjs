@@ -145,6 +145,17 @@ function remarkUnresolvedWikiLinksAsText() {
   };
 }
 
+// Round digests and Korean Cup pieces open with a "# Title" line, but their page
+// templates already render the title as the page's h1. Dropping the markdown
+// copy leaves one h1 per page (the digest copy was only hidden with CSS, and the
+// Korean Cup copy showed the title twice).
+function rehypeDropLeadingH1() {
+  return (tree) => {
+    const first = tree.children.findIndex((node) => node.type === "element");
+    if (first !== -1 && tree.children[first].tagName === "h1") tree.children.splice(first, 1);
+  };
+}
+
 // Korean content links to the Korean edition wherever it has the page, so the
 // HTML that crawlers read already points at /ko/ (players always; rounds and
 // previews once their Korean version exists).
@@ -229,6 +240,7 @@ export default defineConfig({
       remarkUnresolvedWikiLinksAsText,
     ],
     rehypePlugins: [
+      rehypeDropLeadingH1,
       rehypeKoreanEditionLinks,
       [rehypePortugueseEditionLinks, { sections: ["players", "rounds", "previews"] }],
     ],

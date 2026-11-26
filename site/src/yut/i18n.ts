@@ -201,7 +201,7 @@ export const YUT_STRINGS: Record<Locale, YutStrings> = {
     },
   },
   pt: {
-    pageTitle: "Yut Nori FC | Seoul E-Land Digest",
+    pageTitle: "Yut Nori FC: o jogo de tabuleiro coreano | Seoul E-Land Digest",
     pageDescription: "Jogue o tradicional Yut Nori coreano como um jogo de futebol do Seoul E-Land FC, com Leoul, Lenyang e mascotes da K League 2.",
     eyebrow: "Jogo tradicional coreano com clima de futebol",
     heading: "Yut Nori FC",

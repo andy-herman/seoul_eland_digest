@@ -407,5 +407,8 @@ export function getPawById(id: string) {
 }
 
 export function localizedTarget(paw: PawClue, locale: "en" | "pt") {
-  return locale === "pt" && paw.targetPathPt ? paw.targetPathPt : paw.targetPath;
+  const target = locale === "pt" && paw.targetPathPt ? paw.targetPathPt : paw.targetPath;
+  // Links go to the slash-free form the site serves (vercel.json redirects
+  // "/x/" to "/x"); matching in client.ts normalizes either form.
+  return target.length > 1 ? target.replace(/\/$/, "") : target;
 }

@@ -2,11 +2,14 @@ import type { APIContext } from "astro";
 import { getCollection } from "astro:content";
 import { getPreMatchPreviews } from "../lib/prematchPreviews";
 import { safeGetCollection } from "../lib/safeContent";
+import { getOfficialRosterWithPhotos } from "../lib/officialRoster";
+import { getTeamProfiles } from "../lib/teamProfiles";
 
 // Hand-rolled sitemap (no @astrojs/sitemap; see rss.xml.ts for why). Covers
-// every content-driven route plus the section pages. Player pages are omitted
-// because they depend on a remote roster fetch; crawlers reach them through
-// the squad page anyway.
+// every content-driven route plus the section pages, team pages and player
+// pages. URLs have no trailing slash, matching the canonical tags. Player pages
+// come from the same roster fetch that builds them; if that fetch fails the
+// sitemap simply leaves them out rather than failing the build.
 
 const STATIC_PATHS = [
   "/",
@@ -43,7 +46,7 @@ const STATIC_PATHS = [
   "/credits",
   "/pt/credits",
   "/ko/credits",
-  "/pt/",
+  "/pt",
   "/pt/matches",
   "/pt/previews",
   "/pt/tracker",
@@ -64,7 +67,7 @@ const STATIC_PATHS = [
   "/pt/play/clap-for-seoul",
   "/pt/play/yut-nori",
   "/pt/play/tifo-master",
-  "/ko/",
+  "/ko",
   "/ko/matches",
   "/ko/previews",
   "/ko/tracker",
@@ -147,7 +150,20 @@ export async function GET(context: APIContext) {
     paths.push(`/places/${place.id.replace(/\.md$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-")}`);
   }
 
-  const urls = paths
+  for (const team of getTeamProfiles()) {
+    paths.push(`/teams/${team.slug}`);
+  }
+
+  try {
+    const roster = await getOfficialRosterWithPhotos();
+    for (const prefix of ["", "/pt", "/ko"]) {
+      for (const player of roster) paths.push(`${prefix}/players/${player.slug}`);
+    }
+  } catch {
+    // Roster unavailable: crawlers still reach player pages through /players.
+  }
+
+  const urls = [...new Set(paths)]
     .map((path) => `  <url><loc>${site}${path}</loc></url>`)
     .join("\n");
 

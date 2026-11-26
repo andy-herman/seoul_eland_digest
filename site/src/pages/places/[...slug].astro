@@ -34,7 +34,10 @@ function getMentions(body?: string) {
 const mentions = getMentions(entry.body);
 ---
 
-<BaseLayout title={title}>
+<BaseLayout
+  title={title}
+  description={`${title} on the Seoul E-Land Digest: the round reports that mention it, newest first.`}
+>
   <article class="mx-auto max-w-4xl">
     <header class="supporter-panel overflow-hidden rounded-[2rem]">
       <div class="relative p-6 sm:p-8 lg:p-10">

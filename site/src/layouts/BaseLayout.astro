@@ -29,9 +29,17 @@ const siteName = "Seoul E-Land Digest";
 // Mirror builds (GitHub Pages) set CANONICAL_SITE so search engines credit the
 // main domain instead of the mirror.
 const canonicalSite = process.env.CANONICAL_SITE?.trim();
-const canonicalUrl = canonicalSite
-  ? new URL(stripBase(Astro.url.pathname), canonicalSite).href
-  : new URL(Astro.url.pathname, Astro.site).href;
+// One URL per page, without a trailing slash (the root keeps its "/"). The
+// sitemap and internal links use the same form, and vercel.json redirects
+// "/x/" to "/x", so Google never sees two addresses for one page.
+function withoutTrailingSlash(href: string) {
+  const url = new URL(href);
+  if (url.pathname.length > 1 && url.pathname.endsWith("/")) url.pathname = url.pathname.slice(0, -1);
+  return url.href;
+}
+const canonicalUrl = withoutTrailingSlash(
+  canonicalSite ? new URL(stripBase(Astro.url.pathname), canonicalSite).href : new URL(Astro.url.pathname, Astro.site).href,
+);
 const ogImageUrl = new URL(withBase(ogImage), Astro.site).href;
 // hreflang: only languages that really have this page (see lib/localizedRoutes.ts).
 const languageAlternates = alternates ?? (await alternatesFor(stripBase(Astro.url.pathname)));
@@ -74,7 +82,7 @@ const jsonLd =
       <link
         rel="alternate"
         hreflang={alternateHrefLang[alternate.lang]}
-        href={canonicalSite ? new URL(alternate.href, canonicalSite).href : new URL(withBase(alternate.href), Astro.site).href}
+        href={withoutTrailingSlash(canonicalSite ? new URL(alternate.href, canonicalSite).href : new URL(withBase(alternate.href), Astro.site).href)}
       />
     ))}
     <link rel="icon" href={withBase("/favicon.ico")} sizes="16x16 32x32" />

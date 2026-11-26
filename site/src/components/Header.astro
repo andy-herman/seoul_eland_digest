@@ -34,7 +34,7 @@ const sectionsByLocale: Record<Locale, NavSection[]> = {
       label: "경기",
       dek: "서울 이랜드의 모든 경기, 킥오프 전과 후.",
       links: [
-        { href: "/ko/", label: "라운드 리뷰", description: "리그 경기마다 올리는 리뷰" },
+        { href: "/ko", label: "라운드 리뷰", description: "리그 경기마다 올리는 리뷰" },
         { href: "/ko/previews", label: "프리뷰", description: "상대 분석, 예상 선발, 스코어 예측" },
         { href: "/ko/matches", label: "일정·결과", description: "경기 일정, 결과, 킥오프 시간" },
         { href: "/ko/korean-cup", label: "코리아컵", description: "대진표와 서울 이랜드의 여정" },
@@ -58,7 +58,7 @@ const sectionsByLocale: Record<Locale, NavSection[]> = {
         label: "Partidas",
         dek: "Cada jogo do Seoul E-Land, antes e depois do apito.",
         links: [
-          { href: "/pt/", label: "Rodadas", description: "O resumo completo de cada jogo da liga" },
+          { href: "/pt", label: "Rodadas", description: "O resumo completo de cada jogo da liga" },
           { href: "/pt/previews", label: "Prévias", description: "Adversário, escalação e previsão" },
           { href: "/pt/matches", label: "Partidas", description: "Calendário, resultados e horários" },
           { href: "/pt/korean-cup", label: "Copa da Coreia", description: "O chaveamento e o caminho do Seoul" },
@@ -181,11 +181,11 @@ function isActive(href: string) {
   if (href === "/") {
     return pathname === "/" || pathname.startsWith("/rounds");
   }
-  if (href === "/pt/") {
-    return pathname === "/pt/" || pathname.startsWith("/pt/rounds");
+  if (href === "/pt") {
+    return pathname === "/pt" || pathname === "/pt/" || pathname.startsWith("/pt/rounds");
   }
-  if (href === "/ko/") {
-    return pathname === "/ko/" || pathname.startsWith("/ko/rounds");
+  if (href === "/ko") {
+    return pathname === "/ko" || pathname === "/ko/" || pathname.startsWith("/ko/rounds");
   }
   return pathname.startsWith(href);
 }

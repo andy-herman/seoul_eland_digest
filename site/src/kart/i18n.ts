@@ -201,7 +201,7 @@ export const KART_STRINGS: Record<Locale, KartStrings> = {
       "Leoul and Lenyang belong to Seoul E-Land FC. The other mascots belong to Ansan Greeners FC, Busan IPark, Cheonan City FC, Chungbuk Cheongju FC, Chungnam Asan FC, Daegu FC, Gimhae FC 2008, Gimpo FC, Gyeongnam FC, Hwaseong FC, Jeonnam Dragons, Paju Frontier FC, Seongnam FC, Suwon FC, Suwon Samsung Bluewings and Yongin FC, and are used with permission. Songs 서울의 노래 (2024 ver) and 사랑하는 나의 서울 이랜드 (2022 ver) used with Seoul E-Land FC's permission. Inspired by Nexon's KartRider. Tracks, karts and landmarks modelled in Blender for this game. Fan-made game, not an official club or Nexon product.",
   },
   pt: {
-    pageTitle: "Mascot Kart | Seoul E-Land Digest",
+    pageTitle: "Mascot Kart: a corrida dos mascotes | Seoul E-Land Digest",
     pageDescription: "Uma corrida de kart no estilo KartRider: pilote o Leoul ou o Lenyang contra os 16 outros mascotes da K League 2 em oito pistas, de Mokdong a Busan, com drifts, turbos e balões d'água.",
     eyebrow: "Novo jogo no navegador",
     heading: "Mascot Kart",

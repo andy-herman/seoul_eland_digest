@@ -625,7 +625,7 @@ export const TIFO_STRINGS = {
     qaReady: "Tifo QA ready",
   },
   pt: {
-    pageTitle: "Tifo Master | Seoul E-Land Digest",
+    pageTitle: "Tifo Master: monte o mosaico da torcida | Seoul E-Land Digest",
     pageDescription: "Crie mosaicos de cartões da torcida do Seoul E-Land, veja a arquibancada de Mokdong levantar em 3D e resolva os desafios da Conferência.",
     eyebrow: "Laboratório da arquibancada",
     heading: "Tifo Master",

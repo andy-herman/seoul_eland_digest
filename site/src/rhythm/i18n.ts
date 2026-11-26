@@ -148,7 +148,7 @@ export const RHYTHM_STRINGS: Record<Locale, RhythmStrings> = {
     audioError: "The song did not load. Check your connection and try again.",
   },
   pt: {
-    pageTitle: "Seoul Song Rhythm | Seoul E-Land Digest",
+    pageTitle: "Seoul Song Rhythm: o jogo de ritmo | Seoul E-Land Digest",
     pageDescription: "Um jogo de ritmo com as músicas do clube, 서울의 노래 (versão 2024) e 사랑하는 나의 서울 이랜드 (versão 2022): toque tambor com o Leoul, o Lenyang e a torcida de Mokdong em quatro pistas, no Fácil, Normal e Difícil.",
     eyebrow: "Novo jogo no navegador",
     heading: "Seoul Song Rhythm",

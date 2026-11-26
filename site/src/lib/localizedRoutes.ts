@@ -67,10 +67,13 @@ export async function routeExists(path: string) {
   return routes.has(normalizeRoute(path));
 }
 
-/** The page's twin in `locale`, or undefined when that language has no such page. */
+/** The page's twin in `locale`, or undefined when that language has no such page.
+ * Returned without a trailing slash (the root stays "/"), the form the site
+ * links to and Vercel serves without a redirect. */
 export async function localizedHref(path: string, locale: Locale) {
   const target = swapLocale(path, locale);
-  return (await routeExists(target)) ? target : undefined;
+  if (!(await routeExists(target))) return undefined;
+  return target === "/" ? target : target.replace(/\/$/, "");
 }
 
 /** hreflang alternates for a page: only languages that really have it. */
