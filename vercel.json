@@ -6,6 +6,21 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/rounds",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/pt/rounds",
+      "destination": "/pt",
+      "permanent": true
+    },
+    {
+      "source": "/ko/rounds",
+      "destination": "/ko",
+      "permanent": true
+    },
+    {
       "source": "/:path(.*)",
       "has": [
         {
