@@ -223,7 +223,9 @@ fixtures:
     date: 2026-11-22
     venue: home
     opponent: "Chungnam Asan"
-    result: "TBD"
+    home_score: 1
+    away_score: 1
+    result: "D 1-1"
   - round: 34
     date: 2026-11-29
     venue: away

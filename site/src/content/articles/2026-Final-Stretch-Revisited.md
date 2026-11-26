@@ -99,7 +99,7 @@ Asan beat Seoul 3-0 in May, the worst afternoon of the season, but that was unde
 
 ### Round 34, Gyeongnam away: the final day
 
-Gyeongnam are two teams. At Changwon they have taken 20 of their 30 points and won four of their last six; away from it they draw almost everything. Kim Hyun-o, an 18-year-old U-20 World Cup alumnus, has six goals in his last nine. Seoul are unbeaten in the last five meetings (4 wins, 1 draw) and Gyeongnam have scored twice in those five. By November 29 Gyeongnam should be safe and out of the playoff race, while Seoul may have promotion or a playoff seed on the line. Kickoff time is not yet set. Model: 43-32-25, the third of the coin flips, and the draw probability is the highest of the eight. Predicted: draw, where July said win.
+Gyeongnam are two teams. At Changwon they have taken 20 of their 30 points and won four of their last six; away from it they draw almost everything. Kim Hyun-o, an 18-year-old U-20 World Cup alumnus, has six goals in his last nine. Seoul are unbeaten in the last five meetings (3 wins, 2 draws) and Gyeongnam have scored twice in those five. By November 29 Gyeongnam should be safe and out of the playoff race, while Seoul may have promotion or a playoff seed on the line. Kickoff time is not yet set. Model: 43-32-25, the third of the coin flips, and the draw probability is the highest of the eight. Predicted: draw, where July said win.
 
 ## Who is going up, and who is going to the playoffs
 
@@ -153,3 +153,5 @@ The practical translation: automatic promotion is a six-wins-from-eight proposit
 The July calls stand and continue to be graded. The eight predicted results above are frozen as of September 7 and go on the Season Tracker as a second line, with the model's probability for that result shown next to each one. When the season ends we will publish how many each set got right, and how far each projected total missed by. If the honest answer in December is that a points-per-game model from July did as well as 20,000 simulations from September, we will say so.
 
 The simulation code, the adjustments and the reasons behind each of them are in the project repository. Behind the numbers sit eleven research dossiers, one per opponent and contender, built over the weekend from Korean match reports, club sites, league records and the K League competition rules. That is the increase in research we promised. Whether it produces an increase in accuracy is now up to the players.
+
+*Correction, November 26: Seoul's record in the last five meetings with Gyeongnam before this piece was three wins and two draws, not four wins and a draw as first published. The model figures are unchanged.*

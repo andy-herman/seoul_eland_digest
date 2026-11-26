@@ -99,7 +99,7 @@ O Asan venceu o Seoul por 3-0 em maio, a pior tarde da temporada, mas foi sob um
 
 ### Rodada 34, Gyeongnam fora: a última rodada
 
-O Gyeongnam é dois times. Em Changwon somou 20 de seus 30 pontos e venceu quatro dos últimos seis; fora, empata quase tudo. Kim Hyun-o, de 18 anos, ex-Mundial Sub-20, tem seis gols nos últimos nove jogos. O Seoul não perde há cinco confrontos (4 vitórias, 1 empate) e o Gyeongnam marcou duas vezes nesses cinco. Em 29 de novembro o Gyeongnam deve estar seguro e fora da briga por playoffs, enquanto o Seoul pode ter o acesso ou a posição nos playoffs em jogo. O horário ainda não foi definido. Modelo: 43-32-25, o terceiro dos cara ou coroa, e a probabilidade de empate é a maior dos oito. Previsto: empate, onde julho disse vitória.
+O Gyeongnam é dois times. Em Changwon somou 20 de seus 30 pontos e venceu quatro dos últimos seis; fora, empata quase tudo. Kim Hyun-o, de 18 anos, ex-Mundial Sub-20, tem seis gols nos últimos nove jogos. O Seoul não perde há cinco confrontos (3 vitórias, 2 empates) e o Gyeongnam marcou duas vezes nesses cinco. Em 29 de novembro o Gyeongnam deve estar seguro e fora da briga por playoffs, enquanto o Seoul pode ter o acesso ou a posição nos playoffs em jogo. O horário ainda não foi definido. Modelo: 43-32-25, o terceiro dos cara ou coroa, e a probabilidade de empate é a maior dos oito. Previsto: empate, onde julho disse vitória.
 
 ## Quem sobe, e quem vai aos playoffs
 
@@ -153,3 +153,5 @@ Na prática: o acesso direto é uma proposta de seis vitórias em oito, e os doi
 Os palpites de julho permanecem e continuam sendo avaliados. Os oito resultados previstos acima estão congelados a partir de 7 de setembro e entram no Rastreador da Temporada como uma segunda linha, com a probabilidade do modelo para aquele resultado ao lado de cada um. Quando a temporada acabar, publicaremos quantos cada conjunto acertou e por quanto cada projeção final errou. Se a resposta honesta em dezembro for que um modelo de pontos por jogo de julho foi tão bom quanto 20.000 simulações de setembro, diremos isso.
 
 O código da simulação, os ajustes e os motivos de cada um estão no repositório do projeto. Por trás dos números há onze dossiês de pesquisa, um por adversário e concorrente, construídos ao longo do fim de semana a partir de relatos coreanos de partidas, sites dos clubes, registros da liga e o regulamento da K League. Esse é o aumento de pesquisa que prometemos. Se ele produz um aumento de precisão, agora depende dos jogadores.
+
+*Correção, 26 de novembro: o retrospecto do Seoul nos cinco confrontos com o Gyeongnam anteriores a este texto era de três vitórias e dois empates, e não de quatro vitórias e um empate, como publicado originalmente. Os números do modelo não mudam.*
