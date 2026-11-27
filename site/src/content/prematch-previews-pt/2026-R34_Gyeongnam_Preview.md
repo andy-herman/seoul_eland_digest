@@ -39,7 +39,7 @@ tags: [seoul-eland, pre-match-preview, scouting]
 
 As vagas de acesso direto já estão definidas: o Suwon Samsung é campeão e o Suwon FC subiu. O que resta em disputa é o terceiro lugar, e o Seoul não depende só de si. É quarto com 58 pontos, um atrás do Daegu, que marcou três gols a mais. Salvo um empate com muitos gols do Seoul combinado com uma derrota do Daegu, o Seoul só termina em terceiro se vencer aqui e, ao mesmo tempo, o Daegu não vencer em Cheonan; o modelo dá ao Seoul 25 por cento de chance.
 
-O terceiro lugar vale a pena. Terminando em terceiro ou em quarto, o Seoul recebe uma semifinal dos playoffs em Mokdong, em 2 de dezembro, onde o empate basta. Mas o terceiro pega o sexto, e não o quinto, e o terceiro seria o mandante da final, em 5 de dezembro, se passar pela sua semifinal. Kim Do-gyun disse depois do empate com o Asan que até o terceiro lugar já não era fácil e que o time manteria a concentração até o último jogo.
+O terceiro lugar vale a pena. Terminando em terceiro ou em quarto, o Seoul recebe uma semifinal dos playoffs em Mokdong, em 2 de dezembro, onde o empate basta. Mas o terceiro pega o sexto, e não o quinto, e o terceiro seria o mandante da final, em 5 de dezembro, se passar pela sua semifinal. Kim Do-gyun disse depois do empate com o Asan que até o terceiro lugar já não era fácil e que o time manteria a concentração até o último jogo. [O Quadro dos Playoffs](/pt/articles/2026-the-playoff-picture) traz todas as chaves possíveis e nossos palpites para cada jogo.
 
 Há uma segunda coisa em jogo, e ela pode importar mais. As suspensões se estendem aos playoffs. Baek Ji-woong e Kim Oh-kyu estão com quatro amarelos cada, então um cartão aqui tiraria qualquer um dos dois da semifinal.
 
@@ -49,6 +49,7 @@ Há uma segunda coisa em jogo, e ela pode importar mais. As suspensões se esten
 - **[[Kim Oh-kyu]]** ficou no banco contra o Asan. Kim Do-gyun disse que o capitão estava totalmente recuperado da lesão ligamentar no joelho, mas que tinha treinado pouco.
 - **[[Park Chang-hwan]]** voltou da lesão no tornozelo entrando no intervalo contra o Asan, três semanas depois de romper um ligamento em Yongin.
 - **[[Euller]]** tem 14 gols na liga, três atrás de Luis, do Suwon Samsung, líder da artilharia, e empatado com Garcia, do Chungbuk Cheongju.
+- **Prêmios:** cinco jogadores do Seoul estão nas listas de indicados à seleção da K League 2, divulgadas em 26 de novembro: Euller, que também é um dos três indicados a melhor jogador da divisão, Park Chang-hwan, Baek Ji-woong, Oh In-pyo e Park Jae-yong. Os vencedores serão anunciados em 7 de dezembro.
 - **Disciplina:** [[Baek Ji-woong]] e Kim Oh-kyu estão com quatro amarelos cada, a um cartão de uma suspensão que se estenderia aos playoffs. Park Chang-hwan está com oito; a próxima suspensão dele viria no décimo.
 
 ## Base do XI Provável e Situação Física

@@ -23,7 +23,7 @@ Refreshed after every round. For Seoul E-Land themselves rather than the race ar
 
 The two automatic places are settled. Suwon Samsung clinched promotion by beating Yongin 2-0 on November 8 and the title by beating Gyeongnam 3-1 on November 21. Suwon FC won 1-0 at Gimpo later that afternoon to reach 63, and Seoul's 1-1 draw with Chungnam Asan the next afternoon left them five behind with one match to play, which sealed second place for Suwon FC.
 
-Seoul's route to K League 1 now runs through the playoffs. The top six are fixed; only the order is not. Seoul will finish third or fourth, and both places host a semi-final on Wednesday December 2. The final is on Saturday December 5, and its loser plays K League 1's 12th-placed club for one more chance, so up to four K League 2 clubs can still go up this year. How the playoffs work, and why third is a better place to finish than fourth, is in [The Long Way Up](/articles/2026-the-playoff-route).
+Seoul's route to K League 1 now runs through the playoffs. The top six are fixed; only the order is not. Seoul will finish third or fourth, and both places host a semi-final on Wednesday December 2. The final is on Saturday December 5, and its loser plays K League 1's 12th-placed club for one more chance, so up to four K League 2 clubs can still go up this year. How the playoffs work, and why third is a better place to finish than fourth, is in [The Long Way Up](/articles/2026-the-playoff-route). The model's playoff numbers for every club, and our calls for every match, are in [The Playoff Picture](/articles/2026-the-playoff-picture).
 
 ## What Changed in Round 33
 

@@ -318,3 +318,50 @@ export function projectSeason(
     })
     .sort((a, b) => b.projectedFinal - a.projectedFinal || b.goalDifference - a.goalDifference);
 }
+
+// ---------------------------------------------------------------------------
+// The playoffs (December 2 and 5, then K League 1's 12th-placed club)
+// ---------------------------------------------------------------------------
+
+/** Where each top-six club stands once the automatic places are settled. */
+export type RaceStatus = "champions" | "promoted" | "playoffs";
+
+/**
+ * The Run-In Predictor's playoff chances, published on 2026-11-26 in "The
+ * Playoff Picture" before Round 34: Round 34 simulated 250,000 times, then the
+ * semi-finals and the final under the 2026 rules. Frozen once published.
+ */
+export const PLAYOFF_MODEL_PUBLISHED_ON = "2026-11-26";
+export const PLAYOFF_MODEL: { slug: string; name: string; third: number; final: number; promoted: number; k1Tie: number; semiOut: number }[] = [
+  { slug: "daegu", name: "Daegu FC", third: 0.75, final: 0.7414, promoted: 0.4613, k1Tie: 0.2801, semiOut: 0.2586 },
+  { slug: "seoul-e-land", name: "Seoul E-Land", third: 0.25, final: 0.7607, promoted: 0.3815, k1Tie: 0.3792, semiOut: 0.2393 },
+  { slug: "hwaseong", name: "Hwaseong FC", third: 0, final: 0.2631, promoted: 0.0784, k1Tie: 0.1847, semiOut: 0.7369 },
+  { slug: "busan-ipark", name: "Busan IPark", third: 0, final: 0.2348, promoted: 0.0788, k1Tie: 0.156, semiOut: 0.7652 },
+];
+
+/** One published playoff call. `through` is who we said would go through (or up). */
+export interface PlayoffCall {
+  stage: "semi" | "final" | "k1";
+  date: string;
+  home: string;
+  away: string;
+  /** Our predicted score, home side first: the most likely score for the most likely result. */
+  score: string;
+  through: string;
+  /** Model chance that `through` goes through. */
+  confidence: number;
+  /** Filled in once played: the real score (home first) and who went through. */
+  actualScore?: string;
+  actualThrough?: string;
+}
+
+/**
+ * Our calls for the most likely bracket (Daegu third, Seoul fourth, Busan
+ * fifth, Hwaseong sixth). If Round 34 produces a different bracket, the calls
+ * stay as published and are graded on whichever clubs actually meet.
+ */
+export const PLAYOFF_CALLS: PlayoffCall[] = [
+  { stage: "semi", date: "2026-12-02", home: "Seoul E-Land", away: "Busan IPark", score: "2-1", through: "Seoul E-Land", confidence: 0.77 },
+  { stage: "semi", date: "2026-12-02", home: "Daegu FC", away: "Hwaseong FC", score: "2-1", through: "Daegu FC", confidence: 0.73 },
+  { stage: "final", date: "2026-12-05", home: "Daegu FC", away: "Seoul E-Land", score: "2-1", through: "Daegu FC", confidence: 0.68 },
+];

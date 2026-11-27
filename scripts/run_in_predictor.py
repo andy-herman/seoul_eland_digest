@@ -572,8 +572,98 @@ def simulate(model, rho, draw_boost, played, remaining, table0, players, ref_poo
     order = np.argsort(-key, axis=1)
     rank = np.empty_like(order)
     np.put_along_axis(rank, order, np.arange(1, T + 1)[None, :].repeat(n_sims, 0), axis=1)
-    out.update({"teams": teams, "pts": pts, "gf": gf, "ga": ga, "rank": rank, "track": track})
+    out.update({"teams": teams, "pts": pts, "gf": gf, "ga": ga, "rank": rank, "track": track,
+                # suspension state after the last simulated match; bans carry into the playoffs
+                "banned": banned, "red_ban": red_ban, "by_team": dict(by_team), "log_att": log_att, "log_def": log_def})
     return out
+
+
+def dc_sample(rng, lh, la, rho, draw_boost):
+    """Dixon-Coles scores with the draw calibration, by rejection sampling (as in simulate)."""
+    n = len(lh)
+    hg, ag = rng.poisson(lh), rng.poisson(la)
+    todo = np.ones(n, dtype=bool)
+    while todo.any():
+        idx = np.flatnonzero(todo)
+        x, y, l1, l2 = hg[idx], ag[idx], lh[idx], la[idx]
+        w = np.ones(len(idx))
+        w[(x == 0) & (y == 0)] = (1 - l1 * l2 * rho)[(x == 0) & (y == 0)]
+        w[(x == 1) & (y == 0)] = (1 + l2 * rho)[(x == 1) & (y == 0)]
+        w[(x == 0) & (y == 1)] = (1 + l1 * rho)[(x == 0) & (y == 1)]
+        w[(x == 1) & (y == 1)] = 1 - rho
+        w[x == y] *= 1 + draw_boost
+        env = np.maximum.reduce([1 - l1 * l2 * rho, 1 + l1 * rho, 1 + l2 * rho, np.full(len(idx), 1 - rho)]) * (1 + draw_boost)
+        ok = rng.random(len(idx)) < w / env
+        todo[idx[ok]] = False
+        bad = idx[~ok]
+        if len(bad):
+            hg[bad], ag[bad] = rng.poisson(lh[bad]), rng.poisson(la[bad])
+    return hg, ag
+
+
+PLAYOFF_SEMIS = dt.datetime(2026, 12, 2, 19, 0)
+PLAYOFF_FINAL = dt.datetime(2026, 12, 5, 16, 30)
+
+
+def simulate_playoffs(model, rho, draw_boost, played, sim, seed=20261202):
+    """2026 K League 2 playoffs on top of a finished regular-season simulation.
+
+    Semi-finals (Dec 2): 3rd hosts 6th, 4th hosts 5th. Final (Dec 5): the
+    higher-placed winner hosts. Single 90-minute matches; a draw sends the
+    higher-placed (home) club through. Suspensions and red-card bans left over
+    from the last round carry into the semi-finals. Bookings in the semi-finals
+    are not simulated, so the final has no new suspensions. No weather terms.
+    """
+    rng = np.random.default_rng(seed)
+    teams, rank = sim["teams"], sim["rank"]
+    N = rank.shape[0]
+    pos = np.argsort(rank, axis=1)          # pos[:, k] = index of the club in place k+1
+    banned, red_ban, by_team = sim["banned"], sim["red_ban"], sim["by_team"]
+    log_att, log_def = sim["log_att"], sim["log_def"]
+    generic_att, generic_def = math.log(1 - 0.02), math.log(1 + 0.02)
+    rate_cache = {}
+
+    def play(home, away, when, carry_bans):
+        hg = np.zeros(N, dtype=np.int32)
+        ag = np.zeros(N, dtype=np.int32)
+        pairs = set(zip(home.tolist(), away.tolist()))
+        for h, a in pairs:
+            m = (home == h) & (away == a)
+            key = (h, a, when)
+            if key not in rate_cache:
+                h2h = h2h_value(played, teams[h], teams[a], when)[0]
+                rate_cache[key] = model.rates(teams[h], teams[a], when, h2h=h2h, wx=None)
+            lh0, la0 = rate_cache[key]
+            log_h = np.full(m.sum(), math.log(lh0))
+            log_a = np.full(m.sum(), math.log(la0))
+            if carry_bans:
+                jh, ja = by_team.get(teams[h], []), by_team.get(teams[a], [])
+                if jh:
+                    log_h += banned[m][:, jh] @ log_att[jh]
+                    log_a += banned[m][:, jh] @ log_def[jh]
+                if ja:
+                    log_a += banned[m][:, ja] @ log_att[ja]
+                    log_h += banned[m][:, ja] @ log_def[ja]
+                log_h += red_ban[m, h] * generic_att + red_ban[m, a] * generic_def
+                log_a += red_ban[m, a] * generic_att + red_ban[m, h] * generic_def
+            x, y = dc_sample(rng, np.exp(log_h), np.exp(log_a), rho, draw_boost)
+            hg[m], ag[m] = x, y
+        return hg, ag
+
+    third, fourth, fifth, sixth = pos[:, 2], pos[:, 3], pos[:, 4], pos[:, 5]
+    s1h, s1a = play(third, sixth, PLAYOFF_SEMIS, True)
+    s2h, s2a = play(fourth, fifth, PLAYOFF_SEMIS, True)
+    w1 = np.where(s1h >= s1a, third, sixth)
+    w2 = np.where(s2h >= s2a, fourth, fifth)
+    r1 = np.take_along_axis(rank, w1[:, None], 1)[:, 0]
+    r2 = np.take_along_axis(rank, w2[:, None], 1)[:, 0]
+    host = np.where(r1 < r2, w1, w2)
+    guest = np.where(r1 < r2, w2, w1)
+    fh, fa = play(host, guest, PLAYOFF_FINAL, False)
+    champ = np.where(fh >= fa, host, guest)
+    runner = np.where(fh >= fa, guest, host)
+    return {"semi1": (third, sixth, s1h, s1a), "semi2": (fourth, fifth, s2h, s2a),
+            "final": (host, guest, fh, fa), "winner": champ, "loser": runner, "rates": rate_cache}
 
 
 # ---------------------------------------------------------------------------
@@ -692,6 +782,56 @@ def current_table(played):
     return tab
 
 
+def playoff_summary(mdl, rho, played, sim, table0):
+    po = simulate_playoffs(mdl, rho, DRAW_BOOST, played, sim)
+    teams, rank = sim["teams"], sim["rank"]
+    N = rank.shape[0]
+    ti = {t: i for i, t in enumerate(teams)}
+    clubs = [t for t in teams if (rank[:, ti[t]] <= 6).mean() > 0.5]
+    out = {"clubs": {}, "matches": [], "print": []}
+    semi_out = np.zeros((N, len(teams)), dtype=bool)
+    for home, away, hg, ag in (po["semi1"], po["semi2"]):
+        lost = np.where(hg >= ag, away, home)
+        semi_out[np.arange(N), lost] = True
+    finalists = np.zeros((N, len(teams)), dtype=bool)
+    finalists[np.arange(N), po["final"][0]] = True
+    finalists[np.arange(N), po["final"][1]] = True
+    for t in clubs:
+        i = ti[t]
+        r = rank[:, i]
+        row = {"name": NAME[t], "rank_dist": {int(k): float((r == k).mean()) for k in range(3, 7)},
+               "semi_out": float(semi_out[:, i].mean()), "final": float(finalists[:, i].mean()),
+               "promoted_via_playoffs": float((po["winner"] == i).mean()),
+               "lose_final_to_k1_tie": float((po["loser"] == i).mean())}
+        row["by_place"] = {int(k): {"p": float((r == k).mean()),
+                                    "final": float(finalists[r == k, i].mean()),
+                                    "promoted": float((po["winner"][r == k] == i).mean())}
+                           for k in range(3, 7) if (r == k).sum() > 1000}
+        out["clubs"][SLUG.get(t, NAME[t])] = row
+    for label, (home, away, hg, ag), when in (("semi", po["semi1"], PLAYOFF_SEMIS), ("semi", po["semi2"], PLAYOFF_SEMIS),
+                                             ("final", po["final"], PLAYOFF_FINAL)):
+        for h, a in sorted(set(zip(home.tolist(), away.tolist()))):
+            m = (home == h) & (away == a)
+            if m.sum() < 500:
+                continue
+            x, y = hg[m], ag[m]
+            sc = Counter(zip(x.tolist(), y.tolist()))
+            lh, la = po["rates"][(h, a, when)]
+            out["matches"].append({"stage": label, "home": NAME[teams[h]], "away": NAME[teams[a]], "p_pairing": float(m.mean()),
+                                   "home_win": float((x > y).mean()), "draw": float((x == y).mean()), "away_win": float((x < y).mean()),
+                                   "home_through": float((x >= y).mean()), "xg": [round(lh, 2), round(la, 2)],
+                                   "top_scores": [(f"{a_}-{b_}", c / m.sum()) for (a_, b_), c in sc.most_common(4)]})
+    fin = Counter(zip(po["final"][0].tolist(), po["final"][1].tolist()))
+    out["final_pairings"] = [{"host": NAME[teams[h]], "guest": NAME[teams[a]], "p": c / N} for (h, a), c in fin.most_common(6)]
+    for slug, c in out["clubs"].items():
+        out["print"].append(f"{c['name']:<14} 3rd {c['rank_dist'].get(3, 0):.3f} 4th {c['rank_dist'].get(4, 0):.3f} "
+                            f"final {c['final']:.3f} promoted {c['promoted_via_playoffs']:.3f} K1-tie {c['lose_final_to_k1_tie']:.3f} out-semi {c['semi_out']:.3f}")
+    for mt in out["matches"]:
+        out["print"].append(f"{mt['stage']:<5} {mt['home']:<14} v {mt['away']:<14} pair {mt['p_pairing']:.3f}  H {mt['home_win']:.3f} D {mt['draw']:.3f} "
+                            f"A {mt['away_win']:.3f}  home through {mt['home_through']:.3f}  xG {mt['xg']}  {mt['top_scores'][:2]}")
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--sims", type=int, default=250000)
@@ -704,6 +844,7 @@ def main():
     ap.add_argument("--ref-goals", action="store_true")
     ap.add_argument("--ablation-sims", type=int, default=100000)
     ap.add_argument("--today", default="2026-10-18T20:00")
+    ap.add_argument("--playoffs", action="store_true", help="also simulate the 2026 playoffs (semi-finals and final)")
     ap.add_argument("--cutoff", help="rerun as of this moment (e.g. 2026-10-16T00:00): later results are treated as unplayed")
     args = ap.parse_args()
 
@@ -960,6 +1101,11 @@ def main():
                      outlooks, absences, full, args.ablation_sims, seed=7)
         abl[name] = float((o["rank"][:, ti[SEOUL]] <= 2).mean())
     result["ablation_seoul_top2"] = abl
+
+    if args.playoffs:
+        result["playoffs"] = playoff_summary(mdl, rho, played, sim, table0)
+        for line in result["playoffs"]["print"]:
+            print(line)
 
     result["cutoff"] = args.cutoff
     out = DATA / ("run_in_predictor_cutoff.json" if cutoff else "run_in_predictor.json")

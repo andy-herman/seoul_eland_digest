@@ -9,9 +9,13 @@ import {
   SEOUL_REVISED_PREDICTIONS,
   REVISED_BASELINE,
   REVISED_PUBLISHED_ON,
+  PLAYOFF_CALLS,
+  PLAYOFF_MODEL,
+  PLAYOFF_MODEL_PUBLISHED_ON,
   type Outcome,
+  type RaceStatus,
 } from "../data/seasonTracker";
-import { CLUB_RECORDS, RIVAL_FIXTURES, STANDINGS_AS_OF } from "../data/seasonRivals";
+import { CLUB_RECORDS, RACE_STATUS, RIVAL_FIXTURES, STANDINGS_AS_OF } from "../data/seasonRivals";
 import { koTeam } from "../lib/teamNamesKo";
 
 interface Props {
@@ -146,8 +150,8 @@ const t = isKo
       whatIfPosition: "예상 순위",
       whatIfNeededFrom: "승점",
       whatIfRemaining: "남은 경기",
-      raceTitle: "5위권 경쟁",
-      raceIntro: "승격 경쟁 팀들의 남은 일정을 경기별로 계산한 모델 전망입니다.",
+      raceTitle: "상위 6팀",
+      raceIntro: "상위 6팀의 남은 일정을 경기별로 계산한 모델 전망입니다. 수원 삼성은 우승, 수원FC는 승격을 확정했고 3위부터 6위는 플레이오프에 나갑니다.",
       thClub: "구단",
       thPlayed: "경기",
       thPoints: "승점",
@@ -156,6 +160,24 @@ const t = isKo
       methodTitle: "계산 방식",
       soon: "경쟁팀 데이터가 확인되는 대로 반영합니다.",
       asOf: "표 기준",
+      thStatus: "상태",
+      status: { champions: "우승", promoted: "승격 확정", playoffs: "플레이오프" },
+      playoffTitle: "플레이오프",
+      playoffIntro:
+        "12월 2일 준플레이오프(3위 대 6위, 4위 대 5위)와 12월 5일 승격결정전. 90분 무승부면 순위가 높은 팀이 올라가고, 승격결정전 승자는 승격, 패자는 K리그1 12위와 승강 플레이오프를 치릅니다. 아래 확률은 34라운드 전에 발표한 모델 수치이며 바뀌지 않습니다.",
+      thFinalP: "승격결정전 진출",
+      thPromotedP: "플레이오프로 승격",
+      thK1TieP: "승강 플레이오프행",
+      thSemiOutP: "준플레이오프 탈락",
+      callsTitle: "우리의 플레이오프 예측",
+      callsIntro:
+        "가장 가능성 높은 대진(대구 3위, 서울 이랜드 4위, 부산 5위, 화성 6위)을 기준으로 한 예측입니다. 실제 대진이 달라져도 발표한 그대로 두고, 실제로 만난 팀 기준으로 채점합니다.",
+      thStage: "단계",
+      thOurCall: "예측",
+      thResult: "결과",
+      stageNames: { semi: "준플레이오프", final: "승격결정전", k1: "승강 플레이오프" },
+      through: "통과",
+      publishedOn: "발표"
     }
   : isPt
   ? {
@@ -199,9 +221,9 @@ const t = isKo
       whatIfPosition: "Posição projetada",
       whatIfNeededFrom: "pontos em",
       whatIfRemaining: "jogos restantes",
-      raceTitle: "A briga pelo G5",
+      raceTitle: "Os seis primeiros",
       raceIntro:
-        "Projeção do modelo para os candidatos ao acesso, calculada partida a partida sobre o calendário restante de cada clube.",
+        "Projeção do modelo para os seis primeiros, calculada partida a partida sobre o calendário restante de cada clube. O Suwon Samsung é campeão e o Suwon FC subiu; do 3º ao 6º vão aos playoffs.",
       thClub: "Clube",
       thPlayed: "J",
       thPoints: "Pts",
@@ -210,6 +232,24 @@ const t = isKo
       methodTitle: "Como isto é calculado",
       soon: "Os dados dos rivais estão sendo compilados e entram aqui assim que confirmados.",
       asOf: "Tabela atualizada até",
+      thStatus: "Situação",
+      status: { champions: "Campeão", promoted: "Promovido", playoffs: "Playoffs" },
+      playoffTitle: "Os playoffs",
+      playoffIntro:
+        "Semifinais em 2 de dezembro (3º x 6º, 4º x 5º) e final em 5 de dezembro. Empate em 90 minutos classifica o mais bem colocado; o vencedor da final sobe, e o perdedor enfrenta o 12º da K League 1. As chances abaixo foram publicadas antes da rodada 34 e não mudam.",
+      thFinalP: "Chega à final",
+      thPromotedP: "Sobe pelos playoffs",
+      thK1TieP: "Perde a final, encara o 12º da K1",
+      thSemiOutP: "Cai na semifinal",
+      callsTitle: "Nossos palpites para os playoffs",
+      callsIntro:
+        "Palpites para a chave mais provável (Daegu em 3º, Seoul E-Land em 4º, Busan em 5º, Hwaseong em 6º). Se a rodada 34 mudar a chave, os palpites ficam como publicados e são avaliados nos jogos que de fato acontecerem.",
+      thStage: "Fase",
+      thOurCall: "Palpite",
+      thResult: "Resultado",
+      stageNames: { semi: "Semifinal", final: "Final", k1: "Playoff de acesso contra o 12º da K1" },
+      through: "avança",
+      publishedOn: "Publicado em"
     }
   : {
       eyebrow: "Live tool",
@@ -252,9 +292,9 @@ const t = isKo
       whatIfPosition: "Projected finish",
       whatIfNeededFrom: "points from",
       whatIfRemaining: "matches left",
-      raceTitle: "The top-five race",
+      raceTitle: "The top six",
       raceIntro:
-        "Model projection for the promotion contenders, calculated fixture by fixture across each club's remaining schedule.",
+        "Model projection for the top six, calculated fixture by fixture across each club's remaining schedule. Suwon Samsung are champions and Suwon FC are promoted; third to sixth go into the playoffs.",
       thClub: "Club",
       thPlayed: "P",
       thPoints: "Pts",
@@ -263,12 +303,43 @@ const t = isKo
       methodTitle: "How this is calculated",
       soon: "Rival fixture data is being compiled and will appear here once confirmed.",
       asOf: "Table current through",
+      thStatus: "Status",
+      status: { champions: "Champions", promoted: "Promoted", playoffs: "Playoffs" },
+      playoffTitle: "The playoffs",
+      playoffIntro:
+        "Semi-finals on December 2 (third v sixth, fourth v fifth), the final on December 5. A draw after 90 minutes sends the higher-placed club through; the final's winner goes up, and its loser plays K League 1's 12th-placed club. The chances below were published before Round 34 and do not change.",
+      thFinalP: "Reach the final",
+      thPromotedP: "Promoted via playoffs",
+      thK1TieP: "Lose final, face K1's 12th",
+      thSemiOutP: "Out in the semi",
+      callsTitle: "Our playoff calls",
+      callsIntro:
+        "Calls for the most likely bracket (Daegu third, Seoul E-Land fourth, Busan fifth, Hwaseong sixth). If Round 34 changes the bracket, the calls stay as published and are graded on the clubs that actually meet.",
+      thStage: "Stage",
+      thOurCall: "Our call",
+      thResult: "Result",
+      stageNames: { semi: "Semi-final", final: "Final", k1: "Promotion-relegation playoff" },
+      through: "through",
+      publishedOn: "Published"
     };
 
 function outcomeLabel(o: Outcome) {
   if (isKo) return o === "W" ? "승" : o === "D" ? "무" : "패";
   if (isPt) return o === "W" ? "V" : o === "D" ? "E" : "D";
   return o;
+}
+function clubName(name: string) {
+  return isKo ? koTeam(name, "short") : name;
+}
+function pct(x: number) {
+  return `${Math.round(x * 100)}%`;
+}
+function formatDay(iso: string) {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(isKo ? "ko-KR" : isPt ? "pt-BR" : "en-US", {
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
 }
 function ordinal(n: number) {
   if (isKo) return `${n}위`;
@@ -456,6 +527,7 @@ function ordinal(n: number) {
             <tr>
               <th>#</th>
               <th>{t.thClub}</th>
+              <th>{t.thStatus}</th>
               <th>{t.thPlayed}</th>
               <th>{t.thPoints}</th>
               <th>{t.thRemaining}</th>
@@ -467,6 +539,7 @@ function ordinal(n: number) {
               <tr class={p.slug === "seoul-e-land" ? "st-row-seoul" : ""}>
                 <td class="st-num">{i + 1}</td>
                 <td>{isKo ? koTeam(p.name, "short") : p.name}</td>
+                <td>{RACE_STATUS[p.slug] ? t.status[RACE_STATUS[p.slug] as RaceStatus] : ""}</td>
                 <td class="st-num">{p.played}</td>
                 <td class="st-num">{p.points}</td>
                 <td class="st-num">{p.remaining}</td>
@@ -481,6 +554,61 @@ function ordinal(n: number) {
   ) : (
     <p class="st-note">{t.soon}</p>
   )}
+
+  <h3 class="st-h3">{t.playoffTitle}</h3>
+  <p class="st-note">{t.playoffIntro}</p>
+  <div class="st-table-wrap" data-scroll-fade>
+    <table class="st-table">
+      <thead>
+        <tr>
+          <th>{t.thClub}</th>
+          <th>{t.thFinalP}</th>
+          <th>{t.thPromotedP}</th>
+          <th>{t.thK1TieP}</th>
+          <th>{t.thSemiOutP}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {PLAYOFF_MODEL.map((c) => (
+          <tr class={c.slug === "seoul-e-land" ? "st-row-seoul" : ""}>
+            <td>{clubName(c.name)}</td>
+            <td class="st-num">{pct(c.final)}</td>
+            <td class="st-num"><strong>{pct(c.promoted)}</strong></td>
+            <td class="st-num">{pct(c.k1Tie)}</td>
+            <td class="st-num">{pct(c.semiOut)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="st-note">{t.publishedOn} {formatDay(PLAYOFF_MODEL_PUBLISHED_ON)}.</p>
+
+  <h3 class="st-h3">{t.callsTitle}</h3>
+  <p class="st-note">{t.callsIntro}</p>
+  <div class="st-table-wrap" data-scroll-fade>
+    <table class="st-table">
+      <thead>
+        <tr>
+          <th>{t.thStage}</th>
+          <th>{t.thMatch}</th>
+          <th>{t.thOurCall}</th>
+          <th>{t.thResult}</th>
+          <th>{t.thCall}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {PLAYOFF_CALLS.map((c) => (
+          <tr class={c.home === "Seoul E-Land" || c.away === "Seoul E-Land" ? "st-row-seoul" : ""}>
+            <td>{t.stageNames[c.stage]}<br /><span class="st-small">{formatDay(c.date)}</span></td>
+            <td>{clubName(c.home)} v {clubName(c.away)}</td>
+            <td>{c.score}, {clubName(c.through)} {t.through}<br /><span class="st-small">{pct(c.confidence)}</span></td>
+            <td>{c.actualScore ? `${c.actualScore}, ${clubName(c.actualThrough ?? "")} ${t.through}` : t.pending}</td>
+            <td>{c.actualThrough ? (c.actualThrough === c.through ? t.hit : t.miss) : "-"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 
   <h3 class="st-h3">{t.methodTitle}</h3>
   <slot name="method" />
@@ -598,6 +726,7 @@ function ordinal(n: number) {
   .st-swatch { width: 18px; height: 3px; border-radius: 2px; display: inline-block; }
   .st-swatch-pred { background: var(--color-gold); }
   .st-swatch-actual { background: var(--color-blue); }
+  .st-small { font-size: 0.74rem; color: var(--color-editorial-muted); font-weight: 600; }
   .st-note { margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.55; color: var(--color-editorial-muted); }
   .st-table-wrap { overflow-x: auto; }
   .st-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.86rem; }

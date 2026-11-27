@@ -22,9 +22,19 @@
 // Sources: TheFishy K League 2 table and Transfermarkt club schedules,
 // cross-checked against data/fixtures.yaml for every Seoul E-Land fixture.
 
-import type { ClubRecord, RivalFixture } from "./seasonTracker";
+import type { ClubRecord, RaceStatus, RivalFixture } from "./seasonTracker";
 
 export const STANDINGS_AS_OF = "Round 33 (2026-11-22)";
+
+/** Settled as of Round 33: Suwon Samsung champions, Suwon FC promoted, third to sixth fixed. */
+export const RACE_STATUS: Record<string, RaceStatus> = {
+  "suwon-samsung": "champions",
+  "suwon-fc": "promoted",
+  daegu: "playoffs",
+  "seoul-e-land": "playoffs",
+  "busan-ipark": "playoffs",
+  hwaseong: "playoffs",
+};
 
 export const CLUB_RECORDS: ClubRecord[] = [
   // Promotion contenders, shown in the race table.

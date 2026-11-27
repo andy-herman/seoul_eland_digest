@@ -39,7 +39,7 @@ tags: [seoul-eland, pre-match-preview, scouting]
 
 The automatic places are gone: Suwon Samsung are champions and Suwon FC are promoted. What is left to play for is third place, and Seoul do not control it. They are fourth on 58, a point behind Daegu, who have scored three more goals. Barring a high-scoring Seoul draw combined with a Daegu defeat, Seoul finish third only if they win here and Daegu fail to win at Cheonan at the same time; the model gives them a 25 percent chance.
 
-Third is worth having. Whether Seoul finish third or fourth, they host a playoff semi-final at Mokdong on December 2, where a draw is enough. But third plays sixth rather than fifth, and third would host the final on December 5 if they get through their semi-final. Kim Do-gyun said after the Asan draw that even third was no longer easy and that the team would keep its concentration to the last match.
+Third is worth having. Whether Seoul finish third or fourth, they host a playoff semi-final at Mokdong on December 2, where a draw is enough. But third plays sixth rather than fifth, and third would host the final on December 5 if they get through their semi-final. Kim Do-gyun said after the Asan draw that even third was no longer easy and that the team would keep its concentration to the last match. [The Playoff Picture](/articles/2026-the-playoff-picture) has every possible bracket and our calls for each match.
 
 There is a second thing at stake, and it may matter more. Suspensions carry over into the playoffs. Baek Ji-woong and Kim Oh-kyu are each on four yellow cards, so a booking here would rule either of them out of the semi-final.
 
@@ -49,6 +49,7 @@ There is a second thing at stake, and it may matter more. Suspensions carry over
 - **[[Kim Oh-kyu]]** was on the bench against Asan. Kim Do-gyun said the captain had fully recovered from his knee ligament injury but had not trained much.
 - **[[Park Chang-hwan]]** came back from his ankle injury as a half-time substitute against Asan, three weeks after tearing a ligament at Yongin.
 - **[[Euller]]** has 14 league goals, three behind Suwon Samsung's Luis at the top of the scoring chart and level with Chungbuk Cheongju's Garcia.
+- **Awards:** five Seoul players are on the K League 2 Best XI shortlists published on November 26: Euller, who is also one of three nominees for the division's MVP, Park Chang-hwan, Baek Ji-woong, Oh In-pyo and Park Jae-yong. The winners are named on December 7.
 - **Discipline:** [[Baek Ji-woong]] and Kim Oh-kyu are each on four yellow cards, one from a ban that would carry into the playoffs. Park Chang-hwan is on eight; his next ban would come at the tenth.
 
 ## Predicted XI Basis and Fitness Watch
