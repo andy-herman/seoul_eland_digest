@@ -51,7 +51,9 @@ const revisedFinal =
 // Index in `rounds` of the last round before the revised set begins (R25).
 const revisedStartIndex = rounds.findIndex((r) => r.round === REVISED_BASELINE.round);
 
-const hasRivals = CLUB_RECORDS.length > 0 && RIVAL_FIXTURES.length > 0;
+// After the last round RIVAL_FIXTURES is empty: the race table still shows (remaining 0, projected = points).
+const hasRivals = CLUB_RECORDS.length > 0;
+const seasonOver = remainingCount === 0;
 const projections = hasRivals ? projectSeason(CLUB_RECORDS, RIVAL_FIXTURES) : [];
 const seoulProjection = projections.find((p) => p.slug === "seoul-e-land");
 const standingsAsOf = isKo ? STANDINGS_AS_OF.replace(/^Round\s+(\d+)/, "$1라운드") : STANDINGS_AS_OF;
@@ -490,6 +492,7 @@ function ordinal(n: number) {
     </table>
   </div>
 
+  {!seasonOver && (<>
   <h3 class="st-h3">{t.whatIfTitle}</h3>
   <div class="st-whatif" data-points-now={pointsNow} data-remaining={remainingCount}
        data-rivals={JSON.stringify(rivalsForClient)} data-ordinal-style={isKo ? "ko" : isPt ? "pt" : "en"}>
@@ -516,6 +519,7 @@ function ordinal(n: number) {
       )}
     </div>
   </div>
+  </>)}
 
   <h3 class="st-h3">{t.raceTitle}</h3>
   {hasRivals ? (
