@@ -932,7 +932,8 @@ def main():
     print("pending bans:", [(NAME[b["team"]], b["name"], b["why"]) for b in bans])
     listed = {(a["team"], a["name"]) for a in ctx.get("absences", [])}
     for b in bans:
-        if (b["team"], b["name"]) not in listed:
+        # after the last round there is no next league fixture; the playoff block applies these bans
+        if (b["team"], b["name"]) not in listed and b["team"] in next_round:
             ctx.setdefault("absences", []).append(dict(b, rounds=[next_round[b["team"]]]))
     for ab in ctx.get("absences", []):
         p = pl_index.get((ab["team"], ab["name"]), {})
@@ -1001,6 +1002,29 @@ def main():
             "absences": [a["name"] + ": " + a["why"] for a in absences.get((f["round"], SEOUL), [])],
         })
     result["seoul_fixtures"] = seoul_fx
+
+    if not remaining:
+        # Regular season over (after Round 34): the table is final, so only the playoff block
+        # means anything. Suspensions already earned in the last round apply to every run of
+        # the semi-finals: a tracked player's own absence effect, or the generic red-card
+        # effect for a sent-off player the card model does not track.
+        jdx = {(p["team"], p["name"]): j for j, p in enumerate(tracked)}
+        for b in bans:
+            j = jdx.get((b["team"], b["name"]))
+            if j is not None:
+                sim["banned"][:, j] = True
+            elif "sent off" in b["why"]:
+                sim["red_ban"][:, ti[b["team"]]] = True
+        result["pending_bans"] = [{"team": NAME[b["team"]], "name": b["name"], "why": b["why"]} for b in bans]
+        if args.playoffs:
+            result["playoffs"] = playoff_summary(mdl, rho, played, sim, table0)
+            for line in result["playoffs"]["print"]:
+                print(line)
+        result["cutoff"] = args.cutoff
+        out = DATA / ("run_in_predictor_cutoff.json" if cutoff else "run_in_predictor.json")
+        out.write_text(json.dumps(result, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+        print("regular season complete: wrote", out.name)
+        return
 
     # Seoul points and branches
     sp = sim["pts"][:, s]
