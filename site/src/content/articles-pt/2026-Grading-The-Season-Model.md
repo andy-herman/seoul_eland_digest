@@ -122,13 +122,13 @@ Depois da 34ª rodada, o modelo dá ao Seoul:
 | | Chance |
 |---|---|
 | Vencer ou empatar com o Busan, 2 de dezembro | 77% (vitória 47, empate 30, derrota 23) |
-| Subir pelos playoffs | 55% |
+| Subir vencendo a final dos playoffs, 5 de dezembro | 55% |
 | Perder a final e depois enfrentar o Gwangju | 22% |
 | Cair na semifinal | 23% |
 
 O terceiro lugar vale muito. Antes da 34ª rodada, o modelo dava ao Seoul 33 por cento de chance de subir pelos playoffs se terminasse em quarto e 53 por cento se terminasse em terceiro. Reajustado depois do domingo, são 55, porque a final, se o Seoul chegar a ela, agora é em Mokdong contra qualquer adversário. A final mais provável é Seoul contra Daegu (56 por cento das simulações), em que o empate dá o acesso ao Seoul e o modelo lhe dá 70 por cento. Contra o Hwaseong, 74 por cento.
 
-O modelo só avalia clubes da K League 2, então não tem opinião sobre o duelo com o Gwangju, e não inventamos uma. A página parte do histórico, com clubes da K League 2 vencendo 7 de 16 duelos de acesso e descenso desde 2013, e deixa o leitor ajustar. Nessa taxa, a chance total de acesso do Seoul fica em cerca de 65 por cento.
+O modelo só avalia clubes da K League 2, então não tem opinião sobre o duelo com o Gwangju, e não inventamos uma. A página parte do histórico, com clubes da K League 2 vencendo 7 de 16 duelos de acesso e descenso desde 2013, e deixa o leitor ajustar. O terceiro lugar não dá acesso direto, então os 55 por cento são o caminho pela final, e o número total soma a segunda via, pelo Gwangju: 55 por cento, mais os 22 por cento de perder a final multiplicados por 44 por cento, dão cerca de 65 por cento nessa taxa.
 
 Duas ressalvas. Os cartões da 34ª rodada ainda não estão nos dados: Baek Ji-woong estava a um amarelo da suspensão, e se levou cartão em Changwon, o número do modelo para a semifinal cai de 77 para 76 por cento. E jogos únicos de mata-mata são onde qualquer modelo é menos confiável.
 

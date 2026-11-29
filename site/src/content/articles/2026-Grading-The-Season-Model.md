@@ -122,13 +122,13 @@ After Round 34 the model gives Seoul:
 | | Chance |
 |---|---|
 | Beat or draw with Busan, December 2 | 77% (win 47, draw 30, lose 23) |
-| Promoted through the playoffs | 55% |
+| Promoted by winning the playoff final, December 5 | 55% |
 | Lose the final, then face Gwangju | 22% |
 | Out in the semi-final | 23% |
 
 Third place is worth a lot. Before Round 34 the model gave Seoul a 33 percent chance of promotion through the playoffs if they finished fourth and 53 percent if they finished third. Refitted after Sunday, it is 55, because the final, if Seoul reach it, is now at Mokdong whoever they meet. The most likely final is Seoul against Daegu (56 percent of runs), where a draw sends Seoul up and the model gives them 70 percent. Against Hwaseong it is 74 percent.
 
-The model rates K League 2 clubs only, so it has no view of the Gwangju tie, and we have not invented one. The page starts from history, with K League 2 clubs winning 7 of 16 promotion-relegation ties since 2013, and lets the reader move it. At that rate, Seoul's overall chance of promotion is about 65 percent.
+The model rates K League 2 clubs only, so it has no view of the Gwangju tie, and we have not invented one. The page starts from history, with K League 2 clubs winning 7 of 16 promotion-relegation ties since 2013, and lets the reader move it. Third place carries no automatic promotion, so the 55 percent is the direct route, and the overall figure adds the second route through Gwangju: 55 percent, plus the 22 percent chance of losing the final multiplied by 44 percent, makes about 65 percent at that rate.
 
 Two caveats. Round 34's bookings are not in the data yet: Baek Ji-woong was one caution from a ban, and if he was booked at Gyeongnam the model's semi-final number drops from 77 to 76 percent. And single knockout matches are where any model is least reliable.
 
