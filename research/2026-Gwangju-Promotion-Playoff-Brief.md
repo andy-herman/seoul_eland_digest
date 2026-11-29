@@ -1,6 +1,6 @@
 # Research Brief: Gwangju FC, the Promotion-Relegation Tie, and the K League 2 Knockouts
 
-Prepared 29 November 2026 and revised the same day once a full data pull had been done (version 2). This is an internal research note, not for publication. It informs the K League 1 tie slider on the Playoff Predictor page (`K1_TIE.defaultK2Chance = 7/16`, about 44 percent) and checks the predictor's semi-final and final numbers against K League 2 playoff history. Nothing on the site or in the predictor has been changed.
+Prepared 29 November 2026 and revised the same day once a full data pull had been done (version 2). This is an internal research note, not for publication. It informs the K League 1 tie slider on the Playoff Predictor page (`K1_TIE.defaultK2Chance = 7/16`, about 44 percent) and checks the predictor's semi-final and final numbers against K League 2 playoff history. Version 2 also applies the recommendation in section 7.2 to the Playoff Predictor page (the default and copy for the K1 tie). The semi-final and final numbers are unchanged.
 
 Every number in sections 3, 4 and 7 is reproducible from `research/data/` (`k1_2026_results.txt`, `history.py`, `analyse.py`, `step3.py`, `step4.py`). Run them with `uv run --with numpy --with scipy python <script>` from that folder.
 
@@ -151,7 +151,7 @@ Seoul win the tie (%), with Seoul s = +0.66:
 
 **Estimate: 47 percent (plausible range 44 to 52).** It sits between the freely fitted b and the within-league norm, using the post-July Gwangju. The range covers both the shrinkage uncertainty in Gwangju's rating and the uncertainty in b. I would treat values from the season-long rows as unsupported.
 
-**Recommendation for the predictor:** set `defaultK2Chance` to 0.47 and rewrite the explanatory copy roughly as follows: "Gwangju were the weakest side in K League 1 over the season, but since a registration ban ended in July they have played like a typical 12th-placed side, so the history of these ties is a fair guide; we nudge it up slightly because Seoul are stronger than most K League 2 sides who have reached this stage." I have not made this change.
+**Recommendation for the predictor:** set `defaultK2Chance` to 0.47 and rewrite the explanatory copy roughly as follows: "Gwangju were the weakest side in K League 1 over the season, but since a registration ban ended in July they have played like a typical 12th-placed side, so the history of these ties is a fair guide; we nudge it up slightly because Seoul are stronger than most K League 2 sides who have reached this stage." Applied on 29 November in `site/src/data/playoffPredictor.ts` and `site/src/components/PlayoffPredictor.astro` (EN, PT and KO), with the page stating the previous 44% default and the date it changed.
 
 ### 7.3 Semi-final and final: checking the predictor against K League 2 playoff history
 
