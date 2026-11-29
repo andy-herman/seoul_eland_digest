@@ -64,7 +64,7 @@ No figure for the travelling support had been published when this was written. T
 - **A club record.** The 18 league wins in 2026 are the most Seoul E-Land have won in one season, according to OSEN.
 - **Kim Oh-kyu** returned to the starting XI and played the first half; **Osmar** returned after missing the Asan match and played until the second-half changes.
 - **Rotation:** Euller, Park Jae-yong, Carius and Caio started on the bench; Euller and Park Jae-yong did not come on.
-- **Discipline:** neither the highlights nor the OSEN report mention a booking for Seoul. The league's card data had not been updated when this was written, so whether Baek Ji-woong or Kim Oh-kyu, both one booking from a ban before kickoff, were cautioned is not yet confirmed. Bans carry over into the playoffs.
+- **Discipline:** neither Baek Ji-woong nor Kim Oh-kyu was booked. Both went into the match one caution from a ban, and both are available for the semi-final. Bans carry over into the playoffs, so the same risk applies again on Wednesday.
 - **Kim Do-gyun** after the match: "I want to tell the players of both teams, who have run hard for a whole year, that they did well. We moved up a place, secured third, and we are in a good position." On the playoffs: "The two remaining matches matter more, so we will rest properly and prepare well for Busan. We will prepare to play a match we win, not a match we hold on in."
 - **The final table:** Suwon Samsung are champions on 70 and Suwon FC second on 64; both go up automatically. Hwaseong finish fifth on 51 and Busan sixth on 50.
 
@@ -76,7 +76,7 @@ No figure for the travelling support had been published when this was written. T
 
 **Min Sung-jun's afternoon.** A 2-0 away win flatters Seoul's defending a little. Gyeongnam created several clear chances, particularly after the hour, and Min decided at least two of them. Against Busan a draw is enough, but only if every goal conceded is matched, and Gyeongnam showed how much depends on him.
 
-**Baek Ji-woong at half-time.** Bringing on a center-back who was one booking from missing the semi-final is the one decision that ran against the logic of the day. The reason for Kim Oh-kyu's withdrawal has not been reported; a planned 45 minutes for a captain returning from injury is the most likely reading.
+**Baek Ji-woong at half-time.** Bringing on a center-back who was one booking from missing the semi-final is the one decision that ran against the logic of the day, although in the event he was not booked. The reason for Kim Oh-kyu's withdrawal has not been reported; a planned 45 minutes for a captain returning from injury is the most likely reading.
 
 ## Standings Snapshot
 
@@ -102,4 +102,4 @@ The [Tracker](/tracker) grades this round as a hit for the July prediction, whic
 
 ## My Honest Read
 
-This was the best possible version of a day Seoul did not control. They needed a win and a favor from Cheonan and got both, and they got them with a weakened side, which matters more for Wednesday than the points did for the table. Third place is worth a great deal: Seoul play sixth rather than fifth, and as the highest-placed club left they would host the final too, with a draw enough each time. The harder questions are still open. Gyeongnam had enough chances to score, and without Min Sung-jun this could have been another afternoon on which Seoul let a lead slip, as they did against Asan a week earlier. The bookings of Baek Ji-woong and Kim Oh-kyu are not yet confirmed either way. Kim Do-gyun's line about preparing to win rather than to hold on is the right instinct for a side whose late collapses have defined its season; whether a team that only needs a draw can actually play that way on Wednesday is the real test.
+This was the best possible version of a day Seoul did not control. They needed a win and a favor from Cheonan and got both, and they got them with a weakened side, which matters more for Wednesday than the points did for the table. Third place is worth a great deal: Seoul play sixth rather than fifth, and as the highest-placed club left they would host the final too, with a draw enough each time. The harder questions are still open. Gyeongnam had enough chances to score, and without Min Sung-jun this could have been another afternoon on which Seoul let a lead slip, as they did against Asan a week earlier. Baek Ji-woong and Kim Oh-kyu came through without a booking, so at least the back line is intact. Kim Do-gyun's line about preparing to win rather than to hold on is the right instinct for a side whose late collapses have defined its season; whether a team that only needs a draw can actually play that way on Wednesday is the real test.
