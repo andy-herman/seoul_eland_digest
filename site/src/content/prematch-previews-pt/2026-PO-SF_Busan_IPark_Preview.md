@@ -11,7 +11,7 @@ opponent: "Busan IPark"
 venue_for_seoul: "home"
 forecast_probabilities: {"seoul_eland_win":0.47,"draw":0.30,"opponent_win":0.23}
 forecast_labels: {"seoul_eland_win":"Vitória do Seoul","draw":"Empate (Seoul avança)","opponent_win":"Vitória do Busan"}
-forecast_note: "Modelo do Previsor da Reta Final (250.000 simulações) como publicado em O Quadro dos Playoffs, em 26 de novembro, antes da 34ª rodada: índices de força a partir de todos os jogos da K League 2 desde 2024, vantagem de casa, confronto direto, uma calibragem de empates e suspensões simuladas. Ainda não foi rodado de novo sobre a tabela final. Pelas regras de 2026, o empate classifica o Seoul, então o modelo dá ao Seoul 77 por cento de chance de chegar à final."
+forecast_note: "Modelo do Previsor da Reta Final (250.000 simulações) rodado de novo sobre a tabela final com os placares da 34ª rodada (os cartões da 34ª rodada ainda não estão nos dados): índices de força a partir de todos os jogos da K League 2 desde 2024, vantagem de casa, confronto direto, uma calibragem de empates e suspensões simuladas. Os números coincidem com os da rodada anterior à 34ª, publicada em O Quadro dos Playoffs. Pelas regras de 2026, o empate classifica o Seoul, então o modelo dá ao Seoul 77 por cento de chance de chegar à final."
 predicted_lineup_label: "Provável XI do Seoul"
 predicted_lineup_team: "Seoul E-Land"
 predicted_formation: "4-3-3"
@@ -124,7 +124,7 @@ As suspensões valem para a final. Um amarelo na quarta-feira para um jogador qu
 
 ## Modelo x Mercado
 
-O modelo, como publicado antes da 34ª rodada, dá 47 por cento para o Seoul, 30 para o empate e 23 para o Busan, o que classifica o Seoul em 77 por cento das vezes, com 1 a 1 como placar isolado mais provável ([O Quadro dos Playoffs](/pt/articles/2026-the-playoff-picture)). Ele ainda não foi rodado de novo sobre a tabela final. Duas coisas desde então favorecem o Seoul, e o modelo não enxerga nenhuma delas: o terceiro jogo seguido sem gols do Busan e a chance que o Seoul teve de poupar jogadores em Changwon. Não mexeríamos muito no número por causa delas. Mata-matas de jogo único são onde qualquer modelo é menos confiável, e 23 por cento não é pouco. Não encontramos mercado de apostas para este jogo.
+Rodado de novo sobre a tabela final, o modelo dá 47 por cento para o Seoul, 30 para o empate e 23 para o Busan, os mesmos números de antes da 34ª rodada, o que classifica o Seoul em 77 por cento das vezes. Os gols esperados são 1,67 para o Seoul e 1,10 para o Busan, e os placares mais prováveis são 1 a 1 (14 por cento), depois 2 a 1 e 1 a 0 para o Seoul (9 por cento cada). Considerando toda a chave, o modelo agora dá ao Seoul 55 por cento de chance de acesso pelos playoffs, contra 38 por cento antes do domingo, e 22 por cento de perder a final e enfrentar o Gwangju. Se Baek Ji-woong levou cartão em Gyeongnam, a chance de o Seoul avançar cai só para 76 por cento. O modelo não sabe se o Seoul poupou jogadores em Changwon. Não mexeríamos muito no número por causa disso. Mata-matas de jogo único são onde qualquer modelo é menos confiável, e 23 por cento não é pouco. Não encontramos mercado de apostas para este jogo.
 
 ## Conclusão
 
