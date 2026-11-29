@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import KeepyUppy from "../../../components/KeepyUppy.astro";
+import { KEEPY_STRINGS } from "../../../keepy/i18n";
+
+const t = KEEPY_STRINGS.pt;
+---
+
+<BaseLayout title={t.pageTitle} description={t.pageDescription} ogImage="/play/keepy/og-keepy-pt.jpg" lang="pt">
+  <KeepyUppy locale="pt" />
+</BaseLayout>

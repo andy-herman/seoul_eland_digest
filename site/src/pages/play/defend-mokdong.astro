@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import DefendMokdong from "../../components/DefendMokdong.astro";
+import { DEFEND_STRINGS } from "../../defend/i18n";
+
+const t = DEFEND_STRINGS.en;
+---
+
+<BaseLayout title={t.pageTitle} description={t.pageDescription} ogImage="/play/defend/og-defend.jpg">
+  <DefendMokdong locale="en" />
+</BaseLayout>

@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import KLeagueClash from "../../components/KLeagueClash.astro";
+import { CLASH_STRINGS } from "../../clash/i18n";
+
+const t = CLASH_STRINGS.en;
+---
+
+<BaseLayout title={t.pageTitle} description={t.pageDescription} ogImage="/play/clash/og-clash.jpg">
+  <KLeagueClash locale="en" />
+</BaseLayout>

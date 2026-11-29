@@ -16,7 +16,7 @@ const copy = isKorean
   ? {
       eyebrow: "마스코트 게임",
       heading: "레울·레냥과 함께하는 미니게임",
-      intro: "서울 이랜드의 마스코트와 선수들이 등장하는 11개의 미니게임입니다. 지금은 게임 본편이 영어로 열리고, 한국어판은 준비 중입니다.",
+      intro: "서울 이랜드의 마스코트와 선수들이 등장하는 15개의 미니게임입니다. 지금은 게임 본편이 영어로 열리고, 한국어판은 준비 중입니다.",
       englishBadge: "영어",
       newBadge: "신규",
       play: "게임 열기",
@@ -30,7 +30,7 @@ const copy = isKorean
     ? {
       eyebrow: "Jogos dos mascotes",
       heading: "Jogue com o Leoul e o Lenyang",
-      intro: "Onze jogos com os mascotes e jogadores do Seoul E-Land. Todos funcionam no celular, e a trilha são as músicas do próprio clube, 서울의 노래 (versão 2024) e 사랑하는 나의 서울 이랜드 (versão 2022).",
+      intro: "Quinze jogos com os mascotes e jogadores do Seoul E-Land. Todos funcionam no celular, e a trilha são as músicas do próprio clube, 서울의 노래 (versão 2024) e 사랑하는 나의 서울 이랜드 (versão 2022).",
       newBadge: "Novo",
       play: "Jogar",
       storage: "Pontuações e progresso ficam salvos só neste navegador e nunca são enviados a um servidor. Você pode apagá-los quando quiser na",
@@ -42,7 +42,7 @@ const copy = isKorean
     : {
       eyebrow: "Mascot games",
       heading: "Play with Leoul & Lenyang",
-      intro: "Eleven games starring Seoul E-Land's mascots and players. They all work on your phone, and the soundtrack is the club's own songs, 서울의 노래 (2024 ver) and 사랑하는 나의 서울 이랜드 (2022 ver).",
+      intro: "Fifteen games starring Seoul E-Land's mascots and players. They all work on your phone, and the soundtrack is the club's own songs, 서울의 노래 (2024 ver) and 사랑하는 나의 서울 이랜드 (2022 ver).",
       newBadge: "New",
       play: "Play",
       storage: "Scores and progress are saved only in this browser and are never sent to a server. You can clear them at any time on the",
@@ -53,6 +53,26 @@ const copy = isKorean
     };
 
 const koCopy: Record<string, { title: string; desc: string; tags: string[] }> = {
+  "k-league-clash": {
+    title: "K League Clash",
+    desc: "2026 서울 이랜드 선수 카드 5장으로 K리그2 16개 구단 마스코트와 능력치 대결을 펼치고, 51장 스티커 앨범을 채우는 카드 게임.",
+    tags: ["카드 대결", "51장 앨범", "팩 개봉"],
+  },
+  "defend-mokdong": {
+    title: "Defend Mokdong",
+    desc: "몰려드는 K리그2 라이벌 마스코트와 보스를 상대로 서울 이랜드 선수들을 배치하고 강화해 목동 골문을 지키는 타워 디펜스.",
+    tags: ["타워 디펜스", "선수 6명", "3개 모드"],
+  },
+  "quiz-night": {
+    title: "E-Land Quiz Night",
+    desc: "2026 시즌 경기 기록, 선수단 등번호, 실루엣 퀴즈, 라이벌 마스코트까지 100개 이상 문제로 즐기는 데일리 퀴즈.",
+    tags: ["데일리 10문제", "100+ 문제", "실루엣"],
+  },
+  "keepy-uppy": {
+    title: "Leoul Keepy-Uppy",
+    desc: "목동 잔디 위로 공이 떨어지지 않게 터치로 리프팅하는 원터치 아케이드. 바람과 라이벌 마스코트를 피해 피버 콤보를 노려보세요.",
+    tags: ["원터치", "리프팅", "데일리 바람"],
+  },
   "tifo-master": {
     title: "Tifo Master",
     desc: "목동 북측 스탠드의 카드섹션을 직접 설계하고, 관중석이 하나의 물결처럼 들어 올리는 장면을 확인하는 게임.",
@@ -116,9 +136,57 @@ function gameHref(slug: string) {
 
 const games = [
   {
+    slug: "k-league-clash",
+    href: gameHref("k-league-clash"),
+    isNew: true,
+    title: isKorean ? koCopy["k-league-clash"].title : "K League Clash",
+    desc: isKorean ? koCopy["k-league-clash"].desc : isPortuguese
+      ? "Escale cinco cartas estilo FC do elenco 2026 do Seoul E-Land e duele contra os 16 mascotes rivais da K League 2 em cinco rodadas de atributos. Ative bônus de PlayStyle, rasgue pacotes e complete o álbum de 51 figurinhas."
+      : "Draft five 2026 Seoul E-Land FC cards and duel all 16 K League 2 rival mascots across five stat rounds. Trigger +3 PlayStyle boosts, tear open foil packs, and complete the 51-sticker club album.",
+    tags: isKorean ? koCopy["k-league-clash"].tags : isPortuguese ? ["Cartas", "Álbum 51", "Pacotes"] : ["Card duel", "51 stickers", "Packs"],
+    art: [{ src: withBase("/play/clash/card.webp"), cls: "games-art-cover", w: 780, h: 344 }],
+    accent: "clash",
+  },
+  {
+    slug: "defend-mokdong",
+    href: gameHref("defend-mokdong"),
+    isNew: true,
+    title: isKorean ? koCopy["defend-mokdong"].title : "Defend Mokdong",
+    desc: isKorean ? koCopy["defend-mokdong"].desc : isPortuguese
+      ? "Defesa de torre no gramado de Mokdong. Posicione seis jogadores do elenco 2026 cujas notas reais definem alcance e força, evolua até o Nv.3 e pare ondas de mascotes rivais e chefões gigantes."
+      : "Tactical pitch tower defense at Mokdong Stadium. Deploy six 2026 Seoul E-Land players whose real FC ratings drive range and power, upgrade them to Lv.3, and stop waves of rival mascots and giant bosses.",
+    tags: isKorean ? koCopy["defend-mokdong"].tags : isPortuguese ? ["Defesa tática", "6 jogadores", "3 modos"] : ["Tower defense", "6 squad units", "3 modes"],
+    art: [{ src: withBase("/play/defend/card.webp"), cls: "games-art-cover", w: 780, h: 344 }],
+    accent: "defend",
+  },
+  {
+    slug: "quiz-night",
+    href: gameHref("quiz-night"),
+    isNew: true,
+    title: isKorean ? koCopy["quiz-night"].title : isPortuguese ? "Noite de Quiz E-Land" : "E-Land Quiz Night",
+    desc: isKorean ? koCopy["quiz-night"].desc : isPortuguese
+      ? "Mais de 100 perguntas reais sobre a temporada 2026 da K League 2, camisas do elenco, silhuetas de jogadores e mascotes rivais. Encare o Desafio Diário de 10 perguntas e compartilhe sua grade."
+      : "Over 100 verified questions from the 2026 K League 2 season, squad numbers, player silhouettes and rival mascots. Take on the Daily 10 challenge, use Lenyang's hint, and share your matchday grid.",
+    tags: isKorean ? koCopy["quiz-night"].tags : isPortuguese ? ["Diário (10)", "100+ perguntas", "Silhuetas"] : ["Daily 10", "100+ questions", "Silhouettes"],
+    art: [{ src: withBase("/play/quiz/card.webp"), cls: "games-art-cover", w: 780, h: 344 }],
+    accent: "quiz",
+  },
+  {
+    slug: "keepy-uppy",
+    href: gameHref("keepy-uppy"),
+    isNew: true,
+    title: isKorean ? koCopy["keepy-uppy"].title : isPortuguese ? "Embaixadinha do Leoul" : "Leoul Keepy-Uppy",
+    desc: isKorean ? koCopy["keepy-uppy"].desc : isPortuguese
+      ? "Embaixadinha com um toque em Mokdong com o Leoul ou a Lenyang. Acerte o centro da bola para combos Perfeitos, carregue a Febre x5, enfrente rajadas de vento e desvie dos mascotes rivais voando."
+      : "One-thumb juggling at Mokdong Stadium with Leoul or Lenyang. Nail sweet-spot touches to charge Fever x5, grab floating stars, ride Mokdong wind gusts, and dodge swooping K League 2 mascots.",
+    tags: isKorean ? koCopy["keepy-uppy"].tags : isPortuguese ? ["Um toque", "Física", "Vento diário"] : ["One-thumb", "Physics", "Daily wind"],
+    art: [{ src: withBase("/play/keepy/card.webp"), cls: "games-art-cover", w: 780, h: 344 }],
+    accent: "keepy",
+  },
+  {
     slug: "tifo-master",
     href: gameHref("tifo-master"),
-    isNew: true,
+    isNew: false,
     title: isKorean ? koCopy["tifo-master"].title : "Tifo Master",
     desc: isKorean ? koCopy["tifo-master"].desc : isPortuguese
       ? "Monte um mosaico de cartões para a arquibancada norte de Mokdong, cartão por cartão, e veja a torcida levantar tudo numa onda enquanto o Leoul conta 하나, 둘, 셋. Depois, na Conferência, ache os torcedores com o cartão errado antes do apito."
@@ -130,7 +198,7 @@ const games = [
   {
     slug: "yut-nori",
     href: gameHref("yut-nori"),
-    isNew: true,
+    isNew: false,
     title: isKorean ? koCopy["yut-nori"].title : "Yut Nori FC",
     desc: isKorean ? koCopy["yut-nori"].desc : isPortuguese
       ? "O jogo de tabuleiro tradicional da Coreia num campo de futebol. Jogue os bastões de 윷 no tapete, leve quatro peças do Seoul E-Land pelo 윷판, junte companheiros, dê carrinhos nos mascotes rivais e marque cruzando o canto do gol. Contra o computador ou com um amigo no mesmo aparelho."
@@ -142,7 +210,7 @@ const games = [
   {
     slug: "clap-for-seoul",
     href: gameHref("clap-for-seoul"),
-    isNew: true,
+    isNew: false,
     title: isKorean ? koCopy["clap-for-seoul"].title : "Clap for Seoul",
     desc: isKorean ? koCopy["clap-for-seoul"].desc : isPortuguese
       ? "O microfone é o controle. O Leoul puxa os gritos da arquibancada: bata 짝짝 짝짝짝 e grite 서울! no ritmo da música do clube, e cada grito certo empurra o time para o gol. Melhor com uma sala cheia de torcedores. Também dá para jogar tocando na tela."
@@ -154,7 +222,7 @@ const games = [
   {
     slug: "take-five",
     href: gameHref("take-five"),
-    isNew: true,
+    isNew: false,
     title: isKorean ? koCopy["take-five"].title : "Take Five",
     desc: isKorean ? koCopy["take-five"].desc : isPortuguese
       ? "Um jogo de futebol de um jogador só. Grave o passe, depois a corrida para recebê-lo, depois a finalização: cada tomada volta como eco e o gol inteiro sai de você. 12 fases e todos os jogos de 2026 para reescrever contra os mascotes rivais."
@@ -166,7 +234,7 @@ const games = [
   {
     slug: "paw-hunt",
     href: gameHref("paw-hunt"),
-    isNew: true,
+    isNew: false,
     title: isKorean ? koCopy["paw-hunt"].title : isPortuguese ? "A Caça às Patinhas da Lenyang" : "Lenyang's Paw Hunt",
     desc: isKorean ? koCopy["paw-hunt"].desc : isPortuguese
       ? "Uma caça ao tesouro pelo site inteiro. A Lenyang deixou 21 patinhas escondidas no Digest: resolva as charadas, ache as páginas, toque nas patinhas e ganhe o certificado de Detetive Lenyang."
@@ -406,6 +474,22 @@ const games = [
 
   .games-card-tifo .games-art {
     background: #0a1730;
+  }
+
+  .games-card-clash .games-art {
+    background: #0d184d;
+  }
+
+  .games-card-defend .games-art {
+    background: #27713e;
+  }
+
+  .games-card-quiz .games-art {
+    background: #0f1c54;
+  }
+
+  .games-card-keepy .games-art {
+    background: #19439e;
   }
 
   .games-card-h2h .games-art {

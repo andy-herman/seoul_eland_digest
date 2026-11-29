@@ -1,0 +1,676 @@
+---
+import TranslateButton from "./TranslateButton.astro";
+import { clubPlaylistAttr } from "../lib/clubPlaylist";
+import { withBase } from "../lib/paths";
+import { DEFEND_STRINGS, type Locale } from "../defend/i18n";
+import { UNITS, UNIT_ORDER, type MapId } from "../defend/sim";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const t = DEFEND_STRINGS[locale];
+const isPt = locale === "pt";
+const gamesHref = isPt ? "/pt/play" : "/play";
+const mapIds: MapId[] = ["mokdong", "gauntlet", "endless"];
+---
+
+<div class="dm-page">
+  <header class="supporter-panel rounded-[1.25rem] sm:rounded-[2rem]">
+    <div class="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-3 p-4 sm:p-7">
+      <div class="min-w-0">
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h1 class="mt-2 max-w-3xl text-[1.75rem] font-black uppercase leading-[1.02] tracking-tight sm:text-4xl">
+          {t.heading} <span class="dm-ko">{t.ko}</span>
+        </h1>
+        <p class="mt-2 max-w-3xl text-sm leading-6 sm:text-base" style="color: var(--color-link);">{t.intro}</p>
+      </div>
+      {
+        isPt ? (
+          <TranslateButton href="/play/defend-mokdong" code="EN" label={t.translateLabel} ariaLabel={t.translateAria} />
+        ) : (
+          <TranslateButton href="/pt/play/defend-mokdong" code="PT" label={t.translateLabel} ariaLabel={t.translateAria} />
+        )
+      }
+    </div>
+  </header>
+
+  <section
+    class="dm-cabinet"
+    data-defend-root
+    data-locale={locale}
+    data-stickers={withBase("/play/h2h/stickers/")}
+    data-mascots={withBase("/play/h2h/mascots/")}
+    data-play-base={withBase("/play/")}
+    data-song={clubPlaylistAttr()}
+    aria-label={t.heading}
+  >
+    <div class="dm-screen" data-dm-screen="menu">
+      <div class="dm-menu-hero">
+        <img src={withBase("/play/leoul-ready.webp")} alt="" width="110" height="132" />
+        <div>
+          <h2>{t.menu.chooseMap}</h2>
+          <p class="dm-menu-records">
+            <span>{t.menu.bestWave}: <strong data-dm-best-wave>0</strong></span>
+            <span>·</span>
+            <span>{t.menu.bestScore}: <strong data-dm-best-score>0</strong></span>
+          </p>
+        </div>
+        <img src={withBase("/play/h2h/stickers/1-home.webp")} alt="" width="96" height="128" />
+      </div>
+
+      <div class="dm-map-grid">
+        {
+          mapIds.map((id) => (
+            <button type="button" class={`dm-map-card ${id === "mokdong" ? "is-selected" : ""}`} data-dm-map={id} aria-pressed={id === "mokdong" ? "true" : "false"}>
+              <span class="dm-map-badge">{t.maps[id].badge}</span>
+              <h3>{t.maps[id].title}</h3>
+              <p>{t.maps[id].subtitle}</p>
+            </button>
+          ))
+        }
+      </div>
+
+      <div class="dm-menu-foot">
+        <div class="dm-how-box">
+          <h3>{t.menu.howTitle}</h3>
+          <ul>{t.menu.howItems.map((line) => <li>{line}</li>)}</ul>
+        </div>
+        <button type="button" class="dm-btn-primary dm-start-btn" data-dm-start>▶ {t.menu.play}</button>
+      </div>
+    </div>
+
+    <div class="dm-screen" data-dm-screen="play" hidden>
+      <div class="dm-topbar">
+        <div class="dm-stats-strip">
+          <span class="dm-pill is-gold"><small>{t.hud.momentum}</small><b data-dm-gold>185⚡</b></span>
+          <span class="dm-pill is-lives"><small>{t.hud.lives}</small><b data-dm-lives>10</b></span>
+          <span class="dm-pill"><small>{t.hud.wave}</small><b data-dm-wave>0/10</b></span>
+          <span class="dm-pill"><small>{t.hud.score}</small><b data-dm-score>0</b></span>
+        </div>
+        <div class="dm-ctrl-strip">
+          <button type="button" class="dm-roar-btn" data-dm-roar disabled>🦁 {t.hud.roar} 35%</button>
+          <button type="button" class="dm-btn-ghost" data-dm-next-wave>{t.hud.sendWave}</button>
+          <button type="button" class="dm-btn-ghost" data-dm-speed>1x</button>
+          <button type="button" class="dm-btn-ghost" data-dm-pause>⏸ {t.hud.pause}</button>
+          <button type="button" class="dm-btn-ghost" data-dm-music aria-pressed="true">♪ {t.hud.musicOn}</button>
+          <button type="button" class="dm-btn-ghost" data-dm-mute aria-pressed="false" aria-label={t.hud.mute}>🔊</button>
+          <button type="button" class="dm-btn-ghost" data-dm-back-menu>← {t.hud.menu}</button>
+        </div>
+      </div>
+
+      <div class="dm-stage-wrap">
+        <canvas class="dm-canvas" data-dm-canvas width="960" height="540"></canvas>
+        <div class="dm-banner" data-dm-banner hidden role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="dm-inspector" data-dm-inspector>
+        <p class="dm-insp-hint">{t.inspector.placeHint}</p>
+      </div>
+
+      <div class="dm-roster-bar">
+        {
+          UNIT_ORDER.map((id, idx) => {
+            const spec = UNITS[id];
+            return (
+              <button type="button" class="dm-unit-btn" data-dm-unit={id} style={`--unit-accent:${spec.accent}`} aria-pressed={idx === 0 ? "true" : "false"}>
+                <span class="dm-unit-key">{idx + 1}</span>
+                <span class="dm-unit-cost">{spec.cost}⚡</span>
+                <img src={withBase(`/play/h2h/heads/${spec.num}.webp`)} alt="" width="44" height="44" />
+                <b>{spec.name}</b>
+                <small>{t.units[id].role}</small>
+                <span class="dm-unit-desc">{t.units[id].desc}</span>
+              </button>
+            );
+          })
+        }
+      </div>
+    </div>
+
+    <div class="dm-screen dm-end" data-dm-screen="end" hidden>
+      <img src={withBase("/play/leoul-celebrate.webp")} alt="" width="110" height="134" />
+      <h2 data-dm-end-title></h2>
+      <p data-dm-end-sub></p>
+      <div class="dm-end-stats">
+        <span><small>{t.end.wavesCleared}</small><b data-dm-end-waves>0</b></span>
+        <span><small>{t.end.mascotsStopped}</small><b data-dm-end-kills>0</b></span>
+        <span><small>{t.end.finalScore}</small><b data-dm-end-score>0</b></span>
+      </div>
+      <div class="dm-end-actions">
+        <button type="button" class="dm-btn-primary" data-dm-restart>↻ {t.end.playAgain}</button>
+        <button type="button" class="dm-btn-ghost" data-dm-back-menu>{t.end.changeStage}</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="dm-footer-row">
+    <a class="dm-back-link" href={withBase(gamesHref)}>← {t.backToGames}</a>
+    <p class="dm-credits">{t.credits}</p>
+  </div>
+</div>
+
+<script>
+  import "../defend/main";
+</script>
+
+<style is:global>
+  .dm-page {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .dm-ko {
+    color: var(--color-gold-light);
+    font-size: 0.6em;
+    font-weight: 800;
+    vertical-align: middle;
+  }
+
+  .dm-cabinet {
+    border: 3px solid var(--color-navy);
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, #0d1a4b 0%, #090e29 100%);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+    padding: 0.9rem;
+    color: #f7f8ff;
+  }
+
+  @media (min-width: 640px) {
+    .dm-cabinet {
+      padding: 1.25rem;
+    }
+  }
+
+  .dm-screen[hidden] {
+    display: none;
+  }
+
+  .dm-menu-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 1.2rem;
+    background: rgba(9, 12, 32, 0.6);
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 1rem;
+  }
+
+  .dm-menu-hero h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 900;
+  }
+
+  .dm-menu-hero img {
+    height: 5.5rem;
+    width: auto;
+    object-fit: contain;
+  }
+
+  .dm-menu-records {
+    margin: 0.35rem 0 0;
+    display: flex;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: #ffe38a;
+  }
+
+  .dm-map-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+    gap: 0.8rem;
+  }
+
+  .dm-map-card {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    border-radius: 1.15rem;
+    background: rgba(15, 24, 66, 0.72);
+    color: #f7f8ff;
+    padding: 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.12s ease, border-color 0.12s ease;
+  }
+
+  .dm-map-card.is-selected {
+    border-color: #ffe38a;
+    background: linear-gradient(150deg, #17347a 0%, #101b52 100%);
+    box-shadow: 0 0 0 2px rgba(255, 227, 138, 0.25);
+  }
+
+  .dm-map-badge {
+    justify-self: start;
+    border-radius: 999px;
+    background: #ffe38a;
+    color: #121731;
+    font-size: 0.68rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.16rem 0.55rem;
+  }
+
+  .dm-map-card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 900;
+  }
+
+  .dm-map-card p {
+    margin: 0;
+    font-size: 0.84rem;
+    color: #c2c7df;
+    line-height: 1.45;
+  }
+
+  .dm-menu-foot {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 1rem;
+  }
+
+  .dm-how-box h3 {
+    margin: 0 0 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 900;
+    color: #ffe38a;
+  }
+
+  .dm-how-box ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    font-size: 0.82rem;
+    color: #c2c7df;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .dm-btn-primary,
+  .dm-btn-gold,
+  .dm-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border-radius: 999px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  .dm-btn-primary {
+    border: 3px solid #0b1752;
+    background: #ffe38a;
+    color: #121731;
+    box-shadow: 0 4px 0 #090c20;
+    padding: 0.65rem 1.4rem;
+    font-size: 0.96rem;
+  }
+
+  .dm-btn-gold {
+    border: 2px solid #0b1752;
+    background: #ffe38a;
+    color: #121731;
+    padding: 0.4rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .dm-btn-ghost {
+    border: 2px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #f7f8ff;
+    padding: 0.36rem 0.72rem;
+    font-size: 0.76rem;
+  }
+
+  .dm-btn-primary:disabled,
+  .dm-btn-gold:disabled,
+  .dm-btn-ghost:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+  }
+
+  .dm-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.55rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .dm-stats-strip,
+  .dm-ctrl-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.38rem;
+  }
+
+  .dm-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.32rem;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 0.7rem;
+    background: rgba(9, 12, 32, 0.72);
+    padding: 0.3rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .dm-pill small {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #a8aec9;
+  }
+
+  .dm-pill b {
+    font-weight: 900;
+  }
+
+  .dm-pill.is-gold b {
+    color: #ffe38a;
+  }
+
+  .dm-pill.is-lives b {
+    color: #4ade80;
+  }
+
+  .dm-roar-btn {
+    border: 2px solid #ffe38a;
+    border-radius: 999px;
+    background: rgba(255, 227, 138, 0.14);
+    color: #ffe38a;
+    font-size: 0.76rem;
+    font-weight: 900;
+    padding: 0.38rem 0.85rem;
+    cursor: pointer;
+  }
+
+  .dm-roar-btn.is-ready {
+    background: #eb003b;
+    color: #fff;
+    box-shadow: 0 0 18px rgba(235, 0, 59, 0.55);
+  }
+
+  .dm-roar-btn:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+  }
+
+  .dm-stage-wrap {
+    position: relative;
+    max-width: 54rem;
+    margin: 0 auto;
+    border: 3px solid #0b1752;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #27713e;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  }
+
+  .dm-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .dm-banner {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border: 3px solid #ffe38a;
+    border-radius: 999px;
+    background: rgba(235, 0, 59, 0.94);
+    color: #fff;
+    font-size: clamp(0.95rem, 2.5vw, 1.35rem);
+    font-weight: 900;
+    padding: 0.5rem 1.4rem;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    pointer-events: none;
+  }
+
+  .dm-inspector {
+    margin-top: 0.65rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0.85rem;
+    background: rgba(9, 12, 32, 0.66);
+    padding: 0.55rem 0.85rem;
+  }
+
+  .dm-insp-hint {
+    margin: 0;
+    font-size: 0.82rem;
+    color: #c2c7df;
+  }
+
+  .dm-insp-active {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .dm-insp-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.55rem;
+  }
+
+  .dm-insp-info strong {
+    font-size: 0.95rem;
+    color: #ffe38a;
+  }
+
+  .dm-insp-info span {
+    font-size: 0.8rem;
+    color: #d6dcf5;
+  }
+
+  .dm-insp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+  }
+
+  .dm-max-badge {
+    border-radius: 999px;
+    background: #4ade80;
+    color: #090c20;
+    font-size: 0.72rem;
+    font-weight: 900;
+    padding: 0.25rem 0.65rem;
+  }
+
+  .dm-roster-bar {
+    margin-top: 0.65rem;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  @media (max-width: 780px) {
+    .dm-roster-bar {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 460px) {
+    .dm-roster-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .dm-unit-btn {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    border: 2px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.9rem;
+    background: rgba(15, 23, 62, 0.76);
+    color: #f7f8ff;
+    padding: 0.5rem 0.4rem;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.1s ease;
+  }
+
+  .dm-unit-btn.is-selected {
+    border-color: #ffe38a;
+    background: linear-gradient(160deg, color-mix(in srgb, var(--unit-accent) 32%, #111c52), #101b4e);
+    box-shadow: 0 0 0 2px rgba(255, 227, 138, 0.3);
+  }
+
+  .dm-unit-btn.is-short {
+    opacity: 0.56;
+  }
+
+  .dm-unit-key {
+    position: absolute;
+    top: 0.25rem;
+    left: 0.3rem;
+    font-size: 0.64rem;
+    font-weight: 900;
+    background: rgba(255, 255, 255, 0.14);
+    border-radius: 0.25rem;
+    padding: 0.05rem 0.28rem;
+  }
+
+  .dm-unit-cost {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.3rem;
+    font-size: 0.72rem;
+    font-weight: 900;
+    color: #ffe38a;
+  }
+
+  .dm-unit-btn img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    margin-top: 0.25rem;
+  }
+
+  .dm-unit-btn b {
+    font-size: 0.78rem;
+    font-weight: 900;
+  }
+
+  .dm-unit-btn small {
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: var(--unit-accent);
+  }
+
+  .dm-unit-desc {
+    font-size: 0.66rem;
+    color: #b7c0e2;
+    line-height: 1.25;
+  }
+
+  /* End Screen */
+  .dm-end {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    text-align: center;
+    padding: 1.4rem 0.8rem;
+  }
+
+  .dm-end img {
+    height: 7.5rem;
+    width: auto;
+  }
+
+  .dm-end h2 {
+    margin: 0;
+    font-size: 1.65rem;
+    font-weight: 900;
+    color: #ffe38a;
+  }
+
+  .dm-end p {
+    margin: 0;
+    max-width: 34rem;
+    font-size: 0.92rem;
+    color: #d6dcf5;
+  }
+
+  .dm-end-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .dm-end-stats span {
+    display: grid;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.9rem;
+    background: rgba(9, 12, 32, 0.7);
+    padding: 0.6rem 1.1rem;
+  }
+
+  .dm-end-stats small {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #a8aec9;
+  }
+
+  .dm-end-stats b {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #ffe38a;
+  }
+
+  .dm-end-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .dm-footer-row {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .dm-back-link {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--color-gold-light);
+    text-decoration: none;
+  }
+
+  .dm-credits {
+    max-width: 48rem;
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+</style>
