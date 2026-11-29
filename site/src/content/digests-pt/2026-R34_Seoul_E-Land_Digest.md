@@ -29,7 +29,7 @@ Kim Oh-kyu saiu no intervalo e [[Baek Ji-woong]] entrou no lugar dele. O Gyeongn
 
 O segundo gol saiu aos 68 minutos. Son Hyuk-chan conduziu a bola pela direita e a colocou na corrida de Kim Hyun às costas da defesa, e Kim Hyun girou e finalizou no canto oposto. [[Oh In-pyo]] substituiu Kim Hyun-woo pouco depois. O Gyeongnam continuou pressionando, e Min Sung-jun fez a defesa da partida num chute de um dos reservas do adversário, e voltou a pará-lo alguns minutos depois, quando ele cortou para dentro para o pé direito. Os comentaristas acharam que o segundo chute era gol. O Seoul administrou os minutos finais e fechou o jogo em 2-0.
 
-As estatísticas completas da partida não estavam disponíveis quando este digest foi escrito, por isso este relato se baseia nos melhores momentos da televisão e na reportagem do OSEN.
+As estatísticas completas da partida não estavam disponíveis quando este digest foi escrito, por isso este relato se baseia nos melhores momentos da televisão e na reportagem do OSEN. O SPOTV News registra os gols um minuto antes, aos 30 e aos 67 minutos; seguimos o OSEN.
 
 ## Desempenhos Individuais
 
@@ -62,10 +62,13 @@ Nenhum número sobre a torcida visitante tinha sido publicado quando este texto 
 
 - **O terceiro lugar é do Seoul.** O Daegu empatou por 1-1 em Cheonan, nos jogos simultâneos, e termina em quarto com 60, um ponto atrás.
 - **Um recorde do clube.** As 18 vitórias no campeonato em 2026 são o maior número que o Seoul E-Land já conseguiu numa temporada, segundo o OSEN.
+- **Confronto direto:** o Seoul agora está invicto há sete jogos de campeonato contra o Gyeongnam, com cinco vitórias e dois empates, ampliando a sequência de seis que o Sports World contou antes do jogo.
 - **Kim Oh-kyu** voltou ao time titular e jogou o primeiro tempo; **Osmar** voltou depois de ficar fora contra o Asan e jogou até as mudanças do segundo tempo.
 - **Rodízio:** Euller, Park Jae-yong, Carius e Caio começaram no banco; Euller e Park Jae-yong não entraram.
 - **Disciplina:** nem Baek Ji-woong nem Kim Oh-kyu receberam cartão. Os dois entraram no jogo a um cartão da suspensão, e os dois estão disponíveis para a semifinal. As suspensões valem também para os playoffs, então o mesmo risco volta na quarta-feira.
 - **Kim Do-gyun** depois do jogo: "Quero dizer aos jogadores das duas equipes, que correram muito durante um ano inteiro, que fizeram um bom trabalho. Subimos uma posição, garantimos o terceiro lugar e estamos numa boa situação." Sobre os playoffs: "Os dois jogos que restam são mais importantes, então vamos descansar bem e nos preparar bem para o Busan. Vamos nos preparar para fazer um jogo de vencer, e não um jogo de segurar o resultado."
+- **Outros jogos da 34ª rodada:** o Hwaseong venceu o Gimpo por 1-0 fora de casa, com gol de Plana nos acréscimos, e passou o Busan para ficar em quinto. O Busan empatou por 0-0 com o Chungnam Asan fora de casa. Em Cheonan, Serafim abriu o placar para o Daegu aos 20 minutos e Choi Jun-hyuk empatou aos 83 (SPOTV News).
+- **Transferências e contratos:** procuramos na imprensa coreana rumores de transferência, notícias de contrato e especulações sobre o futuro de Kim Do-gyun desde o jogo contra o Asan e não encontramos nada. Nada neste digest deve ser lido como rumor.
 - **A classificação final:** o Suwon Samsung é campeão com 70 e o Suwon FC é vice com 64; os dois sobem direto. O Hwaseong termina em quinto com 51 e o Busan em sexto com 50.
 
 ## Observatório Tático e Estratégico
@@ -98,7 +101,7 @@ O [Rastreador](/pt/tracker) marca esta rodada como acerto para o palpite de julh
 
 ## Olhando Adiante
 
-**Semifinal dos playoffs: Seoul E-Land x Busan IPark, quarta-feira, 2 de dezembro, 19:00, Mokdong Stadium.** Jogo único de 90 minutos, sem prorrogação nem pênaltis: o empate classifica o Seoul por ser o mais bem colocado. O Daegu recebe o Hwaseong na outra semifinal, no mesmo horário. A final é no sábado, 5 de dezembro, às 16:30, em Mokdong se o Seoul vencer, e o derrotado enfrenta o 12º colocado da K League 1. A [prévia do jogo contra o Busan](/pt/previews/2026-po-sf-busan-ipark-preview) traz o quadro completo.
+**Semifinal dos playoffs: Seoul E-Land x Busan IPark, quarta-feira, 2 de dezembro, 19:00, Mokdong Stadium.** Jogo único de 90 minutos, sem prorrogação nem pênaltis: o empate classifica o Seoul por ser o mais bem colocado. O Daegu recebe o Hwaseong na outra semifinal, no mesmo horário. A final é no sábado, 5 de dezembro, às 16:30, em Mokdong se o Seoul vencer, e o derrotado enfrenta o 12º colocado da K League 1. O Busan empatou por 0-0 com o Chungnam Asan no domingo e não marca há três jogos; Cho Sung-hwan fez muitas mudanças no time titular e disse depois que terminou sem lesionados (Busan Ilbo). Cada time venceu um jogo de campeonato contra o outro nesta temporada. O 12º colocado da K League 1 é o Gwangju FC. A [prévia do jogo contra o Busan](/pt/previews/2026-po-sf-busan-ipark-preview) traz o quadro completo.
 
 ## Minha Leitura Honesta
 

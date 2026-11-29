@@ -29,7 +29,7 @@ Kim Oh-kyu went off at half-time and [[Baek Ji-woong]] replaced him. Gyeongnam c
 
 The second goal came on 68 minutes. Son Hyuk-chan carried the ball up the right and played it into Kim Hyun's run behind the line, and Kim Hyun turned and finished into the far corner. [[Oh In-pyo]] replaced Kim Hyun-woo shortly afterward. Gyeongnam kept pushing, and Min Sung-jun made the save of the match from one of their substitutes, then stopped him again a few minutes later when he cut inside onto his right foot. The commentators thought the second was a goal. Seoul saw out the closing minutes and finished it 2-0.
 
-Full match statistics were not available when this digest was written, so this report is built from the television highlights and the OSEN match report.
+Full match statistics were not available when this digest was written, so this report is built from the television highlights and the OSEN match report. SPOTV News records the goals a minute earlier, on 30 and 67 minutes; we follow OSEN.
 
 ## Player Performances
 
@@ -62,10 +62,13 @@ No figure for the travelling support had been published when this was written. T
 
 - **Third place is Seoul's.** Daegu drew 1-1 at Cheonan in the simultaneous kickoff and finish fourth on 60, a point behind.
 - **A club record.** The 18 league wins in 2026 are the most Seoul E-Land have won in one season, according to OSEN.
+- **Head to head:** Seoul are now unbeaten in seven league matches against Gyeongnam, with five wins and two draws, extending the run of six that Sports World counted before kickoff.
 - **Kim Oh-kyu** returned to the starting XI and played the first half; **Osmar** returned after missing the Asan match and played until the second-half changes.
 - **Rotation:** Euller, Park Jae-yong, Carius and Caio started on the bench; Euller and Park Jae-yong did not come on.
 - **Discipline:** neither Baek Ji-woong nor Kim Oh-kyu was booked. Both went into the match one caution from a ban, and both are available for the semi-final. Bans carry over into the playoffs, so the same risk applies again on Wednesday.
 - **Kim Do-gyun** after the match: "I want to tell the players of both teams, who have run hard for a whole year, that they did well. We moved up a place, secured third, and we are in a good position." On the playoffs: "The two remaining matches matter more, so we will rest properly and prepare well for Busan. We will prepare to play a match we win, not a match we hold on in."
+- **Elsewhere in Round 34:** Hwaseong won 1-0 at Gimpo with a stoppage-time goal from Plana and moved above Busan into fifth. Busan drew 0-0 at Chungnam Asan. At Cheonan, Serafim put Daegu ahead on 20 minutes and Choi Jun-hyuk equalized on 83 (SPOTV News).
+- **Transfers and contracts:** we searched the Korean press for transfer rumors, contract news and speculation about Kim Do-gyun's future since the Asan match and found none. Nothing in this digest should be read as a rumor.
 - **The final table:** Suwon Samsung are champions on 70 and Suwon FC second on 64; both go up automatically. Hwaseong finish fifth on 51 and Busan sixth on 50.
 
 ## Tactical and Strategic Watch
@@ -98,7 +101,7 @@ The [Tracker](/tracker) grades this round as a hit for the July prediction, whic
 
 ## Looking Ahead
 
-**Playoff semi-final: Seoul E-Land v Busan IPark, Wednesday December 2, 19:00, Mokdong Stadium.** One match of 90 minutes, with no extra time or penalties: a draw sends Seoul through as the higher-placed side. Daegu host Hwaseong in the other semi-final at the same time. The final is on Saturday December 5 at 16:30, at Mokdong if Seoul win, and its loser plays K League 1's 12th-placed club. The [Busan preview](/previews/2026-po-sf-busan-ipark-preview) has the full picture.
+**Playoff semi-final: Seoul E-Land v Busan IPark, Wednesday December 2, 19:00, Mokdong Stadium.** One match of 90 minutes, with no extra time or penalties: a draw sends Seoul through as the higher-placed side. Daegu host Hwaseong in the other semi-final at the same time. The final is on Saturday December 5 at 16:30, at Mokdong if Seoul win, and its loser plays K League 1's 12th-placed club. Busan drew 0-0 at Chungnam Asan on Sunday and have not scored in their last three matches; Cho Sung-hwan made many changes to his starting XI and said afterward that they had finished without injuries (Busan Ilbo). The two sides won a league match each this season. K League 1's 12th-placed club is Gwangju FC. The [Busan preview](/previews/2026-po-sf-busan-ipark-preview) has the full picture.
 
 ## My Honest Read
 
