@@ -15,7 +15,7 @@ forecast_note: "Run-In Predictor model (250,000 simulations) rerun on the final 
 predicted_lineup_label: "Predicted Seoul XI"
 predicted_lineup_team: "Seoul E-Land"
 predicted_formation: "4-3-3"
-predicted_lineup_note: "Provisional. Built from the last XI we have confirmed, the 4-3-3 from Round 33, with Park Chang-hwan back in midfield and Carius on the left. The Round 34 team sheet at Gyeongnam is not yet confirmed and this graphic will be revised once it is. Kim Hyun, who scored both goals at Changwon, is the strongest case for a change up front."
+predicted_lineup_note: "Round 34 at Gyeongnam was a reserve side with eight changes, so the prediction goes back to the Round 33 XI, with Park Chang-hwan back in midfield and Carius on the left. Osmar returned at Changwon and played in midfield, which makes him the live alternative to Caio at center-back. Kim Hyun, who scored both goals, is the strongest case for a change up front."
 predicted_lineup: [{"name":"Min Sung-jun","role":"GK","line":"goalkeeper"},{"name":"Kim Joo-hwan","role":"LB","line":"defense"},{"name":"Caio Marcelo","role":"LCB","line":"defense"},{"name":"Baek Ji-woong","role":"RCB","line":"defense"},{"name":"Oh In-pyo","role":"RB","line":"defense"},{"name":"Park Chang-hwan","role":"CM","line":"midfield"},{"name":"Yoon Seok-ju","role":"CM","line":"midfield"},{"name":"Cho Jun-hyun","role":"CM","line":"midfield"},{"name":"Alan Carius","role":"LF","line":"attack"},{"name":"Park Jae-yong","role":"ST","line":"attack"},{"name":"Euller","role":"RF","line":"attack"}]
 tags: [seoul-eland, pre-match-preview, scouting, playoffs]
 ---
@@ -46,25 +46,27 @@ That also means the burden of the semi-final falls on Busan. They need to win a 
 
 ## Seoul E-Land Squad News
 
-- **[[Kim Hyun]]** scored both goals at Changwon, a right-footed shot on 30 minutes from an [[Ahn Joo-wan]] pass and a turn and finish on 67 minutes from Son Hyuk-chan's pass ([Best Eleven](https://www.besteleven.com/news/articleView.html?idxno=314459)). Best Eleven reported that Kim Do-gyun had said before the match he would keep key players such as [[Euller]] back if Seoul built an early lead. We have not yet confirmed who started or how many minutes Euller played; that comes with the match transcript.
-- **Discipline.** [[Baek Ji-woong]] and [[Kim Oh-kyu]] went into Sunday one booking from a suspension that would carry into this match. None of the match reports we read mention a Seoul booking, but we have not seen the official match record, so their availability is unconfirmed until we have.
-- **[[Osmar]]** missed the Chungnam Asan match injured and the club has not said what the injury is. We found no update before Sunday.
+- **[[Kim Hyun]]** scored both goals at Changwon: a right-footed finish from an [[Ahn Joo-wan]] pass just after the half-hour, and a turn and finish midway through the second half from Son Hyuk-chan's pass. Best Eleven and OSEN differ by a minute on each goal ([Best Eleven](https://www.besteleven.com/news/articleView.html?idxno=314459); [OSEN](https://www.osen.co.kr/article/G1112916682)). The win was Seoul's 18th of the league season, a club record ([OSEN](https://www.osen.co.kr/article/G1112916682)).
+- **Rotation.** The broadcast commentary counted eight changes. Seoul started in a 4-3-3 with [[Min Sung-jun]]; Kim Hyun-woo, [[Park Jae-hwan]], [[Kim Oh-kyu]] and Son Hyuk-chan; Seo Jin-seok, [[Osmar]] and [[Park Chang-hwan]]; and [[Ahn Joo-wan]], Kim Hyun and [[Kang Hyeon-je]]. [[Euller]] and Alan Carius started on the bench (match broadcast). Kim Oh-kyu came off at half-time for [[Baek Ji-woong]] ([OSEN](https://www.osen.co.kr/article/G1112916682)). Carius and Caio replaced Osmar and Ahn Joo-wan, Cho Jun-hyun replaced Park Chang-hwan, and [[Oh In-pyo]] replaced Kim Hyun-woo (match broadcast). Euller did not come on in the part of the broadcast we have, and Kim Do-gyun had said beforehand that he would keep players like him back once Seoul led ([Best Eleven](https://www.besteleven.com/news/articleView.html?idxno=314459)).
+- **Kim Do-gyun** said afterwards that the two remaining matches mattered more, that the squad would rest properly and prepare for Busan, and that he would prepare a team to win the match rather than protect a result ([OSEN](https://www.osen.co.kr/article/G1112916682)).
+- **Discipline.** [[Baek Ji-woong]] and [[Kim Oh-kyu]] went into Sunday one booking from a suspension that would carry into this match. Kim Oh-kyu played only the first half and Baek Ji-woong only the second, which looks like deliberate protection. None of the match reports we read mention a Seoul booking, but we have not seen the official match record, so their availability is unconfirmed until we have.
+- **Osmar** is back. After missing the Chungnam Asan match injured, he started at Changwon in midfield and was replaced early in the second half (match broadcast). [[Min Sung-jun]] made several important saves to keep the clean sheet.
 - **Kim Oh-kyu**, the captain, said before the Gyeongnam match that there was no way back and that the team had to play with the resolve of 필사즉생 (pilsajeuksaeng), the Korean proverb that those who fight prepared to die will live. He added that he would answer the fans on the pitch rather than in words ([Sports World](https://www.sportsworldi.com/newsView/20261127507163?OutUrl=google)).
 - **Awards.** Euller, Park Chang-hwan, Baek Ji-woong, Oh In-pyo and Park Jae-yong are on the Best XI shortlists, and Euller is an MVP nominee. The winners are named on December 7.
 
 ## Predicted XI Basis and Fitness Watch
 
-The graphic is provisional. Our rule is to start from the previous match's actual XI, and the Round 34 team sheet is not yet confirmed. Until it is, the prediction starts from the last XI we can confirm, Round 33's 4-3-3, with the two changes our Gyeongnam preview expected: Park Chang-hwan back in midfield and Alan Carius on the left.
+Our rule is to start from the previous match's actual XI. This time that rule does not help: Round 34 was a reserve side, picked to protect the regulars for Wednesday. So the prediction starts from the last full-strength XI, Round 33's 4-3-3, with the two changes our Gyeongnam preview expected: Park Chang-hwan back in midfield and Alan Carius on the left.
 
 ### Why this shape
 
-Kim Do-gyun has used the 4-3-3 since the Yongin match and has had no reason to change it. Caio and Baek Ji-woong are the likeliest center-back pair while Osmar's fitness is unknown.
+Kim Do-gyun has used the 4-3-3 since the Yongin match and has had no reason to change it. Caio and Baek Ji-woong are the likeliest center-back pair, as against Asan. Osmar's return gives Kim Do-gyun a second option there, although he played in midfield at Changwon.
 
 ### Selection watch
 
 - **Kim Hyun or Park Jae-yong?** Park Jae-yong has 12 league goals, all from open play or set pieces rather than penalties ([Sports World](https://www.sportsworldi.com/newsView/20261127507163?OutUrl=google)). Kim Hyun has just scored twice. The likelier answer is Park Jae-yong from the start and Kim Hyun from the bench, as against Asan.
-- **Rest.** If Euller and the other starters were rested at Changwon, Seoul arrive fresher than a Busan side that, according to the Busan Ilbo, wanted to protect its key players at Asan as well as win there ([Busan Ilbo](https://www.busan.com/view/busan/view.php?code=2026112510570980257)). Both clubs played at 14:00 on Sunday, so the rest days are identical.
-- **Baek Ji-woong and Kim Oh-kyu**, pending the disciplinary record.
+- **Rest.** Euller, Park Jae-yong, Yoon Seok-ju and most of the first-choice back four did not start at Changwon, so Seoul arrive fresher than a Busan side that, according to the Busan Ilbo, wanted to protect its key players at Asan as well as win there ([Busan Ilbo](https://www.busan.com/view/busan/view.php?code=2026112510570980257)). Both clubs played at 14:00 on Sunday, so the rest days are identical.
+- **The center-backs.** Kim Oh-kyu started at Changwon, so the captain is fit. Whether he or Caio partners Baek Ji-woong is a real choice, pending the disciplinary record for both.
 
 ## Opponent Scouting Report
 
@@ -97,7 +99,7 @@ The risk is Seoul's own habit. After the 1-1 against Chungnam Asan, Kim said the
 
 ## Strategy That Can Work
 
-Play for a goal, not for the draw. The draw rule is a cushion, not a plan: a team that sets out to protect 0-0 for 90 minutes gives a struggling attack time to find one chance, and both 2026 meetings turned on what happened after Busan's substitutions. The better use of the rule is that Seoul can attack without fear of the counter-punch costing them the tie outright until Busan have scored.
+Play for a goal, not for the draw, which is also what Kim Do-gyun says he intends. The draw rule is a cushion, not a plan: a team that sets out to protect 0-0 for 90 minutes gives a struggling attack time to find one chance, and both 2026 meetings turned on what happened after Busan's substitutions. The better use of the rule is that Seoul can attack without fear of the counter-punch costing them the tie outright until Busan have scored.
 
 Concretely: press Busan's build-up early, when their confidence is lowest; use Euller and the full-backs to stretch a back line that has kept clean sheets by staying narrow; and keep the set pieces coming, the route that produced Seoul's goal at Gudeok. If Seoul lead at the hour, manage the game with possession rather than depth.
 
@@ -109,7 +111,7 @@ Busan have not scored in three matches. If they must score twice, the tie is clo
 
 ### 2. Win the last 20 minutes
 
-Both 2026 meetings were decided after the 70th minute. Seoul have the fresher bench if the starters were rested on Sunday, and Kim Hyun's form gives Kim Do-gyun a striker to bring on who has just scored twice.
+Both 2026 meetings were decided after the 70th minute. Seoul rested most of their regulars on Sunday, and Kim Hyun's form gives Kim Do-gyun a striker to bring on who has just scored twice.
 
 ### 3. No needless cards
 
@@ -119,12 +121,12 @@ Suspensions carry into the final. A booking on Wednesday for a player already on
 
 - Whether Cristian Renato is in Busan's squad.
 - Seoul's shape in the first 15 minutes: a high press signals that Kim Do-gyun is not settling for the draw.
-- Euller's minutes, and whether Kim Hyun or Park Jae-yong leads the line.
+- Whether Kim Hyun or Park Jae-yong leads the line, and whether Osmar starts.
 - The other semi-final, which decides whether the final at Mokdong is against Daegu or Hwaseong.
 
 ## Forecast vs the Market
 
-Rerun on the final table, the model makes it 47 percent Seoul, 30 percent draw and 23 percent Busan, the same as before Round 34, so Seoul go through 77 percent of the time. Its expected goals are 1.67 for Seoul and 1.10 for Busan, and the likeliest scores are 1-1 (14 percent), then 2-1 and 1-0 to Seoul (9 percent each). Across the whole bracket it now gives Seoul a 55 percent chance of promotion through the playoffs, up from 38 percent before Sunday, with a 22 percent chance of losing the final and facing Gwangju. If Baek Ji-woong was booked at Gyeongnam, Seoul's chance of going through drops only to 76 percent. One thing the model cannot see is whether Seoul rested players at Changwon. We would not move the number much for it. Single knockout matches are where any model is least reliable, and 23 percent is not small. We found no bookmaker market for this fixture.
+Rerun on the final table, the model makes it 47 percent Seoul, 30 percent draw and 23 percent Busan, the same as before Round 34, so Seoul go through 77 percent of the time. Its expected goals are 1.67 for Seoul and 1.10 for Busan, and the likeliest scores are 1-1 (14 percent), then 2-1 and 1-0 to Seoul (9 percent each). Across the whole bracket it now gives Seoul a 55 percent chance of promotion through the playoffs, up from 38 percent before Sunday, with a 22 percent chance of losing the final and facing Gwangju. If Baek Ji-woong was booked at Gyeongnam, Seoul's chance of going through drops only to 76 percent. One thing the model cannot see is that Seoul rested most of their regulars at Changwon. We would not move the number much for it. Single knockout matches are where any model is least reliable, and 23 percent is not small. We found no bookmaker market for this fixture.
 
 ## Bottom Line
 
@@ -145,3 +147,4 @@ Seoul have the venue, the draw rule, the better attack and the better form. Busa
 - SPOTV News, Kim Do-gyun after Busan 1-2 Seoul E-Land, 2026-08-02: https://www.spotvnews.co.kr/news/articleView.html?idxno=832392
 - Sports World, Kim Oh-kyu before the Gyeongnam match, 2026-11-27: https://www.sportsworldi.com/newsView/20261127507163?OutUrl=google
 - Ilgan Sports, Kim Do-gyun after Seoul E-Land 1-1 Chungnam Asan, 2026-11-22: https://isplus.com/article/view/isp202611220090
+- OSEN, Gyeongnam 0-2 Seoul E-Land, substitutions and Kim Do-gyun after the match, 2026-11-29: https://www.osen.co.kr/article/G1112916682
