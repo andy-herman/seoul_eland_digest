@@ -11,7 +11,7 @@ opponent: "Busan IPark"
 venue_for_seoul: "home"
 forecast_probabilities: {"seoul_eland_win":0.47,"draw":0.30,"opponent_win":0.23}
 forecast_labels: {"seoul_eland_win":"Seoul win","draw":"Draw (Seoul go through)","opponent_win":"Busan win"}
-forecast_note: "Run-In Predictor model (250,000 simulations) as published in The Playoff Picture on November 26, before Round 34: ratings from every K League 2 match since 2024, home advantage, head-to-head, a draw calibration and simulated suspensions. Not yet rerun on the final table. Under the 2026 rules a draw sends Seoul through, so the model gives Seoul a 77 percent chance of reaching the final."
+forecast_note: "Run-In Predictor model (250,000 simulations) rerun on the final table with the Round 34 scores (Round 34 bookings not yet in the data): ratings from every K League 2 match since 2024, home advantage, head-to-head, a draw calibration and simulated suspensions. The numbers match the pre-Round 34 run published in The Playoff Picture. Under the 2026 rules a draw sends Seoul through, so the model gives Seoul a 77 percent chance of reaching the final."
 predicted_lineup_label: "Predicted Seoul XI"
 predicted_lineup_team: "Seoul E-Land"
 predicted_formation: "4-3-3"
@@ -124,7 +124,7 @@ Suspensions carry into the final. A booking on Wednesday for a player already on
 
 ## Forecast vs the Market
 
-The model, as published before Round 34, makes it 47 percent Seoul, 30 percent draw and 23 percent Busan, so Seoul go through 77 percent of the time, with 1-1 the likeliest single score ([The Playoff Picture](/articles/2026-the-playoff-picture)). It has not yet been rerun on the final table. Two things since then point in Seoul's direction and the model does not see either: Busan's third straight blank, and Seoul's chance to rest players at Changwon. We would not move the number much for them. Single knockout matches are where any model is least reliable, and 23 percent is not small. We found no bookmaker market for this fixture.
+Rerun on the final table, the model makes it 47 percent Seoul, 30 percent draw and 23 percent Busan, the same as before Round 34, so Seoul go through 77 percent of the time. Its expected goals are 1.67 for Seoul and 1.10 for Busan, and the likeliest scores are 1-1 (14 percent), then 2-1 and 1-0 to Seoul (9 percent each). Across the whole bracket it now gives Seoul a 55 percent chance of promotion through the playoffs, up from 38 percent before Sunday, with a 22 percent chance of losing the final and facing Gwangju. If Baek Ji-woong was booked at Gyeongnam, Seoul's chance of going through drops only to 76 percent. One thing the model cannot see is whether Seoul rested players at Changwon. We would not move the number much for it. Single knockout matches are where any model is least reliable, and 23 percent is not small. We found no bookmaker market for this fixture.
 
 ## Bottom Line
 
