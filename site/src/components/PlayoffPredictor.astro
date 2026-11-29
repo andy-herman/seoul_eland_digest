@@ -1,0 +1,426 @@
+---
+// The Playoff Predictor: the 2026 K League 2 playoffs from the Run-In Predictor engine,
+// with a what-if for each semi-final and a reader-set chance for the K League 1 tie.
+import {
+  MODEL,
+  SEEDS,
+  K1_TIE,
+  PLAYOFF_RESULTS,
+  SEMI_DATE,
+  SEMI_KICKOFF,
+  FINAL_DATE,
+  FINAL_KICKOFF,
+  bracketOdds,
+} from "../data/playoffPredictor";
+import { PLAYOFF_MODEL, PLAYOFF_MODEL_PUBLISHED_ON } from "../data/seasonTracker";
+import { koTeam } from "../lib/teamNamesKo";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  locale?: "en" | "pt" | "ko";
+}
+const { locale = "en" } = Astro.props;
+const isPt = locale === "pt";
+const isKo = locale === "ko";
+const prefix = isKo ? "/ko" : isPt ? "/pt" : "";
+
+const odds = bracketOdds();
+const seoul = odds.clubs["Seoul E-Land"];
+const frozenSeoul = PLAYOFF_MODEL.find((c) => c.slug === "seoul-e-land")!;
+const k2Default = Math.round(K1_TIE.defaultK2Chance * 100);
+
+const name = (club: string) => (isKo ? koTeam(club, "short") : club);
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+const day = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString(isKo ? "ko-KR" : isPt ? "pt-BR" : "en-US", {
+    weekday: "long", month: "long", day: "numeric", timeZone: "UTC",
+  });
+const ord = (n: number) => (isKo ? `${n}위` : isPt ? `${n}º` : `${n}${n === 3 ? "rd" : "th"}`);
+
+const t = isKo
+  ? {
+      eyebrow: "플레이오프 예측기",
+      intro: `정규리그가 끝났다. 서울 이랜드는 승점 61점, 3위로 마쳤다. 아래 확률은 시즌 내내 써 온 막판 레이스 예측 모델이 34라운드까지의 모든 결과로 다시 계산한 값이다. 준플레이오프 결과를 직접 정하면 대진과 확률이 바로 바뀐다.`,
+      rules: [
+        `준플레이오프, ${day(SEMI_DATE)} ${SEMI_KICKOFF}: 3위가 6위를, 4위가 5위를 홈에서 맞는다. 단판 90분이며 비기면 정규리그 순위가 높은 팀이 올라간다.`,
+        `승격결정전, ${day(FINAL_DATE)} ${FINAL_KICKOFF}: 순위가 높은 승자의 홈에서 단판으로 치른다. 비기면 다시 순위가 높은 팀이 이긴다. 승자는 바로 승격한다.`,
+        `승격결정전 패자는 K리그1 12위 ${name(K1_TIE.opponent)}와 승강 플레이오프를 치른다. 연장전과 승부차기는 K리그2 플레이오프 어디에도 없다.`,
+      ],
+      cardFinal: "승격결정전 진출",
+      cardPromoted: "플레이오프로 승격",
+      cardTotal: "승강 PO 포함 승격",
+      cardOut: "준플레이오프 탈락",
+      cardFrozen: (x: string) => `34라운드 전 공개 수치 ${x}`,
+      cardTotalSub: (k: string) => `승강 PO 승률을 ${k}로 둘 때`,
+      semisTitle: "준플레이오프",
+      semiSet: "결과 가정",
+      optModel: "모델",
+      optHome: (c: string) => `${c} 통과`,
+      optAway: (c: string) => `${c} 통과`,
+      win: "승", draw: "무", loss: "패",
+      homeThrough: (c: string) => `${c} 통과(승 또는 무)`,
+      xg: "기대 득점",
+      likeliest: "가장 가능성 높은 스코어",
+      played: "경기 종료",
+      finalTitle: "승격결정전",
+      finalIntro: "가능한 대진과 그 확률. 홈팀은 비겨도 승격한다.",
+      thFinal: "대진(홈 먼저)", thChance: "확률", thHost: "홈팀 승격",
+      clubsTitle: "구단별 확률",
+      thClub: "구단", thSeed: "순위", thReach: "결정전 진출", thUp: "PO로 승격", thTie: "승강 PO행", thTotal: "승강 PO 포함",
+      tieTitle: `승강 플레이오프: ${name(K1_TIE.opponent)}`,
+      tieIntro: `모델은 K리그2 구단만 평가하므로 이 경기에 대한 자체 판단이 없다. 그래서 숫자를 지어내지 않고 과거 기록을 기본값으로 쓴다. 2013년 이후 승강 플레이오프 16번 중 K리그2 팀이 ${K1_TIE.historicalK2Wins}번 이겼다(최근 4년은 ${K1_TIE.recentTies}번 중 ${K1_TIE.recentK2Wins}번). 다만 그 상대는 K리그1 10위나 11위였고, 올해 광주는 리그 최약체였다. 직접 조정해 보라.`,
+      tieLabel: "K리그2 팀의 승강 PO 승률",
+      limitsTitle: "모델이 보지 못하는 것",
+      limits: [
+        "34라운드 경고와 퇴장은 아직 데이터에 없다. 경고 4장인 백지웅이 경남전에서 경고를 받았다면 준플레이오프에 못 나온다. 그 경우를 따로 돌려 보면 서울의 결정전 진출 확률은 77%에서 76%로 1%포인트 내려간다.",
+        "준플레이오프 경고는 시뮬레이션하지 않으므로 결정전에 새 징계는 없다고 가정한다. 날씨, 동기, 선발 명단도 반영하지 않는다.",
+        "단판 승부는 어떤 모델에게도 가장 불확실한 영역이다. 이 숫자는 판의 모양으로 읽어야 한다.",
+      ],
+      method: (s: string, d: string) =>
+        `막판 레이스 예측 모델(2024년 이후 K리그2 모든 경기로 추정한 공격·수비 능력치, 반감기 240일, 홈 이점, 상대 전적, 무승부 보정)을 34라운드 종료 뒤 다시 적합하고 ${s}번 시뮬레이션했다. 갱신 ${d}. 결정전 확률은 시뮬레이션이 아니라 정확한 계산이다.`,
+      links: "채점 기록은 시즌 트래커에, 모델 성적 평가는 기획 기사에 있다.",
+      trackerLink: "시즌 트래커",
+      articleLink: "모델 성적표",
+    }
+  : isPt
+  ? {
+      eyebrow: "Previsor dos playoffs",
+      intro: `A fase de pontos acabou. O Seoul E-Land terminou em terceiro, com 61 pontos. As chances abaixo vêm do mesmo Previsor da Reta Final usado ao longo do segundo turno, reajustado com todos os resultados até a 34ª rodada. Escolha o resultado de uma semifinal e o chaveamento se atualiza na hora.`,
+      rules: [
+        `Semifinais, ${day(SEMI_DATE)}, ${SEMI_KICKOFF}: o 3º recebe o 6º e o 4º recebe o 5º. Jogo único de 90 minutos; empate classifica o mais bem colocado.`,
+        `Final, ${day(FINAL_DATE)}, ${FINAL_KICKOFF}: no estádio do vencedor mais bem colocado. Empate de novo favorece o mais bem colocado. O campeão sobe direto.`,
+        `O perdedor da final enfrenta o ${K1_TIE.opponent}, 12º da K League 1. Não há prorrogação nem pênaltis nos playoffs da K League 2.`,
+      ],
+      cardFinal: "Chega à final",
+      cardPromoted: "Sobe pelos playoffs",
+      cardTotal: "Sobe, contando o duelo com a K1",
+      cardOut: "Cai na semifinal",
+      cardFrozen: (x: string) => `${x} no número publicado antes da 34ª`,
+      cardTotalSub: (k: string) => `com ${k} de chance no duelo com a K1`,
+      semisTitle: "Semifinais",
+      semiSet: "E se",
+      optModel: "Modelo",
+      optHome: (c: string) => `${c} passa`,
+      optAway: (c: string) => `${c} passa`,
+      win: "V", draw: "E", loss: "D",
+      homeThrough: (c: string) => `${c} passa (vitória ou empate)`,
+      xg: "Gols esperados",
+      likeliest: "Placares mais prováveis",
+      played: "Encerrado",
+      finalTitle: "A final",
+      finalIntro: "Cada final possível e sua chance. O mandante sobe com um empate.",
+      thFinal: "Final (mandante primeiro)", thChance: "Chance", thHost: "Mandante sobe",
+      clubsTitle: "Clube a clube",
+      thClub: "Clube", thSeed: "Pos.", thReach: "Final", thUp: "Sobe nos playoffs", thTie: "Duelo com a K1", thTotal: "Sobe no total",
+      tieTitle: `O duelo com a K League 1: ${K1_TIE.opponent}`,
+      tieIntro: `O modelo só avalia clubes da K League 2, então não tem opinião própria sobre esse duelo, e não inventamos uma. O ponto de partida é o histórico: desde 2013, clubes da K League 2 venceram ${K1_TIE.historicalK2Wins} dos ${K1_TIE.historicalTies} duelos de acesso e descenso (${K1_TIE.recentK2Wins} de ${K1_TIE.recentTies} nos últimos quatro anos). Mas aqueles rivais da K1 tinham terminado em 10º ou 11º, e o Gwangju foi de longe o pior time da primeira divisão. Ajuste você mesmo.`,
+      tieLabel: "Chance do clube da K League 2 no duelo",
+      limitsTitle: "O que o modelo não vê",
+      limits: [
+        "Cartões da 34ª rodada ainda não estão nos dados. Baek Ji-woong tinha quatro amarelos: se levou o quinto em Changwon, está fora da semifinal. Rodando esse cenário à parte, a chance de o Seoul chegar à final cai de 77% para 76%.",
+        "Cartões das semifinais não são simulados, então a final não tem novas suspensões. Clima, motivação e escalação também ficam de fora.",
+        "Jogos únicos de mata-mata são onde qualquer modelo é menos confiável. Leia os números como o formato da disputa, não como certezas.",
+      ],
+      method: (s: string, d: string) =>
+        `O Previsor da Reta Final (força de ataque e defesa ajustada a todos os jogos da K League 2 desde 2024, meia-vida de 240 dias, mando de campo, confronto direto e calibragem de empates) foi reajustado após a 34ª rodada e rodado ${s} vezes. Atualizado em ${d}. As chances da final são cálculo exato, não simulação.`,
+      links: "As notas ficam no Rastreador; a avaliação do modelo está no artigo.",
+      trackerLink: "Rastreador",
+      articleLink: "O boletim do modelo",
+    }
+  : {
+      eyebrow: "Playoff Predictor",
+      intro: `The regular season is over and Seoul E-Land finished third on 61 points. The chances below come from the same Run-In Predictor model used through the run-in, refitted on every result up to Round 34. Set a semi-final result yourself and the bracket updates on the spot.`,
+      rules: [
+        `Semi-finals, ${day(SEMI_DATE)}, ${SEMI_KICKOFF}: third hosts sixth, fourth hosts fifth. One match of 90 minutes; a draw sends the higher-placed club through.`,
+        `Final, ${day(FINAL_DATE)}, ${FINAL_KICKOFF}: at the ground of the higher-placed winner. A draw again sends the higher-placed club through. The winner is promoted.`,
+        `The final's loser plays ${K1_TIE.opponent}, 12th in K League 1. There is no extra time and no penalty shootout anywhere in the K League 2 playoffs.`,
+      ],
+      cardFinal: "Reach the final",
+      cardPromoted: "Promoted via playoffs",
+      cardTotal: "Promoted, counting the K1 tie",
+      cardOut: "Out in the semi-final",
+      cardFrozen: (x: string) => `${x} as published before Round 34`,
+      cardTotalSub: (k: string) => `with a ${k} chance in the K1 tie`,
+      semisTitle: "The semi-finals",
+      semiSet: "What if",
+      optModel: "Model",
+      optHome: (c: string) => `${c} through`,
+      optAway: (c: string) => `${c} through`,
+      win: "W", draw: "D", loss: "L",
+      homeThrough: (c: string) => `${c} through (win or draw)`,
+      xg: "Expected goals",
+      likeliest: "Likeliest scores",
+      played: "Full time",
+      finalTitle: "The final",
+      finalIntro: "Every possible final and its chance. The host goes up with a draw.",
+      thFinal: "Final (host first)", thChance: "Chance", thHost: "Host promoted",
+      clubsTitle: "Club by club",
+      thClub: "Club", thSeed: "Pos", thReach: "Final", thUp: "Up via playoffs", thTie: "K1 tie", thTotal: "Up overall",
+      tieTitle: `The K League 1 tie: ${K1_TIE.opponent}`,
+      tieIntro: `The model rates K League 2 clubs only, so it has no view of this tie, and we have not invented one. The starting point is history: since 2013, K League 2 clubs have won ${K1_TIE.historicalK2Wins} of the ${K1_TIE.historicalTies} promotion-relegation ties (${K1_TIE.recentK2Wins} of ${K1_TIE.recentTies} in the last four years). But those K League 1 sides had finished 10th or 11th, and Gwangju have been by a distance the weakest side in the top flight. Move it yourself.`,
+      tieLabel: "K League 2 side's chance in the tie",
+      limitsTitle: "What the model cannot see",
+      limits: [
+        "Round 34 bookings are not in the data yet. Baek Ji-woong was on four yellow cards: if he was booked at Gyeongnam, he misses the semi-final. Run separately, that case lowers Seoul's chance of reaching the final from 77 to 76 percent.",
+        "Semi-final bookings are not simulated, so the final carries no new suspensions. Weather, motivation and team selection are left out too.",
+        "Single knockout matches are where any model is least reliable. Read these as the shape of the field, not as certainties.",
+      ],
+      method: (s: string, d: string) =>
+        `The Run-In Predictor (attack and defense ratings fitted to every K League 2 match since 2024, a 240-day half-life, home advantage, head-to-head and a draw calibration) was refitted after Round 34 and run ${s} times. Updated ${d}. The final's chances are exact arithmetic, not simulation.`,
+      links: "The Tracker grades our calls; the model's season report card is in the feature.",
+      trackerLink: "Season Tracker",
+      articleLink: "The model's report card",
+    };
+
+const semiKeys = ["semi1", "semi2"] as const;
+const clientData = {
+  semis: MODEL.semis,
+  finals: MODEL.finals,
+  results: PLAYOFF_RESULTS,
+  seeds: SEEDS,
+  names: Object.fromEntries(Object.values(SEEDS).map((c) => [c, name(c)])),
+};
+const generatedDay = MODEL.generated.slice(0, 10);
+---
+
+<section class="pp" aria-label={t.eyebrow} data-pp={JSON.stringify(clientData)}>
+  <header class="pp-head">
+    <p class="pp-eyebrow">{t.eyebrow}</p>
+    <p class="pp-intro">{t.intro}</p>
+    <ul class="pp-rules">
+      {t.rules.map((r) => <li>{r}</li>)}
+    </ul>
+  </header>
+
+  <div class="pp-cards">
+    <div class="pp-card">
+      <p class="pp-card-label">{t.cardFinal}</p>
+      <p class="pp-card-value" data-out="final">{pct(seoul.final)}</p>
+      <p class="pp-card-sub">{t.cardFrozen(pct(frozenSeoul.final))}</p>
+    </div>
+    <div class="pp-card pp-card-accent">
+      <p class="pp-card-label">{t.cardPromoted}</p>
+      <p class="pp-card-value" data-out="promoted">{pct(seoul.promoted)}</p>
+      <p class="pp-card-sub">{t.cardFrozen(pct(frozenSeoul.promoted))}</p>
+    </div>
+    <div class="pp-card">
+      <p class="pp-card-label">{t.cardTotal}</p>
+      <p class="pp-card-value" data-out="total">{pct(seoul.promotedTotal)}</p>
+      <p class="pp-card-sub" data-out="total-sub">{t.cardTotalSub(`${k2Default}%`)}</p>
+    </div>
+    <div class="pp-card">
+      <p class="pp-card-label">{t.cardOut}</p>
+      <p class="pp-card-value" data-out="out">{pct(seoul.semiOut)}</p>
+      <p class="pp-card-sub">{t.cardFrozen(pct(frozenSeoul.semiOut))}</p>
+    </div>
+  </div>
+
+  <h3 class="pp-h3">{t.semisTitle}</h3>
+  <div class="pp-semis">
+    {MODEL.semis.map((m, i) => {
+      const key = semiKeys[i];
+      const res = PLAYOFF_RESULTS[key];
+      return (
+        <div class="pp-match" data-semi={key}>
+          <p class="pp-match-head">
+            <span class="pp-seed">{ord(i === 0 ? 3 : 4)}</span> {name(m.home)}
+            <span class="pp-v">v</span>
+            <span class="pp-seed">{ord(i === 0 ? 6 : 5)}</span> {name(m.away)}
+          </p>
+          {res ? (
+            <p class="pp-result">{t.played}: {res.score}</p>
+          ) : (
+            <>
+              <div class="pp-bar" role="img" aria-label={`${t.win} ${pct(m.homeWin)}, ${t.draw} ${pct(m.draw)}, ${t.loss} ${pct(m.awayWin)}`}>
+                <span class="pp-bar-w" style={`width:${m.homeWin * 100}%`}>{t.win} {pct(m.homeWin)}</span>
+                <span class="pp-bar-d" style={`width:${m.draw * 100}%`}>{t.draw} {pct(m.draw)}</span>
+                <span class="pp-bar-l" style={`width:${m.awayWin * 100}%`}>{t.loss} {pct(m.awayWin)}</span>
+              </div>
+              <p class="pp-line"><strong>{t.homeThrough(name(m.home))}: {pct(m.homeWin + m.draw)}</strong></p>
+              <p class="pp-line pp-muted">{t.xg} {m.xg[0].toFixed(2)} : {m.xg[1].toFixed(2)} · {t.likeliest} {(m.topScores ?? []).slice(0, 3).map(([s, p]) => `${s} (${pct(p)})`).join(", ")}</p>
+              <fieldset class="pp-toggle">
+                <legend>{t.semiSet}</legend>
+                <label><input type="radio" name={`pp-${key}`} value="" checked /> {t.optModel}</label>
+                <label><input type="radio" name={`pp-${key}`} value="home" /> {t.optHome(name(m.home))}</label>
+                <label><input type="radio" name={`pp-${key}`} value="away" /> {t.optAway(name(m.away))}</label>
+              </fieldset>
+            </>
+          )}
+        </div>
+      );
+    })}
+  </div>
+
+  <h3 class="pp-h3">{t.finalTitle}</h3>
+  <p class="pp-note">{t.finalIntro} {day(FINAL_DATE)}, {FINAL_KICKOFF}.</p>
+  <div class="pp-table-wrap">
+    <table class="pp-table">
+      <thead><tr><th>{t.thFinal}</th><th>{t.thChance}</th><th>{t.thHost}</th></tr></thead>
+      <tbody data-out="finals">
+        {odds.finals.map((f) => (
+          <tr class={f.host === "Seoul E-Land" || f.guest === "Seoul E-Land" ? "pp-row-seoul" : ""}>
+            <td>{name(f.host)} v {name(f.guest)}</td>
+            <td class="pp-num">{pct(f.p)}</td>
+            <td class="pp-num">{pct(f.hostThrough)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="pp-h3">{t.clubsTitle}</h3>
+  <div class="pp-table-wrap">
+    <table class="pp-table">
+      <thead>
+        <tr><th>{t.thClub}</th><th>{t.thSeed}</th><th>{t.thReach}</th><th>{t.thUp}</th><th>{t.thTie}</th><th>{t.thTotal}</th></tr>
+      </thead>
+      <tbody data-out="clubs">
+        {Object.entries(SEEDS).sort(([a], [b]) => Number(a) - Number(b)).map(([seed, club]) => {
+          const c = odds.clubs[club];
+          return (
+            <tr class={club === "Seoul E-Land" ? "pp-row-seoul" : ""} data-club={club}>
+              <td>{name(club)}</td>
+              <td class="pp-num">{ord(Number(seed))}</td>
+              <td class="pp-num" data-col="final">{pct(c.final)}</td>
+              <td class="pp-num" data-col="promoted"><strong>{pct(c.promoted)}</strong></td>
+              <td class="pp-num" data-col="k1Tie">{pct(c.k1Tie)}</td>
+              <td class="pp-num" data-col="promotedTotal">{pct(c.promotedTotal)}</td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="pp-h3">{t.tieTitle}</h3>
+  <p class="pp-note">{t.tieIntro}</p>
+  <div class="pp-slider-row">
+    <label for="pp-tie">{t.tieLabel}</label>
+    <input type="range" id="pp-tie" min="10" max="90" step="1" value={k2Default} class="pp-slider" />
+    <output id="pp-tie-out" class="pp-slider-out">{k2Default}%</output>
+  </div>
+
+  <h3 class="pp-h3">{t.limitsTitle}</h3>
+  <ul class="pp-limits">
+    {t.limits.map((l) => <li>{l}</li>)}
+  </ul>
+  <p class="pp-note">{t.method(MODEL.sims.toLocaleString(isKo ? "ko-KR" : isPt ? "pt-BR" : "en-US"), generatedDay)}</p>
+  <p class="pp-note">
+    {t.links}
+    <a href={withBase(`${prefix}/tracker`)}>{t.trackerLink}</a> ·
+    <a href={withBase(`${prefix}/articles/2026-grading-the-season-model`)}>{t.articleLink}</a>
+  </p>
+  <p class="pp-note pp-muted">{isKo ? `34라운드 전 공개 수치는 ${PLAYOFF_MODEL_PUBLISHED_ON} 기준이며 트래커에 그대로 남아 있다.` : isPt ? `Os números publicados antes da 34ª rodada (${PLAYOFF_MODEL_PUBLISHED_ON}) seguem congelados no Rastreador.` : `The numbers published before Round 34 (${PLAYOFF_MODEL_PUBLISHED_ON}) stay frozen in the Tracker.`}</p>
+</section>
+
+<script>
+  import { bracketOdds } from "../data/playoffPredictor";
+
+  const root = document.querySelector<HTMLElement>(".pp");
+  if (root) {
+    const data = JSON.parse(root.dataset.pp || "{}");
+    const names: Record<string, string> = data.names;
+    const pct = (x: number) => `${Math.round(x * 100)}%`;
+    const slider = document.getElementById("pp-tie") as HTMLInputElement | null;
+    const tieOut = document.getElementById("pp-tie-out");
+    const totalSub = root.querySelector<HTMLElement>('[data-out="total-sub"]');
+    const totalSubTemplate = totalSub?.textContent ?? "";
+    const startPct = slider ? `${slider.value}%` : "";
+
+    const render = () => {
+      const k = slider ? Number(slider.value) / 100 : 0.44;
+      const override: Record<string, "home" | "away"> = {};
+      for (const key of ["semi1", "semi2"]) {
+        const picked = root.querySelector<HTMLInputElement>(`input[name="pp-${key}"]:checked`);
+        if (picked && picked.value) override[key] = picked.value as "home" | "away";
+      }
+      const odds = bracketOdds(data.semis, data.finals, data.results, k, override);
+      const s = odds.clubs["Seoul E-Land"];
+      const set = (sel: string, v: string) => {
+        const el = root.querySelector<HTMLElement>(`[data-out="${sel}"]`);
+        if (el) el.textContent = v;
+      };
+      set("final", pct(s.final));
+      set("promoted", pct(s.promoted));
+      set("total", pct(s.promotedTotal));
+      set("out", pct(s.semiOut));
+      if (tieOut) tieOut.textContent = `${Math.round(k * 100)}%`;
+      if (totalSub) totalSub.textContent = totalSubTemplate.replace(startPct, `${Math.round(k * 100)}%`);
+      const tbody = root.querySelector<HTMLElement>('[data-out="finals"]');
+      if (tbody) {
+        tbody.innerHTML = odds.finals
+          .map((f) => `<tr class="${f.host === "Seoul E-Land" || f.guest === "Seoul E-Land" ? "pp-row-seoul" : ""}"><td>${names[f.host]} v ${names[f.guest]}</td><td class="pp-num">${pct(f.p)}</td><td class="pp-num">${pct(f.hostThrough)}</td></tr>`)
+          .join("");
+      }
+      root.querySelectorAll<HTMLElement>("[data-club]").forEach((row) => {
+        const c = odds.clubs[row.dataset.club!];
+        if (!c) return;
+        row.querySelectorAll<HTMLElement>("[data-col]").forEach((cell) => {
+          const v = pct((c as Record<string, number>)[cell.dataset.col!]);
+          if (cell.dataset.col === "promoted") cell.innerHTML = `<strong>${v}</strong>`;
+          else cell.textContent = v;
+        });
+      });
+    };
+    slider?.addEventListener("input", render);
+    root.querySelectorAll('input[type="radio"]').forEach((r) => r.addEventListener("change", render));
+  }
+</script>
+
+<style>
+  .pp { margin: 0 0 2rem; color: var(--color-editorial-ink); }
+  .pp-eyebrow {
+    margin: 0; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--color-gold);
+  }
+  .pp-intro { margin: 0.5rem 0 0.8rem; font-size: 0.98rem; line-height: 1.6; color: var(--color-editorial-muted); }
+  .pp-rules { margin: 0 0 1.4rem; padding-left: 1.1rem; font-size: 0.9rem; line-height: 1.55; color: var(--color-editorial-muted); }
+  .pp-rules li { margin-bottom: 0.35rem; }
+  .pp-h3 {
+    margin: 2rem 0 0.85rem; font-size: 1.05rem; font-weight: 800;
+    color: var(--color-navy); border-top: 2px solid var(--color-gold); padding-top: 0.7rem;
+  }
+  .pp-cards { display: grid; gap: 0.7rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .pp-card { border: 1px solid #e7dac9; border-radius: 12px; background: #fff; padding: 0.8rem 0.9rem; }
+  .pp-card-accent { border-color: var(--color-gold); background: color-mix(in srgb, var(--color-gold) 8%, #fff); }
+  .pp-card-label {
+    margin: 0; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--color-editorial-muted);
+  }
+  .pp-card-value { margin: 0.3rem 0 0.15rem; font-size: 1.9rem; font-weight: 900; color: var(--color-navy); line-height: 1; }
+  .pp-card-sub { margin: 0; font-size: 0.72rem; font-weight: 600; color: var(--color-editorial-muted); }
+  .pp-semis { display: grid; gap: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .pp-match { border: 1px solid #e7dac9; border-radius: 12px; background: #fff; padding: 0.9rem 1rem; }
+  .pp-match-head { margin: 0 0 0.6rem; font-weight: 850; color: var(--color-navy); }
+  .pp-seed { font-size: 0.7rem; font-weight: 800; color: var(--color-editorial-muted); }
+  .pp-v { margin: 0 0.3rem; color: var(--color-editorial-muted); font-weight: 600; }
+  .pp-bar { display: flex; height: 1.6rem; border-radius: 8px; overflow: hidden; font-size: 0.7rem; font-weight: 800; }
+  .pp-bar span { display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+  .pp-bar-w { background: #dcf2e4; color: #14532d; }
+  .pp-bar-d { background: #fdf1d6; color: #7a4d05; }
+  .pp-bar-l { background: #fbe0de; color: #7f1d1d; }
+  .pp-line { margin: 0.5rem 0 0; font-size: 0.85rem; }
+  .pp-muted { color: var(--color-editorial-muted); }
+  .pp-result { margin: 0; font-weight: 800; }
+  .pp-toggle { margin: 0.7rem 0 0; padding: 0.5rem 0.6rem; border: 1px dashed #e7dac9; border-radius: 8px; font-size: 0.8rem; }
+  .pp-toggle legend { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-editorial-muted); padding: 0 0.3rem; }
+  .pp-toggle label { display: inline-flex; align-items: center; gap: 0.3rem; margin: 0.15rem 0.7rem 0.15rem 0; }
+  .pp-note { margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.55; color: var(--color-editorial-muted); }
+  .pp-note a { color: var(--color-blue); font-weight: 650; }
+  .pp-table-wrap { overflow-x: auto; }
+  .pp-table { width: 100%; min-width: 460px; border-collapse: collapse; font-size: 0.86rem; }
+  .pp-table th, .pp-table td { border: 1px solid #e7dac9; padding: 0.5rem 0.6rem; text-align: left; }
+  .pp-table th { background: #fff; color: var(--color-navy); font-weight: 850; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .pp-num { text-align: right; font-variant-numeric: tabular-nums; }
+  :global(.pp-row-seoul td) { background: color-mix(in srgb, var(--color-gold) 14%, #fff); font-weight: 700; }
+  .pp-slider-row { display: flex; align-items: center; gap: 0.75rem; margin: 0.8rem 0 0.4rem; flex-wrap: wrap; }
+  .pp-slider-row label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-editorial-muted); }
+  .pp-slider { flex: 1 1 200px; accent-color: var(--color-gold); }
+  .pp-slider-out {
+    min-width: 2.6rem; text-align: center; font-weight: 900; font-size: 1.05rem;
+    color: var(--color-navy); background: color-mix(in srgb, var(--color-gold) 16%, #fff);
+    border-radius: 8px; padding: 0.15rem 0.4rem;
+  }
+  .pp-limits { margin: 0; padding-left: 1.1rem; font-size: 0.88rem; line-height: 1.55; color: var(--color-editorial-muted); }
+  .pp-limits li { margin-bottom: 0.4rem; }
+</style>

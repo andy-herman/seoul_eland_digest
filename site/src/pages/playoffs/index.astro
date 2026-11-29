@@ -1,0 +1,31 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TranslateButton from "../../components/TranslateButton.astro";
+import KoreanButton from "../../components/KoreanButton.astro";
+import PlayoffPredictor from "../../components/PlayoffPredictor.astro";
+---
+
+<BaseLayout
+  title="Playoff Predictor"
+  description="The 2026 K League 2 playoffs, match by match: Seoul E-Land's chances of reaching the final and of promotion, from the Run-In Predictor refitted after Round 34, with a what-if for each semi-final."
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">Seoul E-Land FC</p>
+      <h1 class="mt-3 text-[2.35rem] font-black uppercase leading-none tracking-tight sm:text-6xl">
+        Playoffs
+      </h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        Two home matches, and a draw is enough in both. How likely Seoul E-Land are to get through them, and what changes if a semi-final goes the other way.
+      </p>
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/pt/playoffs" code="PT" label="Português" ariaLabel="Ver o previsor dos playoffs em português" />
+        <KoreanButton />
+      </div>
+    </div>
+  </section>
+
+  <article class="editorial-shell preview-article mx-auto">
+    <PlayoffPredictor locale="en" />
+  </article>
+</BaseLayout>
