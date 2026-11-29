@@ -84,7 +84,7 @@ const koCopy: Record<string, { title: string; desc: string; tags: string[] }> = 
     tags: ["리듬", "응원가 2곡", "3단계"],
   },
   "mascot-kart": {
-    title: "Mascot Kart",
+    title: "Leoul Racing",
     desc: "레울 또는 레냥으로 드리프트와 부스터를 쓰며 K리그2 마스코트들과 달리는 카트 레이싱.",
     tags: ["카트", "8개 트랙", "2개 컵"],
   },
@@ -94,7 +94,7 @@ const koCopy: Record<string, { title: string; desc: string; tags: string[] }> = 
     tags: ["5대5 축구", "35장 선수 카드", "리그"],
   },
   "balloon-battle": {
-    title: "Balloon Battle",
+    title: "Waterbomb",
     desc: "물풍선으로 K리그2 마스코트를 가두고 터뜨리는 아케이드 어드벤처.",
     tags: ["어드벤처", "18개 스테이지", "보스 6명"],
   },
@@ -191,10 +191,10 @@ const games = [
     slug: "mascot-kart",
     href: gameHref("mascot-kart"),
     isNew: false,
-    title: isKorean ? koCopy["mascot-kart"].title : "Mascot Kart",
+    title: isKorean ? koCopy["mascot-kart"].title : "Leoul Racing",
     desc: isKorean ? koCopy["mascot-kart"].desc : isPortuguese
-      ? "Uma corrida de kart no estilo KartRider. Faça drift, use turbos e jogue balões d'água com o Leoul ou o Lenyang contra os outros 16 mascotes da K League 2, em duas copas e oito pistas de Mokdong a Busan."
-      : "A KartRider-style kart race. Drift, boost and throw water balloons as Leoul or Lenyang against the 16 other K League 2 mascots, across two cups and eight tracks from Mokdong to Busan.",
+      ? "Uma corrida de kart. Faça drift, use turbos e jogue balões d'água com o Leoul ou o Lenyang contra os outros 16 mascotes da K League 2, em duas copas e oito pistas de Mokdong a Busan."
+      : "A kart race built on drifting. Drift, boost and throw water balloons as Leoul or Lenyang against the 16 other K League 2 mascots, across two cups and eight tracks from Mokdong to Busan.",
     tags: isKorean ? koCopy["mascot-kart"].tags : isPortuguese ? ["Corrida de kart", "8 pistas", "2 copas"] : ["Kart racing", "8 tracks", "2 cups"],
     art: [{ src: withBase("/play/kart/card.webp"), cls: "games-art-cover", w: 780, h: 344 }],
     accent: "kart",
@@ -215,10 +215,10 @@ const games = [
     slug: "balloon-battle",
     href: gameHref("balloon-battle"),
     isNew: false,
-    title: isKorean ? koCopy["balloon-battle"].title : isPortuguese ? "A Batalha de Balões" : "Balloon Battle",
+    title: isKorean ? koCopy["balloon-battle"].title : "Waterbomb",
     desc: isKorean ? koCopy["balloon-battle"].desc : isPortuguese
-      ? "Uma aventura de balões d'água no estilo de Crazy Arcade. Prenda os mascotes da K League 2 em bolhas, estoure todos e derrote seis chefes gigantes em seis mundos."
-      : "A water-balloon adventure in the style of Crazy Arcade. Trap the K League 2 mascots in bubbles, pop them, and beat six giant bosses across six worlds.",
+      ? "Uma aventura de balões d'água num tabuleiro de quarteirões. Prenda os mascotes da K League 2 em bolhas, estoure todos e derrote seis chefes gigantes em seis mundos."
+      : "A water-balloon adventure on a grid of city blocks. Trap the K League 2 mascots in bubbles, pop them, and beat six giant bosses across six worlds.",
     tags: isKorean ? koCopy["balloon-battle"].tags : isPortuguese ? ["Aventura", "18 fases", "6 chefes"] : ["Adventure", "18 stages", "6 bosses"],
     art: [{ src: withBase("/play/balloon/card.webp"), cls: "games-art-cover", w: 780, h: 344 }],
     accent: "balloon",
