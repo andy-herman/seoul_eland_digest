@@ -6,7 +6,7 @@
 import { safeGetCollection } from "../lib/safeContent";
 import { getPreMatchPreviews } from "../lib/prematchPreviews";
 import { withBase } from "../lib/paths";
-import { enTeam, fixtureLine, scoreLine, teamKey, type MatchLocale } from "../lib/matchMeta";
+import { enTeam, fixtureLine, roundText, scoreLine, stageLabel, teamKey, type MatchLocale } from "../lib/matchMeta";
 import { koTeam } from "../lib/teamNamesKo";
 
 interface Props {
@@ -46,7 +46,13 @@ const previews: Item[] = getPreMatchPreviews(locale)
       kind: "preview" as const,
       href: withBase(`${prefix}/previews/${preview.slug}`),
       key: teamKey(preview.data.opponent),
-      label: locale === "ko" ? `${r}라운드 프리뷰: ${line}` : locale === "pt" ? `Prévia da rodada ${r}: ${line}` : `Round ${r} preview: ${line}`,
+      label: preview.data.stage
+        ? locale === "ko"
+          ? `${roundText(r, preview.data.stage, "ko")} 프리뷰: ${line}`
+          : locale === "pt"
+            ? `Prévia da ${stageLabel(preview.data.stage, "pt")}: ${line}`
+            : `${roundText(r, preview.data.stage, "en")} preview: ${line}`
+        : locale === "ko" ? `${r}라운드 프리뷰: ${line}` : locale === "pt" ? `Prévia da rodada ${r}: ${line}` : `Round ${r} preview: ${line}`,
     };
   });
 

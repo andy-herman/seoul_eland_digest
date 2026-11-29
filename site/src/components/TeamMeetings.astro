@@ -4,7 +4,7 @@
 import { safeGetCollection } from "../lib/safeContent";
 import { getPreMatchPreviews } from "../lib/prematchPreviews";
 import { withBase } from "../lib/paths";
-import { fixtureLine, scoreLine, teamKey } from "../lib/matchMeta";
+import { fixtureLine, roundText, scoreLine, teamKey } from "../lib/matchMeta";
 
 interface Props {
   team: string;
@@ -25,7 +25,7 @@ const previews = getPreMatchPreviews("en")
     round: Number(preview.data.round),
     order: 0,
     href: withBase(`/previews/${preview.slug}`),
-    label: `Round ${preview.data.round} preview: ${fixtureLine(preview.data.opponent, preview.data.venue_for_seoul, "en")}`,
+    label: `${roundText(preview.data.round, preview.data.stage, "en")} preview: ${fixtureLine(preview.data.opponent, preview.data.venue_for_seoul, "en")}`,
   }));
 const items = [...reviews, ...previews].sort((a, b) => b.round - a.round || b.order - a.order);
 ---

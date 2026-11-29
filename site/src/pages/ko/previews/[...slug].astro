@@ -3,7 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
 import { withBase } from "../../../lib/paths";
 import MatchLinks from "../../../components/MatchLinks.astro";
-import { previewDescription, previewTitle } from "../../../lib/matchMeta";
+import { previewDescription, previewTitle, roundText } from "../../../lib/matchMeta";
 import { koTeam } from "../../../lib/teamNamesKo";
 import { formatDate } from "../../../lib/i18n";
 import {
@@ -34,7 +34,7 @@ const previewHtml = renderPreviewMarkdown(preview.body, preview);
 const isSeason = preview.data.kind === "season";
 // The h1 keeps the editorial title; the search title names both clubs and the round.
 const matchPreview = !isSeason && preview.data.round && preview.data.opponent;
-const pageTitle = matchPreview ? previewTitle(preview.data.round, preview.data.opponent, preview.data.venue_for_seoul, "ko") : preview.title;
+const pageTitle = matchPreview ? previewTitle(preview.data.round, preview.data.opponent, preview.data.venue_for_seoul, "ko", preview.data.stage) : preview.title;
 const pageDescription = matchPreview ? previewDescription(preview.data, preview.description, "ko") : preview.description;
 ---
 
@@ -48,7 +48,7 @@ const pageDescription = matchPreview ? previewDescription(preview.data, preview.
   <article class="editorial-shell preview-article mx-auto">
     <header class="mb-8 border-b pb-6" style="border-color: #e7dac9;">
       <p class="text-xs font-black uppercase tracking-[0.18em]" style="color: var(--color-gold);">
-        {isSeason ? `시즌 프리뷰 · ${preview.data.label || "2라운드 로빈"}` : `경기 프리뷰 · ${preview.data.round || "TBD"}라운드`}
+        {isSeason ? `시즌 프리뷰 · ${preview.data.label || "2라운드 로빈"}` : `경기 프리뷰 · ${roundText(preview.data.round, preview.data.stage, "ko")}`}
       </p>
       <h1 class="mt-3 text-3xl font-black leading-tight tracking-tight sm:text-5xl" style="color: var(--color-navy);">
         {preview.title}

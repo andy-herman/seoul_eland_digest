@@ -5,6 +5,7 @@ import KoreanButton from "../../components/KoreanButton.astro";
 import { fixtures } from "../../data/matches";
 import { withBase } from "../../lib/paths";
 import { getPreMatchPreviews } from "../../lib/prematchPreviews";
+import { roundText } from "../../lib/matchMeta";
 
 const previews = getPreMatchPreviews().sort((a, b) => {
   const aSeason = a.data.kind === "season" ? 1 : 0;
@@ -33,8 +34,10 @@ function formatDate(date?: string) {
   return Number.isNaN(parsed.getTime()) ? date : dateFormatter.format(parsed);
 }
 
-function venueLabel(round: number) {
-  const fixture = fixtureByRound.get(round);
+// Playoff rounds are not in the league fixture list, so fall back to the
+// preview's own venue_for_seoul.
+function venueLabel(round: number, fallback?: string) {
+  const fixture = fixtureByRound.get(round) ?? (fallback ? { venue: fallback } : undefined);
   if (!fixture) return undefined;
   return fixture.venue === "home" ? "Home" : fixture.venue === "away" ? "Away" : "Neutral";
 }
@@ -68,7 +71,7 @@ function venueLabel(round: number) {
       const isSeason = preview.data.kind === "season";
       const round = Number(preview.data.round || 0);
       const isNext = !isSeason && nextMatch?.round === round;
-      const venue = venueLabel(round);
+      const venue = venueLabel(round, preview.data.venue_for_seoul);
 
       return (
         <a
@@ -84,7 +87,7 @@ function venueLabel(round: number) {
               </>
             ) : (
               <>
-                <span class="metadata-chip">Round {preview.data.round || "TBD"}</span>
+                <span class="metadata-chip">{roundText(preview.data.round, preview.data.stage, "en")}</span>
                 {preview.data.opponent && <span class="metadata-chip">{preview.data.opponent}</span>}
                 {venue && <span class="metadata-chip">{venue}</span>}
                 <span class="metadata-chip">{formatDate(preview.data.date)}</span>
