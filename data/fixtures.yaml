@@ -230,4 +230,6 @@ fixtures:
     date: 2026-11-29
     venue: away
     opponent: "Gyeongnam"
-    result: "TBD"
+    home_score: 0
+    away_score: 2
+    result: "W 2-0"

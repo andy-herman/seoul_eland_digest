@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import KoreanButton from "../../../components/KoreanButton.astro";
+import PlayoffPredictor from "../../../components/PlayoffPredictor.astro";
+---
+
+<BaseLayout
+  title="Previsor dos Playoffs"
+  description="Os playoffs da K League 2 de 2026, jogo a jogo: as chances do Seoul E-Land de chegar à final e de subir, pelo Previsor da Reta Final reajustado após a 34ª rodada, com um e se para cada semifinal."
+  lang="pt"
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">Seoul E-Land FC</p>
+      <h1 class="mt-3 text-[2.35rem] font-black uppercase leading-none tracking-tight sm:text-6xl">
+        Playoffs
+      </h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        Dois jogos em casa, e o empate basta nos dois. Qual a chance de o Seoul E-Land passar por eles, e o que muda se uma semifinal sair diferente.
+      </p>
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/playoffs" code="EN" label="Inglês" ariaLabel="Ver o previsor dos playoffs em inglês" />
+        <KoreanButton />
+      </div>
+    </div>
+  </section>
+
+  <article class="editorial-shell preview-article mx-auto">
+    <PlayoffPredictor locale="pt" />
+  </article>
+</BaseLayout>

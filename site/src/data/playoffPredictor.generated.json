@@ -1,0 +1,153 @@
+{
+ "generated": "2026-11-29T07:20:43",
+ "sims": 250000,
+ "halfLifeDays": 240.0,
+ "seeds": {
+  "3": "Seoul E-Land",
+  "4": "Daegu FC",
+  "5": "Hwaseong FC",
+  "6": "Busan IPark"
+ },
+ "semis": [
+  {
+   "home": "Seoul E-Land",
+   "away": "Busan IPark",
+   "homeWin": 0.4667,
+   "draw": 0.304,
+   "awayWin": 0.2293,
+   "xg": [
+    1.67,
+    1.1
+   ],
+   "topScores": [
+    [
+     "1-1",
+     0.144
+    ],
+    [
+     "2-1",
+     0.091
+    ],
+    [
+     "1-0",
+     0.087
+    ],
+    [
+     "0-0",
+     0.085
+    ]
+   ]
+  },
+  {
+   "home": "Daegu FC",
+   "away": "Hwaseong FC",
+   "homeWin": 0.3975,
+   "draw": 0.3239,
+   "awayWin": 0.2785,
+   "xg": [
+    1.45,
+    1.18
+   ],
+   "topScores": [
+    [
+     "1-1",
+     0.155
+    ],
+    [
+     "0-0",
+     0.097
+    ],
+    [
+     "1-0",
+     0.088
+    ],
+    [
+     "2-1",
+     0.084
+    ]
+   ]
+  }
+ ],
+ "finals": [
+  {
+   "home": "Seoul E-Land",
+   "away": "Daegu FC",
+   "homeWin": 0.4135,
+   "draw": 0.29,
+   "awayWin": 0.2965,
+   "xg": [
+    1.73,
+    1.44
+   ]
+  },
+  {
+   "home": "Seoul E-Land",
+   "away": "Hwaseong FC",
+   "homeWin": 0.4162,
+   "draw": 0.3205,
+   "awayWin": 0.2632,
+   "xg": [
+    1.49,
+    1.14
+   ]
+  },
+  {
+   "home": "Daegu FC",
+   "away": "Busan IPark",
+   "homeWin": 0.4375,
+   "draw": 0.3101,
+   "awayWin": 0.2524,
+   "xg": [
+    1.59,
+    1.16
+   ]
+  },
+  {
+   "home": "Hwaseong FC",
+   "away": "Busan IPark",
+   "homeWin": 0.3761,
+   "draw": 0.3523,
+   "awayWin": 0.2716,
+   "xg": [
+    1.23,
+    1.01
+   ]
+  }
+ ],
+ "clubs": [
+  {
+   "name": "Seoul E-Land",
+   "seed": 3,
+   "final": 0.7707,
+   "promoted": 0.5488,
+   "k1Tie": 0.2219,
+   "semiOut": 0.2293
+  },
+  {
+   "name": "Daegu FC",
+   "seed": 4,
+   "final": 0.7215,
+   "promoted": 0.2887,
+   "k1Tie": 0.4328,
+   "semiOut": 0.2785
+  },
+  {
+   "name": "Hwaseong FC",
+   "seed": 5,
+   "final": 0.2785,
+   "promoted": 0.1042,
+   "k1Tie": 0.1743,
+   "semiOut": 0.7215
+  },
+  {
+   "name": "Busan IPark",
+   "seed": 6,
+   "final": 0.2293,
+   "promoted": 0.0583,
+   "k1Tie": 0.171,
+   "semiOut": 0.7707
+  }
+ ],
+ "pendingBans": [],
+ "playoffAbsences": []
+}

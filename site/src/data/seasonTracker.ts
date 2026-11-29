@@ -365,3 +365,38 @@ export const PLAYOFF_CALLS: PlayoffCall[] = [
   { stage: "semi", date: "2026-12-02", home: "Daegu FC", away: "Hwaseong FC", score: "2-1", through: "Daegu FC", confidence: 0.73 },
   { stage: "final", date: "2026-12-05", home: "Daegu FC", away: "Seoul E-Land", score: "2-1", through: "Daegu FC", confidence: 0.68 },
 ];
+
+// ---------------------------------------------------------------------------
+// The season graded (after Round 34)
+// ---------------------------------------------------------------------------
+
+/**
+ * Every published forecast of Seoul E-Land's season, graded once the table was final.
+ * Numbers from scripts/grade_season_models.py; the feature "Grading the Season Model"
+ * explains each one. Brier is the three-outcome score (0 perfect, 0.67 for a uniform
+ * guess); lower is better.
+ */
+export interface SeasonGrade {
+  key: "july" | "august" | "september" | "october" | "november";
+  date: string;
+  /** Seoul's forecast final points, when the forecast gave one. */
+  forecastPoints?: number;
+  /** Match calls right, out of `of`. */
+  hits?: number;
+  of?: number;
+  /** Mean Brier score of the match forecasts, and of a naive baseline over the same matches. */
+  brier?: number;
+  baselineBrier?: number;
+  /** Probability the forecast gave to Seoul finishing third. */
+  pThird?: number;
+}
+
+export const SEASON_FINAL = { points: 61, position: 3, record: "18-7-7", secondHalf: "9-5-2" } as const;
+
+export const SEASON_GRADES: SeasonGrade[] = [
+  { key: "july", date: "2026-07-12", forecastPoints: 60, hits: 9, of: 16 },
+  { key: "august", date: "2026-08-02", forecastPoints: 60 },
+  { key: "september", date: "2026-09-07", forecastPoints: 60.1, hits: 4, of: 8, brier: 0.484, baselineBrier: 0.539 },
+  { key: "october", date: "2026-10-18", forecastPoints: 61.1, hits: 2, of: 4, brier: 0.601, baselineBrier: 0.648, pThird: 0.55 },
+  { key: "november", date: "2026-11-26", hits: 0, of: 1, brier: 0.436, pThird: 0.25 },
+];

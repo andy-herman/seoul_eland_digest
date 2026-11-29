@@ -821,6 +821,21 @@ def playoff_summary(mdl, rho, played, sim, table0):
                                    "home_win": float((x > y).mean()), "draw": float((x == y).mean()), "away_win": float((x < y).mean()),
                                    "home_through": float((x >= y).mean()), "xg": [round(lh, 2), round(la, 2)],
                                    "top_scores": [(f"{a_}-{b_}", c / m.sum()) for (a_, b_), c in sc.most_common(4)]})
+    # Exact (not simulated) probabilities for every match that can still happen, so the playoff
+    # page can recompute the bracket for any semi-final result. Semi-finals include carried-over
+    # suspensions through the simulation; the final has none (semi-final bookings are not simulated).
+    exact = []
+    seeds = {int(np.median(rank[:, i])): i for i in range(len(teams)) if 3 <= np.median(rank[:, i]) <= 6
+             and (rank[:, i] == np.median(rank[:, i])).mean() == 1.0}
+    if len(seeds) == 4:
+        third, fourth, fifth, sixth = (seeds[k] for k in (3, 4, 5, 6))
+        for h, a in ((third, fourth), (third, fifth), (fourth, sixth), (fifth, sixth)):
+            lh, la = mdl.rates(teams[h], teams[a], PLAYOFF_FINAL, h2h=h2h_value(played, teams[h], teams[a], PLAYOFF_FINAL)[0], wx=None)
+            hw, d, aw = outcome_probs(lh, la, rho, DRAW_BOOST)
+            exact.append({"stage": "final", "home": NAME[teams[h]], "away": NAME[teams[a]],
+                          "home_win": hw, "draw": d, "away_win": aw, "home_through": hw + d, "xg": [round(lh, 2), round(la, 2)]})
+        out["seeds"] = {k: NAME[teams[seeds[k]]] for k in (3, 4, 5, 6)}
+    out["final_exact"] = exact
     fin = Counter(zip(po["final"][0].tolist(), po["final"][1].tolist()))
     out["final_pairings"] = [{"host": NAME[teams[h]], "guest": NAME[teams[a]], "p": c / N} for (h, a), c in fin.most_common(6)]
     for slug, c in out["clubs"].items():
@@ -932,7 +947,8 @@ def main():
     print("pending bans:", [(NAME[b["team"]], b["name"], b["why"]) for b in bans])
     listed = {(a["team"], a["name"]) for a in ctx.get("absences", [])}
     for b in bans:
-        if (b["team"], b["name"]) not in listed:
+        # after the last round there is no next league fixture; the playoff block applies these bans
+        if (b["team"], b["name"]) not in listed and b["team"] in next_round:
             ctx.setdefault("absences", []).append(dict(b, rounds=[next_round[b["team"]]]))
     for ab in ctx.get("absences", []):
         p = pl_index.get((ab["team"], ab["name"]), {})
@@ -1001,6 +1017,42 @@ def main():
             "absences": [a["name"] + ": " + a["why"] for a in absences.get((f["round"], SEOUL), [])],
         })
     result["seoul_fixtures"] = seoul_fx
+
+    if not remaining:
+        # Regular season over (after Round 34): the table is final, so only the playoff block
+        # means anything. Suspensions already earned in the last round apply to every run of
+        # the semi-finals: a tracked player's own absence effect, or the generic red-card
+        # effect for a sent-off player the card model does not track.
+        jdx = {(p["team"], p["name"]): j for j, p in enumerate(tracked)}
+        for b in bans:
+            j = jdx.get((b["team"], b["name"]))
+            if j is not None:
+                sim["banned"][:, j] = True
+            elif "sent off" in b["why"]:
+                sim["red_ban"][:, ti[b["team"]]] = True
+        result["pending_bans"] = [{"team": NAME[b["team"]], "name": b["name"], "why": b["why"]} for b in bans]
+        # Hand-entered playoff absences (context.json "playoff_absences": team, name, why), for what
+        # the league data cannot show yet: a Round 34 booking before the match centre is updated,
+        # an injury from a press conference. Applied like a ban: the player's own effect if the card
+        # model tracks him, otherwise the generic one-player effect.
+        result["playoff_absences"] = []
+        for ab in ctx.get("playoff_absences", []):
+            j = jdx.get((ab["team"], ab["name"]))
+            if j is not None:
+                sim["banned"][:, j] = True
+            else:
+                sim["red_ban"][:, ti[ab["team"]]] = True
+            result["playoff_absences"].append({"team": NAME[ab["team"]], "name": ab["name"], "why": ab.get("why", ""),
+                                               "tracked": j is not None})
+        if args.playoffs:
+            result["playoffs"] = playoff_summary(mdl, rho, played, sim, table0)
+            for line in result["playoffs"]["print"]:
+                print(line)
+        result["cutoff"] = args.cutoff
+        out = DATA / ("run_in_predictor_cutoff.json" if cutoff else "run_in_predictor.json")
+        out.write_text(json.dumps(result, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
+        print("regular season complete: wrote", out.name)
+        return
 
     # Seoul points and branches
     sp = sim["pts"][:, s]

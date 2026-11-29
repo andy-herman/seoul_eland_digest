@@ -12,11 +12,14 @@ import {
   PLAYOFF_CALLS,
   PLAYOFF_MODEL,
   PLAYOFF_MODEL_PUBLISHED_ON,
+  SEASON_GRADES,
+  SEASON_FINAL,
   type Outcome,
   type RaceStatus,
 } from "../data/seasonTracker";
 import { CLUB_RECORDS, RACE_STATUS, RIVAL_FIXTURES, STANDINGS_AS_OF } from "../data/seasonRivals";
 import { koTeam } from "../lib/teamNamesKo";
+import { withBase } from "../lib/paths";
 
 interface Props {
   locale?: "en" | "pt" | "ko";
@@ -24,6 +27,7 @@ interface Props {
 const { locale = "en" } = Astro.props;
 const isPt = locale === "pt";
 const isKo = locale === "ko";
+const prefix = isKo ? "/ko" : isPt ? "/pt" : "";
 
 const rounds = buildTrackedRounds();
 const played = rounds.filter((r) => r.actual);
@@ -51,7 +55,9 @@ const revisedFinal =
 // Index in `rounds` of the last round before the revised set begins (R25).
 const revisedStartIndex = rounds.findIndex((r) => r.round === REVISED_BASELINE.round);
 
-const hasRivals = CLUB_RECORDS.length > 0 && RIVAL_FIXTURES.length > 0;
+// After the last round RIVAL_FIXTURES is empty: the race table still shows (remaining 0, projected = points).
+const hasRivals = CLUB_RECORDS.length > 0;
+const seasonOver = remainingCount === 0;
 const projections = hasRivals ? projectSeason(CLUB_RECORDS, RIVAL_FIXTURES) : [];
 const seoulProjection = projections.find((p) => p.slug === "seoul-e-land");
 const standingsAsOf = isKo ? STANDINGS_AS_OF.replace(/^Round\s+(\d+)/, "$1라운드") : STANDINGS_AS_OF;
@@ -323,6 +329,42 @@ const t = isKo
       publishedOn: "Published"
     };
 
+const g = isKo
+  ? {
+      title: "시즌 최종 성적표",
+      intro: `서울 이랜드는 승점 ${SEASON_FINAL.points}점, ${SEASON_FINAL.position}위로 정규리그를 마쳤다(${SEASON_FINAL.record}, 후반기 ${SEASON_FINAL.secondHalf}). 시즌 중 공개한 예측을 모두 같은 기준으로 채점했다. 브라이어 점수는 0이 완벽, 무작위 추측이 0.67이며 낮을수록 좋다.`,
+      thForecast: "예측", thPts: "예상 승점", thHits: "적중", thBrier: "브라이어(기준선)", thThird: "3위 확률",
+      names: { july: "7월 후반기 예측", august: "8월 트래커 모델", september: "9월 수정 예측", october: "10월 막판 레이스 예측 모델", november: "11월 최종전 예측" },
+      more: "자세한 평가는",
+      article: "모델 성적표 기사",
+      next: "플레이오프 확률은",
+      playoffs: "플레이오프 예측기",
+      bracketNote: "34라운드 결과 실제 대진은 서울 이랜드 3위, 대구 4위, 화성 5위, 부산 6위다. 발표 당시 6%로 본 가장 가능성 낮은 대진이었다. 예측은 발표한 그대로 두고, 실제로 만나는 팀 기준으로 채점한다.",
+    }
+  : isPt
+  ? {
+      title: "O boletim final da temporada",
+      intro: `O Seoul E-Land fechou a fase de pontos em ${SEASON_FINAL.position}º, com ${SEASON_FINAL.points} pontos (${SEASON_FINAL.record}; ${SEASON_FINAL.secondHalf} no segundo turno). Cada previsão que publicamos foi avaliada pelo mesmo critério. No escore de Brier, 0 é perfeito e um chute uniforme dá 0,67; quanto menor, melhor.`,
+      thForecast: "Previsão", thPts: "Pontos previstos", thHits: "Acertos", thBrier: "Brier (referência)", thThird: "Chance de 3º",
+      names: { july: "Palpites de julho", august: "Modelo do rastreador, agosto", september: "Palpites revisados, setembro", october: "Previsor da Reta Final, outubro", november: "Palpite da última rodada" },
+      more: "A avaliação completa está em",
+      article: "o boletim do modelo",
+      next: "As chances dos playoffs estão no",
+      playoffs: "Previsor dos playoffs",
+      bracketNote: "A 34ª rodada produziu o chaveamento Seoul E-Land 3º, Daegu 4º, Hwaseong 5º e Busan 6º, o menos provável dos quatro (6%) quando publicamos. Os palpites ficam como publicados e são avaliados nos confrontos que de fato acontecem.",
+    }
+  : {
+      title: "The season, graded",
+      intro: `Seoul E-Land finished the regular season third on ${SEASON_FINAL.points} points (${SEASON_FINAL.record}; ${SEASON_FINAL.secondHalf} in the second round robin). Every forecast we published is scored the same way here. On the Brier score 0 is perfect and a uniform guess scores 0.67; lower is better.`,
+      thForecast: "Forecast", thPts: "Seoul points", thHits: "Calls right", thBrier: "Brier (baseline)", thThird: "Chance of 3rd",
+      names: { july: "July round-by-round sheet", august: "August tracker model", september: "September revised sheet", october: "October Run-In Predictor", november: "November final-round call" },
+      more: "The full assessment is in",
+      article: "the model's report card",
+      next: "Playoff chances are in the",
+      playoffs: "Playoff Predictor",
+      bracketNote: "Round 34 produced Seoul E-Land third, Daegu fourth, Hwaseong fifth and Busan sixth, the least likely of the four brackets (6 percent) when these calls were published. The calls stay as published and are graded on the clubs that actually meet.",
+    };
+
 function outcomeLabel(o: Outcome) {
   if (isKo) return o === "W" ? "승" : o === "D" ? "무" : "패";
   if (isPt) return o === "W" ? "V" : o === "D" ? "E" : "D";
@@ -490,6 +532,7 @@ function ordinal(n: number) {
     </table>
   </div>
 
+  {!seasonOver && (<>
   <h3 class="st-h3">{t.whatIfTitle}</h3>
   <div class="st-whatif" data-points-now={pointsNow} data-remaining={remainingCount}
        data-rivals={JSON.stringify(rivalsForClient)} data-ordinal-style={isKo ? "ko" : isPt ? "pt" : "en"}>
@@ -516,6 +559,7 @@ function ordinal(n: number) {
       )}
     </div>
   </div>
+  </>)}
 
   <h3 class="st-h3">{t.raceTitle}</h3>
   {hasRivals ? (
@@ -583,8 +627,34 @@ function ordinal(n: number) {
   </div>
   <p class="st-note">{t.publishedOn} {formatDay(PLAYOFF_MODEL_PUBLISHED_ON)}.</p>
 
+  <h3 class="st-h3">{g.title}</h3>
+  <p class="st-note">{g.intro}</p>
+  <div class="st-table-wrap" data-scroll-fade>
+    <table class="st-table">
+      <thead>
+        <tr><th>{g.thForecast}</th><th>{g.thPts}</th><th>{g.thHits}</th><th>{g.thBrier}</th><th>{g.thThird}</th></tr>
+      </thead>
+      <tbody>
+        {SEASON_GRADES.map((row) => (
+          <tr>
+            <td>{g.names[row.key]}<br /><span class="st-small">{formatDay(row.date)}</span></td>
+            <td class="st-num">{row.forecastPoints !== undefined ? <>{row.forecastPoints} <span class="st-muted">/ {SEASON_FINAL.points}</span></> : "-"}</td>
+            <td class="st-num">{row.of ? `${row.hits}/${row.of}` : "-"}</td>
+            <td class="st-num">{row.brier !== undefined ? <>{row.brier.toFixed(2)}{row.baselineBrier !== undefined && <span class="st-muted"> ({row.baselineBrier.toFixed(2)})</span>}</> : "-"}</td>
+            <td class="st-num">{row.pThird !== undefined ? pct(row.pThird) : "-"}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="st-note">
+    {g.more} <a href={withBase(`${prefix}/articles/2026-grading-the-season-model`)}>{g.article}</a>.
+    {g.next} <a href={withBase(`${prefix}/playoffs`)}>{g.playoffs}</a>.
+  </p>
+
   <h3 class="st-h3">{t.callsTitle}</h3>
   <p class="st-note">{t.callsIntro}</p>
+  <p class="st-note">{g.bracketNote}</p>
   <div class="st-table-wrap" data-scroll-fade>
     <table class="st-table">
       <thead>
@@ -728,6 +798,7 @@ function ordinal(n: number) {
   .st-swatch-actual { background: var(--color-blue); }
   .st-small { font-size: 0.74rem; color: var(--color-editorial-muted); font-weight: 600; }
   .st-note { margin: 0.6rem 0 0; font-size: 0.85rem; line-height: 1.55; color: var(--color-editorial-muted); }
+  .st-note a { color: var(--color-blue); font-weight: 650; }
   .st-table-wrap { overflow-x: auto; }
   .st-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.86rem; }
   .st-table th, .st-table td {
