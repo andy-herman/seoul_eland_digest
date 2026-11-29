@@ -66,8 +66,35 @@ export function reviewTitle(round: number, opponent: string, venue: string | und
   return `${line}: K League 2 Round ${round} Report`;
 }
 
-export function previewTitle(round: number | string, opponent: string, venue: string | undefined, locale: MatchLocale) {
+// Playoff previews carry a `stage` key in place of a league round label. Their
+// `round` stays numeric (35 for the semi-final, 36 for the final) so sorting and
+// related-match links keep working.
+const STAGE_LABEL: Record<string, Record<MatchLocale, string>> = {
+  "playoff-semi-final": { en: "Playoff Semi-Final", pt: "semifinal dos playoffs", ko: "준플레이오프" },
+  "playoff-final": { en: "Playoff Final", pt: "final dos playoffs", ko: "플레이오프" },
+};
+
+export function stageLabel(stage: string | undefined, locale: MatchLocale) {
+  return stage ? STAGE_LABEL[stage]?.[locale] : undefined;
+}
+
+/** "Round 34" / "Playoff Semi-Final", "Rodada 34" / "Semifinal dos playoffs", "34라운드" / "준플레이오프". */
+export function roundText(round: number | string | undefined, stage: string | undefined, locale: MatchLocale) {
+  const label = stageLabel(stage, locale);
+  if (label) return locale === "pt" ? label.charAt(0).toUpperCase() + label.slice(1) : label;
+  if (locale === "ko") return round ? `${round}라운드` : "라운드 미정";
+  if (locale === "pt") return `Rodada ${round || "TBD"}`;
+  return `Round ${round || "TBD"}`;
+}
+
+export function previewTitle(round: number | string, opponent: string, venue: string | undefined, locale: MatchLocale, stage?: string) {
   const line = fixtureLine(opponent, venue, locale);
+  const label = stageLabel(stage, locale);
+  if (label) {
+    if (locale === "ko") return `${line} 프리뷰 | K리그2 ${label}`;
+    if (locale === "pt") return `${line}: prévia da ${label} da K League 2`;
+    return `${line}: K League 2 ${label} Preview`;
+  }
   if (locale === "ko") return `${line} 프리뷰 | K리그2 ${round}라운드`;
   if (locale === "pt") return `${line}: prévia da rodada ${round} da K League 2`;
   return `${line}: K League 2 Round ${round} Preview`;
@@ -135,11 +162,12 @@ export function previewDescription(
   if (!data.round || !data.opponent) return summary;
   const when = data.date ? matchDate(data.date, locale, true) : "";
   const line = fixtureLine(data.opponent, data.venue_for_seoul, locale);
+  const stage = stageLabel(data.stage, locale);
   const lead =
     locale === "ko"
-      ? `${when ? `${when} ` : ""}K리그2 ${data.round}라운드 ${line}.`
+      ? `${when ? `${when} ` : ""}K리그2 ${stage ?? `${data.round}라운드`} ${line}.`
       : locale === "pt"
-        ? `${line}, rodada ${data.round} da K League 2${when ? `, ${when}` : ""}.`
-        : `${line}, K League 2 Round ${data.round}${when ? `, ${when}` : ""}.`;
+        ? `${line}, ${stage ?? `rodada ${data.round}`} da K League 2${when ? `, ${when}` : ""}.`
+        : `${line}, K League 2 ${stage ?? `Round ${data.round}`}${when ? `, ${when}` : ""}.`;
   return clip(`${lead} ${summary}`, locale === "ko" ? 150 : 160);
 }
