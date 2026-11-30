@@ -1,46 +1,70 @@
 import { AI_TIER, OPPONENT_SLUGS, OPPONENTS, type OpponentSlug } from "../h2h/data";
+import { COMMENTS_PER_PACK, READS_PER_PACK, loadEngagement } from "../lib/fanRewards";
 import { ClashAudio } from "./audio";
 import {
   ALL_TEMPLATES,
   CROSS_GAMES,
   DECK_SIZE,
   FINISH_RANK,
+  GOAL_THRESHOLD,
   PACK_COST,
   PACK_TIERS,
   PITY_THRESHOLD,
-  STAT_KEYS,
   TEMPLATE_BY_ID,
+  TOTAL_ROUNDS,
+  TURN_MINUTES,
   allCardIds,
   applyMatchOutcome,
+  attackWithLane,
   bestOwnedDeck,
+  buildRivalTcgDeck,
   buyPack,
+  castSpellFromHand,
   claimDailyPack,
   computeDeckSynergies,
   countByFinish,
+  decodeDeckCode,
+  deployUnitFromHand,
+  encodeDeckCode,
+  endTurn,
+  getOppSide,
+  getSide,
   instantiateCard,
   localDateYmd,
-  matchingStyle,
   ownedCardList,
-  playHandCard,
-  prepareTurn,
-  previewCardStat,
   ripMysteryPack,
+  runAiTurn,
   sanitizeSave,
-  startMatch,
+  startTcgMatch,
   syncCrossGameRewards,
   totalPacks,
-  useTacticalScout,
+  type BoardUnit,
   type CardFinish,
   type ClashCard,
   type ClashSave,
   type MatchReward,
-  type MatchState,
   type PackPull,
   type PackTier,
-  type RoundRecord,
-  type StatKey,
+  type SideId,
+  type TcgMatchState,
 } from "./engine";
 import { CLASH_STRINGS, type Locale } from "./i18n";
+import {
+  createOnlineRoom,
+  fetchLeaderboard,
+  fetchOnlineRoom,
+  isCloudConfigured,
+  joinOnlineRoom,
+  loadSavedAccount,
+  pushCloudProfile,
+  saveAccountLocal,
+  signInAccount,
+  signUpAccount,
+  syncOnlineRoomState,
+  type LeaderboardRow,
+  type OnlineConfig,
+  type SupporterAccount,
+} from "./online";
 
 const SAVE_KEY = "clash-save-v1";
 
@@ -56,9 +80,7 @@ function loadSave(): ClashSave {
 function persistSave(save: ClashSave): void {
   try {
     localStorage.setItem(SAVE_KEY, JSON.stringify(save));
-  } catch {
-    // Private browsing or blocked storage.
-  }
+  } catch {}
 }
 
 function escapeHtml(s: string): string {
@@ -73,9 +95,15 @@ export function mountClash(root: HTMLElement): void {
   const locale: Locale = root.dataset.locale === "pt" ? "pt" : "en";
   const t = CLASH_STRINGS[locale];
   const playBase = root.dataset.playBase ?? "/play/";
+  const onlineCfg: OnlineConfig = {
+    supabaseUrl: root.dataset.supabaseUrl ?? "",
+    supabaseAnonKey: root.dataset.supabaseKey ?? "",
+  };
   const audio = new ClashAudio(root.dataset.song ?? "");
 
-  const save = loadSave();
+  let save = loadSave();
+  let account: SupporterAccount | null = loadSavedAccount();
+
   const autoClaimed = syncCrossGameRewards(save, (k) => {
     try {
       return localStorage.getItem(k);
@@ -85,10 +113,10 @@ export function mountClash(root: HTMLElement): void {
   });
   if (autoClaimed.length) persistSave(save);
 
-  type TabId = "packs" | "duel" | "album";
+  type TabId = "packs" | "duel" | "pvp" | "album";
   let activeTab: TabId = totalPacks(save) > 0 ? "packs" : "duel";
 
-  // Pack-ripping stage state
+  // Pack stage state
   let stagedPackTier: PackTier | null =
     save.packs["hyper-vault"] > 0 ? "hyper-vault" : save.packs["holo-box"] > 0 ? "holo-box" : save.packs.mystery > 0 ? "mystery" : null;
   let packPhase: "shop" | "sealed" | "ripping" | "reveal" = stagedPackTier ? "sealed" : "shop";
@@ -98,17 +126,29 @@ export function mountClash(root: HTMLElement): void {
   let isDraggingTear = false;
   let lastTearTick = 0;
 
-  // Duel / TCG Battle state
+  // TCG Match state
   let selectedRival: OpponentSlug = OPPONENT_SLUGS.find((s) => !save.beaten.includes(s)) ?? "busan-ipark";
   let editingDeck = false;
-  let match: MatchState | null = null;
-  let selectedHandIndex = 0;
-  let lastRound: RoundRecord | null = null;
+  let match: TcgMatchState | null = null;
+  let selectedHandIdx: number | null = null;
   let lastReward: MatchReward | null = null;
-  let roarArmed = false;
-  let switchArmed = false;
+  let isNewGoalRecord = false;
+  let passHandoff: SideId | null = null; // For Local 2P Pass-and-Play privacy screen
 
-  // Binder state
+  // Online PvP & Leaderboard state
+  let leaderboard: LeaderboardRow[] = [];
+  let activeRoomCode: string | null = null;
+  let myOnlineSide: SideId = "p1";
+  let waitingRoomCode: string | null = null;
+  let pvpPollTimer: number | null = null;
+  let pvpNotice = "";
+  let deckCodeCopied = false;
+
+  // Account & Card Modal state
+  let showAccountModal = false;
+  let authMode: "signup" | "signin" = "signup";
+  let authError = "";
+  let authNotice = "";
   let albumFilter: "all" | "legends" | "supporters" | "holo" | "squad" | "rivals" | "missing" = "all";
   let modalCard: ClashCard | null = null;
   let modalLockedId: string | null = null;
@@ -116,21 +156,49 @@ export function mountClash(root: HTMLElement): void {
 
   const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
   const hudCoins = q<HTMLElement>("[data-cl-coins]");
+  const hudGoals = q<HTMLElement>("[data-cl-goals]");
   const hudRecord = q<HTMLElement>("[data-cl-record]");
   const hudBinder = q<HTMLElement>("[data-cl-binder]");
-  const hudHolos = q<HTMLElement>("[data-cl-holos]");
   const packsBadge = q<HTMLElement>("[data-cl-packs-badge]");
+  const accountBtn = q<HTMLButtonElement>("[data-cl-account-btn]");
   const musicBtn = q<HTMLButtonElement>("[data-cl-music]");
   const muteBtn = q<HTMLButtonElement>("[data-cl-mute]");
   const toastEl = q<HTMLElement>("[data-cl-toast]");
   const fxCanvas = root.querySelector<HTMLCanvasElement>("[data-cl-fx]");
   const viewPacks = q<HTMLElement>('[data-cl-view="packs"]');
   const viewDuel = q<HTMLElement>('[data-cl-view="duel"]');
+  const viewPvp = q<HTMLElement>('[data-cl-view="pvp"]');
   const viewAlbum = q<HTMLElement>('[data-cl-view="album"]');
   const modalEl = q<HTMLElement>("[data-cl-modal]");
   const modalBody = q<HTMLElement>("[data-cl-modal-body]");
 
-  // Lightweight foil confetti & prismatic starburst particle canvas
+  const artUrl = (rel: string) => `${playBase}${rel}`;
+
+  let toastTimer: number | null = null;
+  function showToast(msg: string): void {
+    toastEl.textContent = msg;
+    toastEl.classList.add("is-visible");
+    if (toastTimer !== null) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 3600);
+  }
+
+  function unlockAudio(): void {
+    audio.unlock();
+    if (!audioStarted) {
+      audioStarted = true;
+      audio.startMusic();
+    }
+    syncAudioButtons();
+  }
+
+  function syncAudioButtons(): void {
+    musicBtn.textContent = `♪ ${audio.musicEnabled ? t.hud.musicOn : t.hud.musicOff}`;
+    musicBtn.setAttribute("aria-pressed", String(audio.musicEnabled));
+    muteBtn.setAttribute("aria-pressed", String(audio.muted));
+    muteBtn.textContent = audio.muted ? "🔇" : "🔊";
+  }
+
+  // Foil Confetti Particle Burst
   interface ConfettiBit {
     x: number;
     y: number;
@@ -142,31 +210,30 @@ export function mountClash(root: HTMLElement): void {
     vr: number;
     color: string;
     life: number;
-    maxLife: number;
   }
   const fxBits: ConfettiBit[] = [];
   let fxRunning = false;
 
-  function burstConfetti(kind: "rip" | "foil" | "holo" | "hyper" | "secret" | "win"): void {
+  function burstConfetti(kind: "rip" | "foil" | "holo" | "hyper" | "secret" | "goal"): void {
     if (!fxCanvas) return;
     const rect = root.getBoundingClientRect();
     fxCanvas.width = Math.max(300, Math.round(rect.width));
     fxCanvas.height = Math.max(300, Math.round(rect.height));
     const cx = fxCanvas.width * 0.5;
-    const cy = Math.min(fxCanvas.height * 0.36, 300);
+    const cy = Math.min(fxCanvas.height * 0.34, 280);
     const palettes: Record<typeof kind, string[]> = {
       rip: ["#fde047", "#ffe38a", "#ffffff", "#38bdf8"],
       foil: ["#d4a872", "#fde68a", "#ffffff"],
       holo: ["#67e8f9", "#c084fc", "#fde047", "#4ade80"],
       hyper: ["#f472b6", "#fde047", "#67e8f9", "#c084fc", "#ffffff"],
       secret: ["#fde047", "#f59e0b", "#fffbeb", "#f472b6", "#67e8f9"],
-      win: ["#4ade80", "#fde047", "#ffffff", "#38bdf8"],
+      goal: ["#4ade80", "#fde047", "#ffffff", "#eb003b"],
     };
-    const count = kind === "secret" ? 95 : kind === "hyper" ? 65 : kind === "holo" || kind === "win" ? 36 : 22;
+    const count = kind === "secret" ? 95 : kind === "hyper" ? 65 : kind === "goal" ? 50 : kind === "holo" ? 36 : 22;
     const colors = palettes[kind];
     for (let i = 0; i < count; i++) {
       const a = Math.random() * Math.PI * 2;
-      const spd = 140 + Math.random() * (kind === "secret" || kind === "hyper" ? 420 : 280);
+      const spd = 140 + Math.random() * (kind === "secret" || kind === "hyper" || kind === "goal" ? 420 : 260);
       fxBits.push({
         x: cx + (Math.random() - 0.5) * 90,
         y: cy + (Math.random() - 0.5) * 40,
@@ -178,7 +245,6 @@ export function mountClash(root: HTMLElement): void {
         vr: (Math.random() - 0.5) * 14,
         color: colors[i % colors.length],
         life: 0.9 + Math.random() * 0.75,
-        maxLife: 1.65,
       });
     }
     if (!fxRunning) {
@@ -223,45 +289,27 @@ export function mountClash(root: HTMLElement): void {
     }
   }
 
-  let toastTimer: number | null = null;
-  function showToast(msg: string): void {
-    toastEl.textContent = msg;
-    toastEl.classList.add("is-visible");
-    if (toastTimer !== null) window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 3400);
+  function syncAndPushProfile(): void {
+    persistSave(save);
+    if (account) void pushCloudProfile(onlineCfg, account, save);
   }
 
-  function unlockAudio(): void {
-    audio.unlock();
-    if (!audioStarted) {
-      audioStarted = true;
-      audio.startMusic();
-    }
-    syncAudioButtons();
-  }
-
-  function syncAudioButtons(): void {
-    musicBtn.textContent = `♪ ${audio.musicEnabled ? t.hud.musicOn : t.hud.musicOff}`;
-    musicBtn.setAttribute("aria-pressed", String(audio.musicEnabled));
-    muteBtn.setAttribute("aria-pressed", String(audio.muted));
-    muteBtn.setAttribute("aria-label", audio.muted ? t.hud.unmute : t.hud.mute);
-    muteBtn.textContent = audio.muted ? "🔇" : "🔊";
-  }
-
-  function artUrl(rel: string): string {
-    return `${playBase}${rel}`;
+  async function refreshLeaderboard(): Promise<void> {
+    leaderboard = await fetchLeaderboard(onlineCfg, account, save);
+    if (activeTab === "pvp") renderPvpView();
+    if (showAccountModal) renderModal();
   }
 
   function syncHud(): void {
-    const counts = countByFinish(save.collection);
-    const holoPlus = counts.holo + counts.hyper + counts.secret;
     hudCoins.textContent = `${save.coins} 🪙`;
+    hudGoals.textContent = `${save.totalGoals} ⚽`;
     hudRecord.textContent = `${save.wins}-${save.draws}-${save.losses}`;
     hudBinder.textContent = `${Object.keys(save.collection).length}/${ALL_TEMPLATES.length}`;
-    hudHolos.textContent = String(holoPlus);
     const sealed = totalPacks(save);
     packsBadge.textContent = sealed > 0 ? String(sealed) : "";
     packsBadge.hidden = sealed === 0;
+    accountBtn.textContent = account ? `👤 ${account.handle}` : `👤 ${t.hud.accountBtn}`;
+    accountBtn.classList.toggle("is-signed-in", Boolean(account));
   }
 
   function renderTabs(): void {
@@ -272,92 +320,28 @@ export function mountClash(root: HTMLElement): void {
     }
     viewPacks.hidden = activeTab !== "packs";
     viewDuel.hidden = activeTab !== "duel";
+    viewPvp.hidden = activeTab !== "pvp";
     viewAlbum.hidden = activeTab !== "album";
   }
 
-  /** Render the 6 stat rows inside a full Clash TCG card. */
-  function renderStatRows(
-    card: ClashCard,
-    opts: {
-      interactive: boolean;
-      highlightStat?: StatKey;
-      roarActive?: boolean;
-      carryBonus?: number;
-      activeSynergies?: readonly import("./engine").SynergyId[];
-      side?: "seoul" | "rival";
-      roundOutcome?: RoundRecord | null;
-    },
-  ): string {
-    return STAT_KEYS.map((k, idx) => {
-      const prev = previewCardStat(card, k, {
-        roar: opts.roarActive,
-        carry: opts.carryBonus,
-        activeSynergies: opts.activeSynergies,
-      });
-      const styleHit = matchingStyle(card, k);
-      const isPicked = opts.highlightStat === k;
-      let stateCls = "";
-      if (isPicked && opts.roundOutcome) {
-        if (opts.roundOutcome.winner === "draw") stateCls = "is-draw";
-        else if (opts.roundOutcome.winner === opts.side) stateCls = "is-win";
-        else stateCls = "is-lose";
-      }
-      const totalShown = isPicked && opts.roundOutcome ? (opts.side === "seoul" ? opts.roundOutcome.seoulTotal : opts.roundOutcome.rivalTotal) : prev.base;
-      const bonusNum = prev.styleBonus + prev.abilityBonus + prev.synergyBonus + (opts.carryBonus ?? 0) + (opts.roarActive ? 4 : 0);
-      const barPct = Math.min(100, Math.round((prev.total / 104) * 100));
-      const tag = opts.interactive ? "button" : "div";
-      const attrs = opts.interactive ? `type="button" data-pick-stat="${k}"` : "";
-      return `
-        <${tag} class="cl-stat-row ${opts.interactive ? "is-clickable" : ""} ${styleHit ? "has-style" : ""} ${isPicked ? "is-picked" : ""} ${stateCls}" ${attrs}>
-          <span class="cl-stat-key">${opts.interactive ? `<kbd>${idx + 1}</kbd>` : ""}${escapeHtml(t.stats[k].short)}</span>
-          <span class="cl-stat-bar"><i style="width:${barPct}%"></i></span>
-          <span class="cl-stat-val">
-            <strong>${totalShown}</strong>
-            ${bonusNum > 0 && !opts.roundOutcome ? `<span class="cl-bonus-pill">+${bonusNum}</span>` : ""}
-          </span>
-        </${tag}>
-      `;
-    }).join("");
-  }
-
-  /** Render a full 3D-tiltable collectible TCG card with Foil, Holo, Hyper Rare Prismatic, or Secret Gold-Rainbow shader layers! */
-  function renderTcgCard(
-    card: ClashCard,
-    opts: {
-      side?: "seoul" | "rival";
-      hidden?: boolean;
-      interactive?: boolean;
-      highlightStat?: StatKey;
-      roarActive?: boolean;
-      carryBonus?: number;
-      activeSynergies?: readonly import("./engine").SynergyId[];
-      roundOutcome?: RoundRecord | null;
-      compact?: boolean;
-      badgeHtml?: string;
-    } = {},
-  ): string {
-    if (opts.hidden) {
-      return `
-        <article class="cl-tcg-card cl-finish-base cl-card-back" style="--card-accent:${card.accent}">
-          <div class="cl-back-inner">
-            <img src="${artUrl(card.thumbPath)}" alt="" width="110" height="110" />
-            <strong>${escapeHtml(card.name)}</strong>
-            <span>${escapeHtml(t.arena.hiddenCard)}</span>
-          </div>
-        </article>
-      `;
-    }
-
+  /** Render a full 3D-tiltable Collectible TCG Card (shows ⚡ Cost, ⚔ ATK / 🛡 HP or ✨ SPELL, Keywords & Holographic Shader!). */
+  function renderCollectibleCard(card: ClashCard, opts: { compact?: boolean; badgeHtml?: string } = {}): string {
     const finInfo = t.finishes[card.finish];
-    const abInfo = t.abilities[card.ability];
-    const roleLabel = card.kind === "rival" && card.archetype ? t.archetypes[card.archetype] : card.sublabel;
-    const isPrism = card.finish === "holo" || card.finish === "hyper" || card.finish === "secret";
+    const isSpell = card.cardType === "spell" && card.spellEffect;
+    const kwBadges = card.keywords
+      .map((kw) => `<span class="cl-kw-chip">${escapeHtml(t.keywords[kw].badge)}</span>`)
+      .join("");
+    const abilityText = isSpell
+      ? `<strong>✨ ${escapeHtml(t.spells[card.spellEffect!].name)}:</strong> ${escapeHtml(t.spells[card.spellEffect!].desc)}`
+      : card.keywords.length
+        ? card.keywords.map((kw) => `<strong>${escapeHtml(t.keywords[kw].badge)}</strong> ${escapeHtml(t.keywords[kw].desc)}`).join(" · ")
+        : "";
     const eraChip = card.era ? `<span class="cl-era-tag">${escapeHtml(card.era)}</span>` : "";
     const serialChip = card.serial ? `<span class="cl-serial-tag">${escapeHtml(card.serial)}</span>` : "";
 
     return `
       <article
-        class="cl-tcg-card cl-card-3d cl-tier-${card.color} cl-finish-${card.finish} ${opts.side === "rival" ? "cl-side-rival" : "cl-side-seoul"} ${opts.compact ? "is-compact" : ""}"
+        class="cl-tcg-card cl-card-3d cl-tier-${card.color} cl-finish-${card.finish} ${isSpell ? "is-spell-card" : ""} ${opts.compact ? "is-compact" : ""}"
         data-holo-card
         style="--card-accent:${card.accent}"
       >
@@ -368,51 +352,34 @@ export function mountClash(root: HTMLElement): void {
 
         <div class="cl-card-inner">
           <div class="cl-card-banner">
+            <span class="cl-cost-orb">${card.cost}⚡</span>
             <span class="cl-finish-pill cl-fp-${card.finish}">${escapeHtml(finInfo.short)}</span>
-            <span class="cl-role-pill">${escapeHtml(t.roles[card.role])}</span>
+            <span class="cl-role-pill">${escapeHtml(isSpell ? "SPELL" : t.roles[card.role])}</span>
             ${serialChip}
           </div>
 
           <div class="cl-fc-top">
-            <div class="cl-fc-ovr">
-              <b>${card.ovr}</b>
-              <span>${escapeHtml(card.pos)}</span>
-            </div>
-            <div class="cl-fc-art ${isPrism ? "is-prism-art" : ""}">
-              <img src="${artUrl(card.artPath)}" alt="${escapeHtml(card.name)}" width="160" height="160" />
+            <div class="cl-fc-art">
+              <img src="${artUrl(card.artPath)}" alt="${escapeHtml(card.name)}" width="150" height="160" />
             </div>
           </div>
 
           <div class="cl-fc-nameplate">
             <h3>${escapeHtml(card.name)}</h3>
-            <p>${escapeHtml(card.korean)} · ${escapeHtml(roleLabel)}</p>
+            <p>${escapeHtml(card.korean)} · ${escapeHtml(card.sublabel)}</p>
             ${eraChip}
           </div>
 
-          <div class="cl-ability-bar">
-            <strong>✦ ${escapeHtml(abInfo.name)}</strong>
-            <span>${escapeHtml(abInfo.desc)}</span>
-          </div>
-
           ${
-            opts.compact
-              ? `
-                <div class="cl-compact-stats">
-                  ${STAT_KEYS.map((k) => `<span><small>${escapeHtml(t.stats[k].short)}</small><b>${card.stats[k]}</b></span>`).join("")}
-                </div>
-              `
+            isSpell
+              ? `<div class="cl-spell-box">${abilityText}</div>`
               : `
-                <div class="cl-fc-stats">
-                  ${renderStatRows(card, {
-                    interactive: Boolean(opts.interactive),
-                    highlightStat: opts.highlightStat,
-                    roarActive: opts.roarActive,
-                    carryBonus: opts.carryBonus,
-                    activeSynergies: opts.activeSynergies,
-                    side: opts.side ?? "seoul",
-                    roundOutcome: opts.roundOutcome,
-                  })}
+                <div class="cl-tcg-stat-bar">
+                  <span class="cl-stat-atk">⚔ ${card.atk}</span>
+                  <span class="cl-kw-row">${kwBadges}</span>
+                  <span class="cl-stat-hp">🛡 ${card.hp}</span>
                 </div>
+                ${!opts.compact && abilityText ? `<div class="cl-ability-bar">${abilityText}</div>` : ""}
               `
           }
         </div>
@@ -420,16 +387,20 @@ export function mountClash(root: HTMLElement): void {
     `;
   }
 
-  /** Render the Mystery Booster Shop + Interactive Tear-Open Foil Pack Stage! */
+  /** TAB 1: Mystery Booster Shop, Interactive Rip Stage & Site Engagement Rewards! */
   function renderPacksView(): void {
     const today = localDateYmd();
     const dailyReady = save.lastDaily !== today;
+    const engagement = loadEngagement();
+    const readsMod = engagement.articlesRead.length % READS_PER_PACK;
+    const commentsMod = engagement.totalComments % COMMENTS_PER_PACK;
+
     const pityLine =
       save.pityCounter >= PITY_THRESHOLD - 1
         ? `<span class="cl-pity-pill is-armed">${escapeHtml(t.packsView.pityArmed)}</span>`
         : `<span class="cl-pity-pill">${escapeHtml(fmt(t.packsView.pityTracker, { n: save.pityCounter }))}</span>`;
 
-    // Stage A: Sealed Foil Pack ready to drag-rip or click-rip!
+    // Stage A: Sealed Booster Ready to Rip
     if ((packPhase === "sealed" || packPhase === "ripping") && stagedPackTier) {
       const tier = stagedPackTier;
       const pct = Math.round(ripProgress * 100);
@@ -438,7 +409,7 @@ export function mountClash(root: HTMLElement): void {
           ? "clash/legends/joo-min-kyu-2015.webp"
           : tier === "holo-box"
             ? "clash/legends/leandro-2020.webp"
-            : "clash/club/supporters-guncheong.webp";
+            : "clash/club/reporter-jo-aram.webp";
       viewPacks.innerHTML = `
         <div class="cl-rip-stage cl-rip-${tier}">
           <div class="cl-rip-head">
@@ -462,12 +433,12 @@ export function mountClash(root: HTMLElement): void {
 
               <div class="cl-booster-body">
                 <div class="cl-booster-sheen"></div>
-                <div class="cl-booster-badge">${escapeHtml(tier === "hyper-vault" ? "100% HYPER / SECRET" : tier === "holo-box" ? "PRISMATIC HOLO" : "MYSTERY BOOSTER")}</div>
+                <div class="cl-booster-badge">${escapeHtml(tier === "hyper-vault" ? "35% HYPER / SECRET" : tier === "holo-box" ? "ULTRA HOLO PACK" : "MYSTERY BOOSTER")}</div>
                 <img class="cl-booster-art" src="${artUrl(packCrest)}" alt="" width="170" height="210" />
                 <div class="cl-booster-title">
                   <small>SEOUL E-LAND TCG</small>
                   <strong>${escapeHtml(t.packNames[tier])}</strong>
-                  <span>5 RANDOM CARDS · 3D HOLOGRAPHIC</span>
+                  <span>5 RANDOM CARDS · 69-CARD SET</span>
                 </div>
                 <div class="cl-crimp-teeth is-bottom"></div>
               </div>
@@ -484,7 +455,7 @@ export function mountClash(root: HTMLElement): void {
       return;
     }
 
-    // Stage B: Card-by-Card Flip Walkout + Full 5-Card Holographic Showcase!
+    // Stage B: Card-by-Card Walkout & 5-Card Reveal Showcase
     if (packPhase === "reveal" && activePulls.length > 0) {
       const remaining = activePulls.length - revealedCount;
       const allRevealed = remaining <= 0;
@@ -507,18 +478,10 @@ export function mountClash(root: HTMLElement): void {
           ${
             !allRevealed
               ? `
-                ${
-                  latest
-                    ? `<div class="cl-walkout-banner cl-wb-${latest.finish}">${escapeHtml(t.walkoutBanners[latest.finish])}</div>`
-                    : ""
-                }
+                ${latest ? `<div class="cl-walkout-banner cl-wb-${latest.finish}">${escapeHtml(t.walkoutBanners[latest.finish])}</div>` : ""}
                 <div class="cl-walkout-grid">
                   <div class="cl-walkout-focus">
-                    ${
-                      latest
-                        ? renderTcgCard(latest.card, { compact: true, badgeHtml: pullBadge(latest) })
-                        : `<div class="cl-walkout-placeholder">✨</div>`
-                    }
+                    ${latest ? renderCollectibleCard(latest.card, { compact: false, badgeHtml: pullBadge(latest) }) : ""}
                     ${latestBio ? `<p class="cl-walkout-bio">${escapeHtml(latestBio)}</p>` : ""}
                   </div>
                   <div class="cl-walkout-stack-col">
@@ -528,7 +491,7 @@ export function mountClash(root: HTMLElement): void {
                       <strong>${escapeHtml(t.packsView.tapCardFlip.replace("{n}", String(remaining)))}</strong>
                       ${
                         nextPull && (nextPull.finish === "hyper" || nextPull.finish === "secret")
-                          ? `<span class="cl-stack-spark">✦ ${nextPull.finish === "secret" ? "SECRET AURA!" : "HYPER PRISM!"} ✦</span>`
+                          ? `<span class="cl-stack-spark">✦ ${nextPull.finish === "secret" ? "SECRET GRAIL!" : "HYPER PRISM!"} ✦</span>`
                           : ""
                       }
                     </button>
@@ -544,7 +507,7 @@ export function mountClash(root: HTMLElement): void {
                       .map(
                         (pull, idx) => `
                           <div class="cl-haul-slot" style="animation-delay:${idx * 70}ms" data-inspect-card="${pull.templateId}" data-inspect-finish="${pull.finish}">
-                            ${renderTcgCard(pull.card, { compact: true, badgeHtml: pullBadge(pull) })}
+                            ${renderCollectibleCard(pull.card, { compact: true, badgeHtml: pullBadge(pull) })}
                           </div>
                         `,
                       )
@@ -569,7 +532,7 @@ export function mountClash(root: HTMLElement): void {
       return;
     }
 
-    // Stage C: Booster Pack Shop & Sealed Inventory
+    // Stage C: Pack Shop + Site Reading/Comment Missions + Cross-Game Rewards
     const shopCards = PACK_TIERS.map((tier) => {
       const sealed = save.packs[tier];
       const cost = PACK_COST[tier];
@@ -579,7 +542,7 @@ export function mountClash(root: HTMLElement): void {
           ? "clash/legends/joo-min-kyu-2015.webp"
           : tier === "holo-box"
             ? "clash/legends/leandro-2020.webp"
-            : "clash/club/supporters-guncheong.webp";
+            : "clash/club/reporter-jo-aram.webp";
       return `
         <article class="cl-shop-pack cl-shop-${tier} ${sealed > 0 ? "has-sealed" : ""}">
           <div class="cl-shop-foil">
@@ -591,11 +554,7 @@ export function mountClash(root: HTMLElement): void {
           <p class="cl-shop-tag">${escapeHtml(t.packTaglines[tier])}</p>
           <p class="cl-shop-odds">${escapeHtml(t.packOdds[tier])}</p>
           <div class="cl-shop-btns">
-            ${
-              sealed > 0
-                ? `<button type="button" class="cl-btn-primary" data-stage-pack="${tier}">✂ ${escapeHtml(fmt(t.packsView.ripBtn, { n: sealed }))}</button>`
-                : ""
-            }
+            ${sealed > 0 ? `<button type="button" class="cl-btn-primary" data-stage-pack="${tier}">✂ ${escapeHtml(fmt(t.packsView.ripBtn, { n: sealed }))}</button>` : ""}
             <button type="button" class="${sealed > 0 ? "cl-btn-ghost" : "cl-btn-gold"}" data-buy-pack="${tier}" ${canBuy ? "" : "disabled"}>
               ${escapeHtml(fmt(t.packsView.buyBtn, { c: cost }))}
             </button>
@@ -616,6 +575,7 @@ export function mountClash(root: HTMLElement): void {
       `;
     }).join("");
 
+    const articlesHref = locale === "pt" ? "/pt/articles" : "/articles";
     viewPacks.innerHTML = `
       <div class="cl-packs-shop">
         <div class="cl-shop-top">
@@ -633,6 +593,30 @@ export function mountClash(root: HTMLElement): void {
 
         <div class="cl-shop-grid">${shopCards}</div>
 
+        <div class="cl-missions-box">
+          <div class="cl-missions-head">
+            <h3>📖 ${locale === "pt" ? "Missões do Site (Leia & Comente por Pacotes!)" : "Site Missions (Read & Comment for Free Packs!)"}</h3>
+            <a href="${articlesHref}" class="cl-btn-ghost">${locale === "pt" ? "Ler Artigos →" : "Read Articles →"}</a>
+          </div>
+          <div class="cl-missions-grid">
+            <div class="cl-mission-card">
+              <strong>📖 ${locale === "pt" ? "Ler Artigos & Resumos" : "Read Digests & Articles"}</strong>
+              <p>${locale === "pt" ? "+15 🪙 por artigo · +1 Pacote Misterioso a cada 3 leituras" : "+15 🪙 per article · +1 Free Mystery Pack every 3 reads"}</p>
+              <div class="cl-mission-prog"><span>${readsMod}/${READS_PER_PACK} → 🎁</span><small>${engagement.articlesRead.length} total</small></div>
+            </div>
+            <div class="cl-mission-card">
+              <strong>💬 ${locale === "pt" ? "Comentar nos Artigos" : "Post Supporter Comments"}</strong>
+              <p>${locale === "pt" ? "+25 🪙 por página · +1 Pacote Misterioso a cada 2 comentários" : "+25 🪙 per page · +1 Free Mystery Pack every 2 comments"}</p>
+              <div class="cl-mission-prog"><span>${commentsMod}/${COMMENTS_PER_PACK} → 🎁</span><small>${engagement.totalComments} total</small></div>
+            </div>
+            <div class="cl-mission-card">
+              <strong>🪙 ${locale === "pt" ? "Recompensas do Site" : "Site Engagement Earned"}</strong>
+              <p>${locale === "pt" ? "Seus pontos e pacotes de leitura entram direto no seu baralho!" : "Points & packs earned across the site credit straight to your TCG wallet!"}</p>
+              <div class="cl-mission-prog"><span>+${engagement.pointsEarned} 🪙</span><small>+${engagement.packsEarned} packs</small></div>
+            </div>
+          </div>
+        </div>
+
         <div class="cl-cross-box">
           <h3>🎮 ${escapeHtml(t.packsView.arcadeTitle)}</h3>
           <p>${escapeHtml(t.packsView.arcadeDesc)}</p>
@@ -642,7 +626,71 @@ export function mountClash(root: HTMLElement): void {
     `;
   }
 
-  /** Render the Card Battle Lobby OR Live 5-Round TCG Hand Battle! */
+  /** Render one Pitch Lane Slot (either occupied by a BoardUnit or empty deployable turf). */
+  function renderLaneSlot(
+    m: TcgMatchState,
+    sideId: SideId,
+    lane: 0 | 1 | 2,
+    unit: BoardUnit | null,
+    opts: { canDeployHere: boolean; canAttackHere: boolean; oppHasWall: boolean },
+  ): string {
+    const laneName = t.arena.laneNames[lane];
+    if (!unit) {
+      if (opts.canDeployHere) {
+        return `
+          <button type="button" class="cl-lane-slot is-deployable" data-deploy-lane="${lane}">
+            <span class="cl-lane-tag">${escapeHtml(laneName)}</span>
+            <strong>${escapeHtml(t.arena.placeHere)}</strong>
+          </button>
+        `;
+      }
+      return `
+        <div class="cl-lane-slot is-empty">
+          <span class="cl-lane-tag">${escapeHtml(laneName)}</span>
+          <small>${escapeHtml(t.arena.emptyLane)}</small>
+        </div>
+      `;
+    }
+
+    const totalAtk = unit.atk + unit.tempAtk;
+    const opp = getOppSide(m, sideId);
+    const hasBlocker = Boolean(opp.lanes[lane] || opts.oppHasWall);
+    const actionLabel = hasBlocker ? t.arena.attackBtn : t.arena.shootBtn;
+    const isWall = unit.card.keywords.includes("wall");
+    const kwChips = unit.card.keywords.map((k) => `<span>${escapeHtml(t.keywords[k].badge)}</span>`).join("");
+
+    const inner = `
+      <div class="cl-holo-foil" aria-hidden="true"></div>
+      <span class="cl-bu-top">
+        <em class="cl-fp-${unit.card.finish}">${escapeHtml(t.finishes[unit.card.finish].short)}</em>
+        ${unit.shield ? `<i class="cl-bu-shield">🧤</i>` : ""}
+        ${isWall ? `<i class="cl-bu-wall">🛡</i>` : ""}
+      </span>
+      <img src="${artUrl(unit.card.artPath)}" alt="${escapeHtml(unit.card.name)}" width="74" height="84" />
+      <b class="cl-bu-name">${escapeHtml(unit.card.name)}</b>
+      <span class="cl-bu-kws">${kwChips}</span>
+      <span class="cl-bu-stats">
+        <strong class="cl-bu-atk">⚔ ${totalAtk}</strong>
+        <strong class="cl-bu-hp">🛡 ${unit.hp}/${unit.maxHp}</strong>
+      </span>
+      ${opts.canAttackHere ? `<span class="cl-bu-cta">${escapeHtml(actionLabel)}</span>` : ""}
+    `;
+
+    if (opts.canAttackHere) {
+      return `
+        <button type="button" class="cl-board-unit cl-tier-${unit.card.color} cl-finish-${unit.card.finish} is-ready" data-attack-lane="${lane}">
+          ${inner}
+        </button>
+      `;
+    }
+    return `
+      <div class="cl-board-unit cl-tier-${unit.card.color} cl-finish-${unit.card.finish} ${unit.attacksLeft === 0 ? "is-spent" : ""}">
+        ${inner}
+      </div>
+    `;
+  }
+
+  /** TAB 2: Solo League Lobby OR Live 90-Minute Goal-Scoring 3-Lane TCG Match! */
   function renderDuelView(): void {
     if (!match) {
       const rivalsSorted = [...OPPONENT_SLUGS].sort((a, b) => AI_TIER[a] - AI_TIER[b] || OPPONENTS[a].club.localeCompare(OPPONENTS[b].club));
@@ -653,12 +701,9 @@ export function mountClash(root: HTMLElement): void {
           const beaten = save.beaten.includes(slug);
           const selected = slug === selectedRival;
           return `
-            <button type="button" class="cl-rival-btn ${selected ? "is-selected" : ""} ${beaten ? "is-beaten" : ""}" data-select-rival="${slug}" style="--rival-color:${opp.color}" aria-pressed="${selected}">
-              <img src="${artUrl(`h2h/mascot-heads/${slug}.webp`)}" alt="" width="42" height="42" loading="lazy" />
-              <span class="cl-rival-meta">
-                <b>${escapeHtml(opp.name)}</b>
-                <small>${escapeHtml(opp.club)}</small>
-              </span>
+            <button type="button" class="cl-rival-btn ${selected ? "is-selected" : ""}" data-select-rival="${slug}" style="--rival-color:${opp.color}" aria-pressed="${selected}">
+              <img src="${artUrl(`h2h/mascot-heads/${slug}.webp`)}" alt="" width="40" height="40" loading="lazy" />
+              <span class="cl-rival-meta"><b>${escapeHtml(opp.name)}</b><small>${escapeHtml(opp.club)}</small></span>
               <span class="cl-rival-badges">
                 <em class="cl-tier-pill cl-t${tier}">${escapeHtml(t.tiers[tier])}</em>
                 ${beaten ? `<i class="cl-beaten-pip">✓</i>` : ""}
@@ -669,23 +714,24 @@ export function mountClash(root: HTMLElement): void {
         .join("");
 
       const deckCards = save.deck.map((id) => instantiateCard(id, save.collection[id]?.finish ?? "base"));
-      const lobbySynergies = computeDeckSynergies(deckCards);
-      const synergyPillsHtml = lobbySynergies.length
-        ? `<div class="cl-syn-strip">${lobbySynergies.map((s) => `<span class="cl-syn-pill">⚡ ${escapeHtml(t.synergies[s].label)} (+2)</span>`).join("")}</div>`
+      const synergies = computeDeckSynergies(deckCards);
+      const synHtml = synergies.length
+        ? `<div class="cl-syn-strip">${synergies.map((s) => `<span class="cl-syn-pill">⚡ ${escapeHtml(t.synergies[s].label)}</span>`).join("")}</div>`
         : "";
+
       const deckPreview = deckCards
-        .map((card) => {
-          return `
-            <div class="cl-mini-card cl-tier-${card.color} cl-finish-${card.finish}">
-              <div class="cl-holo-foil" aria-hidden="true"></div>
-              <span class="cl-mini-fin cl-fp-${card.finish}">${escapeHtml(t.finishes[card.finish].short)}</span>
-              <span class="cl-mini-ovr">${card.ovr}</span>
-              <img src="${artUrl(card.artPath)}" alt="${escapeHtml(card.name)}" width="58" height="68" />
-              <b>${escapeHtml(card.name)}</b>
-              <small>${escapeHtml(t.roles[card.role])} · ${escapeHtml(card.pos)}</small>
-            </div>
-          `;
-        })
+        .map(
+          (card) => `
+          <div class="cl-mini-card cl-tier-${card.color} cl-finish-${card.finish}">
+            <div class="cl-holo-foil" aria-hidden="true"></div>
+            <span class="cl-mini-cost">${card.cost}⚡</span>
+            <span class="cl-mini-fin cl-fp-${card.finish}">${escapeHtml(t.finishes[card.finish].short)}</span>
+            <img src="${artUrl(card.artPath)}" alt="${escapeHtml(card.name)}" width="54" height="62" />
+            <b>${escapeHtml(card.name)}</b>
+            <small>${card.cardType === "spell" ? "✨ SPELL" : `⚔${card.atk} 🛡${card.hp}`}</small>
+          </div>
+        `,
+        )
         .join("");
 
       let deckEditorHtml = "";
@@ -702,10 +748,10 @@ export function mountClash(root: HTMLElement): void {
                   const inDeck = save.deck.includes(c.templateId);
                   return `
                     <button type="button" class="cl-pick-chip cl-finish-${c.finish} ${inDeck ? "is-picked" : ""}" data-toggle-card="${c.templateId}" aria-pressed="${inDeck}">
-                      <img src="${artUrl(c.thumbPath)}" alt="" width="36" height="36" loading="lazy" />
+                      <img src="${artUrl(c.thumbPath)}" alt="" width="34" height="34" loading="lazy" />
                       <span>
                         <b>${escapeHtml(c.name)}</b>
-                        <small>${escapeHtml(t.finishes[c.finish].short)} · ${c.ovr} ${escapeHtml(c.pos)}</small>
+                        <small>${c.cost}⚡ · ${c.cardType === "spell" ? "SPELL" : `⚔${c.atk}/🛡${c.hp}`} · ${escapeHtml(t.finishes[c.finish].short)}</small>
                       </span>
                     </button>
                   `;
@@ -736,23 +782,23 @@ export function mountClash(root: HTMLElement): void {
                 <button type="button" class="cl-btn-ghost" data-deck-toggle>${escapeHtml(editingDeck ? t.setup.doneEdit : t.setup.editDeck)}</button>
               </div>
             </div>
-            <div class="cl-deck-row">${deckPreview}</div>
-            ${synergyPillsHtml}
+            <div class="cl-deck-row is-ten">${deckPreview}</div>
+            ${synHtml}
             ${deckEditorHtml}
 
             <div class="cl-rules-strip">
-              <strong>${escapeHtml(t.setup.tcgRulesTitle)}</strong>
+              <strong>⚽ ${escapeHtml(t.setup.tcgRulesTitle)}</strong>
               <ul>${t.setup.tcgRules.map((line) => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
             </div>
 
             <div class="cl-kickoff-bar">
               <div class="cl-matchup-preview">
                 <img src="${artUrl("leoul-kick.webp")}" alt="" width="44" height="56" />
-                <span><strong>Seoul E-Land</strong> ${escapeHtml(t.arena.vs)} <strong>${escapeHtml(opp.name)}</strong> (${escapeHtml(opp.club)})</span>
+                <span><strong>${escapeHtml(account?.handle ?? "Seoul E-Land")}</strong> VS <strong>${escapeHtml(opp.name)}</strong> (${escapeHtml(opp.club)})</span>
                 <img src="${artUrl(`h2h/mascot-heads/${selectedRival}.webp`)}" alt="" width="44" height="44" />
               </div>
               <button type="button" class="cl-btn-primary" data-start-duel ${save.deck.length !== DECK_SIZE ? "disabled" : ""}>
-                ▶ ${escapeHtml(t.setup.startDuel)}
+                ⚽ ${escapeHtml(t.setup.startDuel)}
               </button>
             </div>
           </div>
@@ -761,277 +807,361 @@ export function mountClash(root: HTMLElement): void {
       return;
     }
 
-    // Active or Finished TCG Battle Arena
+    // LIVE 90-MINUTE TCG MATCH BOARD!
     const m = match;
-    const opp = OPPONENTS[m.rival];
-    const pips = Array.from({ length: 5 }, (_, i) => {
-      const rec = m.history[i];
-      if (!rec) return `<span class="cl-pip ${i + 1 === m.round ? "is-current" : ""}">${i + 1}</span>`;
-      const cls = rec.winner === "seoul" ? "is-seoul" : rec.winner === "rival" ? "is-rival" : "is-draw";
-      return `<span class="cl-pip ${cls}">${rec.winner === "seoul" ? "S" : rec.winner === "rival" ? "R" : "="}</span>`;
-    }).join("");
+    const minute = TURN_MINUTES[Math.min(TOTAL_ROUNDS - 1, m.round - 1)];
 
-    // Full-time screen
-    if (m.finished && !lastRound) {
-      const outcomeTitle = m.winner === "seoul" ? t.arena.matchWin : m.winner === "rival" ? t.arena.matchLoss : t.arena.matchDraw;
-      const tieNote =
-        m.seoulScore === m.rivalScore && m.seoulMargin !== 0
-          ? `<p class="cl-tiebreak">${escapeHtml(fmt(t.arena.tiebreakNote, { m: `${m.seoulMargin > 0 ? "+" : ""}${m.seoulMargin}` }))}</p>`
-          : "";
-      const rewardsList: string[] = [];
-      if (lastReward?.coinsEarned) {
-        rewardsList.push(`<span class="cl-reward-chip">${escapeHtml(fmt(t.arena.rewardCoins, { n: lastReward.coinsEarned }))}</span>`);
-      }
-      if (lastReward?.packEarned) {
-        rewardsList.push(`<span class="cl-reward-chip is-pack">🎁 ${escapeHtml(fmt(t.arena.rewardPack, { pack: t.packNames[lastReward.packEarned] }))}</span>`);
-      }
-      if (lastReward?.mascotUnlocked) {
-        rewardsList.push(`<span class="cl-reward-chip is-mascot">✨ ${escapeHtml(fmt(t.arena.rewardMascot, { name: OPPONENTS[lastReward.mascotUnlocked].name }))}</span>`);
-      }
-      const logRows = m.history
-        .map((r) => {
-          const badge = r.winner === "seoul" ? "W" : r.winner === "rival" ? "L" : "D";
-          return `
-            <div class="cl-log-row is-${r.winner}">
-              <span>R${r.round}</span>
-              <span>${escapeHtml(r.seoulCard.name)} (${escapeHtml(t.finishes[r.seoulCard.finish].short)})</span>
-              <strong>${escapeHtml(t.stats[r.stat].short)}: ${r.seoulTotal} - ${r.rivalTotal}</strong>
-              <span>${escapeHtml(r.rivalCard.name)} (${escapeHtml(r.rivalCard.pos)})</span>
-              <em>${badge}</em>
-            </div>
-          `;
-        })
-        .join("");
+    // Pass-and-Play privacy handoff overlay
+    if (passHandoff && !m.finished) {
+      const nextSide = getSide(m, passHandoff);
+      viewDuel.innerHTML = `
+        <div class="cl-handoff">
+          <img src="${artUrl(nextSide.avatarPath)}" alt="" width="96" height="112" />
+          <h2>${escapeHtml(fmt(t.pvpView.handoffTitle, { name: nextSide.name }))}</h2>
+          <p>${escapeHtml(fmt(t.pvpView.handoffSub, { name: nextSide.name, min: minute }))}</p>
+          <button type="button" class="cl-btn-primary" data-handoff-ready>
+            ▶ ${escapeHtml(fmt(t.pvpView.handoffReadyBtn, { name: nextSide.name }))}
+          </button>
+        </div>
+      `;
+      return;
+    }
+
+    // Full-Time Match Summary
+    if (m.finished) {
+      const viewerWon = m.mode === "online-pvp" ? m.winner === myOnlineSide : m.winner === "p1";
+      const headline = m.winner === "draw" ? t.arena.fullTimeDraw : viewerWon ? t.arena.fullTimeWin : t.arena.fullTimeLoss;
+      const goalItems = m.goalLog.length
+        ? m.goalLog
+            .map(
+              (g) =>
+                `<span class="cl-goal-chip is-${g.side}">⚽ ${g.minute}' ${escapeHtml(g.scorer)} (${escapeHtml(getSide(m, g.side).name)})</span>`,
+            )
+            .join("")
+        : `<span class="cl-goal-chip">${escapeHtml(t.arena.noGoalsYet)}</span>`;
+
+      const rewardsHtml: string[] = [];
+      if (isNewGoalRecord) rewardsHtml.push(`<span class="cl-reward-chip is-record">${escapeHtml(t.arena.newGoalRecord)}</span>`);
+      if (lastReward?.coinsEarned) rewardsHtml.push(`<span class="cl-reward-chip">${escapeHtml(fmt(t.arena.rewardCoins, { n: lastReward.coinsEarned }))}</span>`);
+      if (lastReward?.packEarned) rewardsHtml.push(`<span class="cl-reward-chip is-pack">🎁 ${escapeHtml(fmt(t.arena.rewardPack, { pack: t.packNames[lastReward.packEarned] }))}</span>`);
+      if (lastReward?.mascotUnlocked) rewardsHtml.push(`<span class="cl-reward-chip">✨ ${escapeHtml(fmt(t.arena.rewardMascot, { name: OPPONENTS[lastReward.mascotUnlocked].name }))}</span>`);
 
       viewDuel.innerHTML = `
-        <div class="cl-arena cl-fulltime">
-          <div class="cl-scoreboard">
-            <div class="cl-sb-side">
-              <img src="${artUrl("leoul-celebrate.webp")}" alt="" width="52" height="64" />
-              <span>Seoul E-Land</span>
-              <strong>${m.seoulScore}</strong>
-            </div>
-            <div class="cl-sb-mid"><div class="cl-pips">${pips}</div></div>
-            <div class="cl-sb-side is-right">
-              <strong>${m.rivalScore}</strong>
-              <span>${escapeHtml(opp.name)}</span>
-              <img src="${artUrl(`h2h/mascot-heads/${m.rival}.webp`)}" alt="" width="48" height="48" />
-            </div>
+        <div class="cl-ft-card">
+          <span class="cl-clock-pill">90' FULL TIME</span>
+          <h2>${escapeHtml(headline)}</h2>
+          <div class="cl-ft-scoreline">
+            <span>${escapeHtml(m.p1.name)}</span>
+            <strong>${m.p1.goals} - ${m.p2.goals}</strong>
+            <span>${escapeHtml(m.p2.name)}</span>
           </div>
-
-          <div class="cl-ft-card">
-            <h2>${escapeHtml(outcomeTitle)}</h2>
-            ${tieNote}
-            <div class="cl-reward-row">${rewardsList.join("")}</div>
-            <div class="cl-log-table">${logRows}</div>
-            <div class="cl-ft-actions">
-              ${totalPacks(save) > 0 ? `<button type="button" class="cl-btn-gold" data-go-packs>✂ ${escapeHtml(t.arena.ripPacksNow)} (${totalPacks(save)})</button>` : ""}
-              <button type="button" class="cl-btn-primary" data-rematch>↻ ${escapeHtml(t.arena.rematch)}</button>
-              <button type="button" class="cl-btn-ghost" data-back-lobby>${escapeHtml(t.arena.newRival)}</button>
-            </div>
+          <div class="cl-goal-list">${goalItems}</div>
+          <div class="cl-reward-row">${rewardsHtml.join("")}</div>
+          <div class="cl-ft-actions">
+            ${totalPacks(save) > 0 ? `<button type="button" class="cl-btn-gold" data-go-packs>✂ ${escapeHtml(t.arena.ripPacksNow)} (${totalPacks(save)})</button>` : ""}
+            <button type="button" class="cl-btn-primary" data-rematch>↻ ${escapeHtml(t.arena.rematch)}</button>
+            <button type="button" class="cl-btn-ghost" data-back-lobby>${escapeHtml(t.arena.backLobby)}</button>
           </div>
         </div>
       `;
       return;
     }
 
-    prepareTurn(m);
-    const showingRec = lastRound;
-    const isAttackTurn = !showingRec && m.initiative === "seoul";
-    const isCounterTurn = !showingRec && m.initiative === "rival";
-    const clampedIdx = Math.min(selectedHandIndex, Math.max(0, m.seoulHand.length - 1));
-    selectedHandIndex = clampedIdx;
-    const activeHandCard = showingRec ? showingRec.seoulCard : m.seoulHand[clampedIdx];
-    const rivalDisplayCard = showingRec ? showingRec.rivalCard : m.pendingRivalCard ?? m.rivalDeck[0];
-    const rivalRevealed = Boolean(showingRec || isCounterTurn || m.scoutedRound === m.round);
-    const calledStat = showingRec?.stat ?? m.pendingRivalStat ?? undefined;
+    // Active board perspective: in local-pvp flip to activeSide; in online-pvp keep myOnlineSide; in ai keep p1
+    const viewSideId: SideId = m.mode === "local-pvp" ? m.activeSide : m.mode === "online-pvp" ? myOnlineSide : "p1";
+    const oppSideId: SideId = viewSideId === "p1" ? "p2" : "p1";
+    const me = getSide(m, viewSideId);
+    const opp = getSide(m, oppSideId);
+    const isMyTurn = m.activeSide === viewSideId;
 
-    let bannerHtml = "";
-    if (showingRec) {
-      const verdict =
-        showingRec.winner === "seoul"
-          ? t.arena.roundWin
-          : showingRec.winner === "rival"
-            ? t.arena.roundLoss
-            : t.arena.roundDraw;
-      const notes: string[] = [];
-      if (showingRec.seoulStyleName) notes.push(`+${showingRec.seoulStyleBonus} ${showingRec.seoulStyleName}`);
-      if (showingRec.seoulAbilityBonus > 0) notes.push(`+${showingRec.seoulAbilityBonus} ${t.abilities[showingRec.seoulCard.ability].name}`);
-      if (showingRec.seoulSynergyId) notes.push(`+${showingRec.seoulSynergyBonus} ${t.synergies[showingRec.seoulSynergyId].label}`);
-      if (showingRec.seoulRoleBonus > 0) notes.push(`+${showingRec.seoulRoleBonus} Role`);
-      if (showingRec.seoulCarryBonus > 0) notes.push(`+${showingRec.seoulCarryBonus} Momentum`);
-      if (showingRec.roarUsed) notes.push(`+4 Roar`);
-      if (showingRec.switchUsed) notes.push(`🔄 ${t.arena.switchBtn}`);
-      if (showingRec.shieldTriggered) notes.push(t.arena.shieldProc);
-      if (showingRec.nextCarryGranted > 0 && !m.finished) {
-        notes.push(fmt(t.arena.carryGranted, { n: showingRec.nextCarryGranted }));
-      }
-      bannerHtml = `
-        <div class="cl-clash-banner is-${showingRec.winner}">
-          <div class="cl-clash-stat">${escapeHtml(t.stats[showingRec.stat].full)} (${escapeHtml(t.stats[showingRec.stat].short)})</div>
-          <div class="cl-clash-nums">
-            <span class="${showingRec.winner === "seoul" ? "is-hi" : ""}">${showingRec.seoulTotal}</span>
-            <em>${escapeHtml(t.arena.vs)}</em>
-            <span class="${showingRec.winner === "rival" ? "is-hi" : ""}">${showingRec.rivalTotal}</span>
+    const selectedCard = selectedHandIdx !== null ? me.hand[selectedHandIdx] ?? null : null;
+    const canDeploySelected = Boolean(isMyTurn && selectedCard && selectedCard.cardType === "unit" && me.energy >= selectedCard.cost);
+    const oppHasWall = opp.lanes.some((u) => Boolean(u?.card.keywords.includes("wall")));
+    const nextMin =
+      m.activeSide === "p1"
+        ? TURN_MINUTES[Math.min(TOTAL_ROUNDS - 1, m.round - 1)]
+        : TURN_MINUTES[Math.min(TOTAL_ROUNDS - 1, m.round)];
+
+    const energyPips = Array.from(
+      { length: me.maxEnergy },
+      (_, i) => `<i class="cl-energy-orb ${i < me.energy ? "is-full" : ""}">⚡</i>`,
+    ).join("");
+
+    const recentLogs = m.battleLog
+      .slice(-4)
+      .reverse()
+      .map((l) => `<li class="is-${l.kind}">${escapeHtml(l.text)}</li>`)
+      .join("");
+
+    const goalTicker = m.goalLog.length
+      ? m.goalLog.map((g) => `<span>⚽ ${g.minute}' ${escapeHtml(g.scorer)}</span>`).join("")
+      : `<span>${escapeHtml(t.arena.noGoalsYet)}</span>`;
+
+    const actionBannerText = !isMyTurn
+      ? m.mode === "online-pvp"
+        ? fmt(t.arena.waitingOnline, { name: opp.name })
+        : fmt(t.arena.oppTurn, { name: opp.name })
+      : selectedCard
+        ? selectedCard.cardType === "spell"
+          ? `${t.spells[selectedCard.spellEffect!].name}: ${t.spells[selectedCard.spellEffect!].desc}`
+          : fmt(t.arena.selectLaneHint, { name: selectedCard.name, cost: selectedCard.cost })
+        : t.arena.attackReadyHint;
+
+    viewDuel.innerHTML = `
+      <div class="cl-tcg-board">
+        <!-- Stadium Scoreboard & Match Clock -->
+        <div class="cl-tcg-scoreboard">
+          <div class="cl-sb-team">
+            <img src="${artUrl(me.avatarPath)}" alt="" width="40" height="44" />
+            <div>
+              <strong>${escapeHtml(me.name)}</strong>
+              <small>${escapeHtml(t.arena.goalMeterLabel)}: <b>${me.goalPressure}/${GOAL_THRESHOLD}</b>${me.goalShield > 0 ? ` · 🧤+${me.goalShield}` : ""}</small>
+            </div>
+            <span class="cl-sb-goals">${me.goals}</span>
           </div>
-          <p class="cl-clash-verdict">${escapeHtml(verdict)}</p>
-          ${notes.length ? `<p class="cl-clash-bonuses">${escapeHtml(notes.join(" · "))}</p>` : ""}
-          <button type="button" class="cl-btn-primary" data-next-round>
-            ${escapeHtml(m.finished ? t.arena.seeResult : t.arena.nextRound)} →
-          </button>
-        </div>
-      `;
-    } else {
-      const titleText = isAttackTurn
-        ? t.arena.yourTurnTitle
-        : switchArmed
-          ? t.arena.switchArmed
-          : fmt(t.arena.counterTurnTitle, { stat: t.stats[m.pendingRivalStat!].full.toUpperCase() });
-      const subText = isAttackTurn
-        ? t.arena.chooseStatPrompt
-        : switchArmed
-          ? t.arena.switchHint
-          : fmt(t.arena.counterTurnSub, { name: opp.name, stat: t.stats[m.pendingRivalStat!].full });
-      const roarLabel = !m.roarAvailable ? t.arena.roarUsed : roarArmed ? t.arena.roarArmed : t.arena.roarBtn;
-      const scoutLabel = !m.scoutAvailable ? t.arena.scoutUsed : t.arena.scoutBtn;
-      const switchLabel = !m.switchAvailable ? t.arena.switchUsed : switchArmed ? t.arena.switchArmed : t.arena.switchBtn;
-      bannerHtml = `
-        <div class="cl-turn-banner ${isAttackTurn || switchArmed ? "is-seoul" : "is-rival"}">
-          <div>
-            <strong>${escapeHtml(titleText)}</strong>
-            <p>${escapeHtml(subText)}</p>
-            ${m.seoulCarryBonus > 0 ? `<span class="cl-carry-pill">⚡ ${escapeHtml(fmt(t.arena.carryActive, { n: m.seoulCarryBonus }))}</span>` : ""}
+
+          <div class="cl-sb-clock">
+            <span class="cl-clock-pill">${minute}' / 90'</span>
+            <small>${escapeHtml(fmt(t.arena.yourTurn, { name: getSide(m, m.activeSide).name }))}</small>
+            ${activeRoomCode ? `<span class="cl-room-pill">ROOM ${escapeHtml(activeRoomCode)}</span>` : ""}
           </div>
-          <div class="cl-tactic-btns">
-            ${
-              isCounterTurn && !switchArmed
-                ? `<button type="button" class="cl-btn-primary" data-play-counter>${escapeHtml(t.arena.playCounterBtn)}</button>`
-                : ""
-            }
-            ${
-              isCounterTurn
-                ? `<button type="button" class="cl-roar-btn ${switchArmed ? "is-armed" : ""}" data-toggle-switch ${!m.switchAvailable ? "disabled" : ""}>🔄 ${escapeHtml(switchLabel)}</button>`
-                : ""
-            }
-            <button type="button" class="cl-roar-btn ${roarArmed ? "is-armed" : ""}" data-toggle-roar ${!m.roarAvailable ? "disabled" : ""}>
-              🦁 ${escapeHtml(roarLabel)}
-            </button>
-            ${
-              isAttackTurn
-                ? `<button type="button" class="cl-btn-ghost" data-use-scout ${!m.scoutAvailable ? "disabled" : ""}>👁 ${escapeHtml(scoutLabel)}</button>`
-                : ""
-            }
+
+          <div class="cl-sb-team is-right">
+            <span class="cl-sb-goals">${opp.goals}</span>
+            <div>
+              <strong>${escapeHtml(opp.name)}</strong>
+              <small>${escapeHtml(t.arena.goalMeterLabel)}: <b>${opp.goalPressure}/${GOAL_THRESHOLD}</b>${opp.goalShield > 0 ? ` · 🧤+${opp.goalShield}` : ""}</small>
+            </div>
+            <img src="${artUrl(opp.avatarPath)}" alt="" width="40" height="40" />
           </div>
         </div>
-      `;
-    }
 
-    // Fanned TCG Hand Tray at the bottom of the battle mat!
-    const handTrayHtml = !showingRec
-      ? `
+        <div class="cl-goal-ticker">${goalTicker}</div>
+
+        <!-- Goal Pressure Progress Bars -->
+        <div class="cl-pressure-bars">
+          <div class="cl-pbar-wrap">
+            <span>⚽ ${escapeHtml(me.name)} Shot Meter (${me.goalPressure}/${GOAL_THRESHOLD})</span>
+            <div class="cl-pbar"><i style="width:${Math.round((me.goalPressure / GOAL_THRESHOLD) * 100)}%"></i></div>
+          </div>
+          <div class="cl-pbar-wrap is-opp">
+            <span>${escapeHtml(opp.name)} (${opp.goalPressure}/${GOAL_THRESHOLD}) ⚽</span>
+            <div class="cl-pbar"><i style="width:${Math.round((opp.goalPressure / GOAL_THRESHOLD) * 100)}%"></i></div>
+          </div>
+        </div>
+
+        <!-- 3-Lane Mokdong Tabletop Pitch Playmat -->
+        <div class="cl-tcg-pitch">
+          <div class="cl-pitch-row is-opp">
+            ${([0, 1, 2] as const)
+              .map((l) => renderLaneSlot(m, oppSideId, l, opp.lanes[l], { canDeployHere: false, canAttackHere: false, oppHasWall: false }))
+              .join("")}
+          </div>
+
+          <div class="cl-pitch-midbar">
+            <p>${escapeHtml(actionBannerText)}</p>
+            <div class="cl-mid-actions">
+              ${
+                isMyTurn && selectedCard && selectedCard.cardType === "spell" && me.energy >= selectedCard.cost
+                  ? `<button type="button" class="cl-btn-gold" data-cast-selected>${escapeHtml(fmt(t.arena.castSpellBtn, { name: selectedCard.name, cost: selectedCard.cost }))}</button>`
+                  : ""
+              }
+              <button type="button" class="cl-btn-primary" data-end-turn ${isMyTurn ? "" : "disabled"}>
+                ${escapeHtml(fmt(t.arena.endTurnBtn, { next: nextMin }))}
+              </button>
+            </div>
+          </div>
+
+          <div class="cl-pitch-row is-me">
+            ${([0, 1, 2] as const)
+              .map((l) =>
+                renderLaneSlot(m, viewSideId, l, me.lanes[l], {
+                  canDeployHere: canDeploySelected && me.lanes[l] === null,
+                  canAttackHere: Boolean(isMyTurn && me.lanes[l] && me.lanes[l]!.attacksLeft > 0),
+                  oppHasWall,
+                }),
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <!-- Energy Crystals & Fanned Playable Hand -->
         <div class="cl-hand-tray">
           <div class="cl-hand-tray-head">
-            <strong>${escapeHtml(fmt(t.arena.yourHand, { n: m.seoulHand.length }))}</strong>
-            <span>${escapeHtml(fmt(t.arena.drawPile, { n: m.seoulDrawPile.length }))}</span>
+            <div class="cl-energy-bar">
+              <strong>${escapeHtml(t.arena.energyLabel)}: ${me.energy}/${me.maxEnergy}</strong>
+              <span class="cl-energy-orbs">${energyPips}</span>
+            </div>
+            <div class="cl-hand-meta">
+              <span>${escapeHtml(fmt(t.arena.yourHand, { n: me.hand.length }))}</span>
+              <span>·</span>
+              <span>${escapeHtml(fmt(t.arena.deckLeft, { n: me.deck.length }))}</span>
+            </div>
           </div>
+
           <div class="cl-hand-cards">
-            ${m.seoulHand
+            ${me.hand
               .map((card, idx) => {
-                const selected = idx === clampedIdx;
-                const focusStat: StatKey =
-                  isCounterTurn && m.pendingRivalStat
-                    ? m.pendingRivalStat
-                    : [...STAT_KEYS].sort(
-                        (a, b) =>
-                          previewCardStat(card, b, { carry: m.seoulCarryBonus }).total -
-                          previewCardStat(card, a, { carry: m.seoulCarryBonus }).total,
-                      )[0];
-                const statVal = previewCardStat(card, focusStat, { roar: roarArmed && selected, carry: m.seoulCarryBonus }).total;
+                const affordable = isMyTurn && me.energy >= card.cost;
+                const selected = selectedHandIdx === idx;
+                const isSpell = card.cardType === "spell";
+                const infoLine = isSpell && card.spellEffect
+                  ? t.spells[card.spellEffect].name
+                  : card.keywords.map((k) => t.keywords[k].badge).join(" ");
                 return `
                   <button
                     type="button"
-                    class="cl-hand-card cl-tier-${card.color} cl-finish-${card.finish} ${selected ? "is-selected" : ""}"
+                    class="cl-hand-card cl-tier-${card.color} cl-finish-${card.finish} ${selected ? "is-selected" : ""} ${affordable ? "is-playable" : "is-locked-cost"}"
                     data-select-hand="${idx}"
                     aria-pressed="${selected}"
                   >
                     <div class="cl-holo-foil" aria-hidden="true"></div>
                     <span class="cl-hc-top">
+                      <strong class="cl-hc-cost">${card.cost}⚡</strong>
                       <em class="cl-fp-${card.finish}">${escapeHtml(t.finishes[card.finish].short)}</em>
-                      <strong>${card.ovr}</strong>
                     </span>
-                    <img src="${artUrl(card.artPath)}" alt="${escapeHtml(card.name)}" width="74" height="84" />
+                    <img src="${artUrl(card.artPath)}" alt="${escapeHtml(card.name)}" width="72" height="82" />
                     <span class="cl-hc-name">${escapeHtml(card.name)}</span>
-                    <span class="cl-hc-stat ${isCounterTurn ? "is-counter-val" : ""}">
-                      ${escapeHtml(t.stats[focusStat].short)} <b>${statVal}</b>
-                    </span>
-                    <span class="cl-hc-ab">✦ ${escapeHtml(t.abilities[card.ability].name)}</span>
+                    ${
+                      isSpell
+                        ? `<span class="cl-hc-spell-tag">✨ SPELL</span>`
+                        : `<span class="cl-hc-combat"><b>⚔ ${card.atk}</b><b>🛡 ${card.hp}</b></span>`
+                    }
+                    <span class="cl-hc-ab">${escapeHtml(infoLine)}</span>
                   </button>
                 `;
               })
               .join("")}
           </div>
         </div>
-      `
-      : "";
-
-    viewDuel.innerHTML = `
-      <div class="cl-arena">
-        <div class="cl-scoreboard">
-          <div class="cl-sb-side">
-            <img src="${artUrl("leoul-ready.webp")}" alt="" width="44" height="54" />
-            <span>Seoul E-Land</span>
-            <strong>${m.seoulScore}</strong>
-          </div>
-          <div class="cl-sb-mid">
-            <span class="cl-round-label">${escapeHtml(fmt(t.arena.roundOf, { r: showingRec ? showingRec.round : m.round }))}</span>
-            <div class="cl-pips">${pips}</div>
-          </div>
-          <div class="cl-sb-side is-right">
-            <strong>${m.rivalScore}</strong>
-            <span>${escapeHtml(opp.name)}</span>
-            <img src="${artUrl(`h2h/mascot-heads/${m.rival}.webp`)}" alt="" width="44" height="44" />
-          </div>
-        </div>
-
-        ${
-          m.activeSynergies.length
-            ? `<div class="cl-syn-strip is-arena">${m.activeSynergies.map((s) => `<span class="cl-syn-pill">⚡ ${escapeHtml(t.synergies[s].label)} (+2)</span>`).join("")}</div>`
-            : ""
-        }
-
-        ${bannerHtml}
-
-        <div class="cl-duel-stage cl-pitch-mat">
-          ${renderTcgCard(activeHandCard, {
-            side: "seoul",
-            interactive: isAttackTurn || (isCounterTurn && switchArmed),
-            highlightStat: calledStat,
-            roarActive: showingRec ? showingRec.roarUsed : roarArmed,
-            carryBonus: showingRec ? showingRec.seoulCarryBonus : m.seoulCarryBonus,
-            activeSynergies: m.activeSynergies,
-            roundOutcome: showingRec,
-          })}
-          <div class="cl-vs-badge">${escapeHtml(t.arena.vs)}</div>
-          ${renderTcgCard(rivalDisplayCard, {
-            side: "rival",
-            hidden: !rivalRevealed,
-            interactive: false,
-            highlightStat: calledStat,
-            roundOutcome: showingRec,
-          })}
-        </div>
-
-        ${handTrayHtml}
 
         <div class="cl-arena-foot">
-          <span>${escapeHtml(t.arena.keysHint)}</span>
-          <button type="button" class="cl-btn-ghost" data-back-lobby>${escapeHtml(t.arena.quitDuel)}</button>
+          <ul class="cl-battle-log">${recentLogs}</ul>
+          <button type="button" class="cl-btn-ghost" data-back-lobby>${escapeHtml(t.arena.backLobby)}</button>
         </div>
       </div>
     `;
   }
 
-  /** Render the 61-Card Holographic Binder with Era Legends & Finish Showcase! */
+  /** TAB 3: Player-vs-Player Battles (Local 2P, Deck Challenge Codes, Live Online Rooms) & Goal Leaderboard! */
+  function renderPvpView(): void {
+    const myCode = encodeDeckCode(account?.handle ?? "Mokdong Fan", save);
+    const cloudOn = isCloudConfigured(onlineCfg);
+    const canHostOnline = cloudOn && account?.mode === "supabase";
+
+    const rowsHtml = leaderboard.length
+      ? leaderboard
+          .map(
+            (r, idx) => `
+          <tr class="${r.isMe ? "is-me" : ""}">
+            <td>#${idx + 1}</td>
+            <td><strong>${escapeHtml(r.handle)}</strong></td>
+            <td><strong>${r.totalGoals} ⚽</strong></td>
+            <td>${r.bestMatchGoals}</td>
+            <td>${r.wins}</td>
+            <td>${r.cardsOwned}/${ALL_TEMPLATES.length}</td>
+          </tr>
+        `,
+          )
+          .join("")
+      : `<tr><td colspan="6">Play a match to post your goal tally!</td></tr>`;
+
+    viewPvp.innerHTML = `
+      <div class="cl-pvp-page">
+        <div class="cl-pvp-head">
+          <h2>⚔ ${escapeHtml(t.pvpView.heading)}</h2>
+          <p>${escapeHtml(t.pvpView.sub)}</p>
+        </div>
+
+        ${pvpNotice ? `<p class="cl-pvp-notice">${escapeHtml(pvpNotice)}</p>` : ""}
+
+        <div class="cl-pvp-grid">
+          <!-- Mode 1: Local 2-Player Pass-and-Play PvP -->
+          <article class="cl-pvp-card">
+            <h3>👥 ${escapeHtml(t.pvpView.passPlayTitle)}</h3>
+            <p>${escapeHtml(t.pvpView.passPlayDesc)}</p>
+            <button type="button" class="cl-btn-primary" data-start-local-pvp>
+              ⚽ ${escapeHtml(t.pvpView.passPlayBtn)}
+            </button>
+          </article>
+
+          <!-- Mode 2: Friend 10-Card Deck Challenge Code -->
+          <article class="cl-pvp-card">
+            <h3>🔗 ${escapeHtml(t.pvpView.deckCodeTitle)}</h3>
+            <p>${escapeHtml(t.pvpView.deckCodeDesc)}</p>
+            <label class="cl-code-label">${escapeHtml(t.pvpView.yourDeckCode)}</label>
+            <div class="cl-code-row">
+              <input type="text" readonly value="${escapeHtml(myCode)}" class="cl-input" />
+              <button type="button" class="cl-btn-gold" data-copy-deck-code>
+                ${escapeHtml(deckCodeCopied ? t.pvpView.copied : t.pvpView.copyCode)}
+              </button>
+            </div>
+            <div class="cl-code-row">
+              <input type="text" class="cl-input" data-friend-code-input placeholder="${escapeHtml(t.pvpView.pastePlaceholder)}" />
+              <button type="button" class="cl-btn-primary" data-battle-deck-code>
+                ${escapeHtml(t.pvpView.battleDeckBtn)}
+              </button>
+            </div>
+          </article>
+
+          <!-- Mode 3: Live Online PvP Room via Supabase -->
+          <article class="cl-pvp-card">
+            <h3>🌐 ${escapeHtml(t.pvpView.onlineTitle)}</h3>
+            <p>${escapeHtml(t.pvpView.onlineDesc)}</p>
+            ${
+              waitingRoomCode
+                ? `
+                  <div class="cl-room-wait">
+                    <span class="cl-room-big">${escapeHtml(waitingRoomCode)}</span>
+                    <p>${escapeHtml(fmt(t.pvpView.waitingRoom, { code: waitingRoomCode }))}</p>
+                    <button type="button" class="cl-btn-ghost" data-cancel-room>Cancel</button>
+                  </div>
+                `
+                : canHostOnline
+                  ? `
+                    <button type="button" class="cl-btn-primary" data-host-online-room>
+                      🌐 ${escapeHtml(t.pvpView.createRoomBtn)}
+                    </button>
+                    <div class="cl-code-row">
+                      <input type="text" maxlength="6" class="cl-input" data-join-room-input placeholder="${escapeHtml(t.pvpView.joinRoomPlaceholder)}" />
+                      <button type="button" class="cl-btn-gold" data-join-online-room>${escapeHtml(t.pvpView.joinRoomBtn)}</button>
+                    </div>
+                  `
+                  : `
+                    <p class="cl-cloud-note">${escapeHtml(t.pvpView.cloudNeedSignIn)}</p>
+                    <button type="button" class="cl-btn-gold" data-cl-account-btn>👤 ${escapeHtml(account ? account.handle : t.hud.accountBtn)}</button>
+                  `
+            }
+          </article>
+        </div>
+
+        <!-- Goal Scorers Leaderboard -->
+        <div class="cl-lb-card">
+          <div class="cl-section-head">
+            <h3>🏆 ${escapeHtml(t.account.leaderboardTitle)}</h3>
+            <span class="cl-ladder-pill">${cloudOn ? "☁ Supabase Live" : "💾 Local Device"}</span>
+          </div>
+          <div class="cl-lb-scroll">
+            <table class="cl-lb-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Supporter</th>
+                  <th>${escapeHtml(t.account.careerGoals)}</th>
+                  <th>${escapeHtml(t.account.bestMatchGoals)}</th>
+                  <th>W</th>
+                  <th>${escapeHtml(t.hud.binder)}</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /** TAB 4: 69-Card Holographic Binder! */
   function renderAlbumView(): void {
     const ids = allCardIds();
     const counts = countByFinish(save.collection);
@@ -1050,11 +1180,10 @@ export function mountClash(root: HTMLElement): void {
       return true;
     });
 
-    // Order Legends -> Coach & Supporters -> 2026 Squad -> K2 Mascots
     filtered.sort((a, b) => {
       const ta = TEMPLATE_BY_ID[a];
       const tb = TEMPLATE_BY_ID[b];
-      const kindOrder = (k: string) => (k === "legend" ? 0 : k === "supporter" ? 1 : k === "player" ? 2 : 3);
+      const kindOrder = (k: string) => (k === "supporter" ? 0 : k === "legend" ? 1 : k === "player" ? 2 : 3);
       const oa = Boolean(save.collection[a]);
       const ob = Boolean(save.collection[b]);
       return kindOrder(ta.kind) - kindOrder(tb.kind) || Number(ob) - Number(oa) || tb.baseOvr - ta.baseOvr;
@@ -1064,8 +1193,8 @@ export function mountClash(root: HTMLElement): void {
     const pct = Math.round((ownedTotal / ids.length) * 100);
     const filters: { id: typeof albumFilter; label: string }[] = [
       { id: "all", label: t.albumView.all },
-      { id: "legends", label: t.albumView.legends },
       { id: "supporters", label: t.albumView.supporters },
+      { id: "legends", label: t.albumView.legends },
       { id: "holo", label: `${t.albumView.holoPlus} (${holoCount})` },
       { id: "squad", label: t.albumView.squad },
       { id: "rivals", label: t.albumView.rivals },
@@ -1079,9 +1208,9 @@ export function mountClash(root: HTMLElement): void {
         if (!entry) {
           return `
             <button type="button" class="cl-binder-slot is-locked ${tpl.kind === "legend" ? "is-legend-locked" : ""}" data-inspect-locked="${id}">
-              <span class="cl-slot-fin">${tpl.kind === "legend" ? "HYPER" : "?"}</span>
+              <span class="cl-slot-fin">${tpl.kind === "legend" ? "HYPER" : tpl.cardType === "spell" ? "SPELL" : "?"}</span>
               <img src="${artUrl(tpl.artPath)}" alt="" width="86" height="96" loading="lazy" />
-              <b>${tpl.kind === "legend" ? escapeHtml(tpl.era?.split("·")[0]?.trim() ?? "LEGEND") : "???"}</b>
+              <b>${tpl.kind === "legend" || tpl.kind === "supporter" ? escapeHtml(tpl.era?.split("·")[0]?.trim() ?? "???") : "???"}</b>
               <small>${escapeHtml(tpl.sublabel)}</small>
             </button>
           `;
@@ -1098,10 +1227,10 @@ export function mountClash(root: HTMLElement): void {
             <div class="cl-holo-foil" aria-hidden="true"></div>
             <div class="cl-holo-glare" aria-hidden="true"></div>
             <span class="cl-slot-fin cl-fp-${card.finish}">${escapeHtml(t.finishes[card.finish].short)}</span>
-            <span class="cl-slot-ovr">${card.ovr}</span>
+            <span class="cl-slot-ovr">${card.cost}⚡</span>
             <img src="${artUrl(card.artPath)}" alt="${escapeHtml(card.name)}" width="86" height="96" loading="lazy" />
             <b>${escapeHtml(card.name)}</b>
-            <small>${escapeHtml(card.era ? card.era.split("·")[0].trim() : card.sublabel)}</small>
+            <small>${card.cardType === "spell" ? "✨ SPELL" : `⚔${card.atk} · 🛡${card.hp}`}</small>
           </button>
         `;
       })
@@ -1110,32 +1239,79 @@ export function mountClash(root: HTMLElement): void {
     viewAlbum.innerHTML = `
       <div class="cl-album">
         <div class="cl-album-head">
-          <div class="cl-album-title-row">
-            <div>
-              <h2>${escapeHtml(t.albumView.heading)}</h2>
-              <p>${escapeHtml(fmt(t.albumView.progress, { owned: ownedTotal, total: ids.length }))} · <strong>${escapeHtml(fmt(t.albumView.holoProgress, { holo: holoCount, hyper: hyperCount }))}</strong></p>
-            </div>
-          </div>
+          <h2>${escapeHtml(t.albumView.heading)}</h2>
+          <p>${escapeHtml(fmt(t.albumView.progress, { owned: ownedTotal, total: ids.length }))} · <strong>${escapeHtml(fmt(t.albumView.holoProgress, { holo: holoCount, hyper: hyperCount }))}</strong></p>
           <div class="cl-album-bar"><i style="width:${pct}%"></i></div>
         </div>
         <div class="cl-filter-row">
-          ${filters
-            .map(
-              (f) =>
-                `<button type="button" class="cl-filter-btn ${albumFilter === f.id ? "is-active" : ""}" data-album-filter="${f.id}">${escapeHtml(f.label)}</button>`,
-            )
-            .join("")}
+          ${filters.map((f) => `<button type="button" class="cl-filter-btn ${albumFilter === f.id ? "is-active" : ""}" data-album-filter="${f.id}">${escapeHtml(f.label)}</button>`).join("")}
         </div>
         <div class="cl-album-grid">${gridHtml}</div>
       </div>
     `;
   }
 
+  /** Inspect Card Modal OR Supporter Sign-Up / Sign-In Modal! */
   function renderModal(): void {
-    if (!modalCard && !modalLockedId) {
+    if (!showAccountModal && !modalCard && !modalLockedId) {
       modalEl.hidden = true;
       return;
     }
+
+    if (showAccountModal) {
+      const cloudOn = isCloudConfigured(onlineCfg);
+      if (account) {
+        modalBody.innerHTML = `
+          <div class="cl-auth-box">
+            <h3>👤 ${escapeHtml(t.account.title)}</h3>
+            <p class="cl-auth-status">${escapeHtml(cloudOn ? t.account.cloudReady : t.account.localMode)}</p>
+            <div class="cl-profile-hero">
+              <strong>🦁 ${escapeHtml(account.handle)}</strong>
+              <small>${escapeHtml(account.email)}</small>
+            </div>
+            <div class="cl-profile-stats">
+              <span><small>${escapeHtml(t.account.careerGoals)}</small><b>${save.totalGoals} ⚽</b></span>
+              <span><small>${escapeHtml(t.account.bestMatchGoals)}</small><b>${save.bestMatchGoals}</b></span>
+              <span><small>${escapeHtml(t.account.packsRipped)}</small><b>${save.packsOpened}</b></span>
+            </div>
+            <button type="button" class="cl-btn-ghost" data-auth-signout>${escapeHtml(t.account.signOutBtn)}</button>
+            ${!cloudOn ? `<p class="cl-cloud-note">${escapeHtml(t.account.cloudSetupNote)}</p>` : ""}
+          </div>
+        `;
+      } else {
+        modalBody.innerHTML = `
+          <div class="cl-auth-box">
+            <h3>👤 ${escapeHtml(t.account.title)}</h3>
+            <p class="cl-auth-status">${escapeHtml(cloudOn ? t.account.cloudReady : t.account.localMode)}</p>
+            <div class="cl-auth-tabs">
+              <button type="button" class="cl-filter-btn ${authMode === "signup" ? "is-active" : ""}" data-auth-mode="signup">${escapeHtml(t.account.signUpTab)}</button>
+              <button type="button" class="cl-filter-btn ${authMode === "signin" ? "is-active" : ""}" data-auth-mode="signin">${escapeHtml(t.account.signInTab)}</button>
+            </div>
+            ${authError ? `<p class="cl-auth-err">${escapeHtml(authError)}</p>` : ""}
+            ${authNotice ? `<p class="cl-auth-ok">${escapeHtml(authNotice)}</p>` : ""}
+            <form class="cl-auth-form" data-auth-form>
+              ${
+                authMode === "signup"
+                  ? `<label><span>${escapeHtml(t.account.nicknameLabel)}</span><input type="text" name="handle" required minlength="2" maxlength="20" class="cl-input" placeholder="MokdongLeopard" /></label>`
+                  : ""
+              }
+              <label><span>${escapeHtml(t.account.emailLabel)}</span><input type="email" name="email" required class="cl-input" placeholder="fan@example.com" /></label>
+              <label><span>${escapeHtml(t.account.passwordLabel)}</span><input type="password" name="password" required minlength="6" class="cl-input" placeholder="••••••" /></label>
+              ${
+                authMode === "signup"
+                  ? `<label class="cl-age-row"><input type="checkbox" name="age14" required /><span>${escapeHtml(t.account.ageCheck)}</span></label>`
+                  : ""
+              }
+              <button type="submit" class="cl-btn-primary">${escapeHtml(authMode === "signup" ? t.account.signUpBtn : t.account.signInBtn)}</button>
+            </form>
+            ${!cloudOn ? `<p class="cl-cloud-note">${escapeHtml(t.account.cloudSetupNote)}</p>` : ""}
+          </div>
+        `;
+      }
+      modalEl.hidden = false;
+      return;
+    }
+
     if (modalCard) {
       const entry = save.collection[modalCard.templateId];
       const bio =
@@ -1143,7 +1319,7 @@ export function mountClash(root: HTMLElement): void {
         (modalCard.kind === "rival" && modalCard.slug ? OPPONENTS[modalCard.slug].fact[locale] : "");
       modalBody.innerHTML = `
         <p class="cl-modal-tip">✨ ${escapeHtml(t.packsView.tiltTip)}</p>
-        ${renderTcgCard(modalCard, { side: modalCard.kind === "rival" ? "rival" : "seoul" })}
+        ${renderCollectibleCard(modalCard)}
         <div class="cl-modal-meta">
           <p class="cl-modal-perk"><strong>${escapeHtml(t.finishes[modalCard.finish].label)}:</strong> ${escapeHtml(t.finishes[modalCard.finish].perk)}</p>
           ${bio ? `<p class="cl-modal-lore">${escapeHtml(bio)}</p>` : ""}
@@ -1152,16 +1328,11 @@ export function mountClash(root: HTMLElement): void {
       `;
     } else if (modalLockedId) {
       const tpl = TEMPLATE_BY_ID[modalLockedId];
-      const hint =
-        tpl.kind === "legend"
-          ? t.albumView.legendUnlockHint
-          : tpl.kind === "rival"
-            ? t.albumView.rivalUnlockHint
-            : t.albumView.lockedCard;
+      const hint = tpl.kind === "legend" ? t.albumView.legendUnlockHint : tpl.kind === "rival" ? t.albumView.rivalUnlockHint : t.albumView.lockedCard;
       modalBody.innerHTML = `
         <div class="cl-modal-locked">
           <img src="${artUrl(tpl.artPath)}" alt="" width="136" height="150" />
-          <h3>${tpl.kind === "legend" ? escapeHtml(tpl.era ?? "???") : "???"}</h3>
+          <h3>${tpl.kind === "legend" || tpl.kind === "supporter" ? escapeHtml(tpl.era ?? "???") : "???"}</h3>
           <p>${escapeHtml(tpl.sublabel)}</p>
           <p>${escapeHtml(hint)}</p>
         </div>
@@ -1175,11 +1346,12 @@ export function mountClash(root: HTMLElement): void {
     renderTabs();
     if (activeTab === "packs") renderPacksView();
     else if (activeTab === "duel") renderDuelView();
+    else if (activeTab === "pvp") renderPvpView();
     else renderAlbumView();
     renderModal();
   }
 
-  /** Complete tearing open the staged mystery pack! */
+  // Pack Rip Handlers
   function completePackRip(): void {
     if (!stagedPackTier || packPhase === "reveal") return;
     if (save.packs[stagedPackTier] <= 0) {
@@ -1196,14 +1368,12 @@ export function mountClash(root: HTMLElement): void {
     const tier = stagedPackTier;
     window.setTimeout(() => {
       activePulls = ripMysteryPack(save, tier, Date.now());
-      persistSave(save);
+      syncAndPushProfile();
       revealedCount = 0;
       packPhase = "reveal";
       ripProgress = 0;
       renderAll();
-      if (activePulls.length > 0) {
-        flipNextCard();
-      }
+      if (activePulls.length > 0) flipNextCard();
     }, 340);
   }
 
@@ -1227,76 +1397,203 @@ export function mountClash(root: HTMLElement): void {
     renderPacksView();
   }
 
-  function kickoffMatch(): void {
-    if (save.deck.length !== DECK_SIZE) return;
+  // TCG Match Lifecycle
+  function getMyDeckCards(): ClashCard[] {
+    const ids = save.deck.length === DECK_SIZE ? save.deck : bestOwnedDeck(save.collection);
+    return ids.map((id) => instantiateCard(id, save.collection[id]?.finish ?? "base"));
+  }
+
+  function finalizeIfEnded(): void {
+    if (!match || !match.finished) return;
+    if (match.mode !== "local-pvp") {
+      const prevBest = save.bestMatchGoals;
+      lastReward = applyMatchOutcome(save, match);
+      isNewGoalRecord = match.p1.goals > prevBest && match.p1.goals > 0;
+      syncAndPushProfile();
+      void refreshLeaderboard();
+    }
+    if (match.winner === "p1") {
+      audio.goal();
+      burstConfetti("goal");
+    } else if (match.winner === "p2") audio.miss();
+    else audio.whistle();
+  }
+
+  function kickoffSoloMatch(): void {
     unlockAudio();
     audio.whistle();
-    match = startMatch(save, selectedRival, Date.now());
-    prepareTurn(match);
-    selectedHandIndex = 0;
-    lastRound = null;
+    const opp = OPPONENTS[selectedRival];
+    const seed = Date.now();
+    activeRoomCode = null;
+    passHandoff = null;
+    selectedHandIdx = null;
     lastReward = null;
-    roarArmed = false;
-    switchArmed = false;
-    editingDeck = false;
+    isNewGoalRecord = false;
+    match = startTcgMatch({
+      mode: "ai",
+      p1Name: account?.handle ?? "Seoul E-Land",
+      p1Deck: getMyDeckCards(),
+      p2Name: opp.name,
+      p2AvatarPath: `h2h/mascot-heads/${selectedRival}.webp`,
+      p2Accent: opp.color,
+      p2Deck: buildRivalTcgDeck(selectedRival, seed),
+      rivalSlug: selectedRival,
+      aiTier: AI_TIER[selectedRival],
+      seed,
+    });
+    activeTab = "duel";
     renderAll();
   }
 
-  function commitCardPlay(stat: StatKey | null): void {
-    if (!match || match.finished || lastRound) return;
-    const usedRoar = roarArmed && match.roarAvailable;
-    const usedSwitch = switchArmed && match.switchAvailable && match.initiative === "rival";
-    roarArmed = false;
-    switchArmed = false;
-    if (usedRoar) audio.roarBoost();
-    else audio.cardPlay();
+  function kickoffLocalPvp(): void {
+    unlockAudio();
+    audio.whistle();
+    activeRoomCode = null;
+    selectedHandIdx = null;
+    lastReward = null;
+    isNewGoalRecord = false;
+    match = startTcgMatch({
+      mode: "local-pvp",
+      p1Name: account?.handle ?? "Player 1 (Home)",
+      p1Deck: getMyDeckCards(),
+      p2Name: "Player 2 (Away)",
+      p2AvatarPath: "lenyang-ready.webp",
+      p2Accent: "#113eae",
+      p2Deck: getMyDeckCards(),
+      seed: Date.now(),
+    });
+    passHandoff = null;
+    activeTab = "duel";
+    renderAll();
+  }
 
-    const rec = playHandCard(match, selectedHandIndex, stat, usedRoar, usedSwitch);
-    lastRound = rec;
-    selectedHandIndex = 0;
-    if (rec.winner === "seoul") {
-      audio.clashWin();
-      burstConfetti("win");
-    } else if (rec.winner === "rival") audio.clashLose();
-    else audio.clashDraw();
-
-    if (match.finished) {
-      lastReward = applyMatchOutcome(save, match);
-      persistSave(save);
+  function kickoffDeckChallenge(code: string): void {
+    const decoded = decodeDeckCode(code);
+    if (!decoded) {
+      pvpNotice = t.pvpView.invalidCode;
+      renderPvpView();
+      return;
     }
+    pvpNotice = "";
+    unlockAudio();
+    audio.whistle();
+    activeRoomCode = null;
+    passHandoff = null;
+    selectedHandIdx = null;
+    lastReward = null;
+    isNewGoalRecord = false;
+    match = startTcgMatch({
+      mode: "challenge-deck",
+      p1Name: account?.handle ?? "Seoul E-Land",
+      p1Deck: getMyDeckCards(),
+      p2Name: decoded.handle,
+      p2AvatarPath: "leoul-celebrate.webp",
+      p2Accent: "#113eae",
+      p2Deck: decoded.cards,
+      aiTier: 3,
+      seed: Date.now(),
+    });
+    activeTab = "duel";
     renderAll();
   }
 
-  function advanceRound(): void {
-    if (!match || !lastRound) return;
+  function stopPvpPolling(): void {
+    if (pvpPollTimer !== null) {
+      window.clearInterval(pvpPollTimer);
+      pvpPollTimer = null;
+    }
+  }
+
+  function startOnlineRoomPolling(code: string): void {
+    stopPvpPolling();
+    pvpPollTimer = window.setInterval(async () => {
+      const room = await fetchOnlineRoom(onlineCfg, code);
+      if (!room) return;
+      if (waitingRoomCode && room.status === "active" && room.guestDeckCode && room.guestHandle) {
+        waitingRoomCode = null;
+        activeRoomCode = room.roomCode;
+        myOnlineSide = "p1";
+        const guest = decodeDeckCode(room.guestDeckCode);
+        match = startTcgMatch({
+          mode: "online-pvp",
+          p1Name: room.hostHandle,
+          p1Deck: getMyDeckCards(),
+          p2Name: room.guestHandle,
+          p2AvatarPath: "lenyang-ready.webp",
+          p2Accent: "#113eae",
+          p2Deck: guest?.cards ?? getMyDeckCards(),
+          seed: Date.now(),
+        });
+        if (account) void syncOnlineRoomState(onlineCfg, account, room.roomCode, match);
+        activeTab = "duel";
+        renderAll();
+        return;
+      }
+      if (activeRoomCode && room.stateJson) {
+        if (!match || (match.activeSide !== myOnlineSide && (room.stateJson.activeSide === myOnlineSide || room.stateJson.finished))) {
+          match = room.stateJson;
+          if (match.finished) {
+            finalizeIfEnded();
+            stopPvpPolling();
+          }
+          renderAll();
+        }
+      }
+    }, 2200);
+  }
+
+  function handleEndTurn(): void {
+    if (!match || match.finished) return;
     audio.cardFlip();
-    lastRound = null;
+    selectedHandIdx = null;
+    endTurn(match);
+
     if (match.finished) {
-      if (match.winner === "seoul") audio.goal();
-      else if (match.winner === "rival") audio.miss();
-      else audio.whistle();
+      if (activeRoomCode && account) void syncOnlineRoomState(onlineCfg, account, activeRoomCode, match);
+      finalizeIfEnded();
+      renderAll();
+      return;
     }
-    renderAll();
+
+    if (match.mode === "ai" || match.mode === "challenge-deck") {
+      renderDuelView();
+      window.setTimeout(() => {
+        if (!match || match.finished || match.activeSide !== "p2") return;
+        const aiRes = runAiTurn(match);
+        if (aiRes.goalsScored > 0) audio.miss();
+        else audio.cardPlay();
+        if (match.finished) finalizeIfEnded();
+        renderAll();
+      }, 480);
+      return;
+    }
+
+    if (match.mode === "local-pvp") {
+      passHandoff = match.activeSide;
+      renderDuelView();
+      return;
+    }
+
+    if (match.mode === "online-pvp" && activeRoomCode && account) {
+      void syncOnlineRoomState(onlineCfg, account, activeRoomCode, match);
+      renderDuelView();
+    }
   }
 
-  // Interactive 3D Holographic Card Tilt Listener (mouse + touch)
+  // 3D Holographic Card Pointer Tilt + Foil Tear Drag
   root.addEventListener("pointermove", (ev) => {
     const card = (ev.target as HTMLElement | null)?.closest<HTMLElement>("[data-holo-card]");
     if (card) {
       const r = card.getBoundingClientRect();
       const px = Math.max(0, Math.min(1, (ev.clientX - r.left) / Math.max(1, r.width)));
       const py = Math.max(0, Math.min(1, (ev.clientY - r.top) / Math.max(1, r.height)));
-      const rx = (0.5 - py) * 20;
-      const ry = (px - 0.5) * 24;
       card.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
       card.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
-      card.style.setProperty("--rx", `${rx.toFixed(2)}deg`);
-      card.style.setProperty("--ry", `${ry.toFixed(2)}deg`);
-      card.style.setProperty("--hyp", `${Math.min(1, Math.hypot(px - 0.5, py - 0.5) * 2).toFixed(2)}`);
+      card.style.setProperty("--rx", `${((0.5 - py) * 18).toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${((px - 0.5) * 22).toFixed(2)}deg`);
       card.classList.add("is-tilting");
     }
 
-    // Handle active drag across the booster pack tear strip!
     if (isDraggingTear && packPhase === "sealed") {
       const strip = root.querySelector<HTMLElement>("[data-tear-strip]");
       if (strip) {
@@ -1348,16 +1645,54 @@ export function mountClash(root: HTMLElement): void {
   window.addEventListener("pointerup", () => {
     if (!isDraggingTear) return;
     isDraggingTear = false;
-    if (packPhase === "sealed") {
-      // Friendly click/tap fallback: even a short drag/tap rips open cleanly!
-      completePackRip();
-    }
+    if (packPhase === "sealed") completePackRip();
   });
 
-  // Main click delegation
-  root.addEventListener("click", (ev) => {
+  // Form submit for Supporter Account Sign Up / Sign In
+  root.addEventListener("submit", async (ev) => {
+    const form = (ev.target as HTMLElement | null)?.closest<HTMLFormElement>("[data-auth-form]");
+    if (!form) return;
+    ev.preventDefault();
+    const fd = new FormData(form);
+    const email = String(fd.get("email") ?? "");
+    const password = String(fd.get("password") ?? "");
+    const handle = String(fd.get("handle") ?? "");
+    authError = "";
+    authNotice = "";
+
+    if (authMode === "signup") {
+      const res = await signUpAccount(onlineCfg, { email, password, handle, save });
+      if (!res.ok) {
+        authError = res.error ?? "Sign up failed.";
+      } else {
+        account = res.account ?? null;
+        authNotice = res.notice ?? "";
+        audio.card();
+        showToast(`🦁 Welcome, ${account?.handle}!`);
+        void refreshLeaderboard();
+      }
+    } else {
+      const res = await signInAccount(onlineCfg, { email, password });
+      if (!res.ok) {
+        authError = res.error ?? "Sign in failed.";
+      } else {
+        account = res.account ?? null;
+        if (res.cloudSave) {
+          save = sanitizeSave(res.cloudSave);
+          persistSave(save);
+        }
+        audio.card();
+        showToast(`🦁 Signed in as ${account?.handle}!`);
+        void refreshLeaderboard();
+      }
+    }
+    renderAll();
+  });
+
+  // Main Click Delegation
+  root.addEventListener("click", async (ev) => {
     const target = (ev.target as HTMLElement | null)?.closest<HTMLElement>(
-      "[data-cl-tab],[data-cl-music],[data-cl-mute],[data-stage-pack],[data-buy-pack],[data-instant-rip],[data-exit-rip],[data-flip-next],[data-reveal-all],[data-claim-daily],[data-select-rival],[data-deck-best],[data-deck-random],[data-deck-toggle],[data-toggle-card],[data-start-duel],[data-select-hand],[data-pick-stat],[data-play-counter],[data-toggle-roar],[data-toggle-switch],[data-use-scout],[data-next-round],[data-rematch],[data-back-lobby],[data-go-packs],[data-album-filter],[data-inspect-card],[data-inspect-locked],[data-cl-modal-close]",
+      "[data-cl-tab],[data-cl-account-btn],[data-cl-music],[data-cl-mute],[data-stage-pack],[data-buy-pack],[data-instant-rip],[data-exit-rip],[data-flip-next],[data-reveal-all],[data-claim-daily],[data-select-rival],[data-deck-best],[data-deck-random],[data-deck-toggle],[data-toggle-card],[data-start-duel],[data-select-hand],[data-deploy-lane],[data-cast-selected],[data-attack-lane],[data-end-turn],[data-handoff-ready],[data-rematch],[data-back-lobby],[data-go-packs],[data-start-local-pvp],[data-copy-deck-code],[data-battle-deck-code],[data-host-online-room],[data-join-online-room],[data-cancel-room],[data-album-filter],[data-inspect-card],[data-inspect-locked],[data-auth-mode],[data-auth-signout],[data-cl-modal-close]",
     );
     if (!target) return;
     unlockAudio();
@@ -1365,9 +1700,32 @@ export function mountClash(root: HTMLElement): void {
     if (target.dataset.clTab) {
       audio.click();
       activeTab = target.dataset.clTab as TabId;
-      if (activeTab === "packs" && packPhase === "reveal") {
-        packPhase = "shop";
-      }
+      if (activeTab === "packs" && packPhase === "reveal") packPhase = "shop";
+      if (activeTab === "pvp") void refreshLeaderboard();
+      renderAll();
+      return;
+    }
+    if (target.hasAttribute("data-cl-account-btn")) {
+      audio.click();
+      showAccountModal = true;
+      modalCard = null;
+      modalLockedId = null;
+      authError = "";
+      authNotice = "";
+      renderModal();
+      return;
+    }
+    if (target.dataset.authMode) {
+      authMode = target.dataset.authMode as "signup" | "signin";
+      authError = "";
+      authNotice = "";
+      renderModal();
+      return;
+    }
+    if (target.hasAttribute("data-auth-signout")) {
+      account = null;
+      saveAccountLocal(null);
+      showAccountModal = false;
       renderAll();
       return;
     }
@@ -1398,7 +1756,7 @@ export function mountClash(root: HTMLElement): void {
     if (target.dataset.buyPack) {
       const tier = target.dataset.buyPack as PackTier;
       if (buyPack(save, tier)) {
-        persistSave(save);
+        syncAndPushProfile();
         audio.card();
         stagedPackTier = tier;
         packPhase = "sealed";
@@ -1432,7 +1790,7 @@ export function mountClash(root: HTMLElement): void {
     }
     if (target.hasAttribute("data-claim-daily")) {
       if (claimDailyPack(save, localDateYmd())) {
-        persistSave(save);
+        syncAndPushProfile();
         audio.card();
         stagedPackTier = "mystery";
         packPhase = "sealed";
@@ -1451,7 +1809,7 @@ export function mountClash(root: HTMLElement): void {
     if (target.hasAttribute("data-deck-best")) {
       audio.click();
       save.deck = bestOwnedDeck(save.collection);
-      persistSave(save);
+      syncAndPushProfile();
       renderDuelView();
       return;
     }
@@ -1463,7 +1821,7 @@ export function mountClash(root: HTMLElement): void {
         [pool[i], pool[j]] = [pool[j], pool[i]];
       }
       save.deck = pool.slice(0, DECK_SIZE);
-      persistSave(save);
+      syncAndPushProfile();
       renderDuelView();
       return;
     }
@@ -1475,78 +1833,180 @@ export function mountClash(root: HTMLElement): void {
     }
     if (target.dataset.toggleCard) {
       const id = target.dataset.toggleCard;
-      if (save.deck.includes(id)) {
-        save.deck = save.deck.filter((x) => x !== id);
-      } else if (save.deck.length < DECK_SIZE) {
-        save.deck = [...save.deck, id];
-      } else {
-        save.deck = [...save.deck.slice(1), id];
+      if (save.deck.includes(id)) save.deck = save.deck.filter((x) => x !== id);
+      else if (save.deck.length < DECK_SIZE) save.deck = [...save.deck, id];
+      else save.deck = [...save.deck.slice(1), id];
+      audio.click();
+      syncAndPushProfile();
+      renderDuelView();
+      return;
+    }
+    if (target.hasAttribute("data-start-duel")) {
+      kickoffSoloMatch();
+      return;
+    }
+    if (target.hasAttribute("data-rematch")) {
+      if (match?.mode === "local-pvp") kickoffLocalPvp();
+      else kickoffSoloMatch();
+      return;
+    }
+    if (target.dataset.selectHand !== undefined && match && !match.finished) {
+      const idx = Number(target.dataset.selectHand);
+      const side = getSide(match, match.activeSide);
+      const card = side.hand[idx];
+      if (!card) return;
+      // Clicking an already-selected Spell casts it immediately for snappy flow!
+      if (selectedHandIdx === idx && card.cardType === "spell" && side.energy >= card.cost) {
+        const res = castSpellFromHand(match, idx);
+        if (res.ok) {
+          selectedHandIdx = null;
+          if (res.goalsScored > 0) {
+            audio.goal();
+            burstConfetti("goal");
+          } else audio.roarBoost();
+          renderDuelView();
+        }
+        return;
       }
-      audio.click();
-      persistSave(save);
-      renderDuelView();
-      return;
-    }
-    if (target.hasAttribute("data-start-duel") || target.hasAttribute("data-rematch")) {
-      kickoffMatch();
-      return;
-    }
-    if (target.dataset.selectHand !== undefined && match && !lastRound) {
       audio.cardFlip();
-      selectedHandIndex = Number(target.dataset.selectHand);
+      selectedHandIdx = selectedHandIdx === idx ? null : idx;
       renderDuelView();
       return;
     }
-    if (target.dataset.pickStat && match && !match.finished && !lastRound && (match.initiative === "seoul" || switchArmed)) {
-      commitCardPlay(target.dataset.pickStat as StatKey);
-      return;
-    }
-    if (target.hasAttribute("data-play-counter") && match && !match.finished && !lastRound && match.initiative === "rival") {
-      commitCardPlay(match.pendingRivalStat);
-      return;
-    }
-    if (target.hasAttribute("data-toggle-switch") && match && match.switchAvailable && match.initiative === "rival") {
-      audio.card();
-      switchArmed = !switchArmed;
-      renderDuelView();
-      return;
-    }
-    if (target.hasAttribute("data-toggle-roar") && match && match.roarAvailable) {
-      audio.click();
-      roarArmed = !roarArmed;
-      renderDuelView();
-      return;
-    }
-    if (target.hasAttribute("data-use-scout") && match && match.scoutAvailable) {
-      if (useTacticalScout(match)) {
-        audio.card();
+    if (target.hasAttribute("data-cast-selected") && match && selectedHandIdx !== null) {
+      const res = castSpellFromHand(match, selectedHandIdx);
+      if (res.ok) {
+        selectedHandIdx = null;
+        if (res.goalsScored > 0) {
+          audio.goal();
+          burstConfetti("goal");
+        } else audio.roarBoost();
         renderDuelView();
       }
       return;
     }
-    if (target.hasAttribute("data-next-round")) {
-      advanceRound();
+    if (target.dataset.deployLane !== undefined && match && selectedHandIdx !== null) {
+      const lane = Number(target.dataset.deployLane) as 0 | 1 | 2;
+      const res = deployUnitFromHand(match, selectedHandIdx, lane);
+      if (res.ok) {
+        selectedHandIdx = null;
+        if (res.goalsScored > 0) {
+          audio.goal();
+          burstConfetti("goal");
+        } else audio.cardPlay();
+        renderDuelView();
+      }
+      return;
+    }
+    if (target.dataset.attackLane !== undefined && match) {
+      const lane = Number(target.dataset.attackLane) as 0 | 1 | 2;
+      const res = attackWithLane(match, lane);
+      if (res.ok) {
+        if (res.goalsScored > 0) {
+          audio.goal();
+          burstConfetti("goal");
+          showToast("⚽ GOOOAAAL!!");
+        } else if (res.kind === "shot") {
+          audio.clashWin();
+        } else {
+          audio.statLock();
+        }
+        renderDuelView();
+      }
+      return;
+    }
+    if (target.hasAttribute("data-end-turn")) {
+      handleEndTurn();
+      return;
+    }
+    if (target.hasAttribute("data-handoff-ready")) {
+      audio.cardFlip();
+      passHandoff = null;
+      renderDuelView();
       return;
     }
     if (target.hasAttribute("data-back-lobby")) {
+      stopPvpPolling();
       audio.click();
       match = null;
-      lastRound = null;
-      lastReward = null;
-      roarArmed = false;
+      activeRoomCode = null;
+      passHandoff = null;
+      selectedHandIdx = null;
       renderAll();
       return;
     }
     if (target.hasAttribute("data-go-packs")) {
       audio.click();
       match = null;
-      lastRound = null;
       const nextTier = PACK_TIERS.find((pt) => save.packs[pt] > 0) ?? null;
       stagedPackTier = nextTier;
       packPhase = nextTier ? "sealed" : "shop";
       ripProgress = 0;
       activeTab = "packs";
       renderAll();
+      return;
+    }
+    if (target.hasAttribute("data-start-local-pvp")) {
+      kickoffLocalPvp();
+      return;
+    }
+    if (target.hasAttribute("data-copy-deck-code")) {
+      const code = encodeDeckCode(account?.handle ?? "Mokdong Fan", save);
+      if (navigator.clipboard?.writeText) void navigator.clipboard.writeText(code).catch(() => {});
+      deckCodeCopied = true;
+      audio.card();
+      renderPvpView();
+      return;
+    }
+    if (target.hasAttribute("data-battle-deck-code")) {
+      const inp = root.querySelector<HTMLInputElement>("[data-friend-code-input]");
+      kickoffDeckChallenge(inp?.value ?? "");
+      return;
+    }
+    if (target.hasAttribute("data-host-online-room") && account) {
+      const res = await createOnlineRoom(onlineCfg, account, encodeDeckCode(account.handle, save));
+      if (!res.ok || !res.room) {
+        pvpNotice = res.error ?? "Failed to host room.";
+      } else {
+        waitingRoomCode = res.room.roomCode;
+        pvpNotice = "";
+        startOnlineRoomPolling(res.room.roomCode);
+      }
+      renderPvpView();
+      return;
+    }
+    if (target.hasAttribute("data-join-online-room") && account) {
+      const inp = root.querySelector<HTMLInputElement>("[data-join-room-input]");
+      const res = await joinOnlineRoom(onlineCfg, account, inp?.value ?? "", encodeDeckCode(account.handle, save));
+      if (!res.ok || !res.room) {
+        pvpNotice = res.error ?? "Could not join room.";
+        renderPvpView();
+        return;
+      }
+      activeRoomCode = res.room.roomCode;
+      myOnlineSide = "p2";
+      const host = decodeDeckCode(res.room.hostDeckCode);
+      match =
+        res.room.stateJson ??
+        startTcgMatch({
+          mode: "online-pvp",
+          p1Name: res.room.hostHandle,
+          p1Deck: host?.cards ?? getMyDeckCards(),
+          p2Name: account.handle,
+          p2AvatarPath: "lenyang-ready.webp",
+          p2Accent: "#113eae",
+          p2Deck: getMyDeckCards(),
+          seed: Date.now(),
+        });
+      startOnlineRoomPolling(res.room.roomCode);
+      activeTab = "duel";
+      renderAll();
+      return;
+    }
+    if (target.hasAttribute("data-cancel-room")) {
+      stopPvpPolling();
+      waitingRoomCode = null;
+      renderPvpView();
       return;
     }
     if (target.dataset.albumFilter) {
@@ -1559,6 +2019,7 @@ export function mountClash(root: HTMLElement): void {
       const id = target.dataset.inspectCard;
       const fin = (target.dataset.inspectFinish as CardFinish | undefined) ?? save.collection[id]?.finish ?? "base";
       audio.cardFlip();
+      showAccountModal = false;
       modalCard = instantiateCard(id, fin);
       modalLockedId = null;
       renderModal();
@@ -1566,22 +2027,24 @@ export function mountClash(root: HTMLElement): void {
     }
     if (target.dataset.inspectLocked) {
       audio.click();
+      showAccountModal = false;
       modalCard = null;
       modalLockedId = target.dataset.inspectLocked;
       renderModal();
       return;
     }
     if (target.hasAttribute("data-cl-modal-close")) {
+      showAccountModal = false;
       modalCard = null;
       modalLockedId = null;
       renderModal();
     }
   });
 
-  // Keyboard shortcuts
   window.addEventListener("keydown", (ev) => {
     if (ev.target instanceof HTMLInputElement || ev.target instanceof HTMLTextAreaElement) return;
-    if (ev.key === "Escape" && (modalCard || modalLockedId)) {
+    if (ev.key === "Escape" && (showAccountModal || modalCard || modalLockedId)) {
+      showAccountModal = false;
       modalCard = null;
       modalLockedId = null;
       renderModal();
@@ -1597,38 +2060,10 @@ export function mountClash(root: HTMLElement): void {
         ev.preventDefault();
         unlockAudio();
         completePackRip();
-        return;
-      }
-      if (packPhase === "reveal" && revealedCount < activePulls.length) {
+      } else if (packPhase === "reveal" && revealedCount < activePulls.length) {
         ev.preventDefault();
         unlockAudio();
         flipNextCard();
-        return;
-      }
-    }
-    if (activeTab !== "duel" || !match) return;
-    if (lastRound && (ev.key === " " || ev.key === "Enter")) {
-      ev.preventDefault();
-      advanceRound();
-      return;
-    }
-    if (!lastRound && !match.finished) {
-      if (ev.key.toLowerCase() === "b" && match.roarAvailable) {
-        roarArmed = !roarArmed;
-        renderDuelView();
-        return;
-      }
-      if (match.initiative === "seoul") {
-        const digit = Number(ev.key);
-        if (digit >= 1 && digit <= 6) {
-          ev.preventDefault();
-          unlockAudio();
-          commitCardPlay(STAT_KEYS[digit - 1]);
-        }
-      } else if (ev.key === " " || ev.key === "Enter") {
-        ev.preventDefault();
-        unlockAudio();
-        commitCardPlay(match.pendingRivalStat);
       }
     }
   });
@@ -1636,10 +2071,9 @@ export function mountClash(root: HTMLElement): void {
   document.addEventListener("visibilitychange", () => audio.suspend(document.hidden));
 
   syncAudioButtons();
+  void refreshLeaderboard();
   renderAll();
-  if (autoClaimed.length) {
-    showToast(`+${autoClaimed.length} ${t.packsView.arcadeTitle}`);
-  }
+  if (autoClaimed.length) showToast(`+${autoClaimed.length} ${t.packsView.arcadeTitle}`);
 }
 
 for (const el of document.querySelectorAll<HTMLElement>("[data-clash-root]")) {

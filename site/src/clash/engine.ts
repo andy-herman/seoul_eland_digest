@@ -1,76 +1,55 @@
-// K League Clash TCG: collectible card game engine, 5 holographic rarity finishes,
-// interactive mystery booster packs with weighted odds + pity protection,
-// 7-card deck building + 5-card hand tactical card duels with abilities & counter-play.
+// K League Clash TCG: true 90-minute goal-scoring Trading Card Game engine.
+// Features 69 collectible cards (35 2026 Squad + 12 Era Legends & Mascot Icons +
+// 6 Coach/Reporter/Supporters/Cheerleaders Action Spells + 16 K League 2 Rival Mascots),
+// Energy (3->8), 3 Pitch Lanes, ATK/HP combat, TCG keywords (Rush, Wall, Dead Ball,
+// Playmaker, Double Strike, Clean Sheet, Roar, Lucky Paw), Goal Pressure scoring,
+// Deck Challenge Codes for PvP, and scarce Hyper (3.8%) / Secret (0.7%) mystery pack odds.
 // Zero DOM dependencies so the headless verification suite runs directly in Node.
 
-import { AI_TIER, OPPONENT_SLUGS, OPPONENTS, RIVAL_STRENGTH, SQUAD, rng, seedFromString, type OpponentSlug, type SquadPlayer } from "../h2h/data";
+import { AI_TIER, OPPONENT_SLUGS, OPPONENTS, SQUAD, rng, seedFromString, type OpponentSlug, type SquadPlayer } from "../h2h/data";
 import { cardFor, type CardColor, type FcCard, type FcPos } from "../h2h/ratings";
 
-export type StatKey = "pac" | "sho" | "pas" | "dri" | "def" | "phy";
-export const STAT_KEYS: readonly StatKey[] = ["pac", "sho", "pas", "dri", "def", "phy"] as const;
-
-/** 5 collectible card finishes, ordered from Base up to Secret Rare Gold-Rainbow. */
 export type CardFinish = "base" | "foil" | "holo" | "hyper" | "secret";
 export const FINISH_ORDER: readonly CardFinish[] = ["base", "foil", "holo", "hyper", "secret"] as const;
+export const FINISH_RANK: Record<CardFinish, number> = { base: 0, foil: 1, holo: 2, hyper: 3, secret: 4 };
 
-export const FINISH_RANK: Record<CardFinish, number> = {
-  base: 0,
-  foil: 1,
-  holo: 2,
-  hyper: 3,
-  secret: 4,
-};
-
-export const FINISH_STAT_BONUS: Record<CardFinish, number> = {
-  base: 0,
-  foil: 1,
-  holo: 2,
-  hyper: 4,
-  secret: 6,
-};
-
-export const FINISH_OVR_BONUS: Record<CardFinish, number> = {
-  base: 0,
-  foil: 1,
-  holo: 3,
-  hyper: 5,
-  secret: 7,
-};
+/** Small tactical bonus for rare holographic finishes (keeps gameplay fair & skill-driven). */
+export const FINISH_ATK_BONUS: Record<CardFinish, number> = { base: 0, foil: 0, holo: 1, hyper: 1, secret: 2 };
+export const FINISH_HP_BONUS: Record<CardFinish, number> = { base: 0, foil: 1, holo: 1, hyper: 2, secret: 2 };
+export const FINISH_OVR_BONUS: Record<CardFinish, number> = { base: 0, foil: 1, holo: 3, hyper: 5, secret: 7 };
 
 export type PackTier = "mystery" | "holo-box" | "hyper-vault";
 export const PACK_TIERS: readonly PackTier[] = ["mystery", "holo-box", "hyper-vault"] as const;
+export const PACK_COST: Record<PackTier, number> = { mystery: 40, "holo-box": 120, "hyper-vault": 280 };
 
-export const PACK_COST: Record<PackTier, number> = {
-  mystery: 40,
-  "holo-box": 95,
-  "hyper-vault": 180,
-};
-
-export type RoundWinner = "seoul" | "rival" | "draw";
 export type CardKind = "player" | "rival" | "legend" | "supporter";
+export type CardType = "unit" | "spell";
 export type BattleRole = "FWD" | "MID" | "DEF" | "GK" | "MASCOT" | "STAFF" | "SUP";
-export type RivalArchetype = "keeper" | "wall" | "engine" | "wing" | "captain";
 export type SynergyId = "founders" | "mokdong-icons" | "brazil-flair" | "squad-2026" | "mascot-pack" | "leoul-park";
-export const SYNERGY_BONUS = 2;
+export type SideId = "p1" | "p2";
 
-export type AbilityId =
+export type KeywordId =
+  | "rush"
+  | "wall"
   | "dead-ball"
   | "playmaker"
-  | "iron-wall"
-  | "rapid-wing"
-  | "aerial-power"
+  | "double-strike"
   | "clean-sheet"
-  | "mokdong-roar"
-  | "lucky-paw"
-  | "rival-flair"
-  | "tactical-plan"
-  | "e3-chorus"
-  | "drum-thunder"
-  | "leoul-girls-spark";
+  | "roar"
+  | "lucky-paw";
+
+export type SpellEffectId =
+  | "coach-plan"
+  | "aram-interview"
+  | "nuevo-voice"
+  | "guncheong-drums"
+  | "leoul-girls-spark"
+  | "cheer-captain-roar";
 
 export interface CardTemplate {
   id: string;
   kind: CardKind;
+  cardType: CardType;
   name: string;
   korean: string;
   sublabel: string;
@@ -78,32 +57,33 @@ export interface CardTemplate {
   pos: FcPos;
   role: BattleRole;
   baseColor: CardColor;
-  baseStats: Record<StatKey, number>;
-  styles: string[];
-  ability: AbilityId;
+  /** Energy cost to deploy or cast (1..5). */
+  cost: number;
+  /** Base Attack power (0 for Spell cards). */
+  baseAtk: number;
+  /** Base Defense / Stamina HP (0 for Spell cards). */
+  baseHp: number;
+  keywords: readonly KeywordId[];
+  spellEffect?: SpellEffectId;
   synergies: readonly SynergyId[];
   accent: string;
   artPath: string;
+  altArtPath?: string;
   thumbPath: string;
-  /** Minimum finish this card can be pulled in (Legends are always Hyper or Secret!). */
-  minFinish: CardFinish;
-  /** Optional era label (e.g. "2015 · Wild Leoul Kit") and bilingual legend bio. */
   era?: string;
   bio?: { en: string; pt: string };
-  /** Optional alternate sticker art (e.g. 2026 Away kit on Hyper/Secret squad pulls). */
-  altArtPath?: string;
-  /** Optional serial tag for Legends (e.g. "01/10"). */
+  minFinish: CardFinish;
   serial?: string;
   num?: number;
   slug?: OpponentSlug;
   isGk?: boolean;
-  archetype?: RivalArchetype;
 }
 
 export interface ClashCard {
   id: string;
   templateId: string;
   kind: CardKind;
+  cardType: CardType;
   finish: CardFinish;
   name: string;
   korean: string;
@@ -112,9 +92,11 @@ export interface ClashCard {
   pos: FcPos;
   role: BattleRole;
   color: CardColor;
-  stats: Record<StatKey, number>;
-  styles: string[];
-  ability: AbilityId;
+  cost: number;
+  atk: number;
+  hp: number;
+  keywords: readonly KeywordId[];
+  spellEffect?: SpellEffectId;
   synergies: readonly SynergyId[];
   accent: string;
   artPath: string;
@@ -125,7 +107,6 @@ export interface ClashCard {
   num?: number;
   slug?: OpponentSlug;
   isGk?: boolean;
-  archetype?: RivalArchetype;
 }
 
 export interface CollectionEntry {
@@ -147,7 +128,7 @@ export const CROSS_GAMES: readonly CrossGameDef[] = [
   { id: "mascot-kart", keys: ["kart-save-v1"], tier: "holo-box" },
   { id: "seoul-song", keys: ["seoul-song-v1"], tier: "mystery" },
   { id: "take-five", keys: ["take5-v1"], tier: "holo-box" },
-  { id: "paw-hunt", keys: ["paw-hunt-v1"], tier: "hyper-vault" },
+  { id: "paw-hunt", keys: ["paw-hunt-v1"], tier: "holo-box" },
   { id: "clap-for-seoul", keys: ["clap-v1"], tier: "mystery" },
   { id: "yut-nori", keys: ["yut-fc-v2"], tier: "holo-box" },
   { id: "tifo-master", keys: ["tifo-master-v1", "tifo-card-check-v1"], tier: "holo-box" },
@@ -156,13 +137,13 @@ export const CROSS_GAMES: readonly CrossGameDef[] = [
   { id: "keepy-uppy", keys: ["keepy-uppy-v1"], tier: "mystery" },
 ] as const;
 
-export const DECK_SIZE = 7;
-export const HAND_START = 5;
-export const TOTAL_ROUNDS = 5;
-export const ROAR_BONUS = 4;
-export const STYLE_BONUS = 3;
-export const ROLE_BONUS = 2;
-export const PITY_THRESHOLD = 5;
+export const DECK_SIZE = 10;
+export const START_HAND_SIZE = 4;
+export const MAX_HAND_SIZE = 6;
+export const TOTAL_ROUNDS = 6; // 15', 30', 45', 60', 75', 90'
+export const GOAL_THRESHOLD = 10; // Every 10 Goal Pressure beats the keeper for a GOAL!
+export const PITY_THRESHOLD = 25; // Hard Hyper/Secret pity after 24 dry packs
+export const TURN_MINUTES = [15, 30, 45, 60, 75, 90] as const;
 
 export const STARTER_CARD_IDS: readonly string[] = [
   "p-1",
@@ -176,6 +157,7 @@ export const STARTER_CARD_IDS: readonly string[] = [
   "p-30",
   "p-90",
   "c-kim-do-gyun",
+  "c-reporter-aram",
 ] as const;
 
 export interface ClashSave {
@@ -190,6 +172,8 @@ export interface ClashSave {
   draws: number;
   streak: number;
   bestStreak: number;
+  totalGoals: number;
+  bestMatchGoals: number;
   lastDaily: string | null;
   claimedGames: string[];
   deck: string[];
@@ -206,80 +190,67 @@ export interface PackPull {
   slotIndex: number;
 }
 
-export interface RoundRecord {
-  round: number;
-  seoulCard: ClashCard;
-  rivalCard: ClashCard;
-  chooser: "seoul" | "rival";
-  stat: StatKey;
-  seoulBase: number;
-  rivalBase: number;
-  seoulStyleBonus: number;
-  rivalStyleBonus: number;
-  seoulStyleName: string | null;
-  rivalStyleName: string | null;
-  seoulAbilityBonus: number;
-  rivalAbilityBonus: number;
-  seoulRoleBonus: number;
-  rivalRoleBonus: number;
-  seoulSynergyBonus: number;
-  seoulSynergyId: SynergyId | null;
-  seoulCarryBonus: number;
-  roarUsed: boolean;
-  switchUsed: boolean;
-  shieldTriggered: boolean;
-  nextCarryGranted: number;
-  seoulTotal: number;
-  rivalTotal: number;
-  winner: RoundWinner;
+export interface BoardUnit {
+  uid: number;
+  card: ClashCard;
+  lane: 0 | 1 | 2;
+  atk: number;
+  tempAtk: number;
+  hp: number;
+  maxHp: number;
+  attacksLeft: number;
+  shield: boolean; // Blocks first instance of damage completely
+  summonedTurn: number;
 }
 
-export interface MatchState {
-  rival: OpponentSlug;
-  tier: 1 | 2 | 3 | 4;
-  round: number;
-  initiative: "seoul" | "rival";
-  seoulHand: ClashCard[];
-  seoulDrawPile: ClashCard[];
-  rivalDeck: ClashCard[];
-  activeSynergies: SynergyId[];
-  pendingRivalCard: ClashCard | null;
-  pendingRivalStat: StatKey | null;
-  seoulCarryBonus: number;
-  scoutAvailable: boolean;
-  scoutedRound: number | null;
-  switchAvailable: boolean;
-  roarAvailable: boolean;
-  seoulScore: number;
-  rivalScore: number;
-  seoulMargin: number;
-  history: RoundRecord[];
+export interface GoalLog {
+  minute: number;
+  side: SideId;
+  scorer: string;
+  cardId: string;
+}
+
+export interface SideState {
+  id: SideId;
+  name: string;
+  avatarPath: string;
+  accent: string;
+  energy: number;
+  maxEnergy: number;
+  goals: number;
+  goalPressure: number; // 0..GOAL_THRESHOLD-1; every GOAL_THRESHOLD scores a Goal!
+  goalShield: number; // Extra keeper resistance added by Clean Sheet / Spells
+  hand: ClashCard[];
+  deck: ClashCard[];
+  discard: ClashCard[];
+  lanes: [BoardUnit | null, BoardUnit | null, BoardUnit | null];
+  synergies: SynergyId[];
+  nextUnitRushBuff: boolean;
+  nextUnitAtkBuff: number;
+}
+
+export interface BattleLogEntry {
+  minute: number;
+  side: SideId;
+  kind: "deploy" | "spell" | "clash" | "shot" | "goal" | "turn";
+  text: string;
+}
+
+export interface TcgMatchState {
+  mode: "ai" | "local-pvp" | "online-pvp" | "challenge-deck";
+  rivalSlug: OpponentSlug | null;
+  aiTier: 1 | 2 | 3 | 4;
+  round: number; // 1..6 (15' to 90')
+  activeSide: SideId;
+  p1: SideState;
+  p2: SideState;
+  goalLog: GoalLog[];
+  battleLog: BattleLogEntry[];
   finished: boolean;
-  winner: RoundWinner | null;
+  winner: SideId | "draw" | null;
   seed: number;
+  nextUid: number;
 }
-
-const STYLE_STAT_MAP: Record<string, StatKey> = {
-  Rapid: "pac",
-  "Quick Step": "pac",
-  "Dead Ball": "sho",
-  "Power Shot": "sho",
-  "Finesse Shot": "sho",
-  "Power Header": "sho",
-  "Pinged Pass": "pas",
-  "Incisive Pass": "pas",
-  "Whipped Pass": "pas",
-  "Long Ball Pass": "pas",
-  Technical: "dri",
-  Intercept: "def",
-  Anticipate: "def",
-  Jockey: "def",
-  "Quick Reflexes": "def",
-  Footwork: "def",
-  Aerial: "phy",
-  Bruiser: "phy",
-  Relentless: "phy",
-};
 
 function clamp(v: number, lo: number, hi: number): number {
   return Math.max(lo, Math.min(hi, v));
@@ -300,43 +271,49 @@ function posToRole(pos: FcPos): BattleRole {
   return "FWD";
 }
 
-function defaultAbilityFor(role: BattleRole, styles: string[]): AbilityId {
-  if (role === "GK") return "clean-sheet";
-  if (styles.some((s) => s === "Dead Ball" || s === "Power Shot" || s === "Finesse Shot")) return "dead-ball";
-  if (styles.some((s) => s === "Incisive Pass" || s === "Pinged Pass" || s === "Whipped Pass" || s === "Long Ball Pass")) {
-    return "playmaker";
-  }
-  if (role === "DEF") return "iron-wall";
-  if (styles.some((s) => s === "Aerial" || s === "Power Header" || s === "Bruiser")) return "aerial-power";
-  if (role === "FWD") return "rapid-wing";
-  return "playmaker";
-}
-
 function buildPlayerTemplate(p: SquadPlayer): CardTemplate {
   const c: FcCard = cardFor(p.num);
   const role = posToRole(c.pos);
-  const baseStats: Record<StatKey, number> = c.gk
-    ? {
-        pac: clamp(c.gk.spd, 28, 95),
-        sho: clamp(Math.round(c.gk.kic * 0.68), 28, 95),
-        pas: clamp(c.gk.kic, 32, 95),
-        dri: clamp(Math.round((c.gk.ref + c.gk.han) / 2), 34, 95),
-        def: clamp(Math.round((c.gk.div + c.gk.ref) / 2) + 2, 36, 95),
-        phy: clamp(Math.round((c.gk.pos + c.gk.han) / 2) + 1, 36, 95),
-      }
-    : {
-        pac: c.pac,
-        sho: c.sho,
-        pas: c.pas,
-        dri: c.dri,
-        def: c.def,
-        phy: c.phy,
-      };
   const syn: SynergyId[] = ["squad-2026"];
   if (p.nationality === "Brazil") syn.push("brazil-flair");
+
+  // Derive authentic balanced TCG Cost (1-5), ATK, HP & Keywords from each player's real FC profile!
+  const cost = c.ovr >= 70 ? 4 : c.ovr >= 65 ? 3 : c.ovr >= 60 ? 2 : 1;
+  let baseAtk: number;
+  let baseHp: number;
+  const keywords: KeywordId[] = [];
+
+  if (role === "GK") {
+    baseAtk = clamp(Math.round((c.ovr - 44) / 6), 2, 5);
+    baseHp = clamp(Math.round((c.ovr - 36) / 4.5), 5, 10);
+    keywords.push("wall", "clean-sheet");
+  } else if (role === "DEF") {
+    baseAtk = clamp(Math.round((c.ovr - 42) / 5.5), 3, 6);
+    baseHp = clamp(Math.round((c.ovr - 38) / 4.6), 4, 9);
+    keywords.push("wall");
+    if (c.styles.includes("Pinged Pass") || c.styles.includes("Long Ball Pass")) keywords.push("playmaker");
+  } else if (role === "MID") {
+    baseAtk = clamp(Math.round((c.ovr - 40) / 5.0), 3, 7);
+    baseHp = clamp(Math.round((c.ovr - 42) / 5.2), 3, 7);
+    if (c.styles.some((s) => s.includes("Pass") || s === "Technical")) keywords.push("playmaker");
+    if (c.styles.includes("Dead Ball")) keywords.push("dead-ball");
+    if (c.styles.includes("Rapid") || c.styles.includes("Quick Step")) keywords.push("rush");
+    if (keywords.length === 0) keywords.push("playmaker");
+  } else {
+    baseAtk = clamp(Math.round((c.ovr - 36) / 4.6), 4, 9);
+    baseHp = clamp(Math.round((c.ovr - 44) / 5.4), 3, 7);
+    if (c.styles.includes("Rapid") || c.styles.includes("Quick Step")) keywords.push("rush");
+    if (c.styles.includes("Dead Ball") || c.styles.includes("Power Shot") || c.styles.includes("Finesse Shot")) {
+      keywords.push("dead-ball");
+    }
+    if (c.styles.includes("Power Header") && c.ovr >= 68) keywords.push("double-strike");
+    if (keywords.length === 0) keywords.push("rush");
+  }
+
   return {
     id: playerCardId(p.num),
     kind: "player",
+    cardType: "unit",
     name: p.en,
     korean: p.ko,
     sublabel: `#${p.num} · ${c.pos}`,
@@ -344,9 +321,10 @@ function buildPlayerTemplate(p: SquadPlayer): CardTemplate {
     pos: c.pos,
     role,
     baseColor: c.color,
-    baseStats,
-    styles: c.styles,
-    ability: defaultAbilityFor(role, c.styles),
+    cost,
+    baseAtk,
+    baseHp,
+    keywords: keywords.slice(0, 2),
     synergies: syn,
     accent: "#0B1752",
     artPath: `h2h/stickers/${p.num}-home.webp`,
@@ -363,27 +341,25 @@ function buildRivalTemplate(slug: OpponentSlug): CardTemplate {
   const opp = OPPONENTS[slug];
   const tier = AI_TIER[slug];
   const ovr = 63 + tier * 2;
-  const pos: FcPos = tier === 4 ? "ST" : tier === 3 ? "CAM" : tier === 2 ? "CB" : "RW";
+  const cost = tier === 4 ? 4 : tier === 3 ? 3 : 2;
+  const baseAtk = 4 + tier;
+  const baseHp = 4 + tier;
+  const kw: KeywordId[] = tier === 4 ? ["rush", "dead-ball"] : tier === 3 ? ["rush"] : tier === 2 ? ["wall"] : ["playmaker"];
   return {
     id: rivalCardId(slug),
     kind: "rival",
+    cardType: "unit",
     name: opp.name,
     korean: opp.korean,
     sublabel: opp.club,
     baseOvr: ovr,
-    pos,
+    pos: tier >= 3 ? "ST" : "CM",
     role: "MASCOT",
     baseColor: tier === 4 ? "gold" : tier >= 2 ? "silver" : "bronze",
-    baseStats: {
-      pac: clamp(ovr + (tier >= 3 ? 5 : 3), 40, 92),
-      sho: clamp(ovr + (tier >= 3 ? 6 : 2), 40, 92),
-      pas: clamp(ovr + 1, 40, 92),
-      dri: clamp(ovr + 4, 40, 92),
-      def: clamp(ovr - 2, 40, 92),
-      phy: clamp(ovr + 3, 40, 92),
-    },
-    styles: [tier >= 3 ? "Power Shot" : "Rapid"],
-    ability: "rival-flair",
+    cost,
+    baseAtk,
+    baseHp,
+    keywords: kw,
     synergies: ["mascot-pack"],
     accent: opp.color,
     artPath: `h2h/mascot-heads/${slug}.webp`,
@@ -393,11 +369,12 @@ function buildRivalTemplate(slug: OpponentSlug): CardTemplate {
   };
 }
 
-/** 12 Exclusive Club Legends — 10 Historic Era Icons in period-accurate Seoul E-Land uniforms (2015–2024) + Leoul & Lenyang Mascot Icons! */
+/** 12 Exclusive Club Legends — 10 Historic Era Icons (2015–2024) + Leoul & Lenyang Mascot Icons! */
 const LEGEND_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "l-joo-min-kyu",
     kind: "legend",
+    cardType: "unit",
     name: "Joo Min-kyu",
     korean: "주민규",
     sublabel: "#18 · 2015 LEGEND ST",
@@ -405,17 +382,18 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     pos: "ST",
     role: "FWD",
     baseColor: "gold",
-    baseStats: { pac: 76, sho: 86, pas: 74, dri: 78, def: 48, phy: 84 },
-    styles: ["Power Shot", "Aerial"],
-    ability: "aerial-power",
+    cost: 4,
+    baseAtk: 8,
+    baseHp: 6,
+    keywords: ["double-strike", "dead-ball"],
     synergies: ["founders"],
     accent: "#B38259",
     artPath: "clash/legends/joo-min-kyu-2015.webp",
     thumbPath: "clash/legends/joo-min-kyu-2015.webp",
     era: "2015 · Wild Leoul Inaugural Kit",
     bio: {
-      en: "Seoul E-Land FC's all-time top goalscorer (39+ goals in 75 matches across 2015-16 & 2018), wearing the iconic 2015 all-over leopard-spot inaugural home kit.",
-      pt: "Maior artilheiro da história do Seoul E-Land FC (39+ gols em 75 jogos entre 2015-16 e 2018), vestindo a lendária camisa inaugural de estampa de leopardo de 2015.",
+      en: "Seoul E-Land FC's all-time top goalscorer (39+ goals in 75 matches), wearing the iconic 2015 all-over leopard-spot inaugural home kit.",
+      pt: "Maior artilheiro da história do Seoul E-Land FC (39+ gols em 75 jogos), vestindo a lendária camisa inaugural de estampa de leopardo de 2015.",
     },
     minFinish: "hyper",
     serial: "01/12",
@@ -424,6 +402,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "l-kim-young-kwang",
     kind: "legend",
+    cardType: "unit",
     name: "Kim Young-kwang",
     korean: "김영광 · 글로리",
     sublabel: "#1 · 2018 LEGEND GK",
@@ -431,16 +410,17 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     pos: "GK",
     role: "GK",
     baseColor: "gold",
-    baseStats: { pac: 64, sho: 55, pas: 80, dri: 79, def: 87, phy: 85 },
-    styles: ["Quick Reflexes", "Footwork"],
-    ability: "clean-sheet",
+    cost: 4,
+    baseAtk: 5,
+    baseHp: 10,
+    keywords: ["wall", "clean-sheet"],
     synergies: ["founders"],
     accent: "#eab308",
     artPath: "clash/legends/kim-young-kwang-2018.webp",
     thumbPath: "clash/legends/kim-young-kwang-2018.webp",
     era: "2018-19 · Checkered Gold GK Captain",
     bio: {
-      en: "Club all-time appearances leader (187 matches, 2015-2019), captain and 2018 K League 2 Best XI goalkeeper, pictured in the golden checkered keeper shirt.",
+      en: "Club all-time appearances leader (187 matches, 2015-2019), captain and 2018 K League 2 Best XI goalkeeper, in the golden checkered keeper shirt.",
       pt: "Recordista histórico de jogos pelo clube (187 partidas, 2015-2019), capitão e goleiro da Seleção da K League 2 de 2018, com a camisa quadriculada dourada.",
     },
     minFinish: "hyper",
@@ -451,6 +431,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "l-tarabai",
     kind: "legend",
+    cardType: "unit",
     name: "Edison Tarabai",
     korean: "타라바이",
     sublabel: "#11 · 2016 LEGEND FW",
@@ -458,17 +439,18 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     pos: "ST",
     role: "FWD",
     baseColor: "gold",
-    baseStats: { pac: 83, sho: 84, pas: 75, dri: 82, def: 46, phy: 78 },
-    styles: ["Power Shot", "Rapid"],
-    ability: "dead-ball",
+    cost: 4,
+    baseAtk: 8,
+    baseHp: 5,
+    keywords: ["rush", "dead-ball"],
     synergies: ["founders", "brazil-flair"],
     accent: "#B38259",
     artPath: "clash/legends/tarabai-2016.webp",
     thumbPath: "clash/legends/tarabai-2016.webp",
     era: "2016 · New Balance Leopard Panel Kit",
     bio: {
-      en: "Seoul E-Land's all-time top foreign scorer (33 goals in 76 games, 2015-16), beloved at Jamsil Leoul Park in the 2016 gold leopard-panel New Balance shirt.",
-      pt: "Maior artilheiro estrangeiro da história do Seoul E-Land (33 gols em 76 jogos, 2015-16), ídolo em Jamsil vestindo o manto New Balance de 2016 com painéis de leopardo.",
+      en: "Seoul E-Land's all-time top foreign scorer (33 goals in 76 games, 2015-16) in the 2016 gold leopard-panel New Balance shirt.",
+      pt: "Maior artilheiro estrangeiro da história do Seoul E-Land (33 gols em 76 jogos, 2015-16) com o manto New Balance de 2016 com painéis de leopardo.",
     },
     minFinish: "hyper",
     serial: "03/12",
@@ -477,6 +459,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "l-kim-jae-sung",
     kind: "legend",
+    cardType: "unit",
     name: "Kim Jae-sung",
     korean: "김재성",
     sublabel: "#7 · 2015 FIRST CAPTAIN",
@@ -484,17 +467,18 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     pos: "CM",
     role: "MID",
     baseColor: "gold",
-    baseStats: { pac: 75, sho: 77, pas: 85, dri: 81, def: 72, phy: 76 },
-    styles: ["Pinged Pass", "Incisive Pass"],
-    ability: "playmaker",
+    cost: 3,
+    baseAtk: 6,
+    baseHp: 6,
+    keywords: ["playmaker", "dead-ball"],
     synergies: ["founders"],
     accent: "#B38259",
     artPath: "clash/legends/kim-jae-sung-2015.webp",
     thumbPath: "clash/legends/kim-jae-sung-2015.webp",
     era: "2015 · Inaugural Captain Wild Leoul",
     bio: {
-      en: "Seoul E-Land's inaugural 2015 Club Captain, 2010 World Cup midfielder, and club assist pioneer (13+ assists), wearing the first-ever leopard-print kit and armband.",
-      pt: "Primeiro capitão da história do Seoul E-Land em 2015, meio-campista da Copa de 2010 e líder histórico de assistências, vestindo a camisa inaugural de leopardo.",
+      en: "Seoul E-Land's inaugural 2015 Club Captain, 2010 World Cup midfielder, and assist pioneer in the first-ever leopard-print kit.",
+      pt: "Primeiro capitão da história do Seoul E-Land em 2015, meio-campista da Copa de 2010 e líder de assistências, vestindo a camisa inaugural de leopardo.",
     },
     minFinish: "hyper",
     serial: "04/12",
@@ -503,6 +487,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "l-cho-won-hee",
     kind: "legend",
+    cardType: "unit",
     name: "Cho Won-hee",
     korean: "조원희",
     sublabel: "#4 · 2015 ICON CDM",
@@ -510,17 +495,18 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     pos: "CDM",
     role: "DEF",
     baseColor: "gold",
-    baseStats: { pac: 74, sho: 68, pas: 78, dri: 74, def: 85, phy: 84 },
-    styles: ["Intercept", "Bruiser"],
-    ability: "iron-wall",
+    cost: 3,
+    baseAtk: 5,
+    baseHp: 8,
+    keywords: ["wall", "roar"],
     synergies: ["founders"],
     accent: "#113EAE",
     artPath: "clash/legends/cho-won-hee-2015.webp",
     thumbPath: "clash/legends/cho-won-hee-2015.webp",
     era: "2015 · 2nd-Half Classic NB Kit",
     bio: {
-      en: "Inaugural 2015 marquee signing and former Premier League & 2006 World Cup midfielder, anchored the debut season in New Balance's clean late-2015 navy & gold kit.",
-      pt: "Contratação de peso da estreia em 2015, ex-Premier League e Copa de 2006, comandou o meio-campo com o clássico uniforme New Balance azul-marinho e dourado de 2015.",
+      en: "Inaugural 2015 marquee signing and former Premier League & 2006 World Cup midfielder in New Balance's clean late-2015 navy & gold kit.",
+      pt: "Contratação de peso da estreia em 2015, ex-Premier League e Copa de 2006, com o clássico uniforme New Balance azul-marinho e dourado de 2015.",
     },
     minFinish: "hyper",
     serial: "05/12",
@@ -529,6 +515,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "l-jeon-min-gwang",
     kind: "legend",
+    cardType: "unit",
     name: "Jeon Min-gwang",
     korean: "전민광",
     sublabel: "#22 · 2017 LEGEND CB",
@@ -536,17 +523,18 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     pos: "CB",
     role: "DEF",
     baseColor: "gold",
-    baseStats: { pac: 75, sho: 58, pas: 74, dri: 71, def: 85, phy: 86 },
-    styles: ["Aerial", "Anticipate"],
-    ability: "iron-wall",
+    cost: 3,
+    baseAtk: 5,
+    baseHp: 9,
+    keywords: ["wall", "clean-sheet"],
     synergies: ["founders"],
     accent: "#B38259",
     artPath: "clash/legends/jeon-min-gwang-2017.webp",
     thumbPath: "clash/legends/jeon-min-gwang-2017.webp",
     era: "2017 · Blended Leopard Home Kit",
     bio: {
-      en: "2015 rookie draft pick who made 107 club appearances (2015-2018) and anchored the backline in the 2017 gold leopard-shoulder New Balance jersey.",
-      pt: "Revelado no draft de 2015 com 107 jogos pelo clube (2015-2018), foi paredão na zaga vestindo a camisa New Balance de 2017 com ombros de leopardo.",
+      en: "2015 draft pick who made 107 club appearances (2015-2018) and anchored the backline in the 2017 gold leopard-shoulder New Balance jersey.",
+      pt: "Revelado no draft de 2015 com 107 jogos pelo clube (2015-2018), paredão na zaga com a camisa New Balance de 2017 de ombros de leopardo.",
     },
     minFinish: "hyper",
     serial: "06/12",
@@ -555,6 +543,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "l-leandro",
     kind: "legend",
+    cardType: "unit",
     name: "Leandro Ribeiro",
     korean: "레안드로",
     sublabel: "#70 · 2020 BEST XI LW",
@@ -562,17 +551,18 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     pos: "LW",
     role: "FWD",
     baseColor: "gold",
-    baseStats: { pac: 87, sho: 80, pas: 82, dri: 86, def: 48, phy: 72 },
-    styles: ["Rapid", "Technical"],
-    ability: "rapid-wing",
+    cost: 4,
+    baseAtk: 8,
+    baseHp: 5,
+    keywords: ["rush", "double-strike"],
     synergies: ["mokdong-icons", "brazil-flair"],
     accent: "#38bdf8",
     artPath: "clash/legends/leandro-2020.webp",
     thumbPath: "clash/legends/leandro-2020.webp",
     era: "2020 · Wild Leoul Reboot Kit",
     bio: {
-      en: "Club-record signing and 2020 K League 2 Best XI electric Brazilian winger (10 goals, 9 assists in 2020), rocking the beloved 2020 leopard-chest reboot uniform.",
-      pt: "Contratação recorde do clube e destaque da Seleção da K League 2 em 2020 (10 gols e 9 assistências), vestindo o uniforme de 2020 com o leopardo estilizado no peito.",
+      en: "Club-record signing and 2020 K League 2 Best XI electric winger (10 goals, 9 assists) in the beloved 2020 leopard-chest reboot uniform.",
+      pt: "Contratação recorde do clube e destaque da Seleção da K League 2 em 2020 (10 gols e 9 assistências), vestindo o uniforme de 2020 com o leopardo no peito.",
     },
     minFinish: "hyper",
     serial: "07/12",
@@ -581,6 +571,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "l-cadenazzi",
     kind: "legend",
+    cardType: "unit",
     name: "Felipe Cadenazzi",
     korean: "까데나시",
     sublabel: "#9 · 2022 MOKDONG ST",
@@ -588,17 +579,18 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     pos: "ST",
     role: "FWD",
     baseColor: "gold",
-    baseStats: { pac: 73, sho: 84, pas: 72, dri: 76, def: 46, phy: 86 },
-    styles: ["Power Header", "Aerial"],
-    ability: "aerial-power",
+    cost: 4,
+    baseAtk: 8,
+    baseHp: 7,
+    keywords: ["dead-ball", "wall"],
     synergies: ["mokdong-icons"],
     accent: "#38bdf8",
     artPath: "clash/legends/cadenazzi-2022.webp",
     thumbPath: "clash/legends/cadenazzi-2022.webp",
     era: "2022 · Mokdong Debut Polo Collar",
     bio: {
-      en: "Towering Argentine #9 who led the line during Seoul E-Land's very first season at Mokdong Stadium in 2022, sporting the crisp white polo-collar leopard kit.",
-      pt: "Centroavante argentino camisa #9 que comandou o ataque na estreia do Seoul E-Land no Estádio de Mokdong em 2022, com a elegante camisa de gola polo branca.",
+      en: "Towering Argentine #9 who led the line during Seoul E-Land's first season at Mokdong Stadium in 2022, sporting the white polo-collar leopard kit.",
+      pt: "Centroavante argentino #9 que liderou o ataque na estreia em Mokdong em 2022, com a elegante camisa de gola polo branca.",
     },
     minFinish: "hyper",
     serial: "08/12",
@@ -607,6 +599,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "l-byun-kyung-jun",
     kind: "legend",
+    cardType: "unit",
     name: "Byun Kyung-jun",
     korean: "변경준 · Change Jun",
     sublabel: "#16 · 2023 ICON LW",
@@ -614,17 +607,18 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     pos: "LW",
     role: "FWD",
     baseColor: "gold",
-    baseStats: { pac: 85, sho: 79, pas: 78, dri: 84, def: 54, phy: 73 },
-    styles: ["Quick Step", "Technical"],
-    ability: "rapid-wing",
+    cost: 3,
+    baseAtk: 7,
+    baseHp: 5,
+    keywords: ["rush", "playmaker"],
     synergies: ["mokdong-icons"],
     accent: "#f97316",
     artPath: "clash/legends/byun-kyung-jun-2023.webp",
     thumbPath: "clash/legends/byun-kyung-jun-2023.webp",
     era: "2023 · Han River Bridge Stripes Kit",
     bio: {
-      en: "Fan-favorite 'Change Jun' (118+ appearances, 25 goals, 2023-26), pictured celebrating in the 2023 vertical leopard-stripe kit inspired by Seoul's Han River bridges.",
-      pt: "Xodó da torcida conhecido como 'Change Jun' (118+ jogos e 25 gols, 2023-26), comemorando com a camisa de listras verticais de 2023 inspirada nas pontes do Rio Han.",
+      en: "Fan-favorite 'Change Jun' (118+ appearances, 25 goals, 2023-26) in the 2023 vertical leopard-stripe kit inspired by Seoul's Han River bridges.",
+      pt: "Xodó da torcida 'Change Jun' (118+ jogos e 25 gols, 2023-26), com a camisa de listras verticais de 2023 inspirada nas pontes do Rio Han.",
     },
     minFinish: "hyper",
     serial: "09/12",
@@ -633,6 +627,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "l-bruno-silva",
     kind: "legend",
+    cardType: "unit",
     name: "Bruno Silva",
     korean: "브루노 실바",
     sublabel: "#29 · 2024 PLAYOFF HERO",
@@ -640,17 +635,18 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     pos: "RW",
     role: "FWD",
     baseColor: "gold",
-    baseStats: { pac: 84, sho: 83, pas: 79, dri: 85, def: 52, phy: 76 },
-    styles: ["Finesse Shot", "Rapid"],
-    ability: "dead-ball",
+    cost: 4,
+    baseAtk: 8,
+    baseHp: 6,
+    keywords: ["rush", "dead-ball"],
     synergies: ["mokdong-icons", "brazil-flair"],
     accent: "#EB003B",
     artPath: "clash/legends/bruno-silva-2024.webp",
     thumbPath: "clash/legends/bruno-silva-2024.webp",
     era: "2024 · 10th-Anniversary Armor Kit",
     bio: {
-      en: "2024 top scorer (10 goals, 5 assists) who struck in the historic Promotion Playoff against Jeonbuk, dressed in the metallic-gold 10th-anniversary warrior-collar home shirt.",
-      pt: "Artilheiro do time em 2024 (10 gols e 5 assistências) e autor de gol nos históricos playoffs contra o Jeonbuk, com o manto dourado de 10 anos do clube.",
+      en: "2024 top scorer (10 goals, 5 assists) who struck in the historic Promotion Playoff against Jeonbuk in the gold 10th-anniversary warrior-collar shirt.",
+      pt: "Artilheiro do time em 2024 (10 gols e 5 assistências) e autor de gol nos playoffs contra o Jeonbuk, com o manto dourado de 10 anos do clube.",
     },
     minFinish: "hyper",
     serial: "10/12",
@@ -659,6 +655,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "s-leoul",
     kind: "legend",
+    cardType: "unit",
     name: "Leoul · King of Mokdong",
     korean: "레울 · 목동의 왕",
     sublabel: "ICON · MASCOT",
@@ -666,17 +663,18 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     pos: "ST",
     role: "MASCOT",
     baseColor: "gold",
-    baseStats: { pac: 81, sho: 82, pas: 77, dri: 83, def: 72, phy: 81 },
-    styles: ["Power Shot", "Rapid"],
-    ability: "mokdong-roar",
+    cost: 4,
+    baseAtk: 7,
+    baseHp: 7,
+    keywords: ["roar", "rush"],
     synergies: ["mokdong-icons", "mascot-pack"],
     accent: "#B38259",
     artPath: "leoul-celebrate.webp",
     thumbPath: "leoul-ready.webp",
     era: "2026 · Mokdong Crown Edition",
     bio: {
-      en: "Seoul E-Land FC's royal leopard mascot leading the Mokdong north stand in the 2026 navy E-LAND shirt.",
-      pt: "O leopardo mascote oficial do Seoul E-Land FC comandando a arquibancada norte de Mokdong com a camisa 2026.",
+      en: "Seoul E-Land FC's royal leopard mascot — enters the pitch with a stadium Roar that damages every enemy defender!",
+      pt: "O leopardo mascote do Seoul E-Land FC — entra em campo com um Rugido que atinge todos os defensores rivais!",
     },
     minFinish: "hyper",
     serial: "11/12",
@@ -684,6 +682,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "s-lenyang",
     kind: "legend",
+    cardType: "unit",
     name: "Lenyang · Starry Charm",
     korean: "레냥 · 별빛 마스코트",
     sublabel: "ICON · MASCOT",
@@ -691,149 +690,193 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     pos: "CAM",
     role: "MASCOT",
     baseColor: "gold",
-    baseStats: { pac: 83, sho: 76, pas: 82, dri: 85, def: 71, phy: 73 },
-    styles: ["Technical", "Incisive Pass"],
-    ability: "lucky-paw",
+    cost: 3,
+    baseAtk: 6,
+    baseHp: 6,
+    keywords: ["lucky-paw", "playmaker"],
     synergies: ["mokdong-icons", "mascot-pack"],
     accent: "#113EAE",
     artPath: "lenyang-starry.webp",
     thumbPath: "lenyang-ready.webp",
     era: "2026 · Starry Mokdong Edition",
     bio: {
-      en: "Leoul's mischievous kitten sidekick whose Lucky Paw nullifies rival bonuses and shines in holographic prism foil.",
-      pt: "A mascote felina parceira do Leoul, cuja Pata da Sorte anula bônus rivais e brilha em holografia prismática.",
+      en: "Leoul's mischievous kitten sidekick — draws a bonus card, adds +1 Energy, and boosts teammates on deploy!",
+      pt: "A mascote felina parceira do Leoul — compra carta extra, gera +1 de Energia e fortalece companheiros ao entrar!",
     },
     minFinish: "hyper",
     serial: "12/12",
   },
 ];
 
-/** 5 Matchday Spirit Cards — Head Coach Kim Do-gyun, Supporters (NUEVO & Guncheong), Leoul Girls Cheerleaders & Cheer Captain! */
+/** 6 Matchday Action / Supporter SPELL Cards — Coach Kim Do-gyun, Reporter Jo Aram, NUEVO, Guncheong, Leoul Girls & Cheer Captain! */
 const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "c-kim-do-gyun",
     kind: "supporter",
+    cardType: "spell",
     name: "Kim Do-gyun · Head Coach",
     korean: "김도균 감독",
-    sublabel: "HEAD COACH · MGR",
-    baseOvr: 75,
+    sublabel: "COACH SPELL · 2⚡",
+    baseOvr: 76,
     pos: "CAM",
     role: "STAFF",
     baseColor: "gold",
-    baseStats: { pac: 66, sho: 70, pas: 81, dri: 72, def: 79, phy: 76 },
-    styles: ["Pinged Pass", "Anticipate"],
-    ability: "tactical-plan",
+    cost: 2,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "coach-plan",
     synergies: ["leoul-park", "squad-2026"],
     accent: "#0B1752",
     artPath: "clash/club/kim-do-gyun-coach.webp",
     thumbPath: "clash/club/kim-do-gyun-coach.webp",
     era: "2024-26 · Touchline Architect",
     bio: {
-      en: "Seoul E-Land FC head coach since December 2023. Guided the club to consecutive promotion playoffs with brave, front-foot pressing football.",
-      pt: "Técnico do Seoul E-Land FC desde dezembro de 2023. Levou o clube a playoffs consecutivos de acesso com futebol ofensivo e pressão alta.",
+      en: "Seoul E-Land FC head coach since Dec 2023. Cast to draw 2 cards and rally every friendly player on the pitch with +2 ATK / +2 HP!",
+      pt: "Técnico do Seoul E-Land FC desde dez/2023. Jogue para comprar 2 cartas e dar +2 ATQ / +2 DEF a todo seu time em campo!",
     },
-    minFinish: "foil",
-    serial: "S1/05",
+    minFinish: "base",
+    serial: "S1/06",
+  },
+  {
+    id: "c-reporter-aram",
+    kind: "supporter",
+    cardType: "spell",
+    name: "Jo Aram · Team Reporter",
+    korean: "조아람 리포터 · 서울이 조아람!",
+    sublabel: "PRESS SPELL · 1⚡",
+    baseOvr: 75,
+    pos: "CM",
+    role: "STAFF",
+    baseColor: "gold",
+    cost: 1,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "aram-interview",
+    synergies: ["leoul-park", "squad-2026"],
+    accent: "#113EAE",
+    artPath: "clash/club/reporter-jo-aram.webp",
+    thumbPath: "clash/club/reporter-jo-aram.webp",
+    era: "2026 · 'Seoul-i Jo Aram!' Reporter",
+    bio: {
+      en: "Seoul E-Land FC's beloved pitchside reporter and host of 'Seoul-i Jo Aram!' Cast to draw 2 cards and give your next player RUSH & +2 ATK!",
+      pt: "A querida repórter oficial do Seoul E-Land FC e anfitriã do 'Seoul-i Jo Aram!' Compre 2 cartas e dê ÍMPETO e +2 ATQ ao seu próximo jogador!",
+    },
+    minFinish: "base",
+    serial: "S2/06",
   },
   {
     id: "c-nuevo",
     kind: "supporter",
+    cardType: "spell",
     name: "NUEVO Supporters",
     korean: "누에보 · E3 서포터즈",
-    sublabel: "SUPPORTERS · EST. 2018",
-    baseOvr: 74,
+    sublabel: "STAND SPELL · 2⚡",
+    baseOvr: 75,
     pos: "CM",
     role: "SUP",
     baseColor: "gold",
-    baseStats: { pac: 77, sho: 72, pas: 80, dri: 78, def: 71, phy: 75 },
-    styles: ["Incisive Pass", "Relentless"],
-    ability: "e3-chorus",
+    cost: 2,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "nuevo-voice",
     synergies: ["leoul-park"],
     accent: "#113EAE",
     artPath: "clash/club/supporters-nuevo.webp",
     thumbPath: "clash/club/supporters-nuevo.webp",
     era: "Est. 2018 · Section E3 Voice",
     bio: {
-      en: "Founded in 2018, NUEVO blends 'New', 'Nu-e' (Jamsil) and 'Voice' — carrying Seoul E-Land's songs from Section E3 with megaphones, flags and nonstop energy.",
-      pt: "Fundada em 2018, a torcida NUEVO une 'Novo', 'Nu-e' (Jamsil) e 'Voz', puxando os cantos do Seoul E-Land no Setor E3 com megafones, bandeiras e paixão.",
+      en: "Founded in 2018 in Section E3, NUEVO lifts the entire attack: all friendly players gain +3 ATK this turn plus +4 direct Goal Pressure!",
+      pt: "Fundada em 2018 no Setor E3, a NUEVO inflama o ataque: todo o time ganha +3 ATQ neste turno e +4 de Pressão de Gol direta!",
     },
     minFinish: "base",
-    serial: "S2/05",
+    serial: "S3/06",
   },
   {
     id: "c-guncheong",
     kind: "supporter",
+    cardType: "spell",
     name: "Guncheong Drum Corps",
     korean: "군청 · 울트라마린 서포터즈",
-    sublabel: "SUPPORTERS · EST. 2023",
-    baseOvr: 75,
+    sublabel: "ULTRA SPELL · 2⚡",
+    baseOvr: 76,
     pos: "CDM",
     role: "SUP",
     baseColor: "gold",
-    baseStats: { pac: 73, sho: 75, pas: 74, dri: 72, def: 80, phy: 82 },
-    styles: ["Bruiser", "Relentless"],
-    ability: "drum-thunder",
+    cost: 2,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "guncheong-drums",
     synergies: ["leoul-park"],
     accent: "#0B1752",
     artPath: "clash/club/supporters-guncheong.webp",
     thumbPath: "clash/club/supporters-guncheong.webp",
     era: "Est. 2023 · E3 & S Drum Ultras",
     bio: {
-      en: "Named for Seoul E-Land's deep ultramarine navy (군청), this booming drum-and-flag supporters group shakes Leoul Park from Sections E3 and S.",
-      pt: "Batizada em homenagem ao azul-marinho profundo do clube (군청), a torcida faz o Leoul Park tremer com bumbos e bandeirões nos setores E3 e S.",
+      en: "Named for the club's ultramarine navy (군청), their booming drums blast ALL rival pitch units for 3 damage and fortify your team +2 HP!",
+      pt: "Batizada pelo azul-marinho profundo (군청), sua bateria causa 3 de dano em TODOS os rivais em campo e dá +2 DEF ao seu time!",
     },
     minFinish: "base",
-    serial: "S3/05",
+    serial: "S4/06",
   },
   {
     id: "c-leoul-girls",
     kind: "supporter",
+    cardType: "spell",
     name: "Leoul Girls Cheerleaders",
     korean: "레울걸스 · 치어리더팀",
-    sublabel: "CHEER SQUAD · LEOUL PARK",
-    baseOvr: 74,
+    sublabel: "CHEER SPELL · 1⚡",
+    baseOvr: 75,
     pos: "RW",
     role: "SUP",
     baseColor: "gold",
-    baseStats: { pac: 81, sho: 73, pas: 77, dri: 82, def: 68, phy: 72 },
-    styles: ["Rapid", "Technical"],
-    ability: "leoul-girls-spark",
+    cost: 1,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "leoul-girls-spark",
     synergies: ["leoul-park"],
     accent: "#B38259",
     artPath: "clash/club/cheerleaders-leoul-girls.webp",
     thumbPath: "clash/club/cheerleaders-leoul-girls.webp",
     era: "2026 · Official Cheer Squad",
     bio: {
-      en: "Seoul E-Land FC's official cheerleading squad (레울걸스) bringing electric matchday choreography and navy-and-gold pom-pom energy to Mokdong Stadium.",
-      pt: "A equipe oficial de líderes de torcida do Seoul E-Land FC (레울걸스), levantando o Estádio de Mokdong com coreografias e pompons azul e dourado.",
+      en: "Seoul E-Land's official cheerleading squad (레울걸스) — restores +2 Energy right now and readies all your exhausted pitch attackers to strike again!",
+      pt: "A equipe oficial de líderes de torcida (레울걸스) — restaura +2 de Energia agora e reativa todos os seus atacantes para chutar de novo!",
     },
     minFinish: "base",
-    serial: "S4/05",
+    serial: "S5/06",
   },
   {
     id: "c-cheer-captain",
     kind: "supporter",
+    cardType: "spell",
     name: "Cheer Captain · Song Jong-min",
     korean: "송종민 응원단장",
-    sublabel: "CHEER CAPTAIN · STANDS",
-    baseOvr: 74,
+    sublabel: "STADIUM SPELL · 3⚡",
+    baseOvr: 76,
     pos: "CAM",
     role: "SUP",
     baseColor: "gold",
-    baseStats: { pac: 78, sho: 78, pas: 79, dri: 76, def: 71, phy: 78 },
-    styles: ["Power Shot", "Relentless"],
-    ability: "mokdong-roar",
+    cost: 3,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "cheer-captain-roar",
     synergies: ["leoul-park"],
     accent: "#EB003B",
     artPath: "clash/club/cheer-captain-mokdong.webp",
     thumbPath: "clash/club/cheer-captain-mokdong.webp",
     era: "2026 · Leoul Park Stage Leader",
     bio: {
-      en: "Seoul E-Land's official stadium cheer captain leading thousands of fans through '짝짝 짝짝짝 서울!' and Song of Seoul every matchday.",
-      pt: "O puxador oficial de torcida do Seoul E-Land, comandando milhares de vozes em '짝짝 짝짝짝 서울!' e na Canção de Seoul em cada partida.",
+      en: "Leads '짝짝 짝짝짝 서울!' across Leoul Park — fires +5 direct Goal Pressure and gives every friendly pitch unit +2 ATK & RUSH!",
+      pt: "Puxa '짝짝 짝짝짝 서울!' no Leoul Park — dispara +5 de Pressão de Gol direta e dá +2 ATQ e ÍMPETO a todo seu time!",
     },
     minFinish: "base",
-    serial: "S5/05",
+    serial: "S6/06",
   },
 ];
 
@@ -854,19 +897,16 @@ export function instantiateCard(templateId: string, finish: CardFinish = "base")
   const tpl = TEMPLATE_BY_ID[templateId];
   if (!tpl) throw new Error(`Unknown card template: ${templateId}`);
   const effectiveFinish = FINISH_RANK[finish] < FINISH_RANK[tpl.minFinish] ? tpl.minFinish : finish;
-  const statAdd = FINISH_STAT_BONUS[effectiveFinish];
   const ovr = clamp(tpl.baseOvr + FINISH_OVR_BONUS[effectiveFinish], 50, 96);
-  const stats = {} as Record<StatKey, number>;
-  for (const k of STAT_KEYS) {
-    stats[k] = clamp(tpl.baseStats[k] + statAdd, 24, 99);
-  }
+  const atk = tpl.cardType === "unit" ? tpl.baseAtk + FINISH_ATK_BONUS[effectiveFinish] : 0;
+  const hp = tpl.cardType === "unit" ? tpl.baseHp + FINISH_HP_BONUS[effectiveFinish] : 0;
   const color: CardColor = ovr >= 75 || effectiveFinish === "hyper" || effectiveFinish === "secret" ? "gold" : tpl.baseColor;
-  // On 2026 squad players, pulling Hyper Rare or Secret Rare showcases their alternate 2026 Away sticker kit!
   const useAltArt = Boolean(tpl.altArtPath && (effectiveFinish === "hyper" || effectiveFinish === "secret"));
   return {
     id: `${tpl.id}:${effectiveFinish}`,
     templateId: tpl.id,
     kind: tpl.kind,
+    cardType: tpl.cardType,
     finish: effectiveFinish,
     name: tpl.name,
     korean: tpl.korean,
@@ -875,9 +915,11 @@ export function instantiateCard(templateId: string, finish: CardFinish = "base")
     pos: tpl.pos,
     role: tpl.role,
     color,
-    stats,
-    styles: tpl.styles,
-    ability: tpl.ability,
+    cost: tpl.cost,
+    atk,
+    hp,
+    keywords: tpl.keywords,
+    spellEffect: tpl.spellEffect,
     synergies: tpl.synergies,
     accent: tpl.accent,
     artPath: useAltArt ? tpl.altArtPath! : tpl.artPath,
@@ -888,222 +930,77 @@ export function instantiateCard(templateId: string, finish: CardFinish = "base")
     num: tpl.num,
     slug: tpl.slug,
     isGk: tpl.isGk,
-    archetype: tpl.archetype,
   };
 }
 
-const RIVAL_ARCHETYPES: {
-  archetype: RivalArchetype;
-  pos: FcPos;
-  role: BattleRole;
-  ovrOffset: number;
-  deltas: Record<StatKey, number>;
-  style: string;
-  ability: AbilityId;
-}[] = [
-  { archetype: "keeper", pos: "GK", role: "GK", ovrOffset: 0, deltas: { pac: -14, sho: -22, pas: 2, dri: 2, def: 9, phy: 7 }, style: "Quick Reflexes", ability: "clean-sheet" },
-  { archetype: "wall", pos: "CB", role: "DEF", ovrOffset: 0, deltas: { pac: -6, sho: -20, pas: -2, dri: -8, def: 9, phy: 10 }, style: "Bruiser", ability: "iron-wall" },
-  { archetype: "engine", pos: "CM", role: "MID", ovrOffset: 0, deltas: { pac: 1, sho: -2, pas: 9, dri: 6, def: 3, phy: 3 }, style: "Pinged Pass", ability: "playmaker" },
-  { archetype: "wing", pos: "LW", role: "FWD", ovrOffset: 1, deltas: { pac: 10, sho: 4, pas: 1, dri: 9, def: -22, phy: -4 }, style: "Rapid", ability: "rapid-wing" },
-  { archetype: "captain", pos: "ST", role: "FWD", ovrOffset: 2, deltas: { pac: 5, sho: 10, pas: 0, dri: 5, def: -22, phy: 7 }, style: "Power Shot", ability: "dead-ball" },
-];
-
-const CLASH_TIER_OVR: Record<1 | 2 | 3 | 4, number> = { 1: 64, 2: 68, 3: 72, 4: 76 };
-
-export function buildRivalDeck(slug: OpponentSlug, seed = 1): ClashCard[] {
-  const opp = OPPONENTS[slug];
-  const tier = AI_TIER[slug];
-  const baseOvr = CLASH_TIER_OVR[tier];
-  const strengthNudge = Math.round((RIVAL_STRENGTH[slug] - 73) / 14);
-  const rand = rng(seedFromString(`tcg-rival:${slug}:${seed}`));
-
-  const cards: ClashCard[] = RIVAL_ARCHETYPES.map((arch) => {
-    const finish: CardFinish =
-      tier === 4 && arch.archetype === "captain"
-        ? "hyper"
-        : tier >= 3 && (arch.archetype === "captain" || arch.archetype === "wing")
-          ? "holo"
-          : tier >= 2 && arch.archetype === "captain"
-            ? "foil"
-            : "base";
-    const ovr = clamp(baseOvr + arch.ovrOffset + strengthNudge, 56, 86);
-    const stats = {} as Record<StatKey, number>;
-    for (const k of STAT_KEYS) {
-      stats[k] = clamp(ovr + arch.deltas[k], 24, 95);
-    }
-    const color: CardColor = ovr >= 75 || finish === "hyper" ? "gold" : ovr >= 65 ? "silver" : "bronze";
-    return {
-      id: `${rivalCardId(slug)}:${arch.archetype}`,
-      templateId: rivalCardId(slug),
-      kind: "rival",
-      finish,
-      name: opp.name,
-      korean: opp.korean,
-      sublabel: opp.club,
-      ovr,
-      pos: arch.pos,
-      role: arch.role,
-      color,
-      stats,
-      styles: [arch.style],
-      ability: arch.ability,
-      synergies: ["mascot-pack"],
-      accent: opp.color,
-      artPath: `h2h/mascot-heads/${slug}.webp`,
-      thumbPath: `h2h/mascot-heads/${slug}.webp`,
-      slug,
-      isGk: arch.archetype === "keeper",
-      archetype: arch.archetype,
-    };
-  });
-
-  for (let i = cards.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [cards[i], cards[j]] = [cards[j], cards[i]];
-  }
-  return cards;
-}
-
-export function matchingStyle(card: ClashCard, stat: StatKey): string | null {
-  for (const st of card.styles) {
-    if (STYLE_STAT_MAP[st] === stat) return st;
-  }
-  return null;
-}
-
-export function roleMatchupBonus(attacker: BattleRole, defender: BattleRole, stat: StatKey): number {
-  if (attacker === "GK" && (stat === "def" || stat === "phy")) return ROLE_BONUS;
-  if (attacker === "STAFF" && (stat === "pas" || stat === "def")) return ROLE_BONUS;
-  if (attacker === "SUP" && defender !== "SUP") return ROLE_BONUS;
-  if (attacker === "MASCOT" && defender !== "MASCOT") return ROLE_BONUS;
-  if (attacker === "FWD" && defender === "DEF") return ROLE_BONUS;
-  if (attacker === "DEF" && defender === "MID") return ROLE_BONUS;
-  if (attacker === "MID" && defender === "FWD") return ROLE_BONUS;
-  return 0;
-}
-
-export function evaluateAbility(
-  card: ClashCard,
-  stat: StatKey,
-): { bonus: number; shields: boolean; carryNext: number } {
-  let bonus = 0;
-  let shields = false;
-  let carryNext = 0;
-
-  if (card.finish === "hyper" || card.finish === "secret") {
-    bonus += 2;
-  }
-
-  switch (card.ability) {
-    case "dead-ball":
-      if (stat === "sho" || stat === "pas") bonus += 3;
-      break;
-    case "playmaker":
-      if (stat === "pas" || stat === "dri") bonus += 2;
-      carryNext = 3;
-      break;
-    case "iron-wall":
-      if (stat === "def" || stat === "phy") bonus += 3;
-      shields = true;
-      break;
-    case "rapid-wing":
-      if (stat === "pac" || stat === "dri") bonus += 3;
-      break;
-    case "aerial-power":
-      if (stat === "phy" || stat === "sho") bonus += 3;
-      break;
-    case "clean-sheet":
-      if (stat === "def" || stat === "phy") bonus += 4;
-      shields = stat === "def" || stat === "phy";
-      break;
-    case "mokdong-roar":
-      bonus += 4;
-      carryNext = 2;
-      break;
-    case "lucky-paw":
-      if (stat === "dri" || stat === "pas" || stat === "pac") bonus += 3;
-      shields = true;
-      break;
-    case "rival-flair":
-      if (stat === "pac" || stat === "sho") bonus += 2;
-      break;
-    case "tactical-plan":
-      if (stat === "pas" || stat === "def") bonus += 3;
-      carryNext = 4;
-      break;
-    case "e3-chorus":
-      if (stat === "pas" || stat === "dri") bonus += 3;
-      carryNext = 3;
-      break;
-    case "drum-thunder":
-      if (stat === "phy" || stat === "def") bonus += 3;
-      shields = true;
-      break;
-    case "leoul-girls-spark":
-      if (stat === "pac" || stat === "dri") bonus += 3;
-      carryNext = 3;
-      break;
-  }
-  return { bonus, shields, carryNext };
-}
-
-/** Compute active synergies from a 7-card deck (2+ cards sharing a SynergyId activates +2 for those cards). */
 export function computeDeckSynergies(cards: readonly ClashCard[]): SynergyId[] {
   const counts: Partial<Record<SynergyId, number>> = {};
   for (const c of cards) {
-    for (const s of c.synergies) {
-      counts[s] = (counts[s] ?? 0) + 1;
-    }
+    for (const s of c.synergies) counts[s] = (counts[s] ?? 0) + 1;
   }
   const active: SynergyId[] = [];
   for (const [k, v] of Object.entries(counts) as [SynergyId, number][]) {
-    const need = k === "squad-2026" ? 3 : 2;
+    const need = k === "squad-2026" ? 4 : 2;
     if (v >= need) active.push(k);
   }
   return active;
 }
 
-export function cardActiveSynergy(card: ClashCard, activeSynergies: readonly SynergyId[]): SynergyId | null {
-  for (const s of card.synergies) {
-    if (activeSynergies.includes(s)) return s;
-  }
-  return null;
+/** Encode a 10-card deck + finishes into a short shareable PvP Challenge Code (`SED1-...`). */
+export function encodeDeckCode(handle: string, save: ClashSave): string {
+  const safeName = handle.replace(/[^a-zA-Z0-9가-힣 _-]/g, "").trim().slice(0, 18) || "Mokdong Fan";
+  const entries = save.deck
+    .filter((id) => Boolean(TEMPLATE_BY_ID[id]))
+    .slice(0, DECK_SIZE)
+    .map((id) => `${id}.${FINISH_RANK[save.collection[id]?.finish ?? "base"]}`);
+  const payload = JSON.stringify({ n: safeName, c: entries });
+  // Pure JS UTF-8 safe base64 (works in Node & Browser)
+  const bytes = new TextEncoder().encode(payload);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return `SED1-${btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
 }
 
-export function previewCardStat(
-  card: ClashCard,
-  stat: StatKey,
-  opts?: { roar?: boolean; carry?: number; activeSynergies?: readonly SynergyId[] },
-): { base: number; styleBonus: number; styleName: string | null; abilityBonus: number; synergyBonus: number; total: number } {
-  const base = card.stats[stat];
-  const styleName = matchingStyle(card, stat);
-  const styleBonus = styleName ? STYLE_BONUS : 0;
-  const ab = evaluateAbility(card, stat);
-  const synergyBonus = opts?.activeSynergies && cardActiveSynergy(card, opts.activeSynergies) ? SYNERGY_BONUS : 0;
-  const carry = opts?.carry ?? 0;
-  const roar = opts?.roar ? ROAR_BONUS : 0;
-  return {
-    base,
-    styleBonus,
-    styleName,
-    abilityBonus: ab.bonus,
-    synergyBonus,
-    total: base + styleBonus + ab.bonus + synergyBonus + carry + roar,
-  };
+/** Decode a friend's PvP Deck Challenge Code into a playable opponent deck. */
+export function decodeDeckCode(code: string): { handle: string; cards: ClashCard[] } | null {
+  try {
+    const clean = code.trim();
+    if (!clean.startsWith("SED1-")) return null;
+    const b64 = clean.slice(5).replace(/-/g, "+").replace(/_/g, "/");
+    const padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+    const bin = atob(padded);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    const parsed = JSON.parse(new TextDecoder().decode(bytes)) as { n?: string; c?: string[] };
+    if (!Array.isArray(parsed.c) || parsed.c.length < 5) return null;
+    const cards: ClashCard[] = [];
+    for (const token of parsed.c.slice(0, DECK_SIZE)) {
+      const [id, rankStr] = String(token).split(".");
+      if (!TEMPLATE_BY_ID[id]) continue;
+      const fin = FINISH_ORDER[clamp(Number(rankStr) || 0, 0, FINISH_ORDER.length - 1)];
+      cards.push(instantiateCard(id, fin));
+    }
+    if (cards.length < 5) return null;
+    while (cards.length < DECK_SIZE) {
+      cards.push(instantiateCard(STARTER_CARD_IDS[cards.length % STARTER_CARD_IDS.length], "base"));
+    }
+    return { handle: String(parsed.n ?? "Challenger").slice(0, 18), cards };
+  } catch {
+    return null;
+  }
 }
 
 export function createDefaultSave(): ClashSave {
   const collection: Record<string, CollectionEntry> = {};
   for (const id of STARTER_CARD_IDS) {
-    const startFinish: CardFinish = id === "p-7" || id === "c-kim-do-gyun" ? "foil" : "base";
-    collection[id] = { finish: startFinish, copies: 1 };
+    collection[id] = { finish: id === "p-7" ? "foil" : "base", copies: 1 };
   }
   return {
     collection,
     beaten: [],
-    // Welcome PoC starter bundle: 1 guaranteed Hyper Mystery Vault + 1 Prismatic Holo Pack + 2 Mystery Packs!
-    packs: { mystery: 2, "holo-box": 1, "hyper-vault": 1 },
-    coins: 100,
+    // Balanced scarce starter: 2 Mystery Matchday Packs + 60 Coins (earn Hyper/Secret pulls!)
+    packs: { mystery: 2, "holo-box": 0, "hyper-vault": 0 },
+    coins: 60,
     pityCounter: 0,
     packsOpened: 0,
     wins: 0,
@@ -1111,9 +1008,11 @@ export function createDefaultSave(): ClashSave {
     draws: 0,
     streak: 0,
     bestStreak: 0,
+    totalGoals: 0,
+    bestMatchGoals: 0,
     lastDaily: null,
     claimedGames: [],
-    deck: ["p-7", "p-16", "p-5", "p-10", "p-1", "c-kim-do-gyun", "p-90"],
+    deck: ["p-7", "p-16", "p-5", "p-10", "p-1", "p-6", "p-13", "p-90", "c-kim-do-gyun", "c-reporter-aram"],
   };
 }
 
@@ -1122,15 +1021,6 @@ export function sanitizeSave(raw: Record<string, unknown> | null | undefined): C
   if (!raw || typeof raw !== "object") return def;
 
   const collection: Record<string, CollectionEntry> = { ...def.collection };
-
-  if (Array.isArray(raw.owned)) {
-    for (const id of raw.owned) {
-      if (typeof id === "string" && TEMPLATE_BY_ID[id] && !collection[id]) {
-        collection[id] = { finish: TEMPLATE_BY_ID[id].minFinish, copies: 1 };
-      }
-    }
-  }
-
   if (raw.collection && typeof raw.collection === "object") {
     for (const [id, entry] of Object.entries(raw.collection as Record<string, Partial<CollectionEntry>>)) {
       const tpl = TEMPLATE_BY_ID[id];
@@ -1151,8 +1041,8 @@ export function sanitizeSave(raw: Record<string, unknown> | null | undefined): C
     : [];
 
   const rawPacks = (raw.packs ?? {}) as Record<string, unknown>;
-  const hasV2Packs = "mystery" in rawPacks || "holo-box" in rawPacks || "hyper-vault" in rawPacks;
-  const packs: Record<PackTier, number> = hasV2Packs
+  const hasPacks = "mystery" in rawPacks || "holo-box" in rawPacks || "hyper-vault" in rawPacks;
+  const packs: Record<PackTier, number> = hasPacks
     ? {
         mystery: Math.max(0, Number(rawPacks.mystery) || 0),
         "holo-box": Math.max(0, Number(rawPacks["holo-box"]) || 0),
@@ -1161,13 +1051,7 @@ export function sanitizeSave(raw: Record<string, unknown> | null | undefined): C
     : { ...def.packs };
 
   const validDeck = Array.isArray(raw.deck)
-    ? [
-        ...new Set(
-          raw.deck
-            .map((x) => (typeof x === "number" ? playerCardId(x) : typeof x === "string" ? x : ""))
-            .filter((id) => Boolean(id && collection[id] && TEMPLATE_BY_ID[id])),
-        ),
-      ]
+    ? [...new Set(raw.deck.filter((id): id is string => typeof id === "string" && Boolean(collection[id] && TEMPLATE_BY_ID[id])))]
     : [];
   const deck = validDeck.length === DECK_SIZE ? validDeck : bestOwnedDeck(collection);
 
@@ -1183,6 +1067,8 @@ export function sanitizeSave(raw: Record<string, unknown> | null | undefined): C
     draws: Math.max(0, Number(raw.draws) || 0),
     streak: Math.max(0, Number(raw.streak) || 0),
     bestStreak: Math.max(0, Number(raw.bestStreak) || 0),
+    totalGoals: Math.max(0, Number(raw.totalGoals) || 0),
+    bestMatchGoals: Math.max(0, Number(raw.bestMatchGoals) || 0),
     lastDaily: typeof raw.lastDaily === "string" ? raw.lastDaily : null,
     claimedGames: Array.isArray(raw.claimedGames) ? [...new Set(raw.claimedGames.filter((g): g is string => typeof g === "string"))] : [],
     deck,
@@ -1197,13 +1083,14 @@ export function ownedCardList(collection: Record<string, CollectionEntry>): Clas
 
 export function bestOwnedDeck(collection: Record<string, CollectionEntry>): string[] {
   const cards = ownedCardList(collection).sort(
-    (a, b) => b.ovr - a.ovr || FINISH_RANK[b.finish] - FINISH_RANK[a.finish],
+    (a, b) => FINISH_RANK[b.finish] - FINISH_RANK[a.finish] || b.ovr - a.ovr,
   );
   const picked: string[] = [];
-  const wantRoles: BattleRole[] = ["GK", "DEF", "MID", "FWD"];
-  for (const r of wantRoles) {
-    const match = cards.find((c) => c.role === r && !picked.includes(c.templateId));
-    if (match) picked.push(match.templateId);
+  // Keep 2-3 low-cost Spells/Supporters + 1 GK + 2 DEF + attackers for a smooth TCG mana curve!
+  for (const s of cards.filter((c) => c.cardType === "spell").slice(0, 3)) picked.push(s.templateId);
+  for (const role of ["GK", "DEF", "DEF", "MID", "FWD", "FWD"] as BattleRole[]) {
+    const pick = cards.find((c) => c.role === role && !picked.includes(c.templateId));
+    if (pick) picked.push(pick.templateId);
   }
   for (const c of cards) {
     if (picked.length >= DECK_SIZE) break;
@@ -1212,255 +1099,524 @@ export function bestOwnedDeck(collection: Record<string, CollectionEntry>): stri
   return picked.slice(0, DECK_SIZE);
 }
 
-export function chooseRivalStat(card: ClashCard, tier: 1 | 2 | 3 | 4, seedKey: string): StatKey {
-  const ranked = [...STAT_KEYS].sort((a, b) => previewCardStat(card, b).total - previewCardStat(card, a).total);
-  const rand = rng(seedFromString(seedKey));
-  const roll = rand();
-  if (tier === 1) {
-    if (roll < 0.45) return ranked[0];
-    if (roll < 0.8) return ranked[1];
-    return ranked[2];
+/** Build a 10-card K League 2 rival mascot TCG deck scaled smoothly by club AI tier (1..4). */
+export function buildRivalTcgDeck(slug: OpponentSlug, seed: number): ClashCard[] {
+  const opp = OPPONENTS[slug];
+  const tier = AI_TIER[slug];
+  const rand = rng(seedFromString(`rival-tcg-10:${slug}:${seed}`));
+
+  const specs: { suffix: string; pos: FcPos; role: BattleRole; cost: number; atk: number; hp: number; kw: KeywordId[]; fin: CardFinish }[] = [
+    { suffix: "Scout", pos: "RW", role: "FWD", cost: 1, atk: 2, hp: 3, kw: ["rush"], fin: "base" },
+    { suffix: "Mid", pos: "CM", role: "MID", cost: 2, atk: 2 + Math.floor(tier / 2), hp: 4, kw: ["playmaker"], fin: "base" },
+    { suffix: "Wall", pos: "CB", role: "DEF", cost: 2, atk: 2, hp: 4 + Math.floor(tier / 2), kw: ["wall"], fin: "base" },
+    { suffix: "Winger", pos: "LW", role: "FWD", cost: 2, atk: 3 + Math.floor(tier / 2), hp: 3, kw: ["rush"], fin: tier >= 3 ? "foil" : "base" },
+    { suffix: "Keeper", pos: "GK", role: "GK", cost: 3, atk: 2, hp: 5 + tier, kw: ["wall", "clean-sheet"], fin: tier >= 2 ? "foil" : "base" },
+    { suffix: "Striker", pos: "ST", role: "FWD", cost: 3, atk: 4 + Math.floor(tier / 2), hp: 4, kw: ["dead-ball"], fin: tier >= 3 ? "foil" : "base" },
+    { suffix: "Anchor", pos: "CDM", role: "DEF", cost: 3, atk: 3, hp: 5 + Math.floor(tier / 2), kw: ["wall"], fin: "base" },
+    { suffix: "Ace", pos: "CAM", role: "MID", cost: 3, atk: 4 + Math.floor(tier / 2), hp: 4 + Math.floor(tier / 2), kw: ["playmaker"], fin: tier >= 3 ? "holo" : "base" },
+    { suffix: "Captain", pos: "ST", role: "FWD", cost: 4, atk: 5 + Math.floor(tier / 2), hp: 5 + Math.floor(tier / 2), kw: tier >= 4 ? ["rush", "dead-ball"] : ["dead-ball"], fin: tier >= 4 ? "hyper" : tier >= 3 ? "holo" : "foil" },
+    { suffix: "Titan", pos: "CB", role: "DEF", cost: 4, atk: 4 + Math.floor(tier / 2), hp: 6 + tier, kw: ["wall", "roar"], fin: tier >= 4 ? "holo" : "foil" },
+  ];
+
+  const deck: ClashCard[] = specs.map((sp, i) => ({
+    id: `${rivalCardId(slug)}:${i}`,
+    templateId: rivalCardId(slug),
+    kind: "rival",
+    cardType: "unit",
+    finish: sp.fin,
+    name: `${opp.name} ${sp.suffix}`,
+    korean: opp.korean,
+    sublabel: opp.club,
+    ovr: 60 + tier * 3 + sp.cost,
+    pos: sp.pos,
+    role: sp.role,
+    color: sp.fin === "hyper" ? "gold" : sp.fin === "holo" || sp.fin === "foil" ? "silver" : "bronze",
+    cost: sp.cost,
+    atk: sp.atk,
+    hp: sp.hp,
+    keywords: sp.kw,
+    synergies: ["mascot-pack"],
+    accent: opp.color,
+    artPath: `h2h/mascot-heads/${slug}.webp`,
+    thumbPath: `h2h/mascot-heads/${slug}.webp`,
+    slug,
+    isGk: sp.role === "GK",
+  }));
+
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
   }
-  if (tier === 2) return roll < 0.7 ? ranked[0] : ranked[1];
-  if (tier === 3) return roll < 0.88 ? ranked[0] : ranked[1];
-  return ranked[0];
+  return deck;
 }
 
-export function startMatch(save: ClashSave, rival: OpponentSlug, seed = Date.now()): MatchState {
-  const deckIds = save.deck.filter((id) => Boolean(save.collection[id] && TEMPLATE_BY_ID[id]));
-  const finalIds = deckIds.length === DECK_SIZE ? deckIds : bestOwnedDeck(save.collection);
-  const rand = rng(seed);
-  const shuffled = finalIds.map((id) => instantiateCard(id, save.collection[id]?.finish ?? "base"));
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+function shuffleCards(cards: ClashCard[], seed: number): ClashCard[] {
+  const arr = [...cards];
+  const r = rng(seed);
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
   }
-  const seoulHand = shuffled.slice(0, HAND_START);
-  const seoulDrawPile = shuffled.slice(HAND_START);
-  const rivalDeck = buildRivalDeck(rival, seed);
-  const activeSynergies = computeDeckSynergies(shuffled);
+  return arr;
+}
 
+function createSideState(id: SideId, name: string, avatarPath: string, accent: string, rawDeck: ClashCard[], seed: number): SideState {
+  const deck = shuffleCards(rawDeck, seed);
+  const hand = deck.splice(0, START_HAND_SIZE);
   return {
-    rival,
-    tier: AI_TIER[rival],
+    id,
+    name,
+    avatarPath,
+    accent,
+    energy: 3,
+    maxEnergy: 3,
+    goals: 0,
+    goalPressure: 0,
+    goalShield: 0,
+    hand,
+    deck,
+    discard: [],
+    lanes: [null, null, null],
+    synergies: computeDeckSynergies(rawDeck),
+    nextUnitRushBuff: false,
+    nextUnitAtkBuff: 0,
+  };
+}
+
+export function startTcgMatch(opts: {
+  mode: TcgMatchState["mode"];
+  p1Name: string;
+  p1Deck: ClashCard[];
+  p2Name: string;
+  p2AvatarPath: string;
+  p2Accent: string;
+  p2Deck: ClashCard[];
+  rivalSlug?: OpponentSlug | null;
+  aiTier?: 1 | 2 | 3 | 4;
+  seed?: number;
+}): TcgMatchState {
+  const seed = opts.seed ?? Date.now();
+  return {
+    mode: opts.mode,
+    rivalSlug: opts.rivalSlug ?? null,
+    aiTier: opts.aiTier ?? 2,
     round: 1,
-    initiative: "seoul",
-    seoulHand,
-    seoulDrawPile,
-    rivalDeck,
-    activeSynergies,
-    pendingRivalCard: null,
-    pendingRivalStat: null,
-    seoulCarryBonus: 0,
-    scoutAvailable: true,
-    scoutedRound: null,
-    switchAvailable: true,
-    roarAvailable: true,
-    seoulScore: 0,
-    rivalScore: 0,
-    seoulMargin: 0,
-    history: [],
+    activeSide: "p1",
+    p1: createSideState("p1", opts.p1Name, "leoul-ready.webp", "#0B1752", opts.p1Deck, seed ^ 101),
+    p2: createSideState("p2", opts.p2Name, opts.p2AvatarPath, opts.p2Accent, opts.p2Deck, seed ^ 202),
+    goalLog: [],
+    battleLog: [{ minute: 15, side: "p1", kind: "turn", text: `Kick-off! 15' — ${opts.p1Name} starts with 3⚡ Energy.` }],
     finished: false,
     winner: null,
     seed,
+    nextUid: 1,
   };
 }
 
-export function prepareTurn(state: MatchState): void {
-  if (state.finished) return;
-  if (state.initiative === "rival" && !state.pendingRivalCard) {
-    const rCard = state.rivalDeck[0];
-    state.pendingRivalCard = rCard;
-    state.pendingRivalStat = chooseRivalStat(rCard, state.tier, `ai-call:${state.seed}:${state.round}:${state.rival}`);
-  }
+export function getSide(state: TcgMatchState, side: SideId): SideState {
+  return side === "p1" ? state.p1 : state.p2;
 }
 
-export function useTacticalScout(state: MatchState): ClashCard | null {
-  if (state.finished || !state.scoutAvailable || state.rivalDeck.length === 0) return null;
-  state.scoutAvailable = false;
-  state.scoutedRound = state.round;
-  return state.rivalDeck[0];
+export function getOppSide(state: TcgMatchState, side: SideId): SideState {
+  return side === "p1" ? state.p2 : state.p1;
 }
 
-export function playHandCard(
-  state: MatchState,
-  handIndex: number,
-  chosenStat: StatKey | null,
-  useRoar = false,
-  useSwitch = false,
-): RoundRecord {
-  if (state.finished || state.round > TOTAL_ROUNDS) {
-    throw new Error("Match is already finished");
-  }
-  if (handIndex < 0 || handIndex >= state.seoulHand.length) {
-    throw new Error(`Invalid hand index ${handIndex}`);
-  }
-  prepareTurn(state);
-
-  const [seoulCard] = state.seoulHand.splice(handIndex, 1);
-  const rivalCard = state.pendingRivalCard ?? state.rivalDeck[0];
-  state.rivalDeck.shift();
-
-  const chooser = state.initiative;
-  const switchUsed = Boolean(useSwitch && state.switchAvailable && chooser === "rival" && chosenStat);
-  if (switchUsed) state.switchAvailable = false;
-
-  const stat: StatKey =
-    chooser === "seoul" || switchUsed
-      ? (chosenStat ?? STAT_KEYS[0])
-      : (state.pendingRivalStat ?? chooseRivalStat(rivalCard, state.tier, `ai-fb:${state.seed}:${state.round}`));
-
-  state.pendingRivalCard = null;
-  state.pendingRivalStat = null;
-
-  const roarUsed = Boolean(useRoar && state.roarAvailable);
-  if (roarUsed) state.roarAvailable = false;
-
-  const sStyleName = matchingStyle(seoulCard, stat);
-  const rStyleName = matchingStyle(rivalCard, stat);
-  let seoulStyleBonus = sStyleName ? STYLE_BONUS : 0;
-  let rivalStyleBonus = rStyleName ? STYLE_BONUS : 0;
-
-  const sAb = evaluateAbility(seoulCard, stat);
-  const rAb = evaluateAbility(rivalCard, stat);
-
-  let seoulAbilityBonus = sAb.bonus;
-  let rivalAbilityBonus = rAb.bonus;
-  let shieldTriggered = false;
-
-  if (sAb.shields && (rivalStyleBonus > 0 || rivalAbilityBonus > 0)) {
-    rivalStyleBonus = 0;
-    rivalAbilityBonus = 0;
-    shieldTriggered = true;
-  }
-  if (rAb.shields && seoulStyleBonus > 0 && !sAb.shields) {
-    seoulStyleBonus = 0;
-  }
-
-  const seoulRoleBonus = roleMatchupBonus(seoulCard.role, rivalCard.role, stat);
-  const rivalRoleBonus = roleMatchupBonus(rivalCard.role, seoulCard.role, stat);
-  const seoulSynergyId = cardActiveSynergy(seoulCard, state.activeSynergies);
-  const seoulSynergyBonus = seoulSynergyId ? SYNERGY_BONUS : 0;
-  const seoulCarryBonus = state.seoulCarryBonus;
-  state.seoulCarryBonus = sAb.carryNext;
-
-  const seoulBase = seoulCard.stats[stat];
-  const rivalBase = rivalCard.stats[stat];
-
-  const seoulTotal =
-    seoulBase +
-    seoulStyleBonus +
-    seoulAbilityBonus +
-    seoulRoleBonus +
-    seoulSynergyBonus +
-    seoulCarryBonus +
-    (roarUsed ? ROAR_BONUS : 0);
-  const rivalTotal = rivalBase + rivalStyleBonus + rivalAbilityBonus + rivalRoleBonus;
-
-  let winner: RoundWinner = "draw";
-  if (seoulTotal > rivalTotal) {
-    winner = "seoul";
-    state.seoulScore++;
-    state.initiative = "seoul";
-  } else if (rivalTotal > seoulTotal) {
-    winner = "rival";
-    state.rivalScore++;
-    state.initiative = "rival";
-  } else {
-    state.initiative = chooser === "seoul" ? "rival" : "seoul";
-  }
-
-  state.seoulMargin += seoulTotal - rivalTotal;
-
-  const rec: RoundRecord = {
-    round: state.round,
-    seoulCard,
-    rivalCard,
-    chooser,
-    stat,
-    seoulBase,
-    rivalBase,
-    seoulStyleBonus,
-    rivalStyleBonus,
-    seoulStyleName: seoulStyleBonus > 0 ? sStyleName : null,
-    rivalStyleName: rivalStyleBonus > 0 ? rStyleName : null,
-    seoulAbilityBonus,
-    rivalAbilityBonus,
-    seoulRoleBonus,
-    rivalRoleBonus,
-    seoulSynergyBonus,
-    seoulSynergyId,
-    seoulCarryBonus,
-    roarUsed,
-    switchUsed,
-    shieldTriggered,
-    nextCarryGranted: sAb.carryNext,
-    seoulTotal,
-    rivalTotal,
-    winner,
-  };
-  state.history.push(rec);
-  state.round++;
-
-  if (state.round > TOTAL_ROUNDS) {
-    state.finished = true;
-    if (state.seoulScore > state.rivalScore) state.winner = "seoul";
-    else if (state.rivalScore > state.seoulScore) state.winner = "rival";
-    else if (state.seoulMargin > 0) state.winner = "seoul";
-    else if (state.seoulMargin < 0) state.winner = "rival";
-    else state.winner = "draw";
-  } else {
-    if (state.seoulDrawPile.length > 0) {
-      state.seoulHand.push(state.seoulDrawPile.shift()!);
+function drawCards(side: SideState, count: number): number {
+  let drawn = 0;
+  for (let i = 0; i < count; i++) {
+    if (side.deck.length === 0 && side.discard.length > 0) {
+      // Recycle discard pile into fresh deck so 90-minute combos never starve!
+      side.deck = shuffleCards(side.discard, side.goals * 97 + side.discard.length * 13 + 7);
+      side.discard = [];
     }
-    prepareTurn(state);
+    if (side.deck.length === 0 || side.hand.length >= MAX_HAND_SIZE) break;
+    side.hand.push(side.deck.shift()!);
+    drawn++;
+  }
+  return drawn;
+}
+
+function addGoalPressure(state: TcgMatchState, attackerSide: SideId, amount: number, scorer: string, cardId: string): number {
+  const me = getSide(state, attackerSide);
+  const opp = getOppSide(state, attackerSide);
+  let remaining = Math.max(0, amount);
+  // Opponent's Clean Sheet keeper Goal Shield absorbs shot pressure first
+  if (opp.goalShield > 0 && remaining > 0) {
+    const blocked = Math.min(opp.goalShield, remaining);
+    opp.goalShield -= blocked;
+    remaining -= blocked;
+  }
+  if (remaining <= 0) return 0;
+
+  me.goalPressure += remaining;
+  let scored = 0;
+  const minute = TURN_MINUTES[Math.min(TOTAL_ROUNDS - 1, state.round - 1)];
+  while (me.goalPressure >= GOAL_THRESHOLD) {
+    me.goalPressure -= GOAL_THRESHOLD;
+    me.goals++;
+    scored++;
+    state.goalLog.push({ minute, side: attackerSide, scorer, cardId });
+    state.battleLog.push({ minute, side: attackerSide, kind: "goal", text: `⚽ GOAL!! ${minute}' ${scorer} scores for ${me.name}!` });
+  }
+  return scored;
+}
+
+function damageUnit(side: SideState, lane: 0 | 1 | 2, dmg: number): boolean {
+  const u = side.lanes[lane];
+  if (!u || dmg <= 0) return false;
+  if (u.shield) {
+    u.shield = false;
+    return false;
+  }
+  u.hp -= dmg;
+  if (u.hp <= 0) {
+    side.discard.push(u.card);
+    side.lanes[lane] = null;
+    return true;
+  }
+  return false;
+}
+
+/** Play a Unit card from the active player's hand into an empty pitch lane (0, 1, or 2). */
+export function deployUnitFromHand(state: TcgMatchState, handIndex: number, lane: 0 | 1 | 2): { ok: boolean; goalsScored: number } {
+  if (state.finished) return { ok: false, goalsScored: 0 };
+  const me = getSide(state, state.activeSide);
+  const opp = getOppSide(state, state.activeSide);
+  const card = me.hand[handIndex];
+  if (!card || card.cardType !== "unit") return { ok: false, goalsScored: 0 };
+  if (me.lanes[lane] !== null || me.energy < card.cost) return { ok: false, goalsScored: 0 };
+
+  me.energy -= card.cost;
+  me.hand.splice(handIndex, 1);
+
+  const hasSynergy = card.synergies.some((s) => me.synergies.includes(s));
+  const atk = card.atk + (hasSynergy ? 1 : 0) + me.nextUnitAtkBuff;
+  const hp = card.hp + (hasSynergy ? 1 : 0);
+  const canRush = card.keywords.includes("rush") || me.nextUnitRushBuff;
+  const maxAttacks = card.keywords.includes("double-strike") ? 2 : 1;
+
+  me.nextUnitAtkBuff = 0;
+  me.nextUnitRushBuff = false;
+
+  const unit: BoardUnit = {
+    uid: state.nextUid++,
+    card,
+    lane,
+    atk,
+    tempAtk: 0,
+    hp,
+    maxHp: hp,
+    attacksLeft: canRush ? maxAttacks : 0,
+    shield: card.keywords.includes("clean-sheet"),
+    summonedTurn: state.round,
+  };
+  me.lanes[lane] = unit;
+
+  const minute = TURN_MINUTES[Math.min(TOTAL_ROUNDS - 1, state.round - 1)];
+  state.battleLog.push({
+    minute,
+    side: state.activeSide,
+    kind: "deploy",
+    text: `${me.name} deploys ${card.name} (${atk}/${hp}) in lane ${lane + 1}.`,
+  });
+
+  let goalsScored = 0;
+  // On-Deploy TCG Abilities!
+  if (card.keywords.includes("playmaker")) {
+    for (const mate of me.lanes) {
+      if (mate && mate.uid !== unit.uid) mate.atk += 2;
+    }
+  }
+  if (card.keywords.includes("clean-sheet")) {
+    me.goalShield = Math.min(8, me.goalShield + 3);
+  }
+  if (card.keywords.includes("dead-ball")) {
+    const oppUnit = opp.lanes[lane];
+    if (oppUnit) {
+      damageUnit(opp, lane, 3);
+    }
+    goalsScored += addGoalPressure(state, state.activeSide, 3, `${card.name} (Free Kick)`, card.templateId);
+  }
+  if (card.keywords.includes("roar")) {
+    for (const l of [0, 1, 2] as const) damageUnit(opp, l, 2);
+  }
+  if (card.keywords.includes("lucky-paw")) {
+    drawCards(me, 1);
+    me.energy = Math.min(9, me.energy + 1);
   }
 
-  return rec;
+  return { ok: true, goalsScored };
+}
+
+/** Cast a Coach / Reporter / Supporters / Cheerleaders Action Spell directly from hand! */
+export function castSpellFromHand(state: TcgMatchState, handIndex: number): { ok: boolean; goalsScored: number } {
+  if (state.finished) return { ok: false, goalsScored: 0 };
+  const me = getSide(state, state.activeSide);
+  const opp = getOppSide(state, state.activeSide);
+  const card = me.hand[handIndex];
+  if (!card || card.cardType !== "spell" || !card.spellEffect || me.energy < card.cost) {
+    return { ok: false, goalsScored: 0 };
+  }
+
+  me.energy -= card.cost;
+  me.hand.splice(handIndex, 1);
+  me.discard.push(card);
+
+  const finishBonus = FINISH_RANK[card.finish] >= FINISH_RANK.hyper ? 1 : 0;
+  const minute = TURN_MINUTES[Math.min(TOTAL_ROUNDS - 1, state.round - 1)];
+  let goalsScored = 0;
+
+  switch (card.spellEffect) {
+    case "coach-plan":
+      drawCards(me, 2);
+      for (const u of me.lanes) {
+        if (u) {
+          u.atk += 2 + finishBonus;
+          u.hp += 2;
+          u.maxHp += 2;
+        }
+      }
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `📋 ${card.name}: drew 2 cards & buffed pitch +${2 + finishBonus}/+2!` });
+      break;
+    case "aram-interview":
+      drawCards(me, 2);
+      me.nextUnitRushBuff = true;
+      me.nextUnitAtkBuff += 2 + finishBonus;
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `🎙 ${card.name} ('Seoul-i Jo Aram!'): drew 2 cards & next player gains RUSH +${2 + finishBonus} ATK!` });
+      break;
+    case "nuevo-voice":
+      for (const u of me.lanes) {
+        if (u) u.tempAtk += 3 + finishBonus;
+      }
+      goalsScored += addGoalPressure(state, state.activeSide, 4 + finishBonus, card.name, card.templateId);
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `📣 ${card.name}: +${3 + finishBonus} ATK to all pitch players & +${4 + finishBonus} Goal Pressure!` });
+      break;
+    case "guncheong-drums":
+      for (const l of [0, 1, 2] as const) damageUnit(opp, l, 3 + finishBonus);
+      for (const u of me.lanes) {
+        if (u) {
+          u.hp += 2;
+          u.maxHp += 2;
+        }
+      }
+      me.goalShield = Math.min(8, me.goalShield + 2);
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `🥁 ${card.name}: 3 drum shockwave to ALL rivals & +2 HP / Shield!` });
+      break;
+    case "leoul-girls-spark":
+      me.energy = Math.min(9, me.energy + 2 + finishBonus);
+      for (const u of me.lanes) {
+        if (u && u.attacksLeft === 0) u.attacksLeft = 1;
+      }
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `✨ ${card.name}: +${2 + finishBonus}⚡ Energy & readied pitch attackers!` });
+      break;
+    case "cheer-captain-roar":
+      for (const u of me.lanes) {
+        if (u) {
+          u.tempAtk += 2 + finishBonus;
+          if (u.attacksLeft === 0) u.attacksLeft = 1;
+        }
+      }
+      goalsScored += addGoalPressure(state, state.activeSide, 5 + finishBonus, card.name, card.templateId);
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `🎤 ${card.name}: 짝짝 짝짝짝 서울! +${5 + finishBonus} Goal Pressure & squad Rush!` });
+      break;
+  }
+
+  return { ok: true, goalsScored };
+}
+
+/** Attack with a ready unit in `lane`: clashes with opposing blocker/Wall OR fires directly on Goal! */
+export function attackWithLane(
+  state: TcgMatchState,
+  lane: 0 | 1 | 2,
+): { ok: boolean; kind: "clash" | "shot"; goalsScored: number; shotPower: number } {
+  if (state.finished) return { ok: false, kind: "clash", goalsScored: 0, shotPower: 0 };
+  const me = getSide(state, state.activeSide);
+  const opp = getOppSide(state, state.activeSide);
+  const attacker = me.lanes[lane];
+  if (!attacker || attacker.attacksLeft <= 0) return { ok: false, kind: "clash", goalsScored: 0, shotPower: 0 };
+
+  attacker.attacksLeft--;
+  const power = attacker.atk + attacker.tempAtk;
+  const minute = TURN_MINUTES[Math.min(TOTAL_ROUNDS - 1, state.round - 1)];
+
+  // Determine defender: opposing lane unit first, OR any rival WALL defender guarding the goal!
+  let targetLane: 0 | 1 | 2 | null = opp.lanes[lane] ? lane : null;
+  if (targetLane === null) {
+    const wallLane = ([0, 1, 2] as const).find((l) => opp.lanes[l]?.card.keywords.includes("wall"));
+    if (wallLane !== undefined) targetLane = wallLane;
+  }
+
+  if (targetLane !== null) {
+    const defender = opp.lanes[targetLane]!;
+    const defPower = defender.atk + defender.tempAtk;
+    const overkill = Math.max(0, power - defender.hp);
+    const brokeDef = damageUnit(opp, targetLane, power);
+    // Defender strikes back at half-counter (min 2) unless broken with Dead Ball pierce
+    const counterDmg = Math.max(2, Math.floor(defPower * 0.6));
+    damageUnit(me, lane, counterDmg);
+
+    let goalsScored = 0;
+    // Pierce / Overkill damage carries straight onto the goal!
+    const pierce = brokeDef && overkill > 0 ? overkill : attacker.card.keywords.includes("dead-ball") ? 2 : 0;
+    if (pierce > 0) {
+      goalsScored = addGoalPressure(state, state.activeSide, pierce, attacker.card.name, attacker.card.templateId);
+    }
+    state.battleLog.push({
+      minute,
+      side: state.activeSide,
+      kind: "clash",
+      text: `⚔ ${attacker.card.name} (${power}) clashes with ${defender.card.name}${brokeDef ? " — BROKEN!" : ""}${pierce > 0 ? ` (+${pierce} shot)` : ""}`,
+    });
+    return { ok: true, kind: "clash", goalsScored, shotPower: pierce };
+  }
+
+  // Open lane to GOAL — UNLEASH A DIRECT SHOT!!
+  const goalsScored = addGoalPressure(state, state.activeSide, power, attacker.card.name, attacker.card.templateId);
+  if (goalsScored === 0) {
+    state.battleLog.push({
+      minute,
+      side: state.activeSide,
+      kind: "shot",
+      text: `🎯 ${attacker.card.name} shoots on goal (+${power} pressure → ${me.goalPressure}/${GOAL_THRESHOLD})!`,
+    });
+  }
+  return { ok: true, kind: "shot", goalsScored, shotPower: power };
+}
+
+/** End the active player's turn, advance the match clock, refresh next side's Energy & ready units! */
+export function endTurn(state: TcgMatchState): void {
+  if (state.finished) return;
+  const ending = getSide(state, state.activeSide);
+  for (const u of ending.lanes) {
+    if (u) u.tempAtk = 0;
+  }
+  ending.nextUnitAtkBuff = 0;
+  ending.nextUnitRushBuff = false;
+
+  if (state.activeSide === "p1") {
+    state.activeSide = "p2";
+  } else {
+    state.activeSide = "p1";
+    state.round++;
+    if (state.round > TOTAL_ROUNDS) {
+      state.finished = true;
+      if (state.p1.goals > state.p2.goals) state.winner = "p1";
+      else if (state.p2.goals > state.p1.goals) state.winner = "p2";
+      else if (state.p1.goalPressure > state.p2.goalPressure) state.winner = "p1";
+      else if (state.p2.goalPressure > state.p1.goalPressure) state.winner = "p2";
+      else state.winner = "draw";
+      return;
+    }
+  }
+
+  const next = getSide(state, state.activeSide);
+  next.maxEnergy = Math.min(8, 2 + state.round);
+  next.energy = next.maxEnergy;
+  drawCards(next, 1);
+  for (const u of next.lanes) {
+    if (u) u.attacksLeft = u.card.keywords.includes("double-strike") ? 2 : 1;
+  }
+  const minute = TURN_MINUTES[Math.min(TOTAL_ROUNDS - 1, state.round - 1)];
+  state.battleLog.push({ minute, side: state.activeSide, kind: "turn", text: `${minute}' — ${next.name}'s turn (${next.energy}⚡).` });
+}
+
+/** Execute a complete smart AI turn for `p2` (used in Solo Ladder & Friend Deck-Code Challenge matches). */
+export function runAiTurn(state: TcgMatchState): { goalsScored: number } {
+  if (state.finished || state.activeSide !== "p2") return { goalsScored: 0 };
+  const ai = state.p2;
+  const human = state.p1;
+  let goalsScored = 0;
+
+  // 1. Cast affordable spells first (especially draw/buff spells)
+  let safety = 0;
+  while (safety < 8) {
+    safety++;
+    const spellIdx = ai.hand.findIndex((c) => c.cardType === "spell" && c.cost <= ai.energy);
+    if (spellIdx < 0) break;
+    goalsScored += castSpellFromHand(state, spellIdx).goalsScored;
+  }
+
+  // 2. Deploy affordable units into smart lanes (block threats or hit open lanes)
+  safety = 0;
+  while (safety < 6) {
+    safety++;
+    const emptyLanes = ([0, 1, 2] as const).filter((l) => ai.lanes[l] === null);
+    if (emptyLanes.length === 0) break;
+    const playable = ai.hand
+      .map((c, idx) => ({ c, idx }))
+      .filter(({ c }) => c.cardType === "unit" && c.cost <= ai.energy)
+      .sort((a, b) => b.c.cost - a.c.cost || b.c.atk - a.c.atk);
+    if (playable.length === 0) break;
+    const pick = playable[0];
+    // Put WALL defenders opposite strongest human attacker; attackers in open lanes
+    let targetLane = emptyLanes[0];
+    if (pick.c.keywords.includes("wall")) {
+      const threatLane = emptyLanes.find((l) => human.lanes[l] !== null);
+      if (threatLane !== undefined) targetLane = threatLane;
+    } else {
+      const openLane = emptyLanes.find((l) => human.lanes[l] === null);
+      if (openLane !== undefined) targetLane = openLane;
+    }
+    goalsScored += deployUnitFromHand(state, pick.idx, targetLane).goalsScored;
+  }
+
+  // 3. Attack with all ready AI units (clear Walls first, then shoot on Goal!)
+  for (let pass = 0; pass < 2; pass++) {
+    for (const lane of [0, 1, 2] as const) {
+      while (ai.lanes[lane] && ai.lanes[lane]!.attacksLeft > 0) {
+        goalsScored += attackWithLane(state, lane).goalsScored;
+      }
+    }
+  }
+
+  endTurn(state);
+  return { goalsScored };
 }
 
 export interface MatchReward {
   packEarned: PackTier | null;
   mascotUnlocked: OpponentSlug | null;
   coinsEarned: number;
+  goalsScored: number;
 }
 
-export function applyMatchOutcome(save: ClashSave, state: MatchState): MatchReward {
-  if (!state.finished || !state.winner) {
-    throw new Error("Cannot apply outcome of unfinished match");
-  }
+export function applyMatchOutcome(save: ClashSave, state: TcgMatchState): MatchReward {
+  if (!state.finished || !state.winner) throw new Error("Match not finished");
+  const goalsScored = state.p1.goals;
+  save.totalGoals += goalsScored;
+  if (goalsScored > save.bestMatchGoals) save.bestMatchGoals = goalsScored;
+
   let packEarned: PackTier | null = null;
   let mascotUnlocked: OpponentSlug | null = null;
-  let coinsEarned = 0;
+  const goalBonusCoins = Math.min(40, goalsScored * 6);
+  let coinsEarned = 18 + goalBonusCoins;
 
-  if (state.winner === "seoul") {
+  if (state.winner === "p1") {
     save.wins++;
     save.streak++;
     if (save.streak > save.bestStreak) save.bestStreak = save.streak;
-    packEarned = state.tier >= 4 ? "holo-box" : "mystery";
+    coinsEarned += 22 + state.aiTier * 8;
+    // Winning earns a standard Mystery Pack (Tier 4 wins earn a Prismatic Holo Pack!)
+    packEarned = state.mode === "ai" && state.aiTier >= 4 ? "holo-box" : "mystery";
     save.packs[packEarned]++;
-    coinsEarned = 40 + state.tier * 12 + Math.min(25, save.streak * 5);
-    save.coins += coinsEarned;
-    if (!save.beaten.includes(state.rival)) save.beaten.push(state.rival);
-    const mId = rivalCardId(state.rival);
-    if (!save.collection[mId]) {
-      const winFinish: CardFinish = state.tier >= 4 ? "holo" : state.tier >= 3 ? "foil" : "base";
-      save.collection[mId] = { finish: winFinish, copies: 1 };
-      mascotUnlocked = state.rival;
+    if (state.rivalSlug) {
+      if (!save.beaten.includes(state.rivalSlug)) save.beaten.push(state.rivalSlug);
+      const mId = rivalCardId(state.rivalSlug);
+      if (!save.collection[mId]) {
+        save.collection[mId] = { finish: state.aiTier >= 4 ? "foil" : "base", copies: 1 };
+        mascotUnlocked = state.rivalSlug;
+      }
     }
   } else if (state.winner === "draw") {
     save.draws++;
-    packEarned = "mystery";
-    save.packs.mystery++;
-    coinsEarned = 35;
-    save.coins += coinsEarned;
+    coinsEarned += 10;
   } else {
     save.losses++;
     save.streak = 0;
-    coinsEarned = 25;
-    save.coins += coinsEarned;
   }
-  return { packEarned, mascotUnlocked, coinsEarned };
+
+  save.coins += coinsEarned;
+  return { packEarned, mascotUnlocked, coinsEarned, goalsScored };
 }
 
 export function buyPack(save: ClashSave, tier: PackTier): boolean {
@@ -1471,55 +1627,69 @@ export function buyPack(save: ClashSave, tier: PackTier): boolean {
   return true;
 }
 
+/**
+ * Genuine scarce TCG rarity roll:
+ * - Mystery Pack hit slot: 68% Foil, 27.5% Holo, 3.8% Hyper Rare, 0.7% Secret Rare!
+ * - Prismatic Holo Pack hit slot: 86% Holo, 11.5% Hyper Rare, 2.5% Secret Rare!
+ * - Champion Vault hit slot: 65% Holo, 27% Hyper Rare, 8% Secret Rare!
+ * - 25-pack pity counter ensures dedicated fans always hit a Hyper/Secret chase eventually without making them easy!
+ */
 function rollFinishForSlot(tier: PackTier, slot: number, pityTriggered: boolean, rand: () => number): CardFinish {
   const r = rand();
   if (slot === 4) {
-    if (tier === "hyper-vault") {
-      return r < 0.35 ? "secret" : "hyper";
-    }
     if (pityTriggered) {
-      return r < 0.28 ? "secret" : "hyper";
+      return r < 0.18 ? "secret" : "hyper";
     }
-    if (tier === "holo-box") {
-      if (r < 0.15) return "secret";
-      if (r < 0.55) return "hyper";
+    if (tier === "hyper-vault") {
+      if (r < 0.08) return "secret";
+      if (r < 0.35) return "hyper";
       return "holo";
     }
-    if (r < 0.05) return "secret";
-    if (r < 0.22) return "hyper";
-    if (r < 0.64) return "holo";
+    if (tier === "holo-box") {
+      if (r < 0.025) return "secret";
+      if (r < 0.14) return "hyper";
+      return "holo";
+    }
+    // Standard Mystery Matchday Pack hit slot
+    if (r < 0.007) return "secret";
+    if (r < 0.045) return "hyper";
+    if (r < 0.32) return "holo";
     return "foil";
   }
 
   if (slot === 3) {
     if (tier === "hyper-vault") {
-      if (r < 0.12) return "secret";
-      if (r < 0.42) return "hyper";
-      return "holo";
-    }
-    if (tier === "holo-box") {
-      if (r < 0.05) return "secret";
-      if (r < 0.2) return "hyper";
-      if (r < 0.72) return "holo";
+      if (r < 0.02) return "secret";
+      if (r < 0.1) return "hyper";
+      if (r < 0.55) return "holo";
       return "foil";
     }
-    if (r < 0.015) return "secret";
-    if (r < 0.085) return "hyper";
-    if (r < 0.36) return "holo";
-    return "foil";
+    if (tier === "holo-box") {
+      if (r < 0.005) return "secret";
+      if (r < 0.035) return "hyper";
+      if (r < 0.32) return "holo";
+      return "foil";
+    }
+    if (r < 0.001) return "secret";
+    if (r < 0.008) return "hyper";
+    if (r < 0.07) return "holo";
+    if (r < 0.34) return "foil";
+    return "base";
   }
 
+  // Slots 0..2
   if (tier === "hyper-vault") {
-    if (r < 0.32) return "holo";
-    return "foil";
-  }
-  if (tier === "holo-box") {
-    if (r < 0.16) return "holo";
+    if (r < 0.14) return "holo";
     if (r < 0.58) return "foil";
     return "base";
   }
-  if (r < 0.06) return "holo";
-  if (r < 0.26) return "foil";
+  if (tier === "holo-box") {
+    if (r < 0.06) return "holo";
+    if (r < 0.36) return "foil";
+    return "base";
+  }
+  if (r < 0.025) return "holo";
+  if (r < 0.16) return "foil";
   return "base";
 }
 
@@ -1542,19 +1712,17 @@ export function ripMysteryPack(save: ClashSave, tier: PackTier, seed = Date.now(
   const chooseTemplate = (finish: CardFinish, slot: number): CardTemplate => {
     let pool: CardTemplate[];
     if (finish === "secret") {
-      // Secret Rares pull heavily from Era Legends (68%), Supporters/Coach (16%), or 2026 Away-Kit Stars (16%)
       const roll = rand();
-      pool = roll < 0.68 ? [...LEGEND_TEMPLATES] : roll < 0.84 ? supporterPool : starPlayerPool;
+      pool = roll < 0.7 ? [...LEGEND_TEMPLATES] : roll < 0.85 ? supporterPool : starPlayerPool;
     } else if (finish === "hyper") {
-      // Hyper Rares pull from Era Legends (48%), Supporters/Coach (18%), 2026 Away-Kit Stars (22%), or Rival Mascots (12%)
       const roll = rand();
-      pool = roll < 0.48 ? [...LEGEND_TEMPLATES] : roll < 0.66 ? supporterPool : roll < 0.88 ? starPlayerPool : rivalPool;
+      pool = roll < 0.55 ? [...LEGEND_TEMPLATES] : roll < 0.72 ? supporterPool : roll < 0.9 ? starPlayerPool : rivalPool;
     } else if (slot === 3 || slot === 4) {
       const roll = rand();
-      pool = roll < 0.28 ? supporterPool : roll < 0.56 ? rivalPool : starPlayerPool;
+      pool = roll < 0.24 ? supporterPool : roll < 0.5 ? rivalPool : starPlayerPool;
     } else {
       const roll = rand();
-      pool = roll < 0.18 ? supporterPool : roll < 0.38 ? rivalPool : playerPool;
+      pool = roll < 0.14 ? supporterPool : roll < 0.34 ? rivalPool : playerPool;
     }
 
     const fresh = pool.filter((t) => !pickedInPack.has(t.id));
@@ -1563,7 +1731,7 @@ export function ripMysteryPack(save: ClashSave, tier: PackTier, seed = Date.now(
       const cur = save.collection[t.id];
       return !cur || FINISH_RANK[finish] > FINISH_RANK[cur.finish];
     });
-    if (upgradeable.length && rand() < 0.65) {
+    if (upgradeable.length && rand() < 0.55) {
       return upgradeable[Math.floor(rand() * upgradeable.length)];
     }
     return list[Math.floor(rand() * list.length)];
@@ -1592,15 +1760,7 @@ export function ripMysteryPack(save: ClashSave, tier: PackTier, seed = Date.now(
         coinsAwarded = 8;
       } else {
         coinsAwarded =
-          card.finish === "secret"
-            ? 45
-            : card.finish === "hyper"
-              ? 30
-              : card.finish === "holo"
-                ? 16
-                : card.finish === "foil"
-                  ? 10
-                  : 6;
+          card.finish === "secret" ? 50 : card.finish === "hyper" ? 30 : card.finish === "holo" ? 14 : card.finish === "foil" ? 8 : 4;
       }
       save.coins += coinsAwarded;
     }
@@ -1621,7 +1781,6 @@ export function ripMysteryPack(save: ClashSave, tier: PackTier, seed = Date.now(
   pulls.forEach((p, idx) => {
     p.slotIndex = idx;
   });
-
   save.pityCounter = pulledHighRarity ? 0 : save.pityCounter + 1;
   return pulls;
 }
@@ -1657,9 +1816,7 @@ export function totalPacks(save: ClashSave): number {
 
 export function countByFinish(collection: Record<string, CollectionEntry>): Record<CardFinish, number> {
   const out: Record<CardFinish, number> = { base: 0, foil: 0, holo: 0, hyper: 0, secret: 0 };
-  for (const entry of Object.values(collection)) {
-    out[entry.finish]++;
-  }
+  for (const entry of Object.values(collection)) out[entry.finish]++;
   return out;
 }
 

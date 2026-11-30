@@ -55,8 +55,8 @@ const copy = isKorean
 const koCopy: Record<string, { title: string; desc: string; tags: string[] }> = {
   "k-league-clash": {
     title: "K League Clash TCG",
-    desc: "미스터리 팩을 뜯어 3D 홀로그램 하이퍼 레어, 시대별 레전드(2015~2024), 김도균 감독·누에보·군청·레울걸스 카드를 모아 7장 덱으로 대결하는 TCG.",
-    tags: ["TCG 카드게임", "미스터리 팩", "68장 홀로"],
+    desc: "미스터리 팩을 뜯어 69장(2026 선수단·시대별 레전드·김도균 감독·조아람 리포터·누에보·군청·레울걸스)을 모으고 90분 동안 최다 득점을 겨루는 PvP 카드 게임.",
+    tags: ["90분 TCG", "미스터리 팩", "PvP 대전"],
   },
   "defend-mokdong": {
     title: "Defend Mokdong",
@@ -141,9 +141,9 @@ const games = [
     isNew: true,
     title: isKorean ? koCopy["k-league-clash"].title : "K League Clash TCG",
     desc: isKorean ? koCopy["k-league-clash"].desc : isPortuguese
-      ? "Rasgue pacotes misteriosos para tirar cartas holográficas 3D Hyper Rare e Secret Rare: elenco 2026, 10 lendas históricas (2015-2024), técnico Kim Do-gyun, torcidas NUEVO e Guncheong, Leoul Girls e 16 mascotes."
-      : "Rip open mystery foil packs for 3D holographic Hyper Rare & Secret Rare cards across 68 collectible characters: the 2026 squad, 10 club legends in era kits (2015-2024), Head Coach Kim Do-gyun, NUEVO & Guncheong supporters, Leoul Girls cheerleaders, and 16 K2 mascots.",
-    tags: isKorean ? koCopy["k-league-clash"].tags : isPortuguese ? ["Card Game", "Pacotes Misteriosos", "68 Cartas"] : ["TCG Card Game", "Mystery Packs", "68 Cards"],
+      ? "TCG de 90 minutos para fazer o máximo de gols! Rasgue pacotes misteriosos atrás de cartas Hyper e Secret Rare entre 69 personagens (elenco 2026, 10 lendas 2015-2024, Kim Do-gyun, repórter Jo Aram, NUEVO, Guncheong e Leoul Girls). Inclui contas, PvP e pacotes ao ler e comentar."
+      : "90-minute goal-scoring TCG! Rip mystery foil packs chasing scarce 3D holographic Hyper & Secret Rares across 69 cards (2026 squad, 10 Era Legends, Coach Kim Do-gyun, Reporter Jo Aram, NUEVO, Guncheong & Leoul Girls). Includes accounts, PvP battles, and free packs for reading & commenting.",
+    tags: isKorean ? koCopy["k-league-clash"].tags : isPortuguese ? ["TCG 90 Min", "Pacotes Raros", "PvP & Contas"] : ["90-Min TCG", "Mystery Packs", "PvP & Accounts"],
     art: [{ src: withBase("/play/clash/card.webp"), cls: "games-art-cover", w: 780, h: 344 }],
     accent: "clash",
   },
