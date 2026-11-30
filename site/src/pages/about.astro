@@ -13,17 +13,13 @@ const articles = (await safeGetCollection("articles")).length;
 const previews = getPreMatchPreviews("en").length;
 
 const games = [
-  { slug: "tifo-master", title: "Tifo Master", desc: "Design a card stunt for the Mokdong north stand and watch the whole end raise it, then spot the fans holding the wrong card." },
-  { slug: "yut-nori", title: "Yut Nori FC", desc: "Korea's traditional board game on a football pitch, against the computer or a friend on the same device." },
-  { slug: "clap-for-seoul", title: "Clap for Seoul", desc: "The microphone is the controller: clap and chant on the beat of the club song to push the team toward goal. Tap mode works too." },
-  { slug: "take-five", title: "Take Five", desc: "A one-player five-a-side where you record every pass, run and finish yourself, across 12 levels and this season's matches." },
-  { slug: "paw-hunt", title: "Lenyang's Paw Hunt", desc: "A treasure hunt across the whole site: solve the riddles, find the 21 hidden paw prints and earn a certificate." },
-  { slug: "seoul-song", title: "Seoul Song Rhythm", desc: "Drum along to two club songs with Leoul, Lenyang and the Mokdong supporters' end, on Easy, Normal or Hard." },
-  { slug: "mascot-kart", title: "Mascot Kart", desc: "A kart race against the other K League 2 mascots, across two cups and eight tracks." },
+  { slug: "k-league-clash", title: "K League Clash TCG", desc: "Our flagship 112-card trading card game: rip mystery foil packs for 2026 Home & Away kits, 10 Era Legends (2015-2024), Coach Kim Do-gyun, Reporter Jo Aram, supporters, Roddy's Snare Drum, Captain's Armband, Leoul Shop and classic jerseys, then battle in 90-minute PvP goal-scoring matches." },
   { slug: "head-to-head", title: "Head-to-Head League", desc: "Lead a five-a-side team of the real 2026 squad through a 16-match season with a live table." },
-  { slug: "balloon-battle", title: "Balloon Battle", desc: "Trap rival mascots in water balloons across six worlds and six boss fights." },
-  { slug: "dribble-dash", title: "Dribble Dash", desc: "An endless run with the ball at your feet: jump the tackles and fill your mascot album." },
-  { slug: "penalty-party", title: "Penalty Party", desc: "Take penalties as Leoul or go in goal as Lenyang, and collect all 12 mascot cards." },
+  { slug: "defend-mokdong", title: "Defend Mokdong", desc: "Tactical pitch tower defense using real 2026 squad ratings to stop waves of rival mascots and giant bosses." },
+  { slug: "mascot-kart", title: "Mascot Kart", desc: "A kart race against the other K League 2 mascots, across two cups and eight tracks." },
+  { slug: "quiz-night", title: "E-Land Quiz Night", desc: "Daily 10 challenge and 100+ verified questions on the 2026 season, squad numbers, silhouettes and rivals." },
+  { slug: "seoul-song", title: "Seoul Song Rhythm", desc: "Drum along to two club songs with Leoul, Lenyang and the Mokdong supporters' end, on Easy, Normal or Hard." },
+  { slug: "keepy-uppy", title: "Leoul Keepy-Uppy", desc: "One-thumb juggling at Mokdong Stadium with wind gusts, Fever x5 combos and swooping rival mascots." },
 ];
 
 const sections = [

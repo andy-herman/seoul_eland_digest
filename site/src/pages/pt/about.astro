@@ -13,17 +13,13 @@ const articles = (await safeGetCollection("articlesPt")).length;
 const previews = getPreMatchPreviews("pt").length;
 
 const games = [
-  { slug: "tifo-master", title: "Tifo Master", desc: "Monte um mosaico de cartões para a arquibancada norte de Mokdong, veja a torcida levantá-lo e depois ache quem está com o cartão errado." },
-  { slug: "yut-nori", title: "Yut Nori FC", desc: "O jogo de tabuleiro tradicional da Coreia num campo de futebol, contra o computador ou com um amigo no mesmo aparelho." },
-  { slug: "clap-for-seoul", title: "Clap for Seoul", desc: "O microfone é o controle: bata palmas e cante no ritmo da música do clube para empurrar o time ao gol. Também dá para jogar tocando na tela." },
-  { slug: "take-five", title: "Take Five", desc: "Um futebol de cinco em que você grava cada passe, corrida e finalização, em 12 fases e nos jogos desta temporada." },
-  { slug: "paw-hunt", title: "A Caça às Patinhas da Lenyang", desc: "Uma caça ao tesouro pelo site inteiro: resolva as charadas, ache as 21 patinhas escondidas e ganhe um certificado." },
-  { slug: "seoul-song", title: "Seoul Song Rhythm", desc: "Toque tambor com o Leoul, a Lenyang e a torcida de Mokdong ao som de duas músicas do clube, no Fácil, Normal ou Difícil." },
-  { slug: "mascot-kart", title: "Mascot Kart", desc: "Uma corrida de kart contra os outros mascotes da K League 2, em dois campeonatos e oito pistas." },
+  { slug: "k-league-clash", title: "K League Clash TCG", desc: "Nosso jogo principal de 112 cartas colecionáveis: rasgue pacotes misteriosos com o elenco 2026 Casa e Reserva, 10 lendas (2015-2024), Kim Do-gyun, Jo Aram, torcidas, Caixa do Roddy, Faixa de Capitão, Leoul Shop e mantos clássicos, e dispute partidas PvP de 90 minutos." },
   { slug: "head-to-head", title: "Liga Cabeça a Cabeça", desc: "Comande um time de cinco com o elenco real de 2026 numa temporada de 16 jogos com tabela ao vivo." },
-  { slug: "balloon-battle", title: "A Batalha de Balões", desc: "Prenda os mascotes rivais em balões de água por seis mundos e seis chefões." },
-  { slug: "dribble-dash", title: "A Corrida do Drible", desc: "Uma corrida sem fim com a bola no pé: pule os carrinhos e complete o seu álbum de mascotes." },
-  { slug: "penalty-party", title: "A Festa dos Pênaltis", desc: "Bata pênaltis como o Leoul ou vá para o gol como a Lenyang e colecione as 12 cartas de mascotes." },
+  { slug: "defend-mokdong", title: "Defend Mokdong", desc: "Defesa de torre no gramado de Mokdong com as notas reais do elenco 2026 contra ondas de mascotes rivais." },
+  { slug: "mascot-kart", title: "Mascot Kart", desc: "Uma corrida de kart contra os outros mascotes da K League 2, em dois campeonatos e oito pistas." },
+  { slug: "quiz-night", title: "Noite de Quiz E-Land", desc: "Desafio Diário de 10 perguntas e mais de 100 questões reais da temporada 2026, elencos e silhuetas." },
+  { slug: "seoul-song", title: "Seoul Song Rhythm", desc: "Toque tambor com o Leoul, a Lenyang e a torcida de Mokdong ao som de duas músicas do clube, no Fácil, Normal ou Difícil." },
+  { slug: "keepy-uppy", title: "Embaixadinha do Leoul", desc: "Embaixadinha de um toque em Mokdong com rajadas de vento, combos Febre x5 e mascotes rivais." },
 ];
 
 const sections = [

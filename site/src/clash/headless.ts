@@ -40,12 +40,46 @@ import { CLASH_STRINGS } from "./i18n";
 const violations: string[] = [];
 const fail = (m: string) => violations.push(m);
 
-// 1. Validate 69-card catalog
-if (ALL_TEMPLATES.length !== 69) fail(`Expected 69 card templates, got ${ALL_TEMPLATES.length}`);
-if (allCardIds().length !== 69) fail("allCardIds mismatch");
+// 1. Validate 112-card catalog
+if (ALL_TEMPLATES.length !== 112) fail(`Expected 112 card templates, got ${ALL_TEMPLATES.length}`);
+if (allCardIds().length !== 112) fail("allCardIds mismatch");
+if (ALL_TEMPLATES.filter((t) => t.kind === "player").length !== 35) fail("Expected 35 Home 2026 squad cards");
+if (ALL_TEMPLATES.filter((t) => t.kind === "away").length !== 35) fail("Expected 35 Away Kit 2026 alternate cards");
 if (ALL_TEMPLATES.filter((t) => t.kind === "supporter").length !== 6) fail("Expected 6 Club/Supporter/Reporter spell cards");
+if (ALL_TEMPLATES.filter((t) => t.kind === "item").length !== 8) fail("Expected 8 Club Gear & Classic Retro Kit item cards");
 if (ALL_TEMPLATES.filter((t) => t.kind === "legend").length !== 12) fail("Expected 12 Legends");
 if (!ALL_TEMPLATES.some((t) => t.id === "c-reporter-aram")) fail("Missing Reporter Jo Aram card");
+if (!ALL_TEMPLATES.some((t) => t.id === "i-roddys-drum")) fail("Missing Roddy's Snare Drum card");
+if (!ALL_TEMPLATES.some((t) => t.id === "i-captains-band")) fail("Missing Captain's Armband card");
+if (!ALL_TEMPLATES.some((t) => t.id === "i-leoul-shop")) fail("Missing Leoul Shop card");
+
+// Verify every single Item Spell executes cleanly in a live match
+{
+  const itemCards = ALL_TEMPLATES.filter((t) => t.kind === "item").map((t) => instantiateCard(t.id, "foil"));
+  const testDeck = [...itemCards, instantiateCard("p-7", "base"), instantiateCard("pa-16", "base")];
+  const m = startTcgMatch({
+    mode: "ai",
+    p1Name: "GearTest",
+    p1Deck: testDeck,
+    p2Name: "Rival",
+    p2AvatarPath: "h2h/mascot-heads/busan-ipark.webp",
+    p2Accent: "#c8102e",
+    p2Deck: buildRivalTcgDeck("busan-ipark", 99),
+    rivalSlug: "busan-ipark",
+    aiTier: 2,
+    seed: 99,
+  });
+  // Put a unit on lane 0 and give full energy, then test casting every item card in hand!
+  m.p1.energy = 9;
+  const uIdx = m.p1.hand.findIndex((c) => c.cardType === "unit");
+  if (uIdx >= 0) deployUnitFromHand(m, uIdx, 0);
+  for (const ic of itemCards) {
+    m.p1.energy = 9;
+    m.p1.hand = [ic];
+    const res = castSpellFromHand(m, 0);
+    if (!res.ok) fail(`Item spell ${ic.templateId} failed to cast`);
+  }
+}
 
 for (const tpl of ALL_TEMPLATES) {
   for (const fin of FINISH_ORDER) {

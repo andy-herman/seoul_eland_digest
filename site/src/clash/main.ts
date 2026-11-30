@@ -149,7 +149,7 @@ export function mountClash(root: HTMLElement): void {
   let authMode: "signup" | "signin" = "signup";
   let authError = "";
   let authNotice = "";
-  let albumFilter: "all" | "legends" | "supporters" | "holo" | "squad" | "rivals" | "missing" = "all";
+  let albumFilter: "all" | "legends" | "supporters" | "items" | "holo" | "squad" | "away" | "rivals" | "missing" = "all";
   let modalCard: ClashCard | null = null;
   let modalLockedId: string | null = null;
   let audioStarted = false;
@@ -1139,7 +1139,7 @@ export function mountClash(root: HTMLElement): void {
         <div class="cl-lb-card">
           <div class="cl-section-head">
             <h3>🏆 ${escapeHtml(t.account.leaderboardTitle)}</h3>
-            <span class="cl-ladder-pill">${cloudOn ? "☁ Supabase Live" : "💾 Local Device"}</span>
+            <span class="cl-ladder-pill">${cloudOn ? "☁ Cloud Live" : "💾 Local Device"}</span>
           </div>
           <div class="cl-lb-scroll">
             <table class="cl-lb-table">
@@ -1161,7 +1161,7 @@ export function mountClash(root: HTMLElement): void {
     `;
   }
 
-  /** TAB 4: 69-Card Holographic Binder! */
+  /** TAB 4: 112-Card Holographic Binder! */
   function renderAlbumView(): void {
     const ids = allCardIds();
     const counts = countByFinish(save.collection);
@@ -1173,8 +1173,10 @@ export function mountClash(root: HTMLElement): void {
       const tpl = TEMPLATE_BY_ID[id];
       if (albumFilter === "legends") return tpl.kind === "legend";
       if (albumFilter === "supporters") return tpl.kind === "supporter";
+      if (albumFilter === "items") return tpl.kind === "item";
       if (albumFilter === "holo") return Boolean(entry && FINISH_RANK[entry.finish] >= FINISH_RANK.holo);
       if (albumFilter === "squad") return tpl.kind === "player";
+      if (albumFilter === "away") return tpl.kind === "away";
       if (albumFilter === "rivals") return tpl.kind === "rival";
       if (albumFilter === "missing") return !entry;
       return true;
@@ -1183,7 +1185,7 @@ export function mountClash(root: HTMLElement): void {
     filtered.sort((a, b) => {
       const ta = TEMPLATE_BY_ID[a];
       const tb = TEMPLATE_BY_ID[b];
-      const kindOrder = (k: string) => (k === "supporter" ? 0 : k === "legend" ? 1 : k === "player" ? 2 : 3);
+      const kindOrder = (k: string) => (k === "item" ? 0 : k === "supporter" ? 1 : k === "legend" ? 2 : k === "player" ? 3 : k === "away" ? 4 : 5);
       const oa = Boolean(save.collection[a]);
       const ob = Boolean(save.collection[b]);
       return kindOrder(ta.kind) - kindOrder(tb.kind) || Number(ob) - Number(oa) || tb.baseOvr - ta.baseOvr;
@@ -1193,10 +1195,12 @@ export function mountClash(root: HTMLElement): void {
     const pct = Math.round((ownedTotal / ids.length) * 100);
     const filters: { id: typeof albumFilter; label: string }[] = [
       { id: "all", label: t.albumView.all },
+      { id: "items", label: t.albumView.items },
       { id: "supporters", label: t.albumView.supporters },
       { id: "legends", label: t.albumView.legends },
       { id: "holo", label: `${t.albumView.holoPlus} (${holoCount})` },
       { id: "squad", label: t.albumView.squad },
+      { id: "away", label: t.albumView.away },
       { id: "rivals", label: t.albumView.rivals },
       { id: "missing", label: `${t.albumView.missing} (${ids.length - ownedTotal})` },
     ];
@@ -1208,9 +1212,9 @@ export function mountClash(root: HTMLElement): void {
         if (!entry) {
           return `
             <button type="button" class="cl-binder-slot is-locked ${tpl.kind === "legend" ? "is-legend-locked" : ""}" data-inspect-locked="${id}">
-              <span class="cl-slot-fin">${tpl.kind === "legend" ? "HYPER" : tpl.cardType === "spell" ? "SPELL" : "?"}</span>
+              <span class="cl-slot-fin">${tpl.kind === "legend" ? "HYPER" : tpl.kind === "item" ? "GEAR" : tpl.cardType === "spell" ? "SPELL" : tpl.kind === "away" ? "AWAY" : "?"}</span>
               <img src="${artUrl(tpl.artPath)}" alt="" width="86" height="96" loading="lazy" />
-              <b>${tpl.kind === "legend" || tpl.kind === "supporter" ? escapeHtml(tpl.era?.split("·")[0]?.trim() ?? "???") : "???"}</b>
+              <b>${tpl.kind === "legend" || tpl.kind === "supporter" || tpl.kind === "item" ? escapeHtml(tpl.era?.split("·")[0]?.trim() ?? "???") : "???"}</b>
               <small>${escapeHtml(tpl.sublabel)}</small>
             </button>
           `;
@@ -1230,7 +1234,7 @@ export function mountClash(root: HTMLElement): void {
             <span class="cl-slot-ovr">${card.cost}⚡</span>
             <img src="${artUrl(card.artPath)}" alt="${escapeHtml(card.name)}" width="86" height="96" loading="lazy" />
             <b>${escapeHtml(card.name)}</b>
-            <small>${card.cardType === "spell" ? "✨ SPELL" : `⚔${card.atk} · 🛡${card.hp}`}</small>
+            <small>${card.kind === "item" ? "🎒 GEAR" : card.cardType === "spell" ? "✨ SPELL" : `${card.kind === "away" ? "✈ " : ""}⚔${card.atk} · 🛡${card.hp}`}</small>
           </button>
         `;
       })

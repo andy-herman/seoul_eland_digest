@@ -14,38 +14,74 @@ const KOREAN_GAME_PAGES = new Set<string>();
 
 const copy = isKorean
   ? {
-      eyebrow: "마스코트 게임",
-      heading: "레울·레냥과 함께하는 미니게임",
-      intro: "서울 이랜드의 마스코트와 선수들이 등장하는 15개의 미니게임입니다. 지금은 게임 본편이 영어로 열리고, 한국어판은 준비 중입니다.",
+      eyebrow: "서울 이랜드 아케이드",
+      heading: "K League Clash TCG & 목동 아케이드",
+      intro: "대표 카드 게임 K League Clash TCG(112장)를 중심으로 서울 이랜드 마스코트·선수단 아케이드 6종을 한곳에 모았습니다. 기사를 읽고 댓글을 남기면 무료 미스터리 팩도 적립됩니다.",
       englishBadge: "영어",
       newBadge: "신규",
+      featuredEyebrow: "★ 대표 게임 · 112장 90분 TCG · PvP",
+      featuredTitle: "K LEAGUE CLASH",
+      featuredSub: "K리그 클래시 TCG",
+      featuredDesc:
+        "미스터리 포일 팩을 뜯어 112장(2026 홈·원정 선수단 70장·시대별 레전드 10명·김도균 감독·조아람 리포터·누에보·군청·레울걸스·로디의 스네어 드럼·주장 완장·레울샵·머플러·클래식 유니폼)의 3D 홀로그램 카드를 모으세요. 10장 덱으로 90분 최다 득점 PvP를 펼치는 카드 게임입니다.",
+      featuredPills: ["112장 홀로그램 카드", "홈·원정 유니폼 변형", "로디의 드럼·레울샵·클래식 킷", "기사 읽기·댓글 팩 보상"],
+      featuredCta: "미스터리 팩 뜯고 시작하기",
+      featuredNote: "무료 스타터 팩 2개 즉시 지급 · 영어판",
+      coreHeading: "목동 아케이드 베스트 6",
+      coreSub: "K League Clash와 함께 즐기기 좋은 대표 마스코트·선수단 게임 6종입니다.",
+      vaultHeading: "클래식·실험 미니게임 아카이브",
+      vaultSub: "이전에 공개된 미니게임 8종도 언제든 플레이할 수 있습니다.",
       play: "게임 열기",
-      storage: "점수와 진행 상황은 이 브라우저에만 저장되며 서버로 전송되지 않습니다. 언제든",
+      storage: "대부분의 게임 진행 상황은 이 브라우저에 저장됩니다. K League Clash 계정·댓글·리더보드 설정은",
       storageLink: "개인정보 처리방침",
-      storageAfter: " 페이지에서 지울 수 있습니다.",
+      storageAfter: " 페이지에서 확인하거나 지울 수 있습니다.",
       credit:
         "레울, 레냥, 서울의 노래(2024 ver), 사랑하는 나의 서울 이랜드(2022 ver)는 서울 이랜드 FC의 자산입니다. 다른 K리그2 마스코트는 각 구단의 자산이며, 허가를 받아 사용했습니다.",
     }
   : isPortuguese
     ? {
-      eyebrow: "Jogos dos mascotes",
-      heading: "Jogue com o Leoul e o Lenyang",
-      intro: "Quinze jogos com os mascotes e jogadores do Seoul E-Land. Todos funcionam no celular, e a trilha são as músicas do próprio clube, 서울의 노래 (versão 2024) e 사랑하는 나의 서울 이랜드 (versão 2022).",
+      eyebrow: "Fliperama do Seoul E-Land",
+      heading: "K League Clash TCG e o Fliperama de Mokdong",
+      intro: "Nosso jogo principal de cartas colecionáveis com pacotes misteriosos, acompanhado pelos 6 melhores jogos dos mascotes e do elenco 2026. Leia matérias e comente no site para ganhar pacotes grátis.",
       newBadge: "Novo",
+      featuredEyebrow: "★ DESTAQUE · TCG DE 112 CARTAS · PVP",
+      featuredTitle: "K LEAGUE CLASH",
+      featuredSub: "K리그 클래시 TCG",
+      featuredDesc:
+        "Rasgue pacotes misteriosos em busca de cartas holográficas 3D entre 112 colecionáveis: elenco 2026 Casa e Reserva (70 cartas), 10 lendas (2015-2024), Kim Do-gyun, Jo Aram, torcidas e 8 itens oficiais (Caixa do Roddy, Faixa de Capitão, Leoul Shop, cachecóis e camisas clássicas). Marque o máximo de gols em 90 minutos.",
+      featuredPills: ["112 Cartas Holográficas", "Versões Casa & Reserva", "Itens & Mantos Clássicos", "Pacotes por Ler & Comentar"],
+      featuredCta: "Abrir Pacotes e Jogar",
+      featuredNote: "2 Pacotes Misteriosos grátis para começar",
+      coreHeading: "Mais no Fliperama de Mokdong",
+      coreSub: "Seis jogos essenciais com o elenco real de 2026, os mascotes da K League 2 e as músicas do clube.",
+      vaultHeading: "Arquivo Clássico e Experimental",
+      vaultSub: "Outros 8 minijogos anteriores seguem disponíveis aqui se quiser revisitar.",
       play: "Jogar",
-      storage: "Pontuações e progresso ficam salvos só neste navegador e nunca são enviados a um servidor. Você pode apagá-los quando quiser na",
+      storage: "O progresso do fliperama fica salvo neste navegador; contas opcionais do K League Clash e comentários seguem nossa",
       storageLink: "página de privacidade",
       storageAfter: ".",
       credit:
         "Leoul, Lenyang e as músicas 서울의 노래 (versão 2024) e 사랑하는 나의 서울 이랜드 (versão 2022) pertencem ao Seoul E-Land FC. Os mascotes dos outros clubes da K League 2 pertencem aos seus clubes. Todos são usados com permissão.",
     }
     : {
-      eyebrow: "Mascot games",
-      heading: "Play with Leoul & Lenyang",
-      intro: "Fifteen games starring Seoul E-Land's mascots and players. They all work on your phone, and the soundtrack is the club's own songs, 서울의 노래 (2024 ver) and 사랑하는 나의 서울 이랜드 (2022 ver).",
+      eyebrow: "Seoul E-Land Arcade",
+      heading: "K League Clash TCG & the Mokdong Arcade",
+      intro: "Headlined by our 112-card trading card game with mystery foil packs, Away Kit alternates, classic club gear and PvP, plus six hand-picked companion games. Reading articles and leaving comments earns free packs.",
       newBadge: "New",
+      featuredEyebrow: "★ FLAGSHIP GAME · 112-CARD TCG · PVP",
+      featuredTitle: "K LEAGUE CLASH",
+      featuredSub: "K리그 클래시 TCG",
+      featuredDesc:
+        "Rip mystery foil packs chasing scarce 3D holographic Hyper & Secret Rares across 112 cards: 2026 Home & Away Kit squads (70 cards), 10 Era Legends (2015-2024), Coach Kim Do-gyun, Reporter Jo Aram, supporters, and 8 club gear spells (Roddy's Snare Drum, Captain's Armband, Leoul Shop, scarves and classic kits). Score as many goals as possible in 90 minutes.",
+      featuredPills: ["112 Holographic Cards", "Home & Away Kit Variants", "Club Gear & Classic Kits", "Earn Packs Reading & Commenting"],
+      featuredCta: "Rip Mystery Packs & Play",
+      featuredNote: "Starts with 2 free Mystery Packs",
+      coreHeading: "More from the Mokdong Arcade",
+      coreSub: "Six standout companion games across five-a-side football, tower defense, kart racing, daily trivia, rhythm and physics.",
+      vaultHeading: "Classic & Experimental Mini-Games",
+      vaultSub: "Eight earlier arcade experiments kept here for returning players.",
       play: "Play",
-      storage: "Scores and progress are saved only in this browser and are never sent to a server. You can clear them at any time on the",
+      storage: "Arcade scores stay in your browser; optional K League Clash accounts and comments can be managed anytime on our",
       storageLink: "privacy page",
       storageAfter: ".",
       credit:
@@ -55,7 +91,7 @@ const copy = isKorean
 const koCopy: Record<string, { title: string; desc: string; tags: string[] }> = {
   "k-league-clash": {
     title: "K League Clash TCG",
-    desc: "미스터리 팩을 뜯어 69장(2026 선수단·시대별 레전드·김도균 감독·조아람 리포터·누에보·군청·레울걸스)을 모으고 90분 동안 최다 득점을 겨루는 PvP 카드 게임.",
+    desc: "미스터리 팩을 뜯어 112장(2026 홈·원정 선수단·시대별 레전드·김도균 감독·조아람 리포터·서포터즈·로디의 드럼·레울샵·클래식 킷)을 모으고 90분 최다 득점을 겨루는 PvP 카드 게임.",
     tags: ["90분 TCG", "미스터리 팩", "PvP 대전"],
   },
   "defend-mokdong": {
@@ -141,8 +177,8 @@ const games = [
     isNew: true,
     title: isKorean ? koCopy["k-league-clash"].title : "K League Clash TCG",
     desc: isKorean ? koCopy["k-league-clash"].desc : isPortuguese
-      ? "TCG de 90 minutos para fazer o máximo de gols! Rasgue pacotes misteriosos atrás de cartas Hyper e Secret Rare entre 69 personagens (elenco 2026, 10 lendas 2015-2024, Kim Do-gyun, repórter Jo Aram, NUEVO, Guncheong e Leoul Girls). Inclui contas, PvP e pacotes ao ler e comentar."
-      : "90-minute goal-scoring TCG! Rip mystery foil packs chasing scarce 3D holographic Hyper & Secret Rares across 69 cards (2026 squad, 10 Era Legends, Coach Kim Do-gyun, Reporter Jo Aram, NUEVO, Guncheong & Leoul Girls). Includes accounts, PvP battles, and free packs for reading & commenting.",
+      ? "TCG de 90 minutos para fazer o máximo de gols! Rasgue pacotes misteriosos atrás de 112 cartas (elenco 2026 Casa & Reserva, 10 lendas, Kim Do-gyun, Jo Aram, torcidas e 8 itens oficiais). Inclui contas, PvP e pacotes ao ler e comentar."
+      : "90-minute goal-scoring TCG! Rip mystery foil packs chasing scarce 3D holographic Hyper & Secret Rares across 112 cards (2026 Home & Away kits, 10 Era Legends, Coach Kim Do-gyun, Reporter Jo Aram, supporters & 8 club gear items). Includes accounts, PvP and free packs for reading & commenting.",
     tags: isKorean ? koCopy["k-league-clash"].tags : isPortuguese ? ["TCG 90 Min", "Pacotes Raros", "PvP & Contas"] : ["90-Min TCG", "Mystery Packs", "PvP & Accounts"],
     art: [{ src: withBase("/play/clash/card.webp"), cls: "games-art-cover", w: 780, h: 344 }],
     accent: "clash",
@@ -323,6 +359,64 @@ const games = [
     accent: "party",
   },
 ];
+const CORE_SLUGS = new Set([
+  "head-to-head",
+  "defend-mokdong",
+  "mascot-kart",
+  "quiz-night",
+  "seoul-song",
+  "keepy-uppy",
+]);
+
+const coreGames = [
+  "head-to-head",
+  "defend-mokdong",
+  "mascot-kart",
+  "quiz-night",
+  "seoul-song",
+  "keepy-uppy",
+].map((slug) => games.find((g) => g.slug === slug)!);
+
+const archiveGames = games.filter((g) => g.slug !== "k-league-clash" && !CORE_SLUGS.has(g.slug));
+
+const clashHref = withBase(gameHref("k-league-clash"));
+const showcaseCards = [
+  {
+    src: withBase("/play/clash/club/kim-do-gyun-coach.webp"),
+    badge: "SPELL · 2⚡",
+    name: "Kim Do-gyun",
+    sub: "Head Coach",
+    cls: "hero-card-1 is-spell",
+  },
+  {
+    src: withBase("/play/clash/club/reporter-jo-aram.webp"),
+    badge: "SPELL · 1⚡",
+    name: "Jo Aram",
+    sub: "Team Reporter",
+    cls: "hero-card-2 is-spell",
+  },
+  {
+    src: withBase("/play/clash/legends/joo-min-kyu-2015.webp"),
+    badge: "SECRET RARE",
+    name: "Joo Min-kyu",
+    sub: "2015 Wild Leoul",
+    cls: "hero-card-3 is-secret",
+  },
+  {
+    src: withBase("/play/clash/items/roddys-snare-drum.webp"),
+    badge: "GEAR · 1⚡",
+    name: "Roddy's Drum",
+    sub: "Club Gear",
+    cls: "hero-card-4 is-hyper",
+  },
+  {
+    src: withBase("/play/clash/club/cheerleaders-leoul-girls.webp"),
+    badge: "ULTRA HOLO",
+    name: "Leoul Girls",
+    sub: "Cheerleaders",
+    cls: "hero-card-5 is-holo",
+  },
+];
 ---
 
 <div class="games-page">
@@ -352,42 +446,513 @@ const games = [
     </div>
   </header>
 
-  <ul class="games-grid">
-    {games.map((game) => (
-      <li>
-        <a href={withBase(game.href)} class={`games-card games-card-${game.accent}`}>
-          <span class="games-art" aria-hidden="true">
-            {game.art.map((a) => (
-              <img class={a.cls} src={a.src} alt="" width={a.w} height={a.h} loading="lazy" />
-            ))}
-          </span>
-          <span class="games-body">
-            <span class="games-tags">
-              {game.isNew && <span class="games-new">{copy.newBadge}</span>}
-              {isKorean && !KOREAN_GAME_PAGES.has(game.slug) && <span class="games-new">{copy.englishBadge}</span>}
-              {game.tags.map((tag) => <span class="games-tag">{tag}</span>)}
+  <!-- Headline Flagship Spotlight: K League Clash TCG -->
+  <section class="clash-headline" aria-label="Featured Game: K League Clash TCG">
+    <a href={clashHref} class="clash-headline-card">
+      <div class="clash-hl-copy">
+        <span class="clash-hl-eyebrow">{copy.featuredEyebrow}</span>
+        <h2 class="clash-hl-title">
+          {copy.featuredTitle} <span>{copy.featuredSub}</span>
+        </h2>
+        <p class="clash-hl-desc">{copy.featuredDesc}</p>
+        <div class="clash-hl-pills">
+          {copy.featuredPills.map((pill) => <span>{pill}</span>)}
+        </div>
+        <div class="clash-hl-actions">
+          <span class="clash-hl-cta">{copy.featuredCta} <span aria-hidden="true">→</span></span>
+          <span class="clash-hl-note">{copy.featuredNote}</span>
+        </div>
+      </div>
+
+      <div class="clash-hl-stage" aria-hidden="true">
+        <div class="clash-hl-fan">
+          {showcaseCards.map((c) => (
+            <div class={`clash-mini-card ${c.cls}`}>
+              <span class="cmc-badge">{c.badge}</span>
+              <img src={c.src} alt="" width="240" height="360" loading="eager" />
+              <strong>{c.name}</strong>
+              <small>{c.sub}</small>
+            </div>
+          ))}
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <!-- Curated 6-Game Companion Arcade -->
+  <section class="arcade-section" aria-labelledby="arcade-core-heading">
+    <div class="arcade-section-head">
+      <h2 id="arcade-core-heading">{copy.coreHeading}</h2>
+      <p>{copy.coreSub}</p>
+    </div>
+
+    <ul class="games-grid">
+      {coreGames.map((game) => (
+        <li>
+          <a href={withBase(game.href)} class={`games-card games-card-${game.accent}`}>
+            <span class="games-art" aria-hidden="true">
+              {game.art.map((a) => (
+                <img class={a.cls} src={a.src} alt="" width={a.w} height={a.h} loading="lazy" />
+              ))}
             </span>
-            <span class="games-title">{game.title}</span>
-            <span class="games-desc">{game.desc}</span>
-            <span class="games-cta">{copy.play} <span aria-hidden="true">→</span></span>
-          </span>
-        </a>
-      </li>
-    ))}
-  </ul>
+            <span class="games-body">
+              <span class="games-tags">
+                {game.isNew && <span class="games-new">{copy.newBadge}</span>}
+                {isKorean && !KOREAN_GAME_PAGES.has(game.slug) && <span class="games-new">{copy.englishBadge}</span>}
+                {game.tags.map((tag) => <span class="games-tag">{tag}</span>)}
+              </span>
+              <span class="games-title">{game.title}</span>
+              <span class="games-desc">{game.desc}</span>
+              <span class="games-cta">{copy.play} <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- Collapsed Classic & Experimental Archive -->
+  <details class="games-vault">
+    <summary class="games-vault-summary">
+      <span>
+        <strong>{copy.vaultHeading} ({archiveGames.length})</strong>
+        <small>{copy.vaultSub}</small>
+      </span>
+      <span class="games-vault-chev" aria-hidden="true">▾</span>
+    </summary>
+    <ul class="games-vault-list">
+      {archiveGames.map((game) => (
+        <li>
+          <a href={withBase(game.href)} class="games-vault-row">
+            <span class="gvr-main">
+              <strong>{game.title}</strong>
+              <small>{game.desc}</small>
+            </span>
+            <span class="gvr-tags">
+              {game.tags.slice(0, 2).map((tag) => <span>{tag}</span>)}
+            </span>
+            <span class="gvr-cta">{copy.play} →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
 
   <p class="games-credit">{copy.storage} <a href={withBase(`${isKorean ? "/ko" : isPortuguese ? "/pt" : ""}/privacy#browser-storage`)}>{copy.storageLink}</a>{copy.storageAfter}</p>
   <p class="games-credit">{copy.credit}</p>
 </div>
 
 <style>
+  /* Headline Flagship Showcase */
+  .clash-headline {
+    margin-top: 1.35rem;
+  }
+
+  .clash-headline-card {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+    overflow: hidden;
+    border: 2px solid rgba(255, 227, 138, 0.52);
+    border-radius: 1.6rem;
+    padding: 1.4rem 1.35rem;
+    color: #fff;
+    text-decoration: none;
+    background:
+      radial-gradient(circle at 82% 28%, rgba(103, 232, 249, 0.2), transparent 36%),
+      radial-gradient(circle at 18% 12%, rgba(253, 224, 71, 0.18), transparent 40%),
+      linear-gradient(135deg, #0b1752 0%, #090c20 58%, #1a1040 100%);
+    box-shadow: 0 20px 54px rgba(4, 7, 22, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .clash-headline-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, #b38259, #fde047, #67e8f9, #f472b6, #fde047);
+  }
+
+  .clash-headline-card:hover {
+    transform: translateY(-3px);
+    border-color: #ffe38a;
+    box-shadow: 0 24px 62px rgba(4, 7, 22, 0.78), 0 0 32px rgba(255, 227, 138, 0.18);
+  }
+
+  .clash-headline-card:focus-visible {
+    outline: 3px solid #ffe38a;
+    outline-offset: 4px;
+  }
+
+  @media (min-width: 900px) {
+    .clash-headline-card {
+      grid-template-columns: 1.08fr 0.92fr;
+      padding: 2rem 2.2rem;
+    }
+  }
+
+  .clash-hl-copy {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 0.72rem;
+  }
+
+  .clash-hl-eyebrow {
+    justify-self: start;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 227, 138, 0.55);
+    background: rgba(255, 227, 138, 0.14);
+    color: #ffe38a;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+    padding: 0.25rem 0.72rem;
+    text-transform: uppercase;
+  }
+
+  .clash-hl-title {
+    margin: 0;
+    font-size: clamp(1.9rem, 4.4vw, 2.95rem);
+    font-weight: 900;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .clash-hl-title span {
+    display: inline-block;
+    font-size: clamp(0.95rem, 2vw, 1.25rem);
+    color: #ffe38a;
+    font-weight: 800;
+    vertical-align: middle;
+    margin-left: 0.35rem;
+  }
+
+  .clash-hl-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.58;
+    color: #d6dcf5;
+    max-width: 40rem;
+  }
+
+  .clash-hl-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .clash-hl-pills span {
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.07);
+    color: #eaf0ff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 0.22rem 0.68rem;
+  }
+
+  .clash-hl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.3rem;
+  }
+
+  .clash-hl-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: 2px solid #0b1752;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #fff1b8 0%, #f5c95c 100%);
+    box-shadow: 0 4px 0 #0b1752, 0 0 24px rgba(253, 224, 71, 0.28);
+    color: #121731;
+    font-size: 0.96rem;
+    font-weight: 900;
+    padding: 0.65rem 1.45rem;
+  }
+
+  .clash-hl-note {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #9fb0db;
+  }
+
+  /* Live Fanned Holographic Sticker Cards Stage */
+  .clash-hl-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 15.5rem;
+    padding: 0.7rem 0.25rem;
+  }
+
+  .clash-hl-fan {
+    position: relative;
+    width: min(100%, 27rem);
+    height: 15.2rem;
+  }
+
+  .clash-mini-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 7.4rem;
+    border-radius: 0.95rem;
+    padding: 0.4rem 0.34rem 0.48rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #15182a;
+    border: 2px solid #0b1752;
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.55);
+    transition: transform 0.22s ease;
+  }
+
+  .clash-mini-card img {
+    height: 5.5rem;
+    width: auto;
+    object-fit: contain;
+    margin: 0.2rem 0 0.15rem;
+    filter: drop-shadow(0 4px 6px rgba(9, 12, 32, 0.32));
+  }
+
+  .clash-mini-card strong {
+    font-size: 0.72rem;
+    font-weight: 900;
+    line-height: 1.1;
+  }
+
+  .clash-mini-card small {
+    font-size: 0.58rem;
+    font-weight: 800;
+    opacity: 0.8;
+  }
+
+  .cmc-badge {
+    border-radius: 999px;
+    font-size: 0.48rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    padding: 0.08rem 0.4rem;
+    background: #0b1752;
+    color: #ffe38a;
+  }
+
+  .clash-mini-card.is-spell {
+    background: linear-gradient(155deg, #fff5cc 0%, #e9bc55 100%);
+  }
+
+  .clash-mini-card.is-holo {
+    background: linear-gradient(145deg, #e0f2fe 0%, #c084fc 55%, #818cf8 100%);
+    border-color: #67e8f9;
+  }
+
+  .clash-mini-card.is-hyper {
+    background: linear-gradient(135deg, #0c1444 0%, #3b0764 52%, #0e7490 100%);
+    border-color: #f472b6;
+    color: #fff;
+  }
+
+  .clash-mini-card.is-hyper .cmc-badge {
+    background: linear-gradient(90deg, #f472b6, #fde047, #67e8f9);
+    color: #090c20;
+  }
+
+  .clash-mini-card.is-secret {
+    background: linear-gradient(135deg, #422006 0%, #a16207 48%, #701a75 100%);
+    border-color: #fde047;
+    color: #fffbeb;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65), 0 0 24px rgba(253, 224, 71, 0.35);
+  }
+
+  .clash-mini-card.is-secret .cmc-badge {
+    background: linear-gradient(90deg, #fef08a, #f59e0b, #f472b6);
+    color: #1e1000;
+  }
+
+  .hero-card-1 { z-index: 1; transform: translate(-158%, -44%) rotate(-18deg) scale(0.86); }
+  .hero-card-2 { z-index: 3; transform: translate(-108%, -49%) rotate(-9deg) scale(0.95); }
+  .hero-card-3 { z-index: 5; transform: translate(-50%, -54%) rotate(0deg) scale(1.08); }
+  .hero-card-4 { z-index: 4; transform: translate(8%, -49%) rotate(9deg) scale(0.95); }
+  .hero-card-5 { z-index: 2; transform: translate(58%, -44%) rotate(18deg) scale(0.86); }
+
+  .clash-headline-card:hover .hero-card-1 { transform: translate(-168%, -45%) rotate(-21deg) scale(0.88); }
+  .clash-headline-card:hover .hero-card-2 { transform: translate(-114%, -52%) rotate(-11deg) scale(0.97); }
+  .clash-headline-card:hover .hero-card-3 { transform: translate(-50%, -59%) rotate(0deg) scale(1.12); }
+  .clash-headline-card:hover .hero-card-4 { transform: translate(14%, -52%) rotate(11deg) scale(0.97); }
+  .clash-headline-card:hover .hero-card-5 { transform: translate(68%, -45%) rotate(21deg) scale(0.88); }
+
+  @media (max-width: 560px) {
+    .clash-hl-stage { min-height: 12.8rem; }
+    .clash-hl-fan { height: 12.4rem; }
+    .clash-mini-card { width: 5.9rem; padding: 0.32rem 0.24rem 0.38rem; }
+    .clash-mini-card img { height: 4.3rem; }
+    .hero-card-1 { transform: translate(-138%, -44%) rotate(-16deg) scale(0.82); }
+    .hero-card-2 { transform: translate(-96%, -49%) rotate(-8deg) scale(0.93); }
+    .hero-card-4 { transform: translate(-4%, -49%) rotate(8deg) scale(0.93); }
+    .hero-card-5 { transform: translate(38%, -44%) rotate(16deg) scale(0.82); }
+  }
+
+  /* Curated Companion Arcade Section */
+  .arcade-section {
+    margin-top: 2.2rem;
+  }
+
+  .arcade-section-head {
+    display: grid;
+    gap: 0.25rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .arcade-section-head h2 {
+    margin: 0;
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  .arcade-section-head p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-link);
+  }
+
   .games-grid {
     display: grid;
     gap: 1.1rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-    margin-top: 1.3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    margin-top: 1rem;
     padding: 0;
     list-style: none;
+  }
+
+  /* Collapsed Classic & Experimental Mini-Games Archive */
+  .games-vault {
+    margin-top: 2.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 1.25rem;
+    background: rgba(11, 23, 82, 0.42);
+    overflow: hidden;
+  }
+
+  .games-vault-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.95rem 1.2rem;
+    cursor: pointer;
+    list-style: none;
+    color: #eaf0ff;
+  }
+
+  .games-vault-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .games-vault-summary strong {
+    display: block;
+    font-size: 0.96rem;
+    font-weight: 900;
+    color: #ffe38a;
+  }
+
+  .games-vault-summary small {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.8rem;
+    color: #b7c2e8;
+  }
+
+  .games-vault-chev {
+    font-size: 1.15rem;
+    color: #ffe38a;
+    transition: transform 0.16s ease;
+  }
+
+  .games-vault[open] .games-vault-chev {
+    transform: rotate(180deg);
+  }
+
+  .games-vault-list {
+    margin: 0;
+    padding: 0 0.85rem 0.95rem;
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .games-vault-row {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.85rem;
+    background: rgba(9, 12, 32, 0.58);
+    padding: 0.72rem 0.95rem;
+    color: #fff;
+    text-decoration: none;
+    transition: border-color 0.14s ease, background 0.14s ease;
+  }
+
+  .games-vault-row:hover {
+    border-color: rgba(255, 227, 138, 0.55);
+    background: rgba(17, 62, 174, 0.34);
+  }
+
+  .gvr-main strong {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 900;
+  }
+
+  .gvr-main small {
+    display: block;
+    margin-top: 0.12rem;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    color: #b7c2e8;
+  }
+
+  .gvr-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .gvr-tags span {
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #d6dcf5;
+    font-size: 0.64rem;
+    font-weight: 800;
+    padding: 0.14rem 0.5rem;
+  }
+
+  .gvr-cta {
+    font-size: 0.8rem;
+    font-weight: 900;
+    color: #ffe38a;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 680px) {
+    .games-vault-row {
+      grid-template-columns: 1fr auto;
+    }
+    .gvr-tags {
+      display: none;
+    }
   }
 
   .games-card {

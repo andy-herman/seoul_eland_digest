@@ -1,6 +1,7 @@
 // K League Clash TCG: true 90-minute goal-scoring Trading Card Game engine.
-// Features 69 collectible cards (35 2026 Squad + 12 Era Legends & Mascot Icons +
-// 6 Coach/Reporter/Supporters/Cheerleaders Action Spells + 16 K League 2 Rival Mascots),
+// Features 112 collectible cards (35 2026 Home Squad + 35 2026 Away Kit Alternates +
+// 12 Era Legends & Mascot Icons + 6 Coach/Reporter/Supporters/Cheerleaders Spells +
+// 8 Club Gear & Classic Retro Kit Item Spells + 16 K League 2 Rival Mascots),
 // Energy (3->8), 3 Pitch Lanes, ATK/HP combat, TCG keywords (Rush, Wall, Dead Ball,
 // Playmaker, Double Strike, Clean Sheet, Roar, Lucky Paw), Goal Pressure scoring,
 // Deck Challenge Codes for PvP, and scarce Hyper (3.8%) / Secret (0.7%) mystery pack odds.
@@ -22,9 +23,9 @@ export type PackTier = "mystery" | "holo-box" | "hyper-vault";
 export const PACK_TIERS: readonly PackTier[] = ["mystery", "holo-box", "hyper-vault"] as const;
 export const PACK_COST: Record<PackTier, number> = { mystery: 40, "holo-box": 120, "hyper-vault": 280 };
 
-export type CardKind = "player" | "rival" | "legend" | "supporter";
+export type CardKind = "player" | "away" | "rival" | "legend" | "supporter" | "item";
 export type CardType = "unit" | "spell";
-export type BattleRole = "FWD" | "MID" | "DEF" | "GK" | "MASCOT" | "STAFF" | "SUP";
+export type BattleRole = "FWD" | "MID" | "DEF" | "GK" | "MASCOT" | "STAFF" | "SUP" | "ITEM";
 export type SynergyId = "founders" | "mokdong-icons" | "brazil-flair" | "squad-2026" | "mascot-pack" | "leoul-park";
 export type SideId = "p1" | "p2";
 
@@ -44,7 +45,15 @@ export type SpellEffectId =
   | "nuevo-voice"
   | "guncheong-drums"
   | "leoul-girls-spark"
-  | "cheer-captain-roar";
+  | "cheer-captain-roar"
+  | "roddys-drum"
+  | "captains-band"
+  | "leoul-shop"
+  | "muffler-classic"
+  | "muffler-leopard"
+  | "kit-2015"
+  | "kit-2022"
+  | "kit-2024";
 
 export interface CardTemplate {
   id: string;
@@ -260,6 +269,10 @@ export function playerCardId(num: number): string {
   return `p-${num}`;
 }
 
+export function awayPlayerCardId(num: number): string {
+  return `pa-${num}`;
+}
+
 export function rivalCardId(slug: OpponentSlug): string {
   return `m-${slug}`;
 }
@@ -328,12 +341,49 @@ function buildPlayerTemplate(p: SquadPlayer): CardTemplate {
     synergies: syn,
     accent: "#0B1752",
     artPath: `h2h/stickers/${p.num}-home.webp`,
-    altArtPath: `h2h/stickers/${p.num}-away.webp`,
     thumbPath: `h2h/heads/${p.num}.webp`,
-    era: "2026 · Gradient of Motion",
+    era: "2026 · Home Navy Kit",
     minFinish: "base",
     num: p.num,
     isGk: Boolean(c.gk),
+  };
+}
+
+/** 2026 Away White Kit Alternate version for every squad player — distinct road-warrior stat/keyword twist! */
+function buildAwayPlayerTemplate(p: SquadPlayer): CardTemplate {
+  const home = buildPlayerTemplate(p);
+  const awayKeywords: KeywordId[] = [...home.keywords];
+  let baseAtk = home.baseAtk;
+  let baseHp = home.baseHp;
+  if (home.role === "GK") {
+    baseAtk = Math.min(6, baseAtk + 1);
+    if (!awayKeywords.includes("playmaker")) awayKeywords[1] = "playmaker";
+  } else if (home.role === "DEF") {
+    baseAtk = Math.min(7, baseAtk + 1);
+    baseHp = Math.max(3, baseHp - 1);
+    if (!awayKeywords.includes("clean-sheet")) awayKeywords[1] = "clean-sheet";
+  } else if (home.role === "MID") {
+    baseAtk = Math.min(8, baseAtk + 1);
+    baseHp = Math.max(3, baseHp - 1);
+    if (!awayKeywords.includes("rush")) awayKeywords[0] = "rush";
+  } else {
+    baseAtk = Math.min(10, baseAtk + 1);
+    baseHp = Math.max(2, baseHp - 1);
+    if (!awayKeywords.includes("dead-ball")) awayKeywords[1] = "dead-ball";
+  }
+
+  return {
+    ...home,
+    id: awayPlayerCardId(p.num),
+    kind: "away",
+    name: `${p.en} (Away)`,
+    sublabel: `#${p.num} · AWAY ${home.pos}`,
+    baseAtk,
+    baseHp,
+    keywords: [...new Set(awayKeywords)].slice(0, 2),
+    accent: "#113EAE",
+    artPath: `h2h/stickers/${p.num}-away.webp`,
+    era: "2026 · Away White Road Kit",
   };
 }
 
@@ -880,11 +930,241 @@ const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
   },
 ];
 
+/** 8 Club Gear, Classic Retro Jerseys & Matchday Item SPELL Cards! */
+const ITEM_TEMPLATES: readonly CardTemplate[] = [
+  {
+    id: "i-roddys-drum",
+    kind: "item",
+    cardType: "spell",
+    name: "Roddy's Snare Drum",
+    korean: "로디의 스네어 드럼",
+    sublabel: "GEAR SPELL · 1⚡",
+    baseOvr: 75,
+    pos: "CM",
+    role: "ITEM",
+    baseColor: "gold",
+    cost: 1,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "roddys-drum",
+    synergies: ["leoul-park"],
+    accent: "#0B1752",
+    artPath: "clash/items/roddys-snare-drum.webp",
+    thumbPath: "clash/items/roddys-snare-drum.webp",
+    era: "Mokdong Stand · Main Drummer",
+    bio: {
+      en: "A shoutout to Roddy, keeping the navy snare drum cadence rolling all 90 minutes! Gives all friendly pitch players +2 ATK this turn and +3 direct Goal Pressure.",
+      pt: "Homenagem ao Roddy, puxando o ritmo na caixa azul-marinho por 90 minutos! Dá +2 ATQ a todo seu time neste turno e +3 de Pressão de Gol.",
+    },
+    minFinish: "base",
+    serial: "G1/08",
+  },
+  {
+    id: "i-captains-band",
+    kind: "item",
+    cardType: "spell",
+    name: "Captain's Armband",
+    korean: "서울 이랜드 주장 완장",
+    sublabel: "GEAR SPELL · 2⚡",
+    baseOvr: 76,
+    pos: "CM",
+    role: "ITEM",
+    baseColor: "gold",
+    cost: 2,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "captains-band",
+    synergies: ["squad-2026", "founders"],
+    accent: "#B38259",
+    artPath: "clash/items/captains-armband.webp",
+    thumbPath: "clash/items/captains-armband.webp",
+    era: "Club Leadership · Kim Jae-sung to Osmar",
+    bio: {
+      en: "Worn by Kim Jae-sung, Kim Young-kwang and Osmar. Crowns your strongest pitch player as Captain with +3 ATK, +3 HP and a Clean Sheet golden shield!",
+      pt: "Usada por Kim Jae-sung, Kim Young-kwang e Osmar. Coroa seu jogador mais forte em campo como Capitão com +3 ATQ, +3 DEF e escudo Sem Sofrer Gol!",
+    },
+    minFinish: "base",
+    serial: "G2/08",
+  },
+  {
+    id: "i-leoul-shop",
+    kind: "item",
+    cardType: "spell",
+    name: "Leoul Shop · Gate 6",
+    korean: "레울샵 · 목동 6번 게이트",
+    sublabel: "CLUB SHOP · 1⚡",
+    baseOvr: 75,
+    pos: "CAM",
+    role: "ITEM",
+    baseColor: "gold",
+    cost: 1,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "leoul-shop",
+    synergies: ["leoul-park", "mokdong-icons"],
+    accent: "#113EAE",
+    artPath: "clash/items/leoul-shop.webp",
+    thumbPath: "clash/items/leoul-shop.webp",
+    era: "Est. 2025 · Mokdong South Gate 6",
+    bio: {
+      en: "Seoul E-Land FC's official indoor club store under South Gate 6 at Mokdong Stadium. Draw 2 cards and restore +2 Energy right away!",
+      pt: "A loja oficial do Seoul E-Land FC no Portão Sul 6 de Mokdong. Compre 2 cartas e restaure +2 de Energia imediatamente!",
+    },
+    minFinish: "base",
+    serial: "G3/08",
+  },
+  {
+    id: "i-muffler-classic",
+    kind: "item",
+    cardType: "spell",
+    name: "Seoul E-Land Knit Muffler",
+    korean: "서울 이랜드 니트 머플러",
+    sublabel: "FAN GEAR · 1⚡",
+    baseOvr: 73,
+    pos: "CM",
+    role: "ITEM",
+    baseColor: "silver",
+    cost: 1,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "muffler-classic",
+    synergies: ["leoul-park"],
+    accent: "#0B1752",
+    artPath: "clash/items/muffler-classic.webp",
+    thumbPath: "clash/items/muffler-classic.webp",
+    era: "Matchday Classic · Navy & Gold",
+    bio: {
+      en: "Hoisted overhead during '서울의 노래' before kickoff. Heals and buffs all friendly pitch units +1 ATK / +2 HP and draws 1 card!",
+      pt: "Erguido durante '서울의 노래' antes do apito inicial. Fortalece todos os seus jogadores em campo com +1 ATQ / +2 DEF e compra 1 carta!",
+    },
+    minFinish: "base",
+    serial: "G4/08",
+  },
+  {
+    id: "i-muffler-leopard",
+    kind: "item",
+    cardType: "spell",
+    name: "Wild Leoul Scarf",
+    korean: "와일드 레울 머플러",
+    sublabel: "FAN GEAR · 2⚡",
+    baseOvr: 74,
+    pos: "LW",
+    role: "ITEM",
+    baseColor: "silver",
+    cost: 2,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "muffler-leopard",
+    synergies: ["leoul-park", "founders"],
+    accent: "#B38259",
+    artPath: "clash/items/muffler-leopard.webp",
+    thumbPath: "clash/items/muffler-leopard.webp",
+    era: "North Stand · We Are Seoul",
+    bio: {
+      en: "Gold leopard-spot supporter scarf waving across the stand! Deals 2 damage to every rival defender on the pitch and adds +3 direct Goal Pressure.",
+      pt: "Cachecol dourado de leopardo sacudindo a arquibancada! Causa 2 de dano em todos os rivais em campo e soma +3 de Pressão de Gol.",
+    },
+    minFinish: "base",
+    serial: "G5/08",
+  },
+  {
+    id: "i-kit-2015",
+    kind: "item",
+    cardType: "spell",
+    name: "2015 'Wild Leoul' Kit",
+    korean: "2015 와일드 레울 유니폼",
+    sublabel: "CLASSIC KIT · 2⚡",
+    baseOvr: 77,
+    pos: "ST",
+    role: "ITEM",
+    baseColor: "gold",
+    cost: 2,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "kit-2015",
+    synergies: ["founders"],
+    accent: "#0B1752",
+    artPath: "clash/items/kit-2015-wild-leoul.webp",
+    thumbPath: "clash/items/kit-2015-wild-leoul.webp",
+    era: "2015 · Inaugural Leopard Home Shirt",
+    bio: {
+      en: "The unmistakable deep-navy tonal leopard shirt from the club's inaugural 2015 season. Equips your strongest attacker with +4 ATK this turn and readies them to strike again!",
+      pt: "A icônica camisa azul-marinho de estampa de leopardo da estreia em 2015. Equipa seu atacante mais forte com +4 ATQ neste turno e reativa seu chute!",
+    },
+    minFinish: "base",
+    serial: "G6/08",
+  },
+  {
+    id: "i-kit-2022",
+    kind: "item",
+    cardType: "spell",
+    name: "2022 Mokdong White Polo Kit",
+    korean: "2022 목동 개장 원정 유니폼",
+    sublabel: "CLASSIC KIT · 2⚡",
+    baseOvr: 76,
+    pos: "CB",
+    role: "ITEM",
+    baseColor: "gold",
+    cost: 2,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "kit-2022",
+    synergies: ["mokdong-icons"],
+    accent: "#113EAE",
+    artPath: "clash/items/kit-2022-mokdong-white.webp",
+    thumbPath: "clash/items/kit-2022-mokdong-white.webp",
+    era: "2022 · First Season at Mokdong",
+    bio: {
+      en: "Crisp white tonal-leopard New Balance polo shirt from Seoul E-Land's first year at Mokdong Stadium. Fortifies all allies +3 HP, adds +3 Goal Shield, and shields your strongest defender!",
+      pt: "A elegante camisa polo branca da primeira temporada em Mokdong em 2022. Dá +3 DEF a todos os aliados, +3 de Escudo de Gol e protege seu maior defensor!",
+    },
+    minFinish: "base",
+    serial: "G7/08",
+  },
+  {
+    id: "i-kit-2024",
+    kind: "item",
+    cardType: "spell",
+    name: "2024 10th-Anniversary Kit",
+    korean: "2024 창단 10주년 유니폼",
+    sublabel: "CLASSIC KIT · 3⚡",
+    baseOvr: 78,
+    pos: "CAM",
+    role: "ITEM",
+    baseColor: "gold",
+    cost: 3,
+    baseAtk: 0,
+    baseHp: 0,
+    keywords: [],
+    spellEffect: "kit-2024",
+    synergies: ["mokdong-icons", "squad-2026"],
+    accent: "#B38259",
+    artPath: "clash/items/kit-2024-10th-anniversary.webp",
+    thumbPath: "clash/items/kit-2024-10th-anniversary.webp",
+    era: "2024 · 10th-Anniversary Home Shirt",
+    bio: {
+      en: "Navy and muted champagne-bronze New Balance shirt from the historic 2024 playoff run. Grants EVERY friendly pitch player +2 ATK / +2 HP and +4 direct Goal Pressure!",
+      pt: "O manto comemorativo de 10 anos da campanha histórica nos playoffs de 2024. Dá +2 ATQ / +2 DEF a TODO seu time em campo e +4 de Pressão de Gol!",
+    },
+    minFinish: "base",
+    serial: "G8/08",
+  },
+];
+
 export const ALL_TEMPLATES: readonly CardTemplate[] = [
   ...SQUAD.map(buildPlayerTemplate),
+  ...SQUAD.map(buildAwayPlayerTemplate),
   ...OPPONENT_SLUGS.map(buildRivalTemplate),
   ...LEGEND_TEMPLATES,
   ...SUPPORTER_TEMPLATES,
+  ...ITEM_TEMPLATES,
 ];
 
 export const TEMPLATE_BY_ID: Record<string, CardTemplate> = Object.fromEntries(ALL_TEMPLATES.map((t) => [t.id, t]));
@@ -1419,6 +1699,86 @@ export function castSpellFromHand(state: TcgMatchState, handIndex: number): { ok
       goalsScored += addGoalPressure(state, state.activeSide, 5 + finishBonus, card.name, card.templateId);
       state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `🎤 ${card.name}: 짝짝 짝짝짝 서울! +${5 + finishBonus} Goal Pressure & squad Rush!` });
       break;
+    case "roddys-drum":
+      for (const u of me.lanes) {
+        if (u) u.tempAtk += 2 + finishBonus;
+      }
+      goalsScored += addGoalPressure(state, state.activeSide, 3 + finishBonus, card.name, card.templateId);
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `🥁 ${card.name}: +${2 + finishBonus} ATK snare cadence & +${3 + finishBonus} Goal Pressure!` });
+      break;
+    case "captains-band": {
+      const target = me.lanes.filter((u): u is BoardUnit => u !== null).sort((a, b) => (b.atk + b.hp) - (a.atk + a.hp))[0];
+      if (target) {
+        target.atk += 3 + finishBonus;
+        target.hp += 3 + finishBonus;
+        target.maxHp += 3 + finishBonus;
+        target.shield = true;
+        state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `©️ ${card.name}: crowned ${target.card.name} (+${3 + finishBonus}/+${3 + finishBonus} & Clean Sheet Shield)!` });
+      } else {
+        me.nextUnitAtkBuff += 3 + finishBonus;
+        me.goalShield = Math.min(8, me.goalShield + 3);
+        state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `©️ ${card.name}: next player gains +${3 + finishBonus} ATK & +3 Goal Shield!` });
+      }
+      break;
+    }
+    case "leoul-shop":
+      drawCards(me, 2);
+      me.energy = Math.min(9, me.energy + 2 + finishBonus);
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `🛍 ${card.name}: Gate 6 haul! Drew 2 cards & restored +${2 + finishBonus}⚡ Energy!` });
+      break;
+    case "muffler-classic":
+      drawCards(me, 1);
+      for (const u of me.lanes) {
+        if (u) {
+          u.atk += 1 + finishBonus;
+          u.hp += 2;
+          u.maxHp += 2;
+        }
+      }
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `🧣 ${card.name}: scarves aloft! All allies +${1 + finishBonus}/+2 & drew 1 card!` });
+      break;
+    case "muffler-leopard":
+      for (const l of [0, 1, 2] as const) damageUnit(opp, l, 2 + finishBonus);
+      goalsScored += addGoalPressure(state, state.activeSide, 3 + finishBonus, card.name, card.templateId);
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `🧣 ${card.name}: Wild Leoul wave deals ${2 + finishBonus} to all rivals & +${3 + finishBonus} Goal Pressure!` });
+      break;
+    case "kit-2015": {
+      const striker = me.lanes.filter((u): u is BoardUnit => u !== null).sort((a, b) => b.atk - a.atk)[0];
+      if (striker) {
+        striker.tempAtk += 4 + finishBonus;
+        striker.attacksLeft = Math.max(1, striker.attacksLeft + 1);
+        state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `👕 ${card.name}: ${striker.card.name} dons Wild Leoul (+${4 + finishBonus} ATK & bonus strike)!` });
+      } else {
+        me.nextUnitAtkBuff += 4 + finishBonus;
+        me.nextUnitRushBuff = true;
+        state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `👕 ${card.name}: next player gains +${4 + finishBonus} ATK & Rush!` });
+      }
+      break;
+    }
+    case "kit-2022": {
+      for (const u of me.lanes) {
+        if (u) {
+          u.hp += 3 + finishBonus;
+          u.maxHp += 3 + finishBonus;
+        }
+      }
+      const wall = me.lanes.filter((u): u is BoardUnit => u !== null).sort((a, b) => b.hp - a.hp)[0];
+      if (wall) wall.shield = true;
+      me.goalShield = Math.min(8, me.goalShield + 3);
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `👕 ${card.name}: Mokdong fortress (+${3 + finishBonus} HP, +3 Goal Shield & Clean Sheet)!` });
+      break;
+    }
+    case "kit-2024":
+      for (const u of me.lanes) {
+        if (u) {
+          u.atk += 2 + finishBonus;
+          u.hp += 2;
+          u.maxHp += 2;
+        }
+      }
+      goalsScored += addGoalPressure(state, state.activeSide, 4 + finishBonus, card.name, card.templateId);
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `👕 ${card.name}: 10th-Anniversary surge! All allies +${2 + finishBonus}/+2 & +${4 + finishBonus} Goal Pressure!` });
+      break;
   }
 
   return { ok: true, goalsScored };
@@ -1701,9 +2061,12 @@ export function ripMysteryPack(save: ClashSave, tier: PackTier, seed = Date.now(
 
   const pityTriggered = save.pityCounter >= PITY_THRESHOLD - 1;
   const playerPool = ALL_TEMPLATES.filter((t) => t.kind === "player");
+  const awayPool = ALL_TEMPLATES.filter((t) => t.kind === "away");
   const rivalPool = ALL_TEMPLATES.filter((t) => t.kind === "rival");
   const supporterPool = ALL_TEMPLATES.filter((t) => t.kind === "supporter");
+  const itemPool = ALL_TEMPLATES.filter((t) => t.kind === "item");
   const starPlayerPool = playerPool.filter((t) => t.baseOvr >= 64);
+  const starAwayPool = awayPool.filter((t) => t.baseOvr >= 64);
 
   const pickedInPack = new Set<string>();
   const pulls: PackPull[] = [];
@@ -1713,16 +2076,16 @@ export function ripMysteryPack(save: ClashSave, tier: PackTier, seed = Date.now(
     let pool: CardTemplate[];
     if (finish === "secret") {
       const roll = rand();
-      pool = roll < 0.7 ? [...LEGEND_TEMPLATES] : roll < 0.85 ? supporterPool : starPlayerPool;
+      pool = roll < 0.62 ? [...LEGEND_TEMPLATES] : roll < 0.76 ? supporterPool : roll < 0.88 ? itemPool : roll < 0.94 ? starAwayPool : starPlayerPool;
     } else if (finish === "hyper") {
       const roll = rand();
-      pool = roll < 0.55 ? [...LEGEND_TEMPLATES] : roll < 0.72 ? supporterPool : roll < 0.9 ? starPlayerPool : rivalPool;
+      pool = roll < 0.48 ? [...LEGEND_TEMPLATES] : roll < 0.62 ? itemPool : roll < 0.74 ? supporterPool : roll < 0.86 ? starAwayPool : roll < 0.94 ? starPlayerPool : rivalPool;
     } else if (slot === 3 || slot === 4) {
       const roll = rand();
-      pool = roll < 0.24 ? supporterPool : roll < 0.5 ? rivalPool : starPlayerPool;
+      pool = roll < 0.2 ? itemPool : roll < 0.34 ? supporterPool : roll < 0.56 ? starAwayPool : roll < 0.74 ? rivalPool : starPlayerPool;
     } else {
       const roll = rand();
-      pool = roll < 0.14 ? supporterPool : roll < 0.34 ? rivalPool : playerPool;
+      pool = roll < 0.14 ? itemPool : roll < 0.24 ? supporterPool : roll < 0.5 ? awayPool : roll < 0.66 ? rivalPool : playerPool;
     }
 
     const fresh = pool.filter((t) => !pickedInPack.has(t.id));
