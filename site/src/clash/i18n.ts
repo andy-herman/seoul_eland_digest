@@ -194,12 +194,12 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
   en: {
     pageTitle: "K League Clash TCG | Seoul E-Land Digest",
     pageDescription:
-      "90-minute goal-scoring Trading Card Game featuring Seoul E-Land's 2026 Home & Away kits (70 cards), 9 Era Legends (2015-2023), Head Coach Kim Do-gyun, Seoul E-Land Reporter, NUEVO, Guncheong, Leoul Girls, Leader, Supporters Drums, classic kits, scarce holographic packs, accounts & PvP.",
+      "90-minute goal-scoring Trading Card Game featuring Seoul E-Land's 2026 Home & Away kits (70 cards), 10 Era Legends (2015-2024), Head Coach Kim Do-gyun, Seoul E-Land Reporter, NUEVO, Guncheong, Leoul Girls, Leader, Supporters Drums, classic kits, scarce holographic packs, accounts & PvP.",
     eyebrow: "Trading card game · Mystery packs · PvP",
     heading: "K League Clash",
     ko: "K리그 클래시 TCG",
     intro:
-      "Rip open mystery foil packs chasing genuinely rare 3D holographic Hyper Rare & Secret Rare cards across 111 club cards: 2026 Home & Away kits, 9 Era Legends, Coach Kim Do-gyun, Seoul E-Land Reporter, NUEVO, Guncheong, Leoul Girls, Leader, and 8 club gear items. Build a 10-card deck, cast spells, break walls, and score as many goals as possible in 90 minutes!",
+      "Rip open mystery foil packs chasing genuinely rare 3D holographic Hyper Rare & Secret Rare cards across 112 club cards: 2026 Home & Away kits, 10 Era Legends, Coach Kim Do-gyun, Seoul E-Land Reporter, NUEVO, Guncheong, Leoul Girls, Leader, and 8 club gear items. Build a 10-card deck, cast spells, break walls, and score as many goals as possible in 90 minutes!",
     translateLabel: "Português",
     translateAria: "Play K League Clash in Portuguese",
     backToGames: "All games",
@@ -443,8 +443,8 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       heading: "Holographic Card Binder",
       progress: "{owned} / {total} cards collected",
       holoProgress: "{holo} Holo+ · {hyper} Hyper/Secret",
-      all: "All (111)",
-      legends: "Era Legends (11)",
+      all: "All (112)",
+      legends: "Era Legends (12)",
       supporters: "Club & Fans (6)",
       items: "Gear & Kits (8)",
       holoPlus: "Holo / Hyper / Secret",
@@ -463,12 +463,12 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
   pt: {
     pageTitle: "K League Clash TCG | Seoul E-Land Digest",
     pageDescription:
-      "Jogo de cartas de 90 minutos com 111 cartas do Seoul E-Land: elenco 2026 Casa e Reserva, 9 Lendas (2015-2023), Técnico Kim Do-gyun, Repórter do Seoul E-Land, NUEVO, Guncheong, Leoul Girls, Líder, Caixa da Torcida, mantos clássicos, pacotes raros, contas e PvP.",
+      "Jogo de cartas de 90 minutos com 112 cartas do Seoul E-Land: elenco 2026 Casa e Reserva, 10 Lendas (2015-2024), Técnico Kim Do-gyun, Repórter do Seoul E-Land, NUEVO, Guncheong, Leoul Girls, Líder, Caixa da Torcida, mantos clássicos, pacotes raros, contas e PvP.",
     eyebrow: "Jogo de cartas colecionáveis · Pacotes · PvP",
     heading: "K League Clash",
     ko: "K리그 클래시 TCG",
     intro:
-      "Rasgue pacotes misteriosos atrás de cartas holográficas 3D Hyper Rare e Secret Rare entre 111 cartas do clube: elenco Casa e Reserva, 9 Lendas históricas, Técnico Kim Do-gyun, Repórter do Seoul E-Land, NUEVO, Guncheong, Leoul Girls, Líder e 8 itens oficiais. Monte um baralho de 10 cartas e faça o máximo de gols em 90 minutos!",
+      "Rasgue pacotes misteriosos atrás de cartas holográficas 3D Hyper Rare e Secret Rare entre 112 cartas do clube: elenco Casa e Reserva, 10 Lendas históricas, Técnico Kim Do-gyun, Repórter do Seoul E-Land, NUEVO, Guncheong, Leoul Girls, Líder e 8 itens oficiais. Monte um baralho de 10 cartas e faça o máximo de gols em 90 minutos!",
     translateLabel: "English",
     translateAria: "Play K League Clash in English",
     backToGames: "Todos os jogos",
@@ -712,8 +712,8 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       heading: "Fichário Holográfico",
       progress: "{owned} / {total} cartas colecionadas",
       holoProgress: "{holo} Holo+ · {hyper} Hyper/Secret",
-      all: "Todas (111)",
-      legends: "Lendas Históricas (11)",
+      all: "Todas (112)",
+      legends: "Lendas Históricas (12)",
       supporters: "Clube & Torcida (6)",
       items: "Itens & Mantos (8)",
       holoPlus: "Holo / Hyper / Secret",
@@ -732,12 +732,12 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
   ko: {
     pageTitle: "K League Clash TCG | 서울 이랜드 다이제스트",
     pageDescription:
-      "서울 이랜드 FC 2026 홈·원정 선수단(70장), 시대별 레전드 9명(2015-2023), 김도균 감독, 서울 이랜드 리포터, 누에보, 군청, 레울걸스, 리더, 서포터즈 드럼, 클래식 유니폼까지 111장 카드로 즐기는 90분 득점 TCG & PvP.",
+      "서울 이랜드 FC 2026 홈·원정 선수단(70장), 시대별 레전드 10명(2015-2024), 김도균 감독, 서울 이랜드 리포터, 누에보, 군청, 레울걸스, 리더, 서포터즈 드럼, 클래식 유니폼까지 112장 카드로 즐기는 90분 득점 TCG & PvP.",
     eyebrow: "트레이딩 카드 게임 · 미스터리 팩 · PvP",
     heading: "K League Clash",
     ko: "K리그 클래시 TCG",
     intro:
-      "미스터리 포일 팩을 뜯어 111장(2026 홈·원정 선수단, 시대별 레전드 9명, 김도균 감독, 서울 이랜드 리포터, 누에보, 군청, 레울걸스, 리더, 서포터즈 드럼·주장 완장·레울샵·클래식 유니폼)의 3D 홀로그램 하이퍼·시크릿 레어를 모아보세요. 10장 덱으로 스펠을 쓰고 수비벽을 뚫어 90분 동안 최다 득점에 도전하세요!",
+      "미스터리 포일 팩을 뜯어 112장(2026 홈·원정 선수단, 시대별 레전드 10명, 김도균 감독, 서울 이랜드 리포터, 누에보, 군청, 레울걸스, 리더, 서포터즈 드럼·주장 완장·레울샵·클래식 유니폼)의 3D 홀로그램 하이퍼·시크릿 레어를 모아보세요. 10장 덱으로 스펠을 쓰고 수비벽을 뚫어 90분 동안 최다 득점에 도전하세요!",
     translateLabel: "English",
     translateAria: "Play K League Clash in English",
     backToGames: "전체 게임",
@@ -981,8 +981,8 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       heading: "홀로그램 카드 바인더",
       progress: "{owned} / {total}장 수집 완료",
       holoProgress: "홀로+ {holo}장 · 하이퍼/시크릿 {hyper}장",
-      all: "전체 (111)",
-      legends: "시대별 레전드 (11)",
+      all: "전체 (112)",
+      legends: "시대별 레전드 (12)",
       supporters: "구단 & 서포터즈 (6)",
       items: "아이템 & 유니폼 (8)",
       holoPlus: "홀로 / 하이퍼 / 시크릿",

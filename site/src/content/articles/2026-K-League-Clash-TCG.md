@@ -1,6 +1,6 @@
 ---
 title: "Introducing K League Clash TCG: Rip Mystery Packs, Collect Club Legends, and Score Goals for Seoul E-Land"
-description: "Seoul E-Land Digest's flagship 111-card trading card game is live in English, Korean and Portuguese. Rip open mystery foil packs for 2026 Home and Away kit stickers, 9 Era Legends (2015-2023), Coach Kim Do-gyun, Seoul E-Land Reporter, supporters, Leader and 8 classic club gear items, battle friends in 90-minute PvP matches, and earn free packs by reading and commenting on the site."
+description: "Seoul E-Land Digest's flagship 112-card trading card game is live in English, Korean and Portuguese. Rip open mystery foil packs for 2026 Home and Away kit stickers, 10 Era Legends (2015-2024), Coach Kim Do-gyun, Seoul E-Land Reporter, supporters, Leader and 8 classic club gear items, battle friends in 90-minute PvP matches, and earn free packs by reading and commenting on the site."
 date: 2026-11-29
 series: "Feature"
 ogImage: "/play/clash/og-clash.jpg"
@@ -8,7 +8,7 @@ order: 20
 tags: [seoul-eland, feature, arcade, k-league-clash, tcg]
 ---
 
-Seoul E-Land Digest now has a flagship game at the top of the [Mokdong Arcade](/play): **K League Clash TCG**, a free 111-card trading card game built for Seoul E-Land FC supporters, playable right in your phone or desktop browser.
+Seoul E-Land Digest now has a flagship game at the top of the [Mokdong Arcade](/play): **K League Clash TCG**, a free 112-card trading card game built for Seoul E-Land FC supporters, playable right in your phone or desktop browser.
 
 What started as a simple club card minigame grew into a full collectible card battler starring the entire Mokdong matchday world: the 2026 squad in both Home Navy and Away White alternate kits, nine club legends wearing jerseys from their real eras (2015 through 2023), Head Coach Kim Do-gyun, Seoul E-Land Reporter, the NUEVO supporters, the Guncheong drum corps, the Leoul Girls cheerleaders, Supporters Leader, club gear and classic retro jerseys (including Supporters Drums, Captain's Armband, Leoul Shop, and supporter mufflers), Leoul, Lenyang, and all 16 rival K League 2 mascots.
 
@@ -17,15 +17,15 @@ What started as a simple club card minigame grew into a full collectible card ba
   <figcaption>Swipe across the foil top strip (or tap Rip Open) to tear open a 5-card Mystery Matchday Pack.</figcaption>
 </figure>
 
-## What Is Inside the 111-Card Base Set?
+## What Is Inside the 112-Card Base Set?
 
 Every card is illustrated in the club's playful 띠부씰 (chibi sticker) style, and every pull can roll one of five collectible finishes: **Base**, **Rare Foil**, **Ultra Rare Holo**, **Hyper Rare Prismatic**, or **Secret Rare 24K Gold-Rainbow**. Tilt or hover over your holographic pulls to watch the 3D rainbow diffraction shift across the card.
 
 - **2026 First-Team Squad, Home & Away Kits (70 cards):** All 35 squad players appear in their **Home Navy** kit AND as independent **2026 Away White Kit** alternate pulls (`✈ AWAY`) with road-warrior stat twists and swapped keywords, keeping every pack full of surprises.
-- **Historic Era Legends & Club Icons (11 cards):** Nine fan favorites in period-accurate uniforms spanning a decade of Seoul E-Land history, plus **Leoul** and **Lenyang**. Look for **Joo Min-kyu** (#18) in the 2015 "Wild Leoul" leopard-spot inaugural kit, **Kim Jae-sung** (#7, 2015 captain), **Cho Won-hee** (#4, 2015), **Edison Tarabai** (#11, 2016), **Jeon Min-gwang** (#22, 2017), **Kim Young-kwang** (#1, 2018-19 captain), **Leandro Ribeiro** (#70, 2020), **Felipe Cadenazzi** (#9, 2022 Mokdong debut polo collar), and **Byun Kyung-jun** (#16, 2023 Han River Bridge stripes).
+- **Historic Era Legends & Club Icons (12 cards):** Ten fan favorites in period-accurate uniforms spanning a decade of Seoul E-Land history, plus **Leoul** and **Lenyang**. Look for **Joo Min-kyu** (#18) in the 2015 "Wild Leoul" leopard-spot inaugural kit, **Kim Jae-sung** (#7, 2015 captain), **Cho Won-hee** (#4, 2015), **Edison Tarabai** (#11, 2016), **Jeon Min-gwang** (#22, 2017), **Kim Young-kwang** (#1, 2018-19 captain), **Leandro Ribeiro** (#70, 2020), **Felipe Cadenazzi** (#9, 2022 Mokdong debut polo collar), **Byun Kyung-jun** (#16, 2023 Han River Bridge stripes), and **Eduvie Ikoba** (#9, 2024 10th-anniversary Round 12 MVP).
 
 <figure>
-  <img src="/assets/articles/k-league-clash/02-era-legends-binder.webp" alt="K League Clash TCG Holographic Card Binder showing all 11 Era Legends in Secret Rare and Hyper Rare finishes" width="1400" height="873" loading="lazy" />
+  <img src="/assets/articles/k-league-clash/02-era-legends-binder.webp" alt="K League Clash TCG Holographic Card Binder showing all 12 Era Legends in Secret Rare and Hyper Rare finishes" width="1400" height="873" loading="lazy" />
   <figcaption>The Era Legends tab in your Holographic Card Binder: nine iconic Seoul E-Land players wearing kits from 2015 to 2023, plus Leoul and Lenyang.</figcaption>
 </figure>
 
@@ -100,10 +100,10 @@ The card game is wired straight into the rest of Seoul E-Land Digest. You never 
 - **Leave Supporter Comments:** Scroll to the bottom of any article or match report (including this one!) and share your matchday take. Your first comment on a page awards **+25 Coins**, and every **2 pages you comment on** unlocks another **free Mystery Matchday Pack**.
 - **Play Other Mokdong Arcade Games:** We also cleaned up the [Mokdong Arcade](/play) so K League Clash TCG headlines six hand-picked companion games (**Head-to-Head League**, **Defend Mokdong**, **Mascot Kart**, **E-Land Quiz Night**, **Seoul Song Rhythm**, and **Leoul Keepy-Uppy**). Trying sibling arcade games unlocks one-time bonus packs inside K League Clash too.
 
-This 111-card release is **Base Set: Mokdong Edition** (playable in English, Korean, and Portuguese), and we are already planning **Expansion Set 2: K League 2 Rival Stars** with marquee players from across the division down the road. Until then, open your two starter packs, drop a comment below to grab your first bonus coins, and see if you can pull a Secret Rare 2015 Joo Min-kyu or Supporters Drums.
+This 112-card release is **Base Set: Mokdong Edition** (playable in English, Korean, and Portuguese), and we are already planning **Expansion Set 2: K League 2 Rival Stars** with marquee players from across the division down the road. Until then, open your two starter packs, drop a comment below to grab your first bonus coins, and see if you can pull a Secret Rare 2015 Joo Min-kyu or Supporters Drums.
 
 <div class="article-play-cta">
-  <p class="apc-eyebrow">★ Base Set: Mokdong Edition · 111 Cards · Free to Play</p>
+  <p class="apc-eyebrow">★ Base Set: Mokdong Edition · 112 Cards · Free to Play</p>
   <h3>Ready to Rip Your Two Free Starter Packs?</h3>
   <p>Jump straight into K League Clash TCG in your browser, claim your supporter handle, and see who walks out of your first Mystery Matchday Pack.</p>
   <div class="apc-actions">
