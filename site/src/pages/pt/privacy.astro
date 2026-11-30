@@ -35,7 +35,7 @@ const UPDATED = "29 de novembro de 2026";
         <h2 id="summary">Em resumo</h2>
         <ul>
           <li>Ler qualquer artigo e jogar todos os jogos continua gratuito e sem precisar criar conta. Não há anúncios nem cookies de rastreamento.</li>
-          <li><strong>Contas de Torcedor opcionais (14+):</strong> se você criar uma conta gratuita no K League Clash TCG para salvar sua coleção na nuvem, entrar no ranking, jogar PvP online ou publicar comentários globais, coletamos apenas seu e-mail (mantido privado, nunca exibido publicamente) e um apelido.</li>
+          <li><strong>Contas de Torcedor opcionais (14+):</strong> se você criar uma conta gratuita no K League Clash TCG para salvar sua coleção, entrar no ranking, jogar PvP online, comentar ou receber alertas de novos artigos por e-mail, coletamos apenas seu e-mail (privado), apelido, país de residência e idioma preferido (português, coreano ou inglês). Os alertas por e-mail são 100% opcionais e têm cancelamento em 1 clique em <a href="/unsubscribe">/unsubscribe</a>.</li>
           <li>Você pode <strong>baixar seus dados (JSON)</strong> ou <strong>apagar permanentemente sua conta, coleção, salas PvP e comentários</strong> a qualquer momento com um clique no menu da conta no K League Clash.</li>
           <li>O site conta visitas com o Vercel Web Analytics, que não usa cookies e não consegue identificar você. Você pode <a href="#analytics">desativá-lo</a>.</li>
           <li>Jogos sem conta ficam salvos apenas no seu navegador até você <a href="#browser-storage">apagá-los</a>.</li>
@@ -67,7 +67,8 @@ const UPDATED = "29 de novembro de 2026";
           Você nunca precisa de conta para ler o Digest ou jogar. Se você tiver <strong>14 anos ou mais</strong> e optar por criar uma Conta de Torcedor gratuita no K League Clash TCG, guardamos apenas o mínimo necessário na <strong>Supabase Inc. (AWS us-east-1, Estados Unidos)</strong>:
         </p>
         <ul>
-          <li><strong>Autenticação (privada):</strong> seu e-mail e um hash criptografado de senha no Supabase Auth. Seu e-mail nunca aparece publicamente nem é usado para spam.</li>
+          <li><strong>Autenticação e preferências de e-mail (privadas):</strong> seu e-mail, hash de senha, país de residência, idioma preferido (PT/KO/EN) e opção voluntária de alertas de novos artigos (cancelável em 1 clique em <a href="/unsubscribe">/unsubscribe</a>). Seu e-mail nunca aparece publicamente.</li>
+          <li><strong>Formulário de contato e contagem sem cookies:</strong> mensagens enviadas pelo formulário em <a href={withBase("/pt/about#contact")}>Sobre → Contato</a> ficam privadas para resposta do editor; o contador diário de visualizações registra apenas página e idioma (sem cookies, sem IP e desativado se você desligar as estatísticas acima).</li>
           <li><strong>Perfil de jogo e ranking público:</strong> seu apelido, coleção de cartas (privada à sua conta via Row-Level Security) e estatísticas públicas de gols e vitórias no ranking Artilheiros de Mokdong (apenas apelido e placares são públicos).</li>
           <li><strong>Salas PvP Online:</strong> estado temporário de partidas entre os dois participantes de uma sala criada ou acessada.</li>
           <li><strong>Comentários da Torcida:</strong> se você publicar um comentário logado em um artigo, resumo, prévia ou guia, seu apelido, texto e data ficam visíveis naquela página. Os comentários têm limite de frequência contra spam e você pode apagar seus próprios comentários quando quiser. Comentários feitos sem login ficam apenas no seu navegador.</li>

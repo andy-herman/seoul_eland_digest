@@ -50,8 +50,10 @@ import {
 } from "./engine";
 import { CLASH_STRINGS, type Locale } from "./i18n";
 import {
+  COUNTRY_OPTIONS,
   buildUserDataExport,
   createOnlineRoom,
+  defaultLangForCountry,
   deleteMyAccount,
   fetchLeaderboard,
   fetchOnlineRoom,
@@ -63,8 +65,10 @@ import {
   signInAccount,
   signUpAccount,
   syncOnlineRoomState,
+  updateAccountPreferences,
   type LeaderboardRow,
   type OnlineConfig,
+  type PreferredLang,
   type SupporterAccount,
 } from "./online";
 
@@ -1269,7 +1273,23 @@ export function mountClash(root: HTMLElement): void {
       const cloudOn = isCloudConfigured(onlineCfg);
       const privacyHref = locale === "pt" ? "/pt/privacy" : "/privacy";
       const termsHref = locale === "pt" ? "/pt/terms" : "/terms";
+      const defaultCountry = locale === "pt" ? "BR" : "US";
+      const renderCountryOpts = (sel: string) =>
+        COUNTRY_OPTIONS.map(
+          (c) => `<option value="${c.code}" ${c.code === sel ? "selected" : ""}>${escapeHtml(locale === "pt" ? c.labelPt : c.labelEn)}</option>`,
+        ).join("");
+      const renderLangOpts = (sel: string) =>
+        [
+          { v: "en", l: "English" },
+          { v: "ko", l: "한국어 (Korean)" },
+          { v: "pt", l: "Português (Portuguese)" },
+        ]
+          .map((o) => `<option value="${o.v}" ${o.v === sel ? "selected" : ""}>${o.l}</option>`)
+          .join("");
+
       if (account) {
+        const curCountry = account.countryCode ?? defaultCountry;
+        const curLang = account.preferredLang ?? defaultLangForCountry(curCountry);
         modalBody.innerHTML = `
           <div class="cl-auth-box">
             <h3>👤 ${escapeHtml(t.account.title)}</h3>
@@ -1285,7 +1305,13 @@ export function mountClash(root: HTMLElement): void {
             </div>
             ${authError ? `<p class="cl-auth-err">${escapeHtml(authError)}</p>` : ""}
             ${authNotice ? `<p class="cl-auth-ok">${escapeHtml(authNotice)}</p>` : ""}
-            <div style="display:grid;gap:0.45rem;">
+            <form class="cl-auth-form" data-prefs-form>
+              <label><span>${escapeHtml(t.account.countryLabel)}</span><select name="country" class="cl-input" data-country-select>${renderCountryOpts(curCountry)}</select></label>
+              <label><span>${escapeHtml(t.account.langLabel)}</span><select name="preferredLang" class="cl-input" data-lang-select>${renderLangOpts(curLang)}</select></label>
+              <label class="cl-age-row"><input type="checkbox" name="emailOptIn" ${account.emailOptIn ? "checked" : ""} /><span>${escapeHtml(t.account.emailOptInLabel)}</span></label>
+              <button type="submit" class="cl-btn-primary">${escapeHtml(t.account.savePrefsBtn)}</button>
+            </form>
+            <div style="display:grid;gap:0.45rem;margin-top:0.35rem;">
               <button type="button" class="cl-btn-ghost" data-auth-signout>${escapeHtml(t.account.signOutBtn)}</button>
               <button type="button" class="cl-btn-ghost" data-auth-export>⬇ ${escapeHtml(t.account.exportDataBtn)}</button>
               <button type="button" class="cl-btn-ghost" style="border-color:#eb003b;color:#fecaca;" data-auth-delete>🗑 ${escapeHtml(confirmingDelete ? t.account.deleteConfirmBtn : t.account.deleteAccountBtn)}</button>
@@ -1294,6 +1320,7 @@ export function mountClash(root: HTMLElement): void {
           </div>
         `;
       } else {
+        const initLang = locale === "pt" ? "pt" : "en";
         modalBody.innerHTML = `
           <div class="cl-auth-box">
             <h3>👤 ${escapeHtml(t.account.title)}</h3>
@@ -1314,7 +1341,12 @@ export function mountClash(root: HTMLElement): void {
               <label><span>${escapeHtml(t.account.passwordLabel)}</span><input type="password" name="password" required minlength="8" class="cl-input" placeholder="••••••••" /></label>
               ${
                 authMode === "signup"
-                  ? `<label class="cl-age-row"><input type="checkbox" name="age14" required /><span>${escapeHtml(t.account.ageCheck)} (<a href="${privacyHref}" target="_blank" rel="noopener" style="color:#ffe38a;">Privacy</a> · <a href="${termsHref}" target="_blank" rel="noopener" style="color:#ffe38a;">Terms</a>)</span></label>`
+                  ? `
+                    <label><span>${escapeHtml(t.account.countryLabel)}</span><select name="country" class="cl-input" data-country-select>${renderCountryOpts(defaultCountry)}</select></label>
+                    <label><span>${escapeHtml(t.account.langLabel)}</span><select name="preferredLang" class="cl-input" data-lang-select>${renderLangOpts(initLang)}</select></label>
+                    <label class="cl-age-row"><input type="checkbox" name="emailOptIn" /><span>${escapeHtml(t.account.emailOptInLabel)}</span></label>
+                    <label class="cl-age-row"><input type="checkbox" name="age14" required /><span>${escapeHtml(t.account.ageCheck)} (<a href="${privacyHref}" target="_blank" rel="noopener" style="color:#ffe38a;">Privacy</a> · <a href="${termsHref}" target="_blank" rel="noopener" style="color:#ffe38a;">Terms</a>)</span></label>
+                  `
                   : ""
               }
               <button type="submit" class="cl-btn-primary">${escapeHtml(authMode === "signup" ? t.account.signUpBtn : t.account.signInBtn)}</button>
@@ -1664,7 +1696,31 @@ export function mountClash(root: HTMLElement): void {
   });
 
   // Form submit for Supporter Account Sign Up / Sign In
+  // Auto-suggest preferred language when Country of Residence changes
+  root.addEventListener("change", (ev) => {
+    const sel = (ev.target as HTMLElement | null)?.closest<HTMLSelectElement>("[data-country-select]");
+    if (!sel) return;
+    const langSel = sel.form?.querySelector<HTMLSelectElement>("[data-lang-select]");
+    if (langSel) langSel.value = defaultLangForCountry(sel.value);
+  });
+
   root.addEventListener("submit", async (ev) => {
+    const prefsForm = (ev.target as HTMLElement | null)?.closest<HTMLFormElement>("[data-prefs-form]");
+    if (prefsForm && account) {
+      ev.preventDefault();
+      const fd = new FormData(prefsForm);
+      const countryCode = String(fd.get("country") ?? "US");
+      const preferredLang = String(fd.get("preferredLang") ?? "en") as PreferredLang;
+      const emailOptIn = fd.get("emailOptIn") === "on";
+      account = await updateAccountPreferences(onlineCfg, account, { countryCode, preferredLang, emailOptIn }, save);
+      authError = "";
+      authNotice = emailOptIn
+        ? `Saved! New article alerts enabled (${preferredLang.toUpperCase()}).`
+        : "Saved! Email article updates are off.";
+      renderModal();
+      return;
+    }
+
     const form = (ev.target as HTMLElement | null)?.closest<HTMLFormElement>("[data-auth-form]");
     if (!form) return;
     ev.preventDefault();
@@ -1672,11 +1728,14 @@ export function mountClash(root: HTMLElement): void {
     const email = String(fd.get("email") ?? "");
     const password = String(fd.get("password") ?? "");
     const handle = String(fd.get("handle") ?? "");
+    const countryCode = String(fd.get("country") ?? "US");
+    const preferredLang = String(fd.get("preferredLang") ?? defaultLangForCountry(countryCode)) as PreferredLang;
+    const emailOptIn = fd.get("emailOptIn") === "on";
     authError = "";
     authNotice = "";
 
     if (authMode === "signup") {
-      const res = await signUpAccount(onlineCfg, { email, password, handle, save });
+      const res = await signUpAccount(onlineCfg, { email, password, handle, countryCode, preferredLang, emailOptIn, save });
       if (!res.ok) {
         authError = res.error ?? "Sign up failed.";
       } else {

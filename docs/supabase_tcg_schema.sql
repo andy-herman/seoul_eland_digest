@@ -317,3 +317,326 @@ grant select on public.site_comments to anon, authenticated;
 grant select, insert, update, delete on public.tcg_profiles to authenticated;
 grant select, insert, update, delete on public.tcg_battles to authenticated;
 grant insert, delete on public.site_comments to authenticated;
+
+-- ============================================================================
+-- 6. Subscriber Country, Preferred Language (EN/KO/PT) & Email Opt-In
+-- ============================================================================
+alter table public.tcg_profiles
+  add column if not exists country_code text not null default 'US',
+  add column if not exists preferred_lang text not null default 'en',
+  add column if not exists email_opt_in boolean not null default false,
+  add column if not exists unsubscribe_token uuid not null default gen_random_uuid();
+
+alter table public.tcg_profiles drop constraint if exists chk_tcg_profiles_country;
+alter table public.tcg_profiles add constraint chk_tcg_profiles_country check (country_code ~ '^[A-Z]{2}$');
+
+alter table public.tcg_profiles drop constraint if exists chk_tcg_profiles_lang;
+alter table public.tcg_profiles add constraint chk_tcg_profiles_lang check (preferred_lang in ('en', 'ko', 'pt'));
+
+create unique index if not exists idx_tcg_profiles_unsub_token on public.tcg_profiles (unsubscribe_token);
+
+-- One-click unsubscribe via unique token (CAN-SPAM / GDPR / LGPD / PIPA compliant)
+create or replace function public.unsubscribe_by_token(p_token uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  affected integer;
+begin
+  update public.tcg_profiles
+  set email_opt_in = false, updated_at = now()
+  where unsubscribe_token = p_token;
+  get diagnostics affected = row_count;
+  return affected > 0;
+end;
+$$;
+
+revoke all on function public.unsubscribe_by_token(uuid) from public;
+grant execute on function public.unsubscribe_by_token(uuid) to anon, authenticated;
+
+-- ============================================================================
+-- 7. Cookieless First-Party Page-View Counter (Zero IP / Zero Cookies / Zero PII)
+-- ============================================================================
+create table if not exists public.site_visits (
+  day date not null default current_date,
+  page_slug text not null check (page_slug ~ '^/[a-zA-Z0-9/_-]{0,180}$'),
+  locale text not null default 'en' check (locale in ('en', 'ko', 'pt')),
+  views integer not null default 1 check (views >= 1),
+  primary key (day, page_slug, locale)
+);
+
+alter table public.site_visits enable row level security;
+revoke all on public.site_visits from public, anon, authenticated;
+
+create or replace function public.record_page_visit(p_slug text, p_locale text default 'en')
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  clean_slug text := left(coalesce(nullif(btrim(p_slug), ''), '/'), 180);
+  clean_loc text := case when p_locale in ('en', 'ko', 'pt') then p_locale else 'en' end;
+begin
+  if clean_slug !~ '^/[a-zA-Z0-9/_-]{0,180}$' then
+    return;
+  end if;
+  insert into public.site_visits (day, page_slug, locale, views)
+  values (current_date, clean_slug, clean_loc, 1)
+  on conflict (day, page_slug, locale)
+  do update set views = public.site_visits.views + 1;
+end;
+$$;
+
+revoke all on function public.record_page_visit(text, text) from public;
+grant execute on function public.record_page_visit(text, text) to anon, authenticated;
+
+-- ============================================================================
+-- 8. Reader Contact / Supporter Inquiries Inbox (Write-Only Public, Admin-Only Read)
+-- ============================================================================
+create table if not exists public.site_inquiries (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(btrim(name)) between 1 and 60 and name !~ '[<>]'),
+  email text not null check (char_length(btrim(email)) between 5 and 120 and email like '%@%.%' and email !~ '[<>]'),
+  category text not null default 'general' check (category in ('general', 'correction', 'rights', 'bug', 'privacy', 'partnership')),
+  locale text not null default 'en' check (locale in ('en', 'ko', 'pt')),
+  message text not null check (char_length(btrim(message)) between 5 and 2000 and message !~ '<[^>]+>'),
+  status text not null default 'open' check (status in ('open', 'resolved')),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists idx_site_inquiries_created on public.site_inquiries (created_at desc);
+
+alter table public.site_inquiries enable row level security;
+revoke all on public.site_inquiries from public, anon, authenticated;
+
+-- Rate-limited inquiry submission RPC (zero direct table SELECT/INSERT exposure!)
+create or replace function public.submit_site_inquiry(
+  p_name text,
+  p_email text,
+  p_category text,
+  p_locale text,
+  p_message text
+)
+returns uuid
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  recent_global integer;
+  recent_email integer;
+  new_id uuid;
+  clean_email text := lower(btrim(p_email));
+  clean_cat text := case when p_category in ('general', 'correction', 'rights', 'bug', 'privacy', 'partnership') then p_category else 'general' end;
+  clean_loc text := case when p_locale in ('en', 'ko', 'pt') then p_locale else 'en' end;
+begin
+  select count(*) into recent_global from public.site_inquiries where created_at > now() - interval '1 minute';
+  if recent_global >= 5 then
+    raise exception 'Too many inquiries submitted right now. Please try again in a minute.';
+  end if;
+
+  select count(*) into recent_email from public.site_inquiries where lower(email) = clean_email and created_at > now() - interval '1 hour';
+  if recent_email >= 3 then
+    raise exception 'Inquiry limit reached for this email. Please wait before sending another message.';
+  end if;
+
+  insert into public.site_inquiries (name, email, category, locale, message)
+  values (btrim(p_name), clean_email, clean_cat, clean_loc, btrim(p_message))
+  returning id into new_id;
+  return new_id;
+end;
+$$;
+
+revoke all on function public.submit_site_inquiry(text, text, text, text, text) from public;
+grant execute on function public.submit_site_inquiry(text, text, text, text, text) to anon, authenticated;
+
+-- ============================================================================
+-- 9. Strict Server-Side Admin RBAC (Zero Client Trust — Verified Only via app_private.admin_users)
+-- ============================================================================
+create table if not exists app_private.admin_users (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+
+create or replace function app_private.is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = app_private
+as $$
+  select exists (select 1 from app_private.admin_users where user_id = auth.uid());
+$$;
+
+create or replace function public.admin_get_dashboard()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public, auth, app_private
+as $$
+declare
+  result jsonb;
+begin
+  if not app_private.is_admin() then
+    raise exception 'Forbidden: admin access required' using errcode = '42501';
+  end if;
+
+  select jsonb_build_object(
+    'summary', jsonb_build_object(
+      'totalSupporters', (select count(*) from public.tcg_profiles),
+      'emailSubscribers', (select count(*) from public.tcg_profiles where email_opt_in = true),
+      'subscribersByLang', coalesce((
+        select jsonb_object_agg(preferred_lang, cnt)
+        from (select preferred_lang, count(*) as cnt from public.tcg_profiles where email_opt_in = true group by preferred_lang) s
+      ), '{}'::jsonb),
+      'supportersByCountry', coalesce((
+        select jsonb_object_agg(country_code, cnt)
+        from (select country_code, count(*) as cnt from public.tcg_profiles group by country_code order by cnt desc limit 20) c
+      ), '{}'::jsonb),
+      'viewsToday', coalesce((select sum(views) from public.site_visits where day = current_date), 0),
+      'views7d', coalesce((select sum(views) from public.site_visits where day >= current_date - 6), 0),
+      'views30d', coalesce((select sum(views) from public.site_visits where day >= current_date - 29), 0),
+      'openInquiries', (select count(*) from public.site_inquiries where status = 'open'),
+      'totalComments', (select count(*) from public.site_comments),
+      'hiddenComments', (select count(*) from public.site_comments where hidden = true),
+      'totalGoals', coalesce((select sum(total_goals) from public.tcg_profiles), 0),
+      'totalPacks', coalesce((select sum(packs_opened) from public.tcg_profiles), 0)
+    ),
+    'topPages', coalesce((
+      select jsonb_agg(row_to_json(t)) from (
+        select page_slug, locale, sum(views)::integer as views
+        from public.site_visits
+        where day >= current_date - 29
+        group by page_slug, locale
+        order by views desc
+        limit 25
+      ) t
+    ), '[]'::jsonb),
+    'dailyViews', coalesce((
+      select jsonb_agg(row_to_json(d)) from (
+        select day::text as day, sum(views)::integer as views
+        from public.site_visits
+        where day >= current_date - 13
+        group by day
+        order by day desc
+      ) d
+    ), '[]'::jsonb),
+    'inquiries', coalesce((
+      select jsonb_agg(row_to_json(i)) from (
+        select id, name, email, category, locale, message, status, created_at
+        from public.site_inquiries
+        order by created_at desc
+        limit 50
+      ) i
+    ), '[]'::jsonb),
+    'comments', coalesce((
+      select jsonb_agg(row_to_json(c)) from (
+        select id, page_slug, author_handle, body, hidden, created_at
+        from public.site_comments
+        order by created_at desc
+        limit 50
+      ) c
+    ), '[]'::jsonb),
+    'supporters', coalesce((
+      select jsonb_agg(row_to_json(u)) from (
+        select
+          p.id,
+          p.handle,
+          au.email,
+          p.country_code,
+          p.preferred_lang,
+          p.email_opt_in,
+          p.unsubscribe_token,
+          p.total_goals,
+          p.wins,
+          p.cards_owned,
+          p.packs_opened,
+          p.created_at
+        from public.tcg_profiles p
+        join auth.users au on au.id = p.id
+        order by p.created_at desc
+        limit 200
+      ) u
+    ), '[]'::jsonb)
+  ) into result;
+
+  return result;
+end;
+$$;
+
+revoke all on function public.admin_get_dashboard() from public;
+grant execute on function public.admin_get_dashboard() to authenticated;
+
+create or replace function public.admin_set_comment_hidden(p_id uuid, p_hidden boolean)
+returns void
+language plpgsql
+security definer
+set search_path = public, app_private
+as $$
+begin
+  if not app_private.is_admin() then
+    raise exception 'Forbidden: admin access required' using errcode = '42501';
+  end if;
+  update public.site_comments set hidden = p_hidden where id = p_id;
+end;
+$$;
+
+revoke all on function public.admin_set_comment_hidden(uuid, boolean) from public;
+grant execute on function public.admin_set_comment_hidden(uuid, boolean) to authenticated;
+
+create or replace function public.admin_delete_comment(p_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public, app_private
+as $$
+begin
+  if not app_private.is_admin() then
+    raise exception 'Forbidden: admin access required' using errcode = '42501';
+  end if;
+  delete from public.site_comments where id = p_id;
+end;
+$$;
+
+revoke all on function public.admin_delete_comment(uuid) from public;
+grant execute on function public.admin_delete_comment(uuid) to authenticated;
+
+create or replace function public.admin_set_inquiry_status(p_id uuid, p_status text)
+returns void
+language plpgsql
+security definer
+set search_path = public, app_private
+as $$
+begin
+  if not app_private.is_admin() then
+    raise exception 'Forbidden: admin access required' using errcode = '42501';
+  end if;
+  if p_status not in ('open', 'resolved') then
+    raise exception 'Invalid status';
+  end if;
+  update public.site_inquiries set status = p_status where id = p_id;
+end;
+$$;
+
+revoke all on function public.admin_set_inquiry_status(uuid, text) from public;
+grant execute on function public.admin_set_inquiry_status(uuid, text) to authenticated;
+
+create or replace function public.admin_delete_inquiry(p_id uuid)
+returns void
+language plpgsql
+security definer
+set search_path = public, app_private
+as $$
+begin
+  if not app_private.is_admin() then
+    raise exception 'Forbidden: admin access required' using errcode = '42501';
+  end if;
+  delete from public.site_inquiries where id = p_id;
+end;
+$$;
+
+revoke all on function public.admin_delete_inquiry(uuid) from public;
+grant execute on function public.admin_delete_inquiry(uuid) to authenticated;

@@ -50,6 +50,10 @@ export interface ClashStrings {
     nicknameLabel: string;
     emailLabel: string;
     passwordLabel: string;
+    countryLabel: string;
+    langLabel: string;
+    emailOptInLabel: string;
+    savePrefsBtn: string;
     ageCheck: string;
     signUpBtn: string;
     signInBtn: string;
@@ -315,6 +319,10 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       nicknameLabel: "Supporter Nickname (shown on leaderboard & PvP)",
       emailLabel: "Email",
       passwordLabel: "Password (8+ chars)",
+      countryLabel: "Country of Residence",
+      langLabel: "Preferred Digest Language (for article emails)",
+      emailOptInLabel: "Email me when new Seoul E-Land articles or match digests are published (unsubscribe anytime)",
+      savePrefsBtn: "Save Email Preferences",
       ageCheck: "I confirm I am 14 or older and agree to the Privacy Policy and Terms of Use.",
       signUpBtn: "Create Supporter Account",
       signInBtn: "Sign In",
@@ -580,6 +588,10 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       nicknameLabel: "Apelido de Torcedor (ranking e PvP)",
       emailLabel: "E-mail",
       passwordLabel: "Senha (8+ caracteres)",
+      countryLabel: "País de Residência",
+      langLabel: "Idioma Preferido (para alertas de novos artigos)",
+      emailOptInLabel: "Receber e-mails quando novos artigos ou resumos forem publicados (cancele quando quiser)",
+      savePrefsBtn: "Salvar Preferências",
       ageCheck: "Confirmo ter 14 anos ou mais e concordo com a Política de Privacidade e os Termos de Uso.",
       signUpBtn: "Criar Conta de Torcedor",
       signInBtn: "Entrar",

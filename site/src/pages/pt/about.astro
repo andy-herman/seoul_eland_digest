@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TranslateButton from "../../components/TranslateButton.astro";
+import InquiryForm from "../../components/InquiryForm.astro";
 import { withBase } from "../../lib/paths";
 import { safeGetCollection } from "../../lib/safeContent";
 import { getPreMatchPreviews } from "../../lib/prematchPreviews";
@@ -174,8 +175,9 @@ const sections = [
 
         <h2 id="contact">Contato</h2>
         <p>
-          Para correções, dicas, ajustes de tradução, dúvidas de privacidade ou pedidos de direitos autorais e remoção de conteúdo, escreva para <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Eu leio tudo e procuro responder em poucos dias.
+          Para correções, dicas, ajustes de tradução, dúvidas de privacidade ou pedidos de direitos autorais e remoção de conteúdo, use o formulário abaixo ou escreva para <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Eu leio tudo e procuro responder em poucos dias.
         </p>
+        <InquiryForm locale="pt" />
         <p>
           Políticas: <a href={withBase("/pt/privacy")}>Privacidade</a> · <a href={withBase("/pt/terms")}>Termos de uso</a> · <a href={withBase("/pt/credits")}>Créditos e aviso legal</a>
         </p>

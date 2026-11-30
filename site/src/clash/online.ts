@@ -5,11 +5,43 @@
 
 import type { ClashSave, TcgMatchState } from "./engine";
 
+export type PreferredLang = "en" | "ko" | "pt";
+
+export interface CountryOption {
+  code: string;
+  labelEn: string;
+  labelPt: string;
+  defaultLang: PreferredLang;
+}
+
+export const COUNTRY_OPTIONS: readonly CountryOption[] = [
+  { code: "KR", labelEn: "South Korea (대한민국)", labelPt: "Coreia do Sul (대한민국)", defaultLang: "ko" },
+  { code: "US", labelEn: "United States", labelPt: "Estados Unidos", defaultLang: "en" },
+  { code: "BR", labelEn: "Brazil (Brasil)", labelPt: "Brasil", defaultLang: "pt" },
+  { code: "PT", labelEn: "Portugal", labelPt: "Portugal", defaultLang: "pt" },
+  { code: "GB", labelEn: "United Kingdom", labelPt: "Reino Unido", defaultLang: "en" },
+  { code: "CA", labelEn: "Canada", labelPt: "Canadá", defaultLang: "en" },
+  { code: "AU", labelEn: "Australia", labelPt: "Austrália", defaultLang: "en" },
+  { code: "JP", labelEn: "Japan", labelPt: "Japão", defaultLang: "en" },
+  { code: "DE", labelEn: "Germany", labelPt: "Alemanha", defaultLang: "en" },
+  { code: "FR", labelEn: "France", labelPt: "França", defaultLang: "en" },
+  { code: "AO", labelEn: "Angola", labelPt: "Angola", defaultLang: "pt" },
+  { code: "MZ", labelEn: "Mozambique", labelPt: "Moçambique", defaultLang: "pt" },
+  { code: "ZZ", labelEn: "Other country", labelPt: "Outro país", defaultLang: "en" },
+];
+
+export function defaultLangForCountry(code: string): PreferredLang {
+  return COUNTRY_OPTIONS.find((c) => c.code === code.toUpperCase())?.defaultLang ?? "en";
+}
+
 export interface SupporterAccount {
   id: string;
   handle: string;
   email: string;
   mode: "supabase" | "local";
+  countryCode?: string;
+  preferredLang?: PreferredLang;
+  emailOptIn?: boolean;
   accessToken?: string;
   refreshToken?: string;
   createdAt: string;
@@ -104,10 +136,25 @@ function writeLocalUsers(users: LocalUserRecord[]): void {
 /** Sign up a new Supporter Account (Supabase Auth when configured, or Local Supporter Profile in PoC mode). */
 export async function signUpAccount(
   cfg: OnlineConfig,
-  opts: { email: string; password: string; handle: string; save: ClashSave },
+  opts: {
+    email: string;
+    password: string;
+    handle: string;
+    countryCode?: string;
+    preferredLang?: PreferredLang;
+    emailOptIn?: boolean;
+    save: ClashSave;
+  },
 ): Promise<{ ok: boolean; account?: SupporterAccount; error?: string; notice?: string }> {
   const email = opts.email.trim().toLowerCase();
   const handle = opts.handle.replace(/[<>]/g, "").trim().slice(0, 20);
+  const countryCode = /^[A-Z]{2}$/.test((opts.countryCode ?? "US").toUpperCase()) ? (opts.countryCode ?? "US").toUpperCase() : "US";
+  const preferredLang: PreferredLang =
+    opts.preferredLang === "ko" || opts.preferredLang === "pt" || opts.preferredLang === "en"
+      ? opts.preferredLang
+      : defaultLangForCountry(countryCode);
+  const emailOptIn = Boolean(opts.emailOptIn);
+
   if (!email.includes("@") || !email.includes(".")) return { ok: false, error: "Please enter a valid email address." };
   if (opts.password.length < 8) return { ok: false, error: "Password must be at least 8 characters." };
   if (handle.length < 2) return { ok: false, error: "Supporter nickname must be at least 2 characters." };
@@ -120,7 +167,11 @@ export async function signUpAccount(
           "Content-Type": "application/json",
           apikey: cfg.supabaseAnonKey,
         },
-        body: JSON.stringify({ email, password: opts.password, data: { handle, age_confirmed_14: true } }),
+        body: JSON.stringify({
+          email,
+          password: opts.password,
+          data: { handle, age_confirmed_14: true, country_code: countryCode, preferred_lang: preferredLang, email_opt_in: emailOptIn },
+        }),
       });
       const data = (await res.json()) as {
         access_token?: string;
@@ -139,6 +190,9 @@ export async function signUpAccount(
         handle,
         email,
         mode: "supabase",
+        countryCode,
+        preferredLang,
+        emailOptIn,
         accessToken: data.access_token,
         refreshToken: data.refresh_token,
         createdAt: new Date().toISOString(),
@@ -180,6 +234,9 @@ export async function signUpAccount(
     handle: rec.handle,
     email: rec.email,
     mode: "local",
+    countryCode,
+    preferredLang,
+    emailOptIn,
     createdAt: rec.createdAt,
   };
   saveAccountLocal(acct);
@@ -205,7 +262,7 @@ export async function signInAccount(
       const data = (await res.json()) as {
         access_token?: string;
         refresh_token?: string;
-        user?: { id: string; email?: string; user_metadata?: { handle?: string } };
+        user?: { id: string; email?: string; user_metadata?: { handle?: string; country_code?: string; preferred_lang?: PreferredLang; email_opt_in?: boolean } };
         error_description?: string;
       };
       if (!res.ok || !data.access_token || !data.user) {
@@ -216,15 +273,23 @@ export async function signInAccount(
         handle: data.user.user_metadata?.handle || email.split("@")[0],
         email,
         mode: "supabase",
+        countryCode: data.user.user_metadata?.country_code || "US",
+        preferredLang: data.user.user_metadata?.preferred_lang || "en",
+        emailOptIn: Boolean(data.user.user_metadata?.email_opt_in),
         accessToken: data.access_token,
         refreshToken: data.refresh_token,
         createdAt: new Date().toISOString(),
       };
+      const cloudRow = await pullCloudProfileFull(cfg, acct);
+      if (cloudRow) {
+        acct.countryCode = cloudRow.country_code ?? acct.countryCode;
+        acct.preferredLang = (cloudRow.preferred_lang as PreferredLang) ?? acct.preferredLang;
+        acct.emailOptIn = typeof cloudRow.email_opt_in === "boolean" ? cloudRow.email_opt_in : acct.emailOptIn;
+      }
       saveAccountLocal(acct);
-      const cloudSave = await pullCloudProfile(cfg, acct);
-      return { ok: true, account: acct, cloudSave };
+      return { ok: true, account: acct, cloudSave: cloudRow?.save_json ?? null };
     } catch {
-      return { ok: false, error: "Could not reach Supabase Auth." };
+      return { ok: false, error: "Could not reach supporter auth service." };
     }
   }
 
@@ -347,6 +412,9 @@ export async function pushCloudProfile(cfg: OnlineConfig, acct: SupporterAccount
             packs_opened: save.packsOpened,
             cards_owned: Object.keys(save.collection).length,
             save_json: save,
+            country_code: acct.countryCode ?? "US",
+            preferred_lang: acct.preferredLang ?? "en",
+            email_opt_in: Boolean(acct.emailOptIn),
             age_confirmed_14: true,
             updated_at: new Date().toISOString(),
           }),
@@ -373,11 +441,14 @@ export async function pushCloudProfile(cfg: OnlineConfig, acct: SupporterAccount
   }
 }
 
-export async function pullCloudProfile(cfg: OnlineConfig, acct: SupporterAccount): Promise<Record<string, unknown> | null> {
+async function pullCloudProfileFull(
+  cfg: OnlineConfig,
+  acct: SupporterAccount,
+): Promise<{ save_json?: Record<string, unknown>; country_code?: string; preferred_lang?: string; email_opt_in?: boolean } | null> {
   if (acct.mode !== "supabase" || !acct.accessToken || !isCloudConfigured(cfg)) return null;
   try {
     const res = await fetch(
-      `${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/tcg_profiles?id=eq.${encodeURIComponent(acct.id)}&select=save_json`,
+      `${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/tcg_profiles?id=eq.${encodeURIComponent(acct.id)}&select=save_json,country_code,preferred_lang,email_opt_in`,
       {
         headers: {
           apikey: cfg.supabaseAnonKey,
@@ -386,11 +457,39 @@ export async function pullCloudProfile(cfg: OnlineConfig, acct: SupporterAccount
       },
     );
     if (!res.ok) return null;
-    const rows = (await res.json()) as { save_json?: Record<string, unknown> }[];
-    return rows[0]?.save_json ?? null;
+    const rows = (await res.json()) as {
+      save_json?: Record<string, unknown>;
+      country_code?: string;
+      preferred_lang?: string;
+      email_opt_in?: boolean;
+    }[];
+    return rows[0] ?? null;
   } catch {
     return null;
   }
+}
+
+export async function pullCloudProfile(cfg: OnlineConfig, acct: SupporterAccount): Promise<Record<string, unknown> | null> {
+  const row = await pullCloudProfileFull(cfg, acct);
+  return row?.save_json ?? null;
+}
+
+/** Update country, preferred digest language, and email opt-in preference. */
+export async function updateAccountPreferences(
+  cfg: OnlineConfig,
+  acct: SupporterAccount,
+  prefs: { countryCode: string; preferredLang: PreferredLang; emailOptIn: boolean },
+  save: ClashSave,
+): Promise<SupporterAccount> {
+  const updated: SupporterAccount = {
+    ...acct,
+    countryCode: prefs.countryCode,
+    preferredLang: prefs.preferredLang,
+    emailOptIn: prefs.emailOptIn,
+  };
+  saveAccountLocal(updated);
+  await pushCloudProfile(cfg, updated, save);
+  return updated;
 }
 
 /** Fetch top goalscorers leaderboard from the narrow read-only `tcg_leaderboard` table. */

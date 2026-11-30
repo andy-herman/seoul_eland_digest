@@ -21,10 +21,15 @@ interface Props {
   publishedDate?: string;
   /** Site-relative 1200x630 share image; defaults to the site-wide card. */
   ogImage?: string;
+  /** Optional robots directive (e.g. "noindex, nofollow" for /admin and /unsubscribe). */
+  robots?: string;
   alternates?: AlternateLink[];
 }
 
-const { title, description, lang = "en", ogType = "website", publishedDate, ogImage = "/assets/og-card.png", alternates } = Astro.props;
+const { title, description, lang = "en", ogType = "website", publishedDate, ogImage = "/assets/og-card.png", robots, alternates } = Astro.props;
+const visitSbUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
+const visitSbKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
+const visitSlug = stripBase(Astro.url.pathname).replace(/\/+$/, "") || "/";
 const locale = asLocale(lang);
 const siteName = "Seoul E-Land Digest";
 // Mirror builds (GitHub Pages) set CANONICAL_SITE so search engines credit the
@@ -73,6 +78,7 @@ const jsonLd =
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {robots && <meta name="robots" content={robots} />}
     {SITE_VERIFICATION.naver && <meta name="naver-site-verification" content={SITE_VERIFICATION.naver} />}
     {SITE_VERIFICATION.bing && <meta name="msvalidate.01" content={SITE_VERIFICATION.bing} />}
     {SITE_VERIFICATION.google && <meta name="google-site-verification" content={SITE_VERIFICATION.google} />}
@@ -110,10 +116,19 @@ const jsonLd =
     {description && <meta name="twitter:description" content={description} />}
     <meta name="twitter:image" content={ogImageUrl} />
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
-    {/* Cookieless Vercel Web Analytics. Skipped when the reader has turned it off on
-        the Privacy page (localStorage "sed-analytics-off") or the browser sends a
-        Global Privacy Control signal. */}
-    <script is:inline define:vars={{ analyticsSrc: withBase("/_vercel/insights/script.js") }}>
+    {/* Cookieless Vercel Web Analytics + Cookieless First-Party Page-View Counter.
+        Both are skipped when the reader has opted out on the Privacy page
+        (localStorage "sed-analytics-off") or the browser sends Global Privacy Control. */}
+    <script
+      is:inline
+      define:vars={{
+        analyticsSrc: withBase("/_vercel/insights/script.js"),
+        visitSbUrl,
+        visitSbKey,
+        visitSlug,
+        visitLocale: locale,
+      }}
+    >
       (function () {
         try {
           if (navigator.globalPrivacyControl === true || localStorage.getItem("sed-analytics-off") === "1") return;
@@ -122,6 +137,18 @@ const jsonLd =
         s.defer = true;
         s.src = analyticsSrc;
         document.head.appendChild(s);
+        try {
+          if (!visitSbUrl || !visitSbKey || visitSlug.indexOf("/admin") === 0 || visitSlug.indexOf("/unsubscribe") === 0) return;
+          var key = "sed-pv:" + visitLocale + ":" + visitSlug;
+          if (sessionStorage.getItem(key)) return;
+          sessionStorage.setItem(key, "1");
+          fetch(visitSbUrl.replace(/\/$/, "") + "/rest/v1/rpc/record_page_visit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", apikey: visitSbKey },
+            body: JSON.stringify({ p_slug: visitSlug, p_locale: visitLocale }),
+            keepalive: true,
+          }).catch(function () {});
+        } catch (e) {}
       })();
     </script>
   </head>
