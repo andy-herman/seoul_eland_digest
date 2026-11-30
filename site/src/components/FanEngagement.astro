@@ -11,7 +11,7 @@ interface Props {
 const { locale, isArticle, pagePath } = Astro.props;
 const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
 const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
-const clashHref = withBase(locale === "pt" ? "/pt/play/k-league-clash" : "/play/k-league-clash");
+const clashHref = withBase(locale === "ko" ? "/ko/play/k-league-clash" : locale === "pt" ? "/pt/play/k-league-clash" : "/play/k-league-clash");
 const privacyHref = withBase(locale === "ko" ? "/ko/privacy" : locale === "pt" ? "/pt/privacy" : "/privacy");
 const termsHref = withBase(locale === "ko" ? "/ko/terms" : locale === "pt" ? "/pt/terms" : "/terms");
 

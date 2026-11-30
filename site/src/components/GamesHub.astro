@@ -9,8 +9,8 @@ interface Props {
 const { locale = "en" } = Astro.props;
 const isPortuguese = locale === "pt";
 const isKorean = locale === "ko";
-const prefix = isKorean ? "" : isPortuguese ? "/pt" : "";
-const KOREAN_GAME_PAGES = new Set<string>();
+const prefix = isKorean ? "/ko" : isPortuguese ? "/pt" : "";
+const KOREAN_GAME_PAGES = new Set<string>(["k-league-clash"]);
 
 const copy = isKorean
   ? {
@@ -23,10 +23,10 @@ const copy = isKorean
       featuredTitle: "K LEAGUE CLASH",
       featuredSub: "K리그 클래시 TCG",
       featuredDesc:
-        "미스터리 포일 팩을 뜯어 112장(2026 홈·원정 선수단 70장·시대별 레전드 10명·김도균 감독·조아람 리포터·누에보·군청·레울걸스·로디의 스네어 드럼·주장 완장·레울샵·머플러·클래식 유니폼)의 3D 홀로그램 카드를 모으세요. 10장 덱으로 90분 최다 득점 PvP를 펼치는 카드 게임입니다.",
-      featuredPills: ["112장 홀로그램 카드", "홈·원정 유니폼 변형", "로디의 드럼·레울샵·클래식 킷", "기사 읽기·댓글 팩 보상"],
+        "미스터리 포일 팩을 뜯어 112장(2026 홈·원정 선수단 70장·시대별 레전드 10명·김도균 감독·서울 이랜드 리포터·누에보·군청·레울걸스·리더·서포터즈 드럼·주장 완장·레울샵·머플러·클래식 유니폼)의 3D 홀로그램 카드를 모으세요. 10장 덱으로 90분 최다 득점 PvP를 펼치는 한국어 지원 카드 게임입니다.",
+      featuredPills: ["112장 홀로그램 카드", "한국어 완전 지원", "서포터즈 드럼·레울샵·클래식 킷", "기사 읽기·댓글 팩 보상"],
       featuredCta: "미스터리 팩 뜯고 시작하기",
-      featuredNote: "무료 스타터 팩 2개 즉시 지급 · 영어판",
+      featuredNote: "무료 스타터 팩 2개 즉시 지급 · 한국어판",
       coreHeading: "목동 아케이드 베스트 6",
       coreSub: "K League Clash와 함께 즐기기 좋은 대표 마스코트·선수단 게임 6종입니다.",
       vaultHeading: "클래식·실험 미니게임 아카이브",
@@ -48,7 +48,7 @@ const copy = isKorean
       featuredTitle: "K LEAGUE CLASH",
       featuredSub: "K리그 클래시 TCG",
       featuredDesc:
-        "Rasgue pacotes misteriosos em busca de cartas holográficas 3D entre 112 colecionáveis: elenco 2026 Casa e Reserva (70 cartas), 10 lendas (2015-2024), Kim Do-gyun, Jo Aram, torcidas e 8 itens oficiais (Caixa do Roddy, Faixa de Capitão, Leoul Shop, cachecóis e camisas clássicas). Marque o máximo de gols em 90 minutos.",
+        "Rasgue pacotes misteriosos em busca de cartas holográficas 3D entre 112 colecionáveis: elenco 2026 Casa e Reserva (70 cartas), 10 lendas (2015-2024), Kim Do-gyun, Repórter do Seoul E-Land, torcidas, Líder e 8 itens oficiais (Caixa da Torcida, Faixa de Capitão, Leoul Shop, cachecóis e camisas clássicas). Marque o máximo de gols em 90 minutos.",
       featuredPills: ["112 Cartas Holográficas", "Versões Casa & Reserva", "Itens & Mantos Clássicos", "Pacotes por Ler & Comentar"],
       featuredCta: "Abrir Pacotes e Jogar",
       featuredNote: "2 Pacotes Misteriosos grátis para começar",
@@ -72,7 +72,7 @@ const copy = isKorean
       featuredTitle: "K LEAGUE CLASH",
       featuredSub: "K리그 클래시 TCG",
       featuredDesc:
-        "Rip mystery foil packs chasing scarce 3D holographic Hyper & Secret Rares across 112 cards: 2026 Home & Away Kit squads (70 cards), 10 Era Legends (2015-2024), Coach Kim Do-gyun, Reporter Jo Aram, supporters, and 8 club gear spells (Roddy's Snare Drum, Captain's Armband, Leoul Shop, scarves and classic kits). Score as many goals as possible in 90 minutes.",
+        "Rip mystery foil packs chasing scarce 3D holographic Hyper & Secret Rares across 112 cards: 2026 Home & Away Kit squads (70 cards), 10 Era Legends (2015-2024), Coach Kim Do-gyun, Seoul E-Land Reporter, supporters, Leader, and 8 club gear spells (Supporters Drums, Captain's Armband, Leoul Shop, scarves and classic kits). Score as many goals as possible in 90 minutes.",
       featuredPills: ["112 Holographic Cards", "Home & Away Kit Variants", "Club Gear & Classic Kits", "Earn Packs Reading & Commenting"],
       featuredCta: "Rip Mystery Packs & Play",
       featuredNote: "Starts with 2 free Mystery Packs",
@@ -91,8 +91,8 @@ const copy = isKorean
 const koCopy: Record<string, { title: string; desc: string; tags: string[] }> = {
   "k-league-clash": {
     title: "K League Clash TCG",
-    desc: "미스터리 팩을 뜯어 112장(2026 홈·원정 선수단·시대별 레전드·김도균 감독·조아람 리포터·서포터즈·로디의 드럼·레울샵·클래식 킷)을 모으고 90분 최다 득점을 겨루는 PvP 카드 게임.",
-    tags: ["90분 TCG", "미스터리 팩", "PvP 대전"],
+    desc: "미스터리 팩을 뜯어 112장(2026 홈·원정 선수단·시대별 레전드·김도균 감독·서울 이랜드 리포터·서포터즈·리더·서포터즈 드럼·레울샵·클래식 킷)을 모으고 90분 최다 득점을 겨루는 한국어 지원 PvP 카드 게임.",
+    tags: ["90분 TCG", "미스터리 팩", "한국어 지원"],
   },
   "defend-mokdong": {
     title: "Defend Mokdong",
@@ -177,8 +177,8 @@ const games = [
     isNew: true,
     title: isKorean ? koCopy["k-league-clash"].title : "K League Clash TCG",
     desc: isKorean ? koCopy["k-league-clash"].desc : isPortuguese
-      ? "TCG de 90 minutos para fazer o máximo de gols! Rasgue pacotes misteriosos atrás de 112 cartas (elenco 2026 Casa & Reserva, 10 lendas, Kim Do-gyun, Jo Aram, torcidas e 8 itens oficiais). Inclui contas, PvP e pacotes ao ler e comentar."
-      : "90-minute goal-scoring TCG! Rip mystery foil packs chasing scarce 3D holographic Hyper & Secret Rares across 112 cards (2026 Home & Away kits, 10 Era Legends, Coach Kim Do-gyun, Reporter Jo Aram, supporters & 8 club gear items). Includes accounts, PvP and free packs for reading & commenting.",
+      ? "TCG de 90 minutos para fazer o máximo de gols! Rasgue pacotes misteriosos atrás de 112 cartas (elenco 2026 Casa & Reserva, 10 lendas, Kim Do-gyun, Repórter do Seoul E-Land, torcidas, Líder e 8 itens oficiais). Inclui contas, PvP e pacotes ao ler e comentar."
+      : "90-minute goal-scoring TCG! Rip mystery foil packs chasing scarce 3D holographic Hyper & Secret Rares across 112 cards (2026 Home & Away kits, 10 Era Legends, Coach Kim Do-gyun, Seoul E-Land Reporter, supporters, Leader & 8 club gear items). Includes accounts, PvP and free packs for reading & commenting.",
     tags: isKorean ? koCopy["k-league-clash"].tags : isPortuguese ? ["TCG 90 Min", "Pacotes Raros", "PvP & Contas"] : ["90-Min TCG", "Mystery Packs", "PvP & Accounts"],
     art: [{ src: withBase("/play/clash/card.webp"), cls: "games-art-cover", w: 780, h: 344 }],
     accent: "clash",
@@ -383,37 +383,37 @@ const clashHref = withBase(gameHref("k-league-clash"));
 const showcaseCards = [
   {
     src: withBase("/play/clash/club/kim-do-gyun-coach.webp"),
-    badge: "SPELL · 2⚡",
-    name: "Kim Do-gyun",
-    sub: "Head Coach",
+    badge: isKorean ? "스펠 · 2⚡" : "SPELL · 2⚡",
+    name: isKorean ? "김도균 감독" : "Kim Do-gyun",
+    sub: isKorean ? "감독" : "Head Coach",
     cls: "hero-card-1 is-spell",
   },
   {
     src: withBase("/play/clash/club/reporter-jo-aram.webp"),
-    badge: "SPELL · 1⚡",
-    name: "Jo Aram",
-    sub: "Team Reporter",
+    badge: isKorean ? "스펠 · 1⚡" : "SPELL · 1⚡",
+    name: isKorean ? "서울 이랜드 리포터" : "Seoul E-Land Reporter",
+    sub: isKorean ? "구단 리포터" : "Club Reporter",
     cls: "hero-card-2 is-spell",
   },
   {
     src: withBase("/play/clash/legends/joo-min-kyu-2015.webp"),
     badge: "SECRET RARE",
-    name: "Joo Min-kyu",
-    sub: "2015 Wild Leoul",
+    name: isKorean ? "주민규" : "Joo Min-kyu",
+    sub: isKorean ? "2015 와일드 레울" : "2015 Wild Leoul",
     cls: "hero-card-3 is-secret",
   },
   {
     src: withBase("/play/clash/items/roddys-snare-drum.webp"),
-    badge: "GEAR · 1⚡",
-    name: "Roddy's Drum",
-    sub: "Club Gear",
+    badge: isKorean ? "아이템 · 1⚡" : "GEAR · 1⚡",
+    name: isKorean ? "서포터즈 드럼" : "Supporters Drums",
+    sub: isKorean ? "구단 아이템" : "Club Gear",
     cls: "hero-card-4 is-hyper",
   },
   {
     src: withBase("/play/clash/club/cheerleaders-leoul-girls.webp"),
     badge: "ULTRA HOLO",
-    name: "Leoul Girls",
-    sub: "Cheerleaders",
+    name: isKorean ? "레울걸스" : "Leoul Girls",
+    sub: isKorean ? "치어리더팀" : "Cheerleaders",
     cls: "hero-card-5 is-holo",
   },
 ];

@@ -11,7 +11,8 @@ interface Props {
 const { locale = "en" } = Astro.props;
 const t = CLASH_STRINGS[locale];
 const isPt = locale === "pt";
-const gamesHref = isPt ? "/pt/play" : "/play";
+const isKo = locale === "ko";
+const gamesHref = isKo ? "/ko/play" : isPt ? "/pt/play" : "/play";
 const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
 const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 ---
@@ -26,13 +27,26 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
         </h1>
         <p class="mt-2 max-w-3xl text-sm leading-6 sm:text-base" style="color: var(--color-link);">{t.intro}</p>
       </div>
-      {
-        isPt ? (
-          <TranslateButton href="/play/k-league-clash" code="EN" label={t.translateLabel} ariaLabel={t.translateAria} />
-        ) : (
-          <TranslateButton href="/pt/play/k-league-clash" code="PT" label={t.translateLabel} ariaLabel={t.translateAria} />
-        )
-      }
+      <div class="flex flex-wrap gap-2">
+        {
+          isKo ? (
+            <>
+              <TranslateButton href="/play/k-league-clash" code="EN" label="영어" ariaLabel="Play K League Clash in English" />
+              <TranslateButton href="/pt/play/k-league-clash" code="PT" label="포르투갈어" ariaLabel="Jogar K League Clash em português" />
+            </>
+          ) : isPt ? (
+            <>
+              <TranslateButton href="/play/k-league-clash" code="EN" label="English" ariaLabel="Play K League Clash in English" />
+              <TranslateButton href="/ko/play/k-league-clash" code="KO" label="한국어" ariaLabel="한국어로 K League Clash 플레이" hreflang="ko" />
+            </>
+          ) : (
+            <>
+              <TranslateButton href="/pt/play/k-league-clash" code="PT" label="Português" ariaLabel="Play K League Clash in Portuguese" />
+              <TranslateButton href="/ko/play/k-league-clash" code="KO" label="한국어" ariaLabel="한국어로 K League Clash 플레이" hreflang="ko" />
+            </>
+          )
+        }
+      </div>
     </div>
   </header>
 

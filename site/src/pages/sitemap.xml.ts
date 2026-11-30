@@ -88,6 +88,7 @@ const STATIC_PATHS = [
   "/ko/articles/season-review",
   "/ko/players",
   "/ko/play",
+  "/ko/play/k-league-clash",
 ];
 
 export async function GET(context: APIContext) {

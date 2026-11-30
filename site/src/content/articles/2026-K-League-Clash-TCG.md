@@ -1,6 +1,6 @@
 ---
 title: "Introducing K League Clash TCG: Rip Mystery Packs, Collect Club Legends, and Score Goals for Seoul E-Land"
-description: "Seoul E-Land Digest's flagship 112-card trading card game is live. Rip open mystery foil packs for 2026 Home and Away kit stickers, 10 Era Legends (2015-2024), Coach Kim Do-gyun, Reporter Jo Aram, supporters and 8 classic club gear items, battle friends in 90-minute PvP matches, and earn free packs by reading and commenting on the site."
+description: "Seoul E-Land Digest's flagship 112-card trading card game is live in English, Korean and Portuguese. Rip open mystery foil packs for 2026 Home and Away kit stickers, 10 Era Legends (2015-2024), Coach Kim Do-gyun, Seoul E-Land Reporter, supporters, Leader and 8 classic club gear items, battle friends in 90-minute PvP matches, and earn free packs by reading and commenting on the site."
 date: 2026-11-29
 series: "Feature"
 ogImage: "/play/clash/og-clash.jpg"
@@ -10,10 +10,10 @@ tags: [seoul-eland, feature, arcade, k-league-clash, tcg]
 
 Seoul E-Land Digest now has a flagship game at the top of the [Mokdong Arcade](/play): **K League Clash TCG**, a free 112-card trading card game built for Seoul E-Land FC supporters, playable right in your phone or desktop browser.
 
-What started as a simple club card minigame grew into a full collectible card battler starring the entire Mokdong matchday world: the 2026 squad in both Home Navy and Away White alternate kits, ten club legends wearing jerseys from their real eras (2015 through 2024), Head Coach Kim Do-gyun, Team Reporter Jo Aram, the NUEVO supporters, the Guncheong drum corps, the Leoul Girls cheerleaders, Cheer Captain Song Jong-min, club gear and classic retro jerseys (including Roddy's Snare Drum, Captain's Armband, Leoul Shop, and supporter mufflers), Leoul, Lenyang, and all 16 rival K League 2 mascots.
+What started as a simple club card minigame grew into a full collectible card battler starring the entire Mokdong matchday world: the 2026 squad in both Home Navy and Away White alternate kits, ten club legends wearing jerseys from their real eras (2015 through 2024), Head Coach Kim Do-gyun, Seoul E-Land Reporter, the NUEVO supporters, the Guncheong drum corps, the Leoul Girls cheerleaders, Supporters Leader, club gear and classic retro jerseys (including Supporters Drums, Captain's Armband, Leoul Shop, and supporter mufflers), Leoul, Lenyang, and all 16 rival K League 2 mascots.
 
 <figure>
-  <img src="/assets/articles/k-league-clash/01-mystery-pack-rip.webp" alt="K League Clash TCG Mystery Matchday Pack rip stage featuring Team Reporter Jo Aram on the foil cover" width="1400" height="984" loading="eager" />
+  <img src="/assets/articles/k-league-clash/01-mystery-pack-rip.webp" alt="K League Clash TCG Mystery Matchday Pack rip stage" width="1400" height="984" loading="eager" />
   <figcaption>Swipe across the foil top strip (or tap Rip Open) to tear open a 5-card Mystery Matchday Pack.</figcaption>
 </figure>
 
@@ -29,19 +29,19 @@ Every card is illustrated in the club's playful 띠부씰 (chibi sticker) style,
   <figcaption>The Era Legends tab in your Holographic Card Binder: ten iconic Seoul E-Land players wearing kits from 2015 to 2024, plus Leoul and Lenyang.</figcaption>
 </figure>
 
-- **Club Staff, Reporter & Supporters Action Spells (6 cards):** Matchday does not stop at the touchline. Six Action Spell cards bring the whole stadium into your deck: **Head Coach Kim Do-gyun**, **Team Reporter Jo Aram** (inspired by her "서울이 조아람!" club coverage, holding a Seoul E-Land mic and Leoul plush), **NUEVO Supporters** (Section E3), **Guncheong Drum Corps**, **Leoul Girls Cheerleaders**, and **Cheer Captain Song Jong-min**.
+- **Club Staff, Reporter & Supporters Action Spells (6 cards):** Matchday does not stop at the touchline. Six Action Spell cards bring the whole stadium into your deck: **Head Coach Kim Do-gyun**, **Seoul E-Land Reporter**, **NUEVO Supporters** (Section E3), **Guncheong Drum Corps**, **Leoul Girls Cheerleaders**, and **Leader**.
 
 <figure>
-  <img src="/assets/articles/k-league-clash/03-club-and-fans-binder.webp" alt="Club and Fans Action Spell cards featuring Head Coach Kim Do-gyun, Guncheong Drum Corps, Cheer Captain Song Jong-min, Team Reporter Jo Aram, NUEVO Supporters, and Leoul Girls Cheerleaders" width="1400" height="664" loading="lazy" />
-  <figcaption>All six Club & Fans Action Spell cards: Head Coach Kim Do-gyun, Team Reporter Jo Aram, NUEVO, Guncheong, Leoul Girls, and Cheer Captain Song Jong-min.</figcaption>
+  <img src="/assets/articles/k-league-clash/03-club-and-fans-binder.webp" alt="Club and Fans Action Spell cards featuring Head Coach Kim Do-gyun, Guncheong Drum Corps, Leader, Seoul E-Land Reporter, NUEVO Supporters, and Leoul Girls Cheerleaders" width="1400" height="664" loading="lazy" />
+  <figcaption>All six Club & Fans Action Spell cards: Head Coach Kim Do-gyun, Seoul E-Land Reporter, NUEVO, Guncheong, Leoul Girls, and Leader.</figcaption>
 </figure>
 
-- **Club Gear & Classic Retro Kits (8 cards):** Eight pure item and equipment spell cards inspired by real Mokdong traditions: **Roddy's Snare Drum** (a navy-and-gold supporter snare drum shoutout to Mokdong's main drummer), **Captain's Armband** (crowning your strongest player on the pitch with +3/+3 and a Clean Sheet shield), **Leoul Shop · Gate 6** (Mokdong's official indoor club store), **Seoul E-Land Knit Muffler**, **Wild Leoul Scarf**, and three authentic classic jerseys (**2015 'Wild Leoul' Kit**, **2022 Mokdong White Polo Kit**, and **2024 10th-Anniversary Kit**).
+- **Club Gear & Classic Retro Kits (8 cards):** Eight pure item and equipment spell cards inspired by real Mokdong traditions: **Supporters Drums** (a navy-and-gold supporter snare drum keeping the Mokdong cadence rolling), **Captain's Armband** (crowning your strongest player on the pitch with +3/+3 and a Clean Sheet shield), **Leoul Shop · Gate 6** (Mokdong's official indoor club store), **Seoul E-Land Knit Muffler**, **Wild Leoul Scarf**, and three authentic classic jerseys (**2015 'Wild Leoul' Kit**, **2022 Mokdong White Polo Kit**, and **2024 10th-Anniversary Kit**).
 - **K League 2 Rival Mascots (16 cards):** All 16 rival club mascots from across the 2026 K League 2 table, ready to collect or face across four Solo League tiers.
 
 <figure>
-  <img src="/assets/articles/k-league-clash/03b-club-gear-and-kits.webp" alt="Club Gear and Classic Retro Kit spell cards including 2024 10th-Anniversary Kit, 2015 Wild Leoul Kit, Captain's Armband, 2022 Mokdong White Polo Kit, Roddy's Snare Drum, Leoul Shop Gate 6, Wild Leoul Scarf, and Seoul E-Land Knit Muffler" width="1400" height="871" loading="lazy" />
-  <figcaption>All eight Club Gear & Classic Kit cards in the binder: three classic jerseys, Captain's Armband, Roddy's Snare Drum, Leoul Shop at Gate 6, and two knit supporter mufflers.</figcaption>
+  <img src="/assets/articles/k-league-clash/03b-club-gear-and-kits.webp" alt="Club Gear and Classic Retro Kit spell cards including 2024 10th-Anniversary Kit, 2015 Wild Leoul Kit, Captain's Armband, 2022 Mokdong White Polo Kit, Supporters Drums, Leoul Shop Gate 6, Wild Leoul Scarf, and Seoul E-Land Knit Muffler" width="1400" height="871" loading="lazy" />
+  <figcaption>All eight Club Gear & Classic Kit cards in the binder: three classic jerseys, Captain's Armband, Supporters Drums, Leoul Shop at Gate 6, and two knit supporter mufflers.</figcaption>
 </figure>
 
 ## Scarce Pulls Worth Chasing
@@ -76,7 +76,7 @@ Forget rock-paper-scissors stat guessing. K League Clash TCG plays like a real t
    - **Clean Sheet:** Blocks the first hit they take with a golden shield.
    - **Roar:** Damages every opposing player on the pitch when deployed.
    - **Lucky Paw:** Grants +1 bonus Energy when played.
-4. **Cast Club & Fans Action Spells:** Play **Jo Aram** (1⚡) to draw two cards, gain +1⚡, and boost an attacker; drop **Head Coach Kim Do-gyun** (2⚡) to buff your whole lineup and draw; unleash **NUEVO** or **Guncheong** to swing momentum on the spot; or fire **Leoul Girls** to refresh an attacker for a second strike on goal.
+4. **Cast Club & Fans Action Spells:** Play **Seoul E-Land Reporter** (1⚡) to draw two cards and give your next attacker Rush and +2 ATK; drop **Head Coach Kim Do-gyun** (2⚡) to buff your whole lineup and draw; unleash **NUEVO**, **Guncheong**, or **Supporters Drums** to swing momentum on the spot; or fire **Leoul Girls** to refresh an attacker for a second strike on goal.
 5. **Fill the Goal Meter to Score:** Attacking an open lane sends full **ATK** straight into your **Shot Meter**; smashing through an enemy defender deals leftover pierce pressure. Every **10 points** triggers a **GOAL!!**, logs the scorer and match minute, and carries excess momentum straight toward your next strike. Outscore your opponent at 90' to win coins, pack progress, and climb the Goalscorers Leaderboard.
 
 ## Challenge Friends in PvP & Sign Up as a Supporter
@@ -100,7 +100,7 @@ The card game is wired straight into the rest of Seoul E-Land Digest. You never 
 - **Leave Supporter Comments:** Scroll to the bottom of any article or match report (including this one!) and share your matchday take. Your first comment on a page awards **+25 Coins**, and every **2 pages you comment on** unlocks another **free Mystery Matchday Pack**.
 - **Play Other Mokdong Arcade Games:** We also cleaned up the [Mokdong Arcade](/play) so K League Clash TCG headlines six hand-picked companion games (**Head-to-Head League**, **Defend Mokdong**, **Mascot Kart**, **E-Land Quiz Night**, **Seoul Song Rhythm**, and **Leoul Keepy-Uppy**). Trying sibling arcade games unlocks one-time bonus packs inside K League Clash too.
 
-This 112-card release is **Base Set: Mokdong Edition**, and we are already planning **Expansion Set 2: K League 2 Rival Stars** with marquee players from across the division down the road. Until then, open your two starter packs, drop a comment below to grab your first bonus coins, and see if you can pull a Secret Rare 2015 Joo Min-kyu or Roddy's Snare Drum.
+This 112-card release is **Base Set: Mokdong Edition** (playable in English, Korean, and Portuguese), and we are already planning **Expansion Set 2: K League 2 Rival Stars** with marquee players from across the division down the road. Until then, open your two starter packs, drop a comment below to grab your first bonus coins, and see if you can pull a Secret Rare 2015 Joo Min-kyu or Supporters Drums.
 
 <div class="article-play-cta">
   <p class="apc-eyebrow">★ Base Set: Mokdong Edition · 112 Cards · Free to Play</p>

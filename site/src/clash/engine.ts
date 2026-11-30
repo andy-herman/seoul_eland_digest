@@ -9,6 +9,7 @@
 
 import { AI_TIER, OPPONENT_SLUGS, OPPONENTS, SQUAD, rng, seedFromString, type OpponentSlug, type SquadPlayer } from "../h2h/data";
 import { cardFor, type CardColor, type FcCard, type FcPos } from "../h2h/ratings";
+import { koTeam } from "../lib/teamNamesKo";
 
 export type CardFinish = "base" | "foil" | "holo" | "hyper" | "secret";
 export const FINISH_ORDER: readonly CardFinish[] = ["base", "foil", "holo", "hyper", "secret"] as const;
@@ -80,7 +81,9 @@ export interface CardTemplate {
   altArtPath?: string;
   thumbPath: string;
   era?: string;
-  bio?: { en: string; pt: string };
+  eraKo?: string;
+  sublabelKo?: string;
+  bio?: { en: string; pt: string; ko?: string };
   minFinish: CardFinish;
   serial?: string;
   num?: number;
@@ -111,7 +114,9 @@ export interface ClashCard {
   artPath: string;
   thumbPath: string;
   era?: string;
-  bio?: { en: string; pt: string };
+  eraKo?: string;
+  sublabelKo?: string;
+  bio?: { en: string; pt: string; ko?: string };
   serial?: string;
   num?: number;
   slug?: OpponentSlug;
@@ -343,6 +348,8 @@ function buildPlayerTemplate(p: SquadPlayer): CardTemplate {
     artPath: `h2h/stickers/${p.num}-home.webp`,
     thumbPath: `h2h/heads/${p.num}.webp`,
     era: "2026 · Home Navy Kit",
+    eraKo: "2026 · 홈 네이비 유니폼",
+    sublabelKo: `#${p.num} · ${c.pos}`,
     minFinish: "base",
     num: p.num,
     isGk: Boolean(c.gk),
@@ -377,13 +384,16 @@ function buildAwayPlayerTemplate(p: SquadPlayer): CardTemplate {
     id: awayPlayerCardId(p.num),
     kind: "away",
     name: `${p.en} (Away)`,
+    korean: `${p.ko} (원정)`,
     sublabel: `#${p.num} · AWAY ${home.pos}`,
+    sublabelKo: `#${p.num} · 원정 ${home.pos}`,
     baseAtk,
     baseHp,
     keywords: [...new Set(awayKeywords)].slice(0, 2),
     accent: "#113EAE",
     artPath: `h2h/stickers/${p.num}-away.webp`,
     era: "2026 · Away White Road Kit",
+    eraKo: "2026 · 원정 화이트 유니폼",
   };
 }
 
@@ -395,6 +405,7 @@ function buildRivalTemplate(slug: OpponentSlug): CardTemplate {
   const baseAtk = 4 + tier;
   const baseHp = 4 + tier;
   const kw: KeywordId[] = tier === 4 ? ["rush", "dead-ball"] : tier === 3 ? ["rush"] : tier === 2 ? ["wall"] : ["playmaker"];
+  const clubKo = koTeam(opp.club, "full");
   return {
     id: rivalCardId(slug),
     kind: "rival",
@@ -402,6 +413,12 @@ function buildRivalTemplate(slug: OpponentSlug): CardTemplate {
     name: opp.name,
     korean: opp.korean,
     sublabel: opp.club,
+    sublabelKo: clubKo,
+    bio: {
+      en: opp.fact.en,
+      pt: opp.fact.pt,
+      ko: `${clubKo}의 공식 마스코트 ${opp.korean}. K리그2 2026시즌 솔로 리그에서 맞붙는 라이벌 카드입니다.`,
+    },
     baseOvr: ovr,
     pos: tier >= 3 ? "ST" : "CM",
     role: "MASCOT",
@@ -441,9 +458,12 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/legends/joo-min-kyu-2015.webp",
     thumbPath: "clash/legends/joo-min-kyu-2015.webp",
     era: "2015 · Wild Leoul Inaugural Kit",
+    eraKo: "2015 · 창단 와일드 레울 유니폼",
+    sublabelKo: "#18 · 2015 레전드 FW",
     bio: {
       en: "Seoul E-Land FC's all-time top goalscorer (39+ goals in 75 matches), wearing the iconic 2015 all-over leopard-spot inaugural home kit.",
       pt: "Maior artilheiro da história do Seoul E-Land FC (39+ gols em 75 jogos), vestindo a lendária camisa inaugural de estampa de leopardo de 2015.",
+      ko: "서울 이랜드 FC 역대 최다 득점자(75경기 39골 이상). 2015년 창단 첫 해 표범 무늬 '와일드 레울' 유니폼 버전입니다.",
     },
     minFinish: "hyper",
     serial: "01/12",
@@ -469,9 +489,12 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/legends/kim-young-kwang-2018.webp",
     thumbPath: "clash/legends/kim-young-kwang-2018.webp",
     era: "2018-19 · Checkered Gold GK Captain",
+    eraKo: "2018-19 · 황금 체크 주장 GK",
+    sublabelKo: "#1 · 2018 레전드 GK",
     bio: {
       en: "Club all-time appearances leader (187 matches, 2015-2019), captain and 2018 K League 2 Best XI goalkeeper, in the golden checkered keeper shirt.",
       pt: "Recordista histórico de jogos pelo clube (187 partidas, 2015-2019), capitão e goleiro da Seleção da K League 2 de 2018, com a camisa quadriculada dourada.",
+      ko: "구단 역대 최다 출전(187경기, 2015-2019) 주장이자 2018 K리그2 베스트11 골키퍼. 황금 체크 골키퍼 유니폼 버전입니다.",
     },
     minFinish: "hyper",
     serial: "02/12",
@@ -498,9 +521,12 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/legends/tarabai-2016.webp",
     thumbPath: "clash/legends/tarabai-2016.webp",
     era: "2016 · New Balance Leopard Panel Kit",
+    eraKo: "2016 · 뉴발란스 표범 패널 유니폼",
+    sublabelKo: "#11 · 2016 레전드 FW",
     bio: {
       en: "Seoul E-Land's all-time top foreign scorer (33 goals in 76 games, 2015-16) in the 2016 gold leopard-panel New Balance shirt.",
       pt: "Maior artilheiro estrangeiro da história do Seoul E-Land (33 gols em 76 jogos, 2015-16) com o manto New Balance de 2016 com painéis de leopardo.",
+      ko: "서울 이랜드 역대 외국인 최다 득점자(76경기 33골, 2015-16). 2016년 뉴발란스 표범 패널 유니폼 버전입니다.",
     },
     minFinish: "hyper",
     serial: "03/12",
@@ -526,9 +552,12 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/legends/kim-jae-sung-2015.webp",
     thumbPath: "clash/legends/kim-jae-sung-2015.webp",
     era: "2015 · Inaugural Captain Wild Leoul",
+    eraKo: "2015 · 초대 주장 와일드 레울",
+    sublabelKo: "#7 · 2015 초대 주장",
     bio: {
       en: "Seoul E-Land's inaugural 2015 Club Captain, 2010 World Cup midfielder, and assist pioneer in the first-ever leopard-print kit.",
       pt: "Primeiro capitão da história do Seoul E-Land em 2015, meio-campista da Copa de 2010 e líder de assistências, vestindo a camisa inaugural de leopardo.",
+      ko: "2015년 창단 초대 주장이자 2010 월드컵 미드필더. 구단 첫 표범 무늬 유니폼과 주장 완장을 착용한 카드입니다.",
     },
     minFinish: "hyper",
     serial: "04/12",
@@ -554,9 +583,12 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/legends/cho-won-hee-2015.webp",
     thumbPath: "clash/legends/cho-won-hee-2015.webp",
     era: "2015 · 2nd-Half Classic NB Kit",
+    eraKo: "2015 · 후반기 클래식 NB 유니폼",
+    sublabelKo: "#4 · 2015 레전드 CDM",
     bio: {
       en: "Inaugural 2015 marquee signing and former Premier League & 2006 World Cup midfielder in New Balance's clean late-2015 navy & gold kit.",
       pt: "Contratação de peso da estreia em 2015, ex-Premier League e Copa de 2006, com o clássico uniforme New Balance azul-marinho e dourado de 2015.",
+      ko: "2015 창단 멤버이자 전 프리미어리그·2006 월드컵 국가대표 미드필더. 2015년 후반기 클래식 뉴발란스 유니폼 버전입니다.",
     },
     minFinish: "hyper",
     serial: "05/12",
@@ -582,9 +614,12 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/legends/jeon-min-gwang-2017.webp",
     thumbPath: "clash/legends/jeon-min-gwang-2017.webp",
     era: "2017 · Blended Leopard Home Kit",
+    eraKo: "2017 · 숄더 표범 홈 유니폼",
+    sublabelKo: "#22 · 2017 레전드 CB",
     bio: {
       en: "2015 draft pick who made 107 club appearances (2015-2018) and anchored the backline in the 2017 gold leopard-shoulder New Balance jersey.",
       pt: "Revelado no draft de 2015 com 107 jogos pelo clube (2015-2018), paredão na zaga com a camisa New Balance de 2017 de ombros de leopardo.",
+      ko: "2015년 입단 후 107경기(2015-2018)를 지키며 수비 중심을 맡았던 센터백. 2017년 홈 유니폼 버전입니다.",
     },
     minFinish: "hyper",
     serial: "06/12",
@@ -610,9 +645,12 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/legends/leandro-2020.webp",
     thumbPath: "clash/legends/leandro-2020.webp",
     era: "2020 · Wild Leoul Reboot Kit",
+    eraKo: "2020 · 와일드 레울 리부트 유니폼",
+    sublabelKo: "#70 · 2020 베스트11 LW",
     bio: {
       en: "Club-record signing and 2020 K League 2 Best XI electric winger (10 goals, 9 assists) in the beloved 2020 leopard-chest reboot uniform.",
       pt: "Contratação recorde do clube e destaque da Seleção da K League 2 em 2020 (10 gols e 9 assistências), vestindo o uniforme de 2020 com o leopardo no peito.",
+      ko: "2020 K리그2 베스트11에 선정된 폭발적 윙어(10골 9도움). 2020년 표범 리부트 유니폼 버전입니다.",
     },
     minFinish: "hyper",
     serial: "07/12",
@@ -638,9 +676,12 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/legends/cadenazzi-2022.webp",
     thumbPath: "clash/legends/cadenazzi-2022.webp",
     era: "2022 · Mokdong Debut Polo Collar",
+    eraKo: "2022 · 목동 개장 화이트 카라",
+    sublabelKo: "#9 · 2022 목동 FW",
     bio: {
       en: "Towering Argentine #9 who led the line during Seoul E-Land's first season at Mokdong Stadium in 2022, sporting the white polo-collar leopard kit.",
       pt: "Centroavante argentino #9 que liderou o ataque na estreia em Mokdong em 2022, com a elegante camisa de gola polo branca.",
+      ko: "2022년 목동종합운동장 개장 첫 시즌 최전방을 이끈 아르헨티나 스트라이커. 화이트 카라 원정 유니폼 버전입니다.",
     },
     minFinish: "hyper",
     serial: "08/12",
@@ -666,9 +707,12 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/legends/byun-kyung-jun-2023.webp",
     thumbPath: "clash/legends/byun-kyung-jun-2023.webp",
     era: "2023 · Han River Bridge Stripes Kit",
+    eraKo: "2023 · 한강 다리 스트라이프 유니폼",
+    sublabelKo: "#16 · 2023 아이콘 LW",
     bio: {
       en: "Fan-favorite 'Change Jun' (118+ appearances, 25 goals, 2023-26) in the 2023 vertical leopard-stripe kit inspired by Seoul's Han River bridges.",
       pt: "Xodó da torcida 'Change Jun' (118+ jogos e 25 gols, 2023-26), com a camisa de listras verticais de 2023 inspirada nas pontes do Rio Han.",
+      ko: "팬들의 사랑을 받는 '체인지 준'(118경기 이상, 25골). 서울 한강 다리에서 영감을 받은 2023 스트라이프 유니폼 버전입니다.",
     },
     minFinish: "hyper",
     serial: "09/12",
@@ -694,9 +738,12 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/legends/bruno-silva-2024.webp",
     thumbPath: "clash/legends/bruno-silva-2024.webp",
     era: "2024 · 10th-Anniversary Armor Kit",
+    eraKo: "2024 · 창단 10주년 유니폼",
+    sublabelKo: "#29 · 2024 승강PO 주역",
     bio: {
       en: "2024 top scorer (10 goals, 5 assists) who struck in the historic Promotion Playoff against Jeonbuk in the gold 10th-anniversary warrior-collar shirt.",
       pt: "Artilheiro do time em 2024 (10 gols e 5 assistências) e autor de gol nos playoffs contra o Jeonbuk, com o manto dourado de 10 anos do clube.",
+      ko: "2024시즌 팀 최다 득점자(10골 5도움)이자 전북전 승강 플레이오프 득점자. 창단 10주년 유니폼 버전입니다.",
     },
     minFinish: "hyper",
     serial: "10/12",
@@ -722,9 +769,12 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     artPath: "leoul-celebrate.webp",
     thumbPath: "leoul-ready.webp",
     era: "2026 · Mokdong Crown Edition",
+    eraKo: "2026 · 목동의 왕 에디션",
+    sublabelKo: "아이콘 · 마스코트",
     bio: {
-      en: "Seoul E-Land FC's royal leopard mascot — enters the pitch with a stadium Roar that damages every enemy defender!",
-      pt: "O leopardo mascote do Seoul E-Land FC — entra em campo com um Rugido que atinge todos os defensores rivais!",
+      en: "Seoul E-Land FC's royal leopard mascot. Enters the pitch with a stadium Roar that damages every enemy defender!",
+      pt: "O leopardo mascote do Seoul E-Land FC. Entra em campo com um Rugido que atinge todos os defensores rivais!",
+      ko: "서울 이랜드 FC의 대표 표범 마스코트 레울. 배치 즉시 포효로 상대 수비수 전원에게 2 피해를 줍니다.",
     },
     minFinish: "hyper",
     serial: "11/12",
@@ -749,16 +799,19 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     artPath: "lenyang-starry.webp",
     thumbPath: "lenyang-ready.webp",
     era: "2026 · Starry Mokdong Edition",
+    eraKo: "2026 · 별빛 목동 에디션",
+    sublabelKo: "아이콘 · 마스코트",
     bio: {
-      en: "Leoul's mischievous kitten sidekick — draws a bonus card, adds +1 Energy, and boosts teammates on deploy!",
-      pt: "A mascote felina parceira do Leoul — compra carta extra, gera +1 de Energia e fortalece companheiros ao entrar!",
+      en: "Leoul's mischievous kitten sidekick. Draws a bonus card, adds +1 Energy, and boosts teammates on deploy!",
+      pt: "A mascote felina parceira do Leoul. Compra carta extra, gera +1 de Energia e fortalece companheiros ao entrar!",
+      ko: "레울의 장난꾸러기 파트너 레냥. 배치 시 카드 1장을 뽑고 에너지 +1⚡을 얻으며 동료를 강화합니다.",
     },
     minFinish: "hyper",
     serial: "12/12",
   },
 ];
 
-/** 6 Matchday Action / Supporter SPELL Cards — Coach Kim Do-gyun, Reporter Jo Aram, NUEVO, Guncheong, Leoul Girls & Cheer Captain! */
+/** 6 Matchday Action / Supporter SPELL Cards: Head Coach, Seoul E-Land Reporter, NUEVO, Guncheong, Leoul Girls & Leader! */
 const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "c-kim-do-gyun",
@@ -767,6 +820,7 @@ const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
     name: "Kim Do-gyun · Head Coach",
     korean: "김도균 감독",
     sublabel: "COACH SPELL · 2⚡",
+    sublabelKo: "감독 스펠 · 2⚡",
     baseOvr: 76,
     pos: "CAM",
     role: "STAFF",
@@ -781,9 +835,11 @@ const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/club/kim-do-gyun-coach.webp",
     thumbPath: "clash/club/kim-do-gyun-coach.webp",
     era: "2024-26 · Touchline Architect",
+    eraKo: "2024-26 · 터치라인 지략가",
     bio: {
       en: "Seoul E-Land FC head coach since Dec 2023. Cast to draw 2 cards and rally every friendly player on the pitch with +2 ATK / +2 HP!",
       pt: "Técnico do Seoul E-Land FC desde dez/2023. Jogue para comprar 2 cartas e dar +2 ATQ / +2 DEF a todo seu time em campo!",
+      ko: "2023년 12월 부임한 서울 이랜드 FC 감독. 발동 시 카드 2장을 뽑고 그라운드의 모든 아군 선수에게 공격력 +2 / 체력 +2를 부여합니다.",
     },
     minFinish: "base",
     serial: "S1/06",
@@ -792,9 +848,10 @@ const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
     id: "c-reporter-aram",
     kind: "supporter",
     cardType: "spell",
-    name: "Jo Aram · Team Reporter",
-    korean: "조아람 리포터 · 서울이 조아람!",
+    name: "Seoul E-Land Reporter",
+    korean: "서울 이랜드 리포터",
     sublabel: "PRESS SPELL · 1⚡",
+    sublabelKo: "리포터 스펠 · 1⚡",
     baseOvr: 75,
     pos: "CM",
     role: "STAFF",
@@ -808,10 +865,12 @@ const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
     accent: "#113EAE",
     artPath: "clash/club/reporter-jo-aram.webp",
     thumbPath: "clash/club/reporter-jo-aram.webp",
-    era: "2026 · 'Seoul-i Jo Aram!' Reporter",
+    era: "2026 · Pitchside Reporter",
+    eraKo: "2026 · 구단 현장 리포터",
     bio: {
-      en: "Seoul E-Land FC's beloved pitchside reporter and host of 'Seoul-i Jo Aram!' Cast to draw 2 cards and give your next player RUSH & +2 ATK!",
-      pt: "A querida repórter oficial do Seoul E-Land FC e anfitriã do 'Seoul-i Jo Aram!' Compre 2 cartas e dê ÍMPETO e +2 ATQ ao seu próximo jogador!",
+      en: "Seoul E-Land FC's pitchside club reporter holding the matchday mic and Leoul plush. Cast to draw 2 cards and give your next player Rush and +2 ATK!",
+      pt: "A repórter oficial de campo do Seoul E-Land FC com microfone do clube e chaveiro do Leoul. Compre 2 cartas e dê Ímpeto e +2 ATQ ao próximo jogador!",
+      ko: "서울 이랜드 마이크와 레울 인형을 들고 현장을 누비는 구단 리포터. 발동 시 카드 2장을 뽑고 다음 배치 선수에게 돌파(즉시 공격)와 공격력 +2를 부여합니다.",
     },
     minFinish: "base",
     serial: "S2/06",
@@ -823,6 +882,7 @@ const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
     name: "NUEVO Supporters",
     korean: "누에보 · E3 서포터즈",
     sublabel: "STAND SPELL · 2⚡",
+    sublabelKo: "응원석 스펠 · 2⚡",
     baseOvr: 75,
     pos: "CM",
     role: "SUP",
@@ -837,9 +897,11 @@ const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/club/supporters-nuevo.webp",
     thumbPath: "clash/club/supporters-nuevo.webp",
     era: "Est. 2018 · Section E3 Voice",
+    eraKo: "2018 창단 · E3구역 서포터즈",
     bio: {
       en: "Founded in 2018 in Section E3, NUEVO lifts the entire attack: all friendly players gain +3 ATK this turn plus +4 direct Goal Pressure!",
       pt: "Fundada em 2018 no Setor E3, a NUEVO inflama o ataque: todo o time ganha +3 ATQ neste turno e +4 de Pressão de Gol direta!",
+      ko: "2018년 E3구역에서 출발한 서포터즈 누에보. 이번 턴 모든 아군 선수에게 공격력 +3과 슈팅 압박 +4를 더합니다.",
     },
     minFinish: "base",
     serial: "S3/06",
@@ -849,8 +911,9 @@ const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
     kind: "supporter",
     cardType: "spell",
     name: "Guncheong Drum Corps",
-    korean: "군청 · 울트라마린 서포터즈",
+    korean: "군청 · 울트라마린",
     sublabel: "ULTRA SPELL · 2⚡",
+    sublabelKo: "울트라스 스펠 · 2⚡",
     baseOvr: 76,
     pos: "CDM",
     role: "SUP",
@@ -865,9 +928,11 @@ const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/club/supporters-guncheong.webp",
     thumbPath: "clash/club/supporters-guncheong.webp",
     era: "Est. 2023 · E3 & S Drum Ultras",
+    eraKo: "2023 창단 · 울트라마린 응원단",
     bio: {
       en: "Named for the club's ultramarine navy (군청), their booming drums blast ALL rival pitch units for 3 damage and fortify your team +2 HP!",
       pt: "Batizada pelo azul-marinho profundo (군청), sua bateria causa 3 de dano em TODOS os rivais em campo e dá +2 DEF ao seu time!",
+      ko: "구단 상징색 울트라마린에서 이름을 딴 서포터즈 군청. 상대 그라운드 전원에게 3 피해를 주고 아군 체력 +2와 골 방어막을 세웁니다.",
     },
     minFinish: "base",
     serial: "S4/06",
@@ -879,6 +944,7 @@ const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
     name: "Leoul Girls Cheerleaders",
     korean: "레울걸스 · 치어리더팀",
     sublabel: "CHEER SPELL · 1⚡",
+    sublabelKo: "치어리더 스펠 · 1⚡",
     baseOvr: 75,
     pos: "RW",
     role: "SUP",
@@ -893,9 +959,11 @@ const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/club/cheerleaders-leoul-girls.webp",
     thumbPath: "clash/club/cheerleaders-leoul-girls.webp",
     era: "2026 · Official Cheer Squad",
+    eraKo: "2026 · 공식 치어리더팀",
     bio: {
-      en: "Seoul E-Land's official cheerleading squad (레울걸스) — restores +2 Energy right now and readies all your exhausted pitch attackers to strike again!",
-      pt: "A equipe oficial de líderes de torcida (레울걸스) — restaura +2 de Energia agora e reativa todos os seus atacantes para chutar de novo!",
+      en: "Seoul E-Land's official cheerleading squad (레울걸스). Restores +2 Energy right now and readies all your exhausted pitch attackers to strike again!",
+      pt: "A equipe oficial de líderes de torcida (레울걸스). Restaura +2 de Energia agora e reativa todos os seus atacantes para chutar de novo!",
+      ko: "서울 이랜드 공식 치어리더 레울걸스. 즉시 에너지 +2⚡을 회복하고 이미 공격한 아군 선수들을 다시 공격 가능 상태로 깨웁니다.",
     },
     minFinish: "base",
     serial: "S5/06",
@@ -904,9 +972,10 @@ const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
     id: "c-cheer-captain",
     kind: "supporter",
     cardType: "spell",
-    name: "Cheer Captain · Song Jong-min",
-    korean: "송종민 응원단장",
-    sublabel: "STADIUM SPELL · 3⚡",
+    name: "Leader",
+    korean: "리더",
+    sublabel: "SUPPORTERS SPELL · 3⚡",
+    sublabelKo: "응원 리더 스펠 · 3⚡",
     baseOvr: 76,
     pos: "CAM",
     role: "SUP",
@@ -920,10 +989,12 @@ const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
     accent: "#EB003B",
     artPath: "clash/club/cheer-captain-mokdong.webp",
     thumbPath: "clash/club/cheer-captain-mokdong.webp",
-    era: "2026 · Leoul Park Stage Leader",
+    era: "2026 · Leoul Park Leader",
+    eraKo: "2026 · 레울파크 응원 리더",
     bio: {
-      en: "Leads '짝짝 짝짝짝 서울!' across Leoul Park — fires +5 direct Goal Pressure and gives every friendly pitch unit +2 ATK & RUSH!",
-      pt: "Puxa '짝짝 짝짝짝 서울!' no Leoul Park — dispara +5 de Pressão de Gol direta e dá +2 ATQ e ÍMPETO a todo seu time!",
+      en: "Leads '짝짝 짝짝짝 서울!' across Leoul Park. Fires +5 direct Goal Pressure and gives every friendly pitch unit +2 ATK and Rush!",
+      pt: "Puxa '짝짝 짝짝짝 서울!' no Leoul Park. Dispara +5 de Pressão de Gol direta e dá +2 ATQ e Ímpeto a todo seu time!",
+      ko: "레울파크 관중석에서 '짝짝 짝짝짝 서울!' 응원을 이끄는 응원 리더. 직접 슈팅 압박 +5를 가하고 모든 아군에게 공격력 +2와 재공격 기회를 부여합니다.",
     },
     minFinish: "base",
     serial: "S6/06",
@@ -936,9 +1007,10 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     id: "i-roddys-drum",
     kind: "item",
     cardType: "spell",
-    name: "Roddy's Snare Drum",
-    korean: "로디의 스네어 드럼",
+    name: "Supporters Drums",
+    korean: "서포터즈 드럼",
     sublabel: "GEAR SPELL · 1⚡",
+    sublabelKo: "구단 아이템 · 1⚡",
     baseOvr: 75,
     pos: "CM",
     role: "ITEM",
@@ -952,10 +1024,12 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     accent: "#0B1752",
     artPath: "clash/items/roddys-snare-drum.webp",
     thumbPath: "clash/items/roddys-snare-drum.webp",
-    era: "Mokdong Stand · Main Drummer",
+    era: "Mokdong Stand · Navy Snare Drum",
+    eraKo: "목동 응원석 · 네이비 스네어 드럼",
     bio: {
-      en: "A shoutout to Roddy, keeping the navy snare drum cadence rolling all 90 minutes! Gives all friendly pitch players +2 ATK this turn and +3 direct Goal Pressure.",
-      pt: "Homenagem ao Roddy, puxando o ritmo na caixa azul-marinho por 90 minutos! Dá +2 ATQ a todo seu time neste turno e +3 de Pressão de Gol.",
+      en: "The navy-and-gold supporters snare drum keeping the Mokdong cadence rolling all 90 minutes. Gives all friendly pitch players +2 ATK this turn and +3 direct Goal Pressure.",
+      pt: "A caixa azul-marinho e dourada da torcida puxando o ritmo em Mokdong por 90 minutos. Dá +2 ATQ a todo seu time neste turno e +3 de Pressão de Gol.",
+      ko: "90분 내내 목동 응원석의 박자를 지키는 네이비·골드 서포터즈 스네어 드럼. 이번 턴 모든 아군 공격력 +2와 슈팅 압박 +3을 더합니다.",
     },
     minFinish: "base",
     serial: "G1/08",
@@ -967,6 +1041,7 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     name: "Captain's Armband",
     korean: "서울 이랜드 주장 완장",
     sublabel: "GEAR SPELL · 2⚡",
+    sublabelKo: "구단 아이템 · 2⚡",
     baseOvr: 76,
     pos: "CM",
     role: "ITEM",
@@ -981,9 +1056,11 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/items/captains-armband.webp",
     thumbPath: "clash/items/captains-armband.webp",
     era: "Club Leadership · Kim Jae-sung to Osmar",
+    eraKo: "주장의 품격 · 김재성부터 오스마르까지",
     bio: {
       en: "Worn by Kim Jae-sung, Kim Young-kwang and Osmar. Crowns your strongest pitch player as Captain with +3 ATK, +3 HP and a Clean Sheet golden shield!",
       pt: "Usada por Kim Jae-sung, Kim Young-kwang e Osmar. Coroa seu jogador mais forte em campo como Capitão com +3 ATQ, +3 DEF e escudo Sem Sofrer Gol!",
+      ko: "김재성, 김영광, 오스마르로 이어지는 서울 이랜드 주장 완장. 가장 강한 아군 선수를 주장으로 임명해 공격력 +3, 체력 +3, 클린시트 방어막을 부여합니다.",
     },
     minFinish: "base",
     serial: "G2/08",
@@ -995,6 +1072,7 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     name: "Leoul Shop · Gate 6",
     korean: "레울샵 · 목동 6번 게이트",
     sublabel: "CLUB SHOP · 1⚡",
+    sublabelKo: "구단 스토어 · 1⚡",
     baseOvr: 75,
     pos: "CAM",
     role: "ITEM",
@@ -1009,9 +1087,11 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/items/leoul-shop.webp",
     thumbPath: "clash/items/leoul-shop.webp",
     era: "Est. 2025 · Mokdong South Gate 6",
+    eraKo: "2025 오픈 · 목동 남측 6번 게이트",
     bio: {
       en: "Seoul E-Land FC's official indoor club store under South Gate 6 at Mokdong Stadium. Draw 2 cards and restore +2 Energy right away!",
       pt: "A loja oficial do Seoul E-Land FC no Portão Sul 6 de Mokdong. Compre 2 cartas e restaure +2 de Energia imediatamente!",
+      ko: "목동종합운동장 남측 6번 게이트 하단의 공식 오프라인 스토어 레울샵. 즉시 카드 2장을 뽑고 에너지 +2⚡을 회복합니다.",
     },
     minFinish: "base",
     serial: "G3/08",
@@ -1023,6 +1103,7 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     name: "Seoul E-Land Knit Muffler",
     korean: "서울 이랜드 니트 머플러",
     sublabel: "FAN GEAR · 1⚡",
+    sublabelKo: "응원 굿즈 · 1⚡",
     baseOvr: 73,
     pos: "CM",
     role: "ITEM",
@@ -1037,9 +1118,11 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/items/muffler-classic.webp",
     thumbPath: "clash/items/muffler-classic.webp",
     era: "Matchday Classic · Navy & Gold",
+    eraKo: "매치데이 클래식 · 네이비 & 골드",
     bio: {
       en: "Hoisted overhead during '서울의 노래' before kickoff. Heals and buffs all friendly pitch units +1 ATK / +2 HP and draws 1 card!",
       pt: "Erguido durante '서울의 노래' antes do apito inicial. Fortalece todos os seus jogadores em campo com +1 ATQ / +2 DEF e compra 1 carta!",
+      ko: "킥오프 전 '서울의 노래'와 함께 들어 올리는 니트 머플러. 모든 아군에게 공격력 +1 / 체력 +2를 주고 카드 1장을 뽑습니다.",
     },
     minFinish: "base",
     serial: "G4/08",
@@ -1051,6 +1134,7 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     name: "Wild Leoul Scarf",
     korean: "와일드 레울 머플러",
     sublabel: "FAN GEAR · 2⚡",
+    sublabelKo: "응원 굿즈 · 2⚡",
     baseOvr: 74,
     pos: "LW",
     role: "ITEM",
@@ -1065,9 +1149,11 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/items/muffler-leopard.webp",
     thumbPath: "clash/items/muffler-leopard.webp",
     era: "North Stand · We Are Seoul",
+    eraKo: "응원석 · WE ARE SEOUL",
     bio: {
       en: "Gold leopard-spot supporter scarf waving across the stand! Deals 2 damage to every rival defender on the pitch and adds +3 direct Goal Pressure.",
       pt: "Cachecol dourado de leopardo sacudindo a arquibancada! Causa 2 de dano em todos os rivais em campo e soma +3 de Pressão de Gol.",
+      ko: "응원석을 물들이는 표범 무늬 머플러. 상대 그라운드 수비수 전원에게 2 피해를 주고 슈팅 압박 +3을 추가합니다.",
     },
     minFinish: "base",
     serial: "G5/08",
@@ -1079,6 +1165,7 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     name: "2015 'Wild Leoul' Kit",
     korean: "2015 와일드 레울 유니폼",
     sublabel: "CLASSIC KIT · 2⚡",
+    sublabelKo: "클래식 유니폼 · 2⚡",
     baseOvr: 77,
     pos: "ST",
     role: "ITEM",
@@ -1093,9 +1180,11 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/items/kit-2015-wild-leoul.webp",
     thumbPath: "clash/items/kit-2015-wild-leoul.webp",
     era: "2015 · Inaugural Leopard Home Shirt",
+    eraKo: "2015 · 창단 표범 홈 유니폼",
     bio: {
       en: "The unmistakable deep-navy tonal leopard shirt from the club's inaugural 2015 season. Equips your strongest attacker with +4 ATK this turn and readies them to strike again!",
       pt: "A icônica camisa azul-marinho de estampa de leopardo da estreia em 2015. Equipa seu atacante mais forte com +4 ATQ neste turno e reativa seu chute!",
+      ko: "2015년 창단 첫 시즌을 상징하는 딥 네이비 표범 홈 유니폼. 가장 강한 공격수에게 이번 턴 공격력 +4와 추가 슈팅 기회를 부여합니다.",
     },
     minFinish: "base",
     serial: "G6/08",
@@ -1107,6 +1196,7 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     name: "2022 Mokdong White Polo Kit",
     korean: "2022 목동 개장 원정 유니폼",
     sublabel: "CLASSIC KIT · 2⚡",
+    sublabelKo: "클래식 유니폼 · 2⚡",
     baseOvr: 76,
     pos: "CB",
     role: "ITEM",
@@ -1121,9 +1211,11 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/items/kit-2022-mokdong-white.webp",
     thumbPath: "clash/items/kit-2022-mokdong-white.webp",
     era: "2022 · First Season at Mokdong",
+    eraKo: "2022 · 목동 개장 첫 시즌 원정",
     bio: {
       en: "Crisp white tonal-leopard New Balance polo shirt from Seoul E-Land's first year at Mokdong Stadium. Fortifies all allies +3 HP, adds +3 Goal Shield, and shields your strongest defender!",
       pt: "A elegante camisa polo branca da primeira temporada em Mokdong em 2022. Dá +3 DEF a todos os aliados, +3 de Escudo de Gol e protege seu maior defensor!",
+      ko: "2022년 목동 홈 개장 시즌의 화이트 카라 원정 유니폼. 모든 아군 체력 +3, 골 방어막 +3, 최고 수비수에게 클린시트 방어막을 부여합니다.",
     },
     minFinish: "base",
     serial: "G7/08",
@@ -1135,6 +1227,7 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     name: "2024 10th-Anniversary Kit",
     korean: "2024 창단 10주년 유니폼",
     sublabel: "CLASSIC KIT · 3⚡",
+    sublabelKo: "클래식 유니폼 · 3⚡",
     baseOvr: 78,
     pos: "CAM",
     role: "ITEM",
@@ -1149,9 +1242,11 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     artPath: "clash/items/kit-2024-10th-anniversary.webp",
     thumbPath: "clash/items/kit-2024-10th-anniversary.webp",
     era: "2024 · 10th-Anniversary Home Shirt",
+    eraKo: "2024 · 창단 10주년 홈 유니폼",
     bio: {
       en: "Navy and muted champagne-bronze New Balance shirt from the historic 2024 playoff run. Grants EVERY friendly pitch player +2 ATK / +2 HP and +4 direct Goal Pressure!",
       pt: "O manto comemorativo de 10 anos da campanha histórica nos playoffs de 2024. Dá +2 ATQ / +2 DEF a TODO seu time em campo e +4 de Pressão de Gol!",
+      ko: "2024년 승강 플레이오프 질주를 함께한 창단 10주년 홈 유니폼. 그라운드의 모든 아군에게 공격력 +2 / 체력 +2와 슈팅 압박 +4를 더합니다.",
     },
     minFinish: "base",
     serial: "G8/08",
@@ -1168,6 +1263,26 @@ export const ALL_TEMPLATES: readonly CardTemplate[] = [
 ];
 
 export const TEMPLATE_BY_ID: Record<string, CardTemplate> = Object.fromEntries(ALL_TEMPLATES.map((t) => [t.id, t]));
+
+/** Localized card display helpers so EN / PT / KO show authentic card text for all 112 cards! */
+export function cardDisplayName(card: Pick<CardTemplate | ClashCard, "name" | "korean">, locale: "en" | "pt" | "ko"): string {
+  return locale === "ko" ? card.korean : card.name;
+}
+
+export function cardDisplaySub(card: Pick<CardTemplate | ClashCard, "name" | "korean" | "sublabel" | "sublabelKo">, locale: "en" | "pt" | "ko"): string {
+  if (locale === "ko") return card.sublabelKo ?? card.sublabel;
+  return card.sublabel;
+}
+
+export function cardDisplayEra(card: Pick<CardTemplate | ClashCard, "era" | "eraKo">, locale: "en" | "pt" | "ko"): string | undefined {
+  return locale === "ko" ? (card.eraKo ?? card.era) : card.era;
+}
+
+export function cardDisplayBio(card: Pick<CardTemplate | ClashCard, "bio">, locale: "en" | "pt" | "ko"): string {
+  if (!card.bio) return "";
+  if (locale === "ko") return card.bio.ko ?? card.bio.en;
+  return card.bio[locale] ?? card.bio.en;
+}
 
 export function allCardIds(): string[] {
   return ALL_TEMPLATES.map((t) => t.id);
@@ -1205,6 +1320,8 @@ export function instantiateCard(templateId: string, finish: CardFinish = "base")
     artPath: useAltArt ? tpl.altArtPath! : tpl.artPath,
     thumbPath: tpl.thumbPath,
     era: tpl.era,
+    eraKo: tpl.eraKo,
+    sublabelKo: tpl.sublabelKo,
     bio: tpl.bio,
     serial: tpl.serial,
     num: tpl.num,
@@ -1662,7 +1779,7 @@ export function castSpellFromHand(state: TcgMatchState, handIndex: number): { ok
       drawCards(me, 2);
       me.nextUnitRushBuff = true;
       me.nextUnitAtkBuff += 2 + finishBonus;
-      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `🎙 ${card.name} ('Seoul-i Jo Aram!'): drew 2 cards & next player gains RUSH +${2 + finishBonus} ATK!` });
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `🎙 ${card.name}: drew 2 cards & next player gains Rush +${2 + finishBonus} ATK!` });
       break;
     case "nuevo-voice":
       for (const u of me.lanes) {

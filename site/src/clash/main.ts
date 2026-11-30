@@ -1,5 +1,6 @@
 import { AI_TIER, OPPONENT_SLUGS, OPPONENTS, type OpponentSlug } from "../h2h/data";
 import { COMMENTS_PER_PACK, READS_PER_PACK, loadEngagement } from "../lib/fanRewards";
+import { koTeam } from "../lib/teamNamesKo";
 import { ClashAudio } from "./audio";
 import {
   ALL_TEMPLATES,
@@ -19,6 +20,10 @@ import {
   bestOwnedDeck,
   buildRivalTcgDeck,
   buyPack,
+  cardDisplayBio,
+  cardDisplayEra,
+  cardDisplayName,
+  cardDisplaySub,
   castSpellFromHand,
   claimDailyPack,
   computeDeckSynergies,
@@ -98,9 +103,17 @@ function fmt(template: string, vars: Record<string, string | number>): string {
 }
 
 export function mountClash(root: HTMLElement): void {
-  const locale: Locale = root.dataset.locale === "pt" ? "pt" : "en";
+  const locale: Locale = root.dataset.locale === "ko" ? "ko" : root.dataset.locale === "pt" ? "pt" : "en";
   const t = CLASH_STRINGS[locale];
   const playBase = root.dataset.playBase ?? "/play/";
+  const cName = (c: { name: string; korean: string }) => cardDisplayName(c, locale);
+  const cSub = (c: { name: string; korean: string; sublabel: string; sublabelKo?: string }) => cardDisplaySub(c, locale);
+  const cEra = (c: { era?: string; eraKo?: string }) => cardDisplayEra(c, locale);
+  const cBio = (c: { bio?: { en: string; pt: string; ko?: string } }) => cardDisplayBio(c, locale);
+  const oppDisplayName = (slug: OpponentSlug) => (locale === "ko" ? OPPONENTS[slug].korean : OPPONENTS[slug].name);
+  const oppDisplayClub = (slug: OpponentSlug) => (locale === "ko" ? koTeam(OPPONENTS[slug].club, "full") : OPPONENTS[slug].club);
+  const spellChip = locale === "ko" ? "✨ 스펠" : "✨ SPELL";
+  const gearChip = locale === "ko" ? "🎒 아이템" : "🎒 GEAR";
   const onlineCfg: OnlineConfig = {
     supabaseUrl: root.dataset.supabaseUrl ?? "",
     supabaseAnonKey: root.dataset.supabaseKey ?? "",
@@ -343,7 +356,8 @@ export function mountClash(root: HTMLElement): void {
       : card.keywords.length
         ? card.keywords.map((kw) => `<strong>${escapeHtml(t.keywords[kw].badge)}</strong> ${escapeHtml(t.keywords[kw].desc)}`).join(" · ")
         : "";
-    const eraChip = card.era ? `<span class="cl-era-tag">${escapeHtml(card.era)}</span>` : "";
+    const eraText = cEra(card);
+    const eraChip = eraText ? `<span class="cl-era-tag">${escapeHtml(eraText)}</span>` : "";
     const serialChip = card.serial ? `<span class="cl-serial-tag">${escapeHtml(card.serial)}</span>` : "";
 
     return `
@@ -367,13 +381,13 @@ export function mountClash(root: HTMLElement): void {
 
           <div class="cl-fc-top">
             <div class="cl-fc-art">
-              <img src="${artUrl(card.artPath)}" alt="${escapeHtml(card.name)}" width="150" height="160" />
+              <img src="${artUrl(card.artPath)}" alt="${escapeHtml(cName(card))}" width="150" height="160" />
             </div>
           </div>
 
           <div class="cl-fc-nameplate">
-            <h3>${escapeHtml(card.name)}</h3>
-            <p>${escapeHtml(card.korean)} · ${escapeHtml(card.sublabel)}</p>
+            <h3>${escapeHtml(cName(card))}</h3>
+            <p>${locale === "ko" ? escapeHtml(cSub(card)) : `${escapeHtml(card.korean)} · ${escapeHtml(cSub(card))}`}</p>
             ${eraChip}
           </div>
 
@@ -478,7 +492,7 @@ export function mountClash(root: HTMLElement): void {
 
       const canRipAgain = stagedPackTier && save.packs[stagedPackTier] > 0;
       const nextAvailableTier = PACK_TIERS.find((pt) => save.packs[pt] > 0) ?? null;
-      const latestBio = latest?.card.bio?.[locale] ?? "";
+      const latestBio = latest ? cBio(latest.card) : "";
 
       viewPacks.innerHTML = `
         <div class="cl-reveal-stage ${latest ? `cl-aura-${latest.finish}` : ""}">
@@ -582,7 +596,15 @@ export function mountClash(root: HTMLElement): void {
       `;
     }).join("");
 
-    const articlesHref = locale === "pt" ? "/pt/articles" : "/articles";
+    const articlesHref = locale === "ko" ? "/ko/articles" : locale === "pt" ? "/pt/articles" : "/articles";
+    const mTitle = locale === "ko" ? "사이트 미션 (기사 읽고 댓글 달면 무료 팩!)" : locale === "pt" ? "Missões do Site (Leia & Comente por Pacotes!)" : "Site Missions (Read & Comment for Free Packs!)";
+    const mReadCta = locale === "ko" ? "기사 읽으러 가기 →" : locale === "pt" ? "Ler Artigos →" : "Read Articles →";
+    const mReadH = locale === "ko" ? "리뷰·기사 읽기" : locale === "pt" ? "Ler Artigos & Resumos" : "Read Digests & Articles";
+    const mReadP = locale === "ko" ? "기사 1편 +15 🪙 · 3편 읽을 때마다 무료 미스터리 팩 +1" : locale === "pt" ? "+15 🪙 por artigo · +1 Pacote Misterioso a cada 3 leituras" : "+15 🪙 per article · +1 Free Mystery Pack every 3 reads";
+    const mComH = locale === "ko" ? "서포터 댓글 남기기" : locale === "pt" ? "Comentar nos Artigos" : "Post Supporter Comments";
+    const mComP = locale === "ko" ? "페이지당 +25 🪙 · 2개 댓글마다 무료 미스터리 팩 +1" : locale === "pt" ? "+25 🪙 por página · +1 Pacote Misterioso a cada 2 comentários" : "+25 🪙 per page · +1 Free Mystery Pack every 2 comments";
+    const mTotH = locale === "ko" ? "사이트 활동 보상 누적" : locale === "pt" ? "Recompensas do Site" : "Site Engagement Earned";
+    const mTotP = locale === "ko" ? "기사 읽기와 댓글로 모은 코인과 팩이 바로 지갑에 들어옵니다!" : locale === "pt" ? "Seus pontos e pacotes de leitura entram direto no seu baralho!" : "Points & packs earned across the site credit straight to your TCG wallet!";
     viewPacks.innerHTML = `
       <div class="cl-packs-shop">
         <div class="cl-shop-top">
@@ -602,24 +624,24 @@ export function mountClash(root: HTMLElement): void {
 
         <div class="cl-missions-box">
           <div class="cl-missions-head">
-            <h3>📖 ${locale === "pt" ? "Missões do Site (Leia & Comente por Pacotes!)" : "Site Missions (Read & Comment for Free Packs!)"}</h3>
-            <a href="${articlesHref}" class="cl-btn-ghost">${locale === "pt" ? "Ler Artigos →" : "Read Articles →"}</a>
+            <h3>📖 ${mTitle}</h3>
+            <a href="${articlesHref}" class="cl-btn-ghost">${mReadCta}</a>
           </div>
           <div class="cl-missions-grid">
             <div class="cl-mission-card">
-              <strong>📖 ${locale === "pt" ? "Ler Artigos & Resumos" : "Read Digests & Articles"}</strong>
-              <p>${locale === "pt" ? "+15 🪙 por artigo · +1 Pacote Misterioso a cada 3 leituras" : "+15 🪙 per article · +1 Free Mystery Pack every 3 reads"}</p>
+              <strong>📖 ${mReadH}</strong>
+              <p>${mReadP}</p>
               <div class="cl-mission-prog"><span>${readsMod}/${READS_PER_PACK} → 🎁</span><small>${engagement.articlesRead.length} total</small></div>
             </div>
             <div class="cl-mission-card">
-              <strong>💬 ${locale === "pt" ? "Comentar nos Artigos" : "Post Supporter Comments"}</strong>
-              <p>${locale === "pt" ? "+25 🪙 por página · +1 Pacote Misterioso a cada 2 comentários" : "+25 🪙 per page · +1 Free Mystery Pack every 2 comments"}</p>
+              <strong>💬 ${mComH}</strong>
+              <p>${mComP}</p>
               <div class="cl-mission-prog"><span>${commentsMod}/${COMMENTS_PER_PACK} → 🎁</span><small>${engagement.totalComments} total</small></div>
             </div>
             <div class="cl-mission-card">
-              <strong>🪙 ${locale === "pt" ? "Recompensas do Site" : "Site Engagement Earned"}</strong>
-              <p>${locale === "pt" ? "Seus pontos e pacotes de leitura entram direto no seu baralho!" : "Points & packs earned across the site credit straight to your TCG wallet!"}</p>
-              <div class="cl-mission-prog"><span>+${engagement.pointsEarned} 🪙</span><small>+${engagement.packsEarned} packs</small></div>
+              <strong>🪙 ${mTotH}</strong>
+              <p>${mTotP}</p>
+              <div class="cl-mission-prog"><span>+${engagement.pointsEarned} 🪙</span><small>+${engagement.packsEarned} ${locale === "ko" ? "팩" : "packs"}</small></div>
             </div>
           </div>
         </div>
@@ -673,8 +695,8 @@ export function mountClash(root: HTMLElement): void {
         ${unit.shield ? `<i class="cl-bu-shield">🧤</i>` : ""}
         ${isWall ? `<i class="cl-bu-wall">🛡</i>` : ""}
       </span>
-      <img src="${artUrl(unit.card.artPath)}" alt="${escapeHtml(unit.card.name)}" width="74" height="84" />
-      <b class="cl-bu-name">${escapeHtml(unit.card.name)}</b>
+      <img src="${artUrl(unit.card.artPath)}" alt="${escapeHtml(cName(unit.card))}" width="74" height="84" />
+      <b class="cl-bu-name">${escapeHtml(cName(unit.card))}</b>
       <span class="cl-bu-kws">${kwChips}</span>
       <span class="cl-bu-stats">
         <strong class="cl-bu-atk">⚔ ${totalAtk}</strong>
@@ -710,7 +732,7 @@ export function mountClash(root: HTMLElement): void {
           return `
             <button type="button" class="cl-rival-btn ${selected ? "is-selected" : ""}" data-select-rival="${slug}" style="--rival-color:${opp.color}" aria-pressed="${selected}">
               <img src="${artUrl(`h2h/mascot-heads/${slug}.webp`)}" alt="" width="40" height="40" loading="lazy" />
-              <span class="cl-rival-meta"><b>${escapeHtml(opp.name)}</b><small>${escapeHtml(opp.club)}</small></span>
+              <span class="cl-rival-meta"><b>${escapeHtml(oppDisplayName(slug))}</b><small>${escapeHtml(oppDisplayClub(slug))}</small></span>
               <span class="cl-rival-badges">
                 <em class="cl-tier-pill cl-t${tier}">${escapeHtml(t.tiers[tier])}</em>
                 ${beaten ? `<i class="cl-beaten-pip">✓</i>` : ""}
@@ -733,9 +755,9 @@ export function mountClash(root: HTMLElement): void {
             <div class="cl-holo-foil" aria-hidden="true"></div>
             <span class="cl-mini-cost">${card.cost}⚡</span>
             <span class="cl-mini-fin cl-fp-${card.finish}">${escapeHtml(t.finishes[card.finish].short)}</span>
-            <img src="${artUrl(card.artPath)}" alt="${escapeHtml(card.name)}" width="54" height="62" />
-            <b>${escapeHtml(card.name)}</b>
-            <small>${card.cardType === "spell" ? "✨ SPELL" : `⚔${card.atk} 🛡${card.hp}`}</small>
+            <img src="${artUrl(card.artPath)}" alt="${escapeHtml(cName(card))}" width="54" height="62" />
+            <b>${escapeHtml(cName(card))}</b>
+            <small>${card.kind === "item" ? gearChip : card.cardType === "spell" ? spellChip : `⚔${card.atk} 🛡${card.hp}`}</small>
           </div>
         `,
         )
@@ -757,8 +779,8 @@ export function mountClash(root: HTMLElement): void {
                     <button type="button" class="cl-pick-chip cl-finish-${c.finish} ${inDeck ? "is-picked" : ""}" data-toggle-card="${c.templateId}" aria-pressed="${inDeck}">
                       <img src="${artUrl(c.thumbPath)}" alt="" width="34" height="34" loading="lazy" />
                       <span>
-                        <b>${escapeHtml(c.name)}</b>
-                        <small>${c.cost}⚡ · ${c.cardType === "spell" ? "SPELL" : `⚔${c.atk}/🛡${c.hp}`} · ${escapeHtml(t.finishes[c.finish].short)}</small>
+                        <b>${escapeHtml(cName(c))}</b>
+                        <small>${c.cost}⚡ · ${c.kind === "item" ? gearChip : c.cardType === "spell" ? spellChip : `⚔${c.atk}/🛡${c.hp}`} · ${escapeHtml(t.finishes[c.finish].short)}</small>
                       </span>
                     </button>
                   `;
@@ -801,7 +823,7 @@ export function mountClash(root: HTMLElement): void {
             <div class="cl-kickoff-bar">
               <div class="cl-matchup-preview">
                 <img src="${artUrl("leoul-kick.webp")}" alt="" width="44" height="56" />
-                <span><strong>${escapeHtml(account?.handle ?? "Seoul E-Land")}</strong> VS <strong>${escapeHtml(opp.name)}</strong> (${escapeHtml(opp.club)})</span>
+                <span><strong>${escapeHtml(account?.handle ?? (locale === "ko" ? "서울 이랜드" : "Seoul E-Land"))}</strong> VS <strong>${escapeHtml(oppDisplayName(selectedRival))}</strong> (${escapeHtml(oppDisplayClub(selectedRival))})</span>
                 <img src="${artUrl(`h2h/mascot-heads/${selectedRival}.webp`)}" alt="" width="44" height="44" />
               </div>
               <button type="button" class="cl-btn-primary" data-start-duel ${save.deck.length !== DECK_SIZE ? "disabled" : ""}>
@@ -970,7 +992,7 @@ export function mountClash(root: HTMLElement): void {
             <div class="cl-mid-actions">
               ${
                 isMyTurn && selectedCard && selectedCard.cardType === "spell" && me.energy >= selectedCard.cost
-                  ? `<button type="button" class="cl-btn-gold" data-cast-selected>${escapeHtml(fmt(t.arena.castSpellBtn, { name: selectedCard.name, cost: selectedCard.cost }))}</button>`
+                  ? `<button type="button" class="cl-btn-gold" data-cast-selected>${escapeHtml(fmt(t.arena.castSpellBtn, { name: cName(selectedCard), cost: selectedCard.cost }))}</button>`
                   : ""
               }
               <button type="button" class="cl-btn-primary" data-end-turn ${isMyTurn ? "" : "disabled"}>
@@ -1027,11 +1049,11 @@ export function mountClash(root: HTMLElement): void {
                       <strong class="cl-hc-cost">${card.cost}⚡</strong>
                       <em class="cl-fp-${card.finish}">${escapeHtml(t.finishes[card.finish].short)}</em>
                     </span>
-                    <img src="${artUrl(card.artPath)}" alt="${escapeHtml(card.name)}" width="72" height="82" />
-                    <span class="cl-hc-name">${escapeHtml(card.name)}</span>
+                    <img src="${artUrl(card.artPath)}" alt="${escapeHtml(cName(card))}" width="72" height="82" />
+                    <span class="cl-hc-name">${escapeHtml(cName(card))}</span>
                     ${
                       isSpell
-                        ? `<span class="cl-hc-spell-tag">✨ SPELL</span>`
+                        ? `<span class="cl-hc-spell-tag">${card.kind === "item" ? gearChip : spellChip}</span>`
                         : `<span class="cl-hc-combat"><b>⚔ ${card.atk}</b><b>🛡 ${card.hp}</b></span>`
                     }
                     <span class="cl-hc-ab">${escapeHtml(infoLine)}</span>
@@ -1217,12 +1239,13 @@ export function mountClash(root: HTMLElement): void {
         const entry = save.collection[id];
         const tpl = TEMPLATE_BY_ID[id];
         if (!entry) {
+          const lockedEra = cEra(tpl);
           return `
             <button type="button" class="cl-binder-slot is-locked ${tpl.kind === "legend" ? "is-legend-locked" : ""}" data-inspect-locked="${id}">
-              <span class="cl-slot-fin">${tpl.kind === "legend" ? "HYPER" : tpl.kind === "item" ? "GEAR" : tpl.cardType === "spell" ? "SPELL" : tpl.kind === "away" ? "AWAY" : "?"}</span>
+              <span class="cl-slot-fin">${tpl.kind === "legend" ? "HYPER" : tpl.kind === "item" ? (locale === "ko" ? "아이템" : "GEAR") : tpl.cardType === "spell" ? (locale === "ko" ? "스펠" : "SPELL") : tpl.kind === "away" ? (locale === "ko" ? "원정" : "AWAY") : "?"}</span>
               <img src="${artUrl(tpl.artPath)}" alt="" width="86" height="96" loading="lazy" />
-              <b>${tpl.kind === "legend" || tpl.kind === "supporter" || tpl.kind === "item" ? escapeHtml(tpl.era?.split("·")[0]?.trim() ?? "???") : "???"}</b>
-              <small>${escapeHtml(tpl.sublabel)}</small>
+              <b>${tpl.kind === "legend" || tpl.kind === "supporter" || tpl.kind === "item" ? escapeHtml(lockedEra?.split("·")[0]?.trim() ?? "???") : "???"}</b>
+              <small>${escapeHtml(cSub(tpl))}</small>
             </button>
           `;
         }
@@ -1239,9 +1262,9 @@ export function mountClash(root: HTMLElement): void {
             <div class="cl-holo-glare" aria-hidden="true"></div>
             <span class="cl-slot-fin cl-fp-${card.finish}">${escapeHtml(t.finishes[card.finish].short)}</span>
             <span class="cl-slot-ovr">${card.cost}⚡</span>
-            <img src="${artUrl(card.artPath)}" alt="${escapeHtml(card.name)}" width="86" height="96" loading="lazy" />
-            <b>${escapeHtml(card.name)}</b>
-            <small>${card.kind === "item" ? "🎒 GEAR" : card.cardType === "spell" ? "✨ SPELL" : `${card.kind === "away" ? "✈ " : ""}⚔${card.atk} · 🛡${card.hp}`}</small>
+            <img src="${artUrl(card.artPath)}" alt="${escapeHtml(cName(card))}" width="86" height="96" loading="lazy" />
+            <b>${escapeHtml(cName(card))}</b>
+            <small>${card.kind === "item" ? gearChip : card.cardType === "spell" ? spellChip : `${card.kind === "away" ? "✈ " : ""}⚔${card.atk} · 🛡${card.hp}`}</small>
           </button>
         `;
       })
@@ -1271,9 +1294,9 @@ export function mountClash(root: HTMLElement): void {
 
     if (showAccountModal) {
       const cloudOn = isCloudConfigured(onlineCfg);
-      const privacyHref = locale === "pt" ? "/pt/privacy" : "/privacy";
-      const termsHref = locale === "pt" ? "/pt/terms" : "/terms";
-      const defaultCountry = locale === "pt" ? "BR" : "US";
+      const privacyHref = locale === "ko" ? "/ko/privacy" : locale === "pt" ? "/pt/privacy" : "/privacy";
+      const termsHref = locale === "ko" ? "/ko/terms" : locale === "pt" ? "/pt/terms" : "/terms";
+      const defaultCountry = locale === "ko" ? "KR" : locale === "pt" ? "BR" : "US";
       const renderCountryOpts = (sel: string) =>
         COUNTRY_OPTIONS.map(
           (c) => `<option value="${c.code}" ${c.code === sel ? "selected" : ""}>${escapeHtml(locale === "pt" ? c.labelPt : c.labelEn)}</option>`,
@@ -1316,11 +1339,11 @@ export function mountClash(root: HTMLElement): void {
               <button type="button" class="cl-btn-ghost" data-auth-export>⬇ ${escapeHtml(t.account.exportDataBtn)}</button>
               <button type="button" class="cl-btn-ghost" style="border-color:#eb003b;color:#fecaca;" data-auth-delete>🗑 ${escapeHtml(confirmingDelete ? t.account.deleteConfirmBtn : t.account.deleteAccountBtn)}</button>
             </div>
-            <p class="cl-cloud-note">${escapeHtml(t.account.privacyTermsNote)} <a href="${privacyHref}" style="color:#ffe38a;">Privacy</a> · <a href="${termsHref}" style="color:#ffe38a;">Terms</a></p>
+            <p class="cl-cloud-note">${escapeHtml(t.account.privacyTermsNote)} <a href="${privacyHref}" style="color:#ffe38a;">${locale === "ko" ? "개인정보 처리방침" : "Privacy"}</a> · <a href="${termsHref}" style="color:#ffe38a;">${locale === "ko" ? "이용약관" : "Terms"}</a></p>
           </div>
         `;
       } else {
-        const initLang = locale === "pt" ? "pt" : "en";
+        const initLang = locale === "ko" ? "ko" : locale === "pt" ? "pt" : "en";
         modalBody.innerHTML = `
           <div class="cl-auth-box">
             <h3>👤 ${escapeHtml(t.account.title)}</h3>
@@ -1362,8 +1385,8 @@ export function mountClash(root: HTMLElement): void {
     if (modalCard) {
       const entry = save.collection[modalCard.templateId];
       const bio =
-        modalCard.bio?.[locale] ??
-        (modalCard.kind === "rival" && modalCard.slug ? OPPONENTS[modalCard.slug].fact[locale] : "");
+        cBio(modalCard) ||
+        (modalCard.kind === "rival" && modalCard.slug ? OPPONENTS[modalCard.slug].fact[locale === "pt" ? "pt" : "en"] : "");
       modalBody.innerHTML = `
         <p class="cl-modal-tip">✨ ${escapeHtml(t.packsView.tiltTip)}</p>
         ${renderCollectibleCard(modalCard)}
@@ -1379,8 +1402,8 @@ export function mountClash(root: HTMLElement): void {
       modalBody.innerHTML = `
         <div class="cl-modal-locked">
           <img src="${artUrl(tpl.artPath)}" alt="" width="136" height="150" />
-          <h3>${tpl.kind === "legend" || tpl.kind === "supporter" ? escapeHtml(tpl.era ?? "???") : "???"}</h3>
-          <p>${escapeHtml(tpl.sublabel)}</p>
+          <h3>${tpl.kind === "legend" || tpl.kind === "supporter" || tpl.kind === "item" ? escapeHtml(cEra(tpl) ?? "???") : "???"}</h3>
+          <p>${escapeHtml(cSub(tpl))}</p>
           <p>${escapeHtml(hint)}</p>
         </div>
       `;
@@ -1478,9 +1501,9 @@ export function mountClash(root: HTMLElement): void {
     isNewGoalRecord = false;
     match = startTcgMatch({
       mode: "ai",
-      p1Name: account?.handle ?? "Seoul E-Land",
+      p1Name: account?.handle ?? (locale === "ko" ? "서울 이랜드" : "Seoul E-Land"),
       p1Deck: getMyDeckCards(),
-      p2Name: opp.name,
+      p2Name: oppDisplayName(selectedRival),
       p2AvatarPath: `h2h/mascot-heads/${selectedRival}.webp`,
       p2Accent: opp.color,
       p2Deck: buildRivalTcgDeck(selectedRival, seed),

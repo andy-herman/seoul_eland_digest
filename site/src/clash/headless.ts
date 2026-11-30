@@ -256,7 +256,7 @@ if (tierStats[1].wins / tierStats[1].games < 0.7) fail("Tier 1 win rate too low 
   if (clean.deck.length !== DECK_SIZE || bestOwnedDeck(clean.collection).length !== DECK_SIZE) fail("Save sanitize failed");
 }
 
-for (const loc of ["en", "pt"] as const) {
+for (const loc of ["en", "pt", "ko"] as const) {
   if (CLASH_STRINGS[loc].intro.includes("—") || CLASH_STRINGS[loc].credits.includes("—")) {
     fail(`Em-dash in ${loc} Clash copy`);
   }

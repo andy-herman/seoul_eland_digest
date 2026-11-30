@@ -1,6 +1,6 @@
 ---
 title: "Conheça o K League Clash TCG: rasgue pacotes misteriosos, colecione lendas e marque gols pelo Seoul E-Land"
-description: "O novo jogo principal de 112 cartas do Seoul E-Land Digest chegou. Rasgue pacotes misteriosos atrás do elenco 2026 Casa e Reserva, 10 lendas históricas (2015-2024), Kim Do-gyun, Jo Aram, torcidas e 8 itens oficiais do clube, enfrente amigos no PvP de 90 minutos e ganhe pacotes grátis lendo e comentando no site."
+description: "O novo jogo principal de 112 cartas do Seoul E-Land Digest chegou em inglês, coreano e português. Rasgue pacotes misteriosos atrás do elenco 2026 Casa e Reserva, 10 lendas (2015-2024), Kim Do-gyun, Repórter do Seoul E-Land, torcidas, Líder e 8 itens oficiais do clube."
 date: 2026-11-29
 series: "Feature"
 ogImage: "/play/clash/og-clash-pt.jpg"
@@ -10,10 +10,10 @@ tags: [seoul-eland, feature, arcade, k-league-clash, tcg]
 
 O Seoul E-Land Digest ganhou um jogo principal no topo do [Fliperama de Mokdong](/pt/play): **K League Clash TCG**, um jogo gratuito de 112 cartas colecionáveis feito para a torcida do Seoul E-Land FC, pronto para jogar direto no navegador do celular ou computador.
 
-O jogo reúne todo o universo de dia de jogo em Mokdong: o elenco de 2026 nas versões Casa Azul-Marinho e Reserva Branca, dez lendas do clube vestindo camisas autênticas de suas épocas (de 2015 a 2024), o técnico Kim Do-gyun, a repórter Jo Aram, as torcidas NUEVO e Guncheong, as líderes de torcida Leoul Girls, o puxador Song Jong-min, oito itens oficiais e mantos clássicos (incluindo a Caixa do Roddy, Faixa de Capitão, Leoul Shop e cachecóis), Leoul, Lenyang e os 16 mascotes rivais da K League 2.
+O jogo reúne todo o universo de dia de jogo em Mokdong: o elenco de 2026 nas versões Casa Azul-Marinho e Reserva Branca, dez lendas do clube vestindo camisas autênticas de suas épocas (de 2015 a 2024), o técnico Kim Do-gyun, a Repórter do Seoul E-Land, as torcidas NUEVO e Guncheong, as líderes de torcida Leoul Girls, o Líder da torcida, oito itens oficiais e mantos clássicos (incluindo Caixa da Torcida, Faixa de Capitão, Leoul Shop e cachecóis), Leoul, Lenyang e os 16 mascotes rivais da K League 2.
 
 <figure>
-  <img src="/assets/articles/k-league-clash/01-mystery-pack-rip.webp" alt="Tela de abertura do Pacote Misterioso do K League Clash TCG com a repórter Jo Aram na capa" width="1400" height="984" loading="eager" />
+  <img src="/assets/articles/k-league-clash/01-mystery-pack-rip.webp" alt="Tela de abertura do Pacote Misterioso do K League Clash TCG" width="1400" height="984" loading="eager" />
   <figcaption>Arraste o dedo pela faixa metálica superior (ou toque em Abrir Agora) para rasgar um Pacote Misterioso de 5 cartas.</figcaption>
 </figure>
 
@@ -29,19 +29,19 @@ Todas as cartas seguem o estilo divertido dos adesivos coreanos 띠부씰 e pode
   <figcaption>A aba Lendas Históricas no álbum holográfico: dez ídolos do Seoul E-Land com camisas de 2015 a 2024, mais Leoul e Lenyang.</figcaption>
 </figure>
 
-- **Cartas de Feitiço do Clube e Arquibancada (6 cartas):** Seis cartas especiais de ação levam o clima do estádio para o baralho: **técnico Kim Do-gyun**, **repórter Jo Aram** (inspirada no quadro "서울이 조아람!", com microfone do clube e chaveiro do Leoul), **torcida NUEVO** (Setor E3), **bateria Guncheong**, **Leoul Girls** e o **capitão de torcida Song Jong-min**.
+- **Cartas de Feitiço do Clube e Arquibancada (6 cartas):** Seis cartas especiais de ação levam o clima do estádio para o baralho: **técnico Kim Do-gyun**, **Repórter do Seoul E-Land**, **torcida NUEVO** (Setor E3), **bateria Guncheong**, **Leoul Girls** e **Líder**.
 
 <figure>
-  <img src="/assets/articles/k-league-clash/03-club-and-fans-binder.webp" alt="Seis cartas de feitiço do clube e torcida com Kim Do-gyun, Guncheong, Song Jong-min, Jo Aram, NUEVO e Leoul Girls" width="1400" height="664" loading="lazy" />
-  <figcaption>As seis cartas de feitiço de clube e arquibancada: Kim Do-gyun, Jo Aram, NUEVO, Guncheong, Leoul Girls e Song Jong-min.</figcaption>
+  <img src="/assets/articles/k-league-clash/03-club-and-fans-binder.webp" alt="Seis cartas de feitiço do clube e torcida com Kim Do-gyun, Guncheong, Líder, Repórter do Seoul E-Land, NUEVO e Leoul Girls" width="1400" height="664" loading="lazy" />
+  <figcaption>As seis cartas de feitiço de clube e arquibancada: Kim Do-gyun, Repórter do Seoul E-Land, NUEVO, Guncheong, Leoul Girls e Líder.</figcaption>
 </figure>
 
-- **Itens do Clube e Mantos Clássicos (8 cartas):** Oito cartas de equipamento inspiradas em Mokdong: **Caixa do Roddy** (homenagem ao percussionista principal da arquibancada), **Faixa de Capitão** (+3/+3 e escudo Sem Sofrer Gol), **Leoul Shop · Portão 6** (a loja oficial em Mokdong), **Cachecol Clássico Seoul E-Land**, **Cachecol Wild Leoul** e três camisas clássicas (**Manto 2015 'Wild Leoul'**, **Camisa Polo Branca 2022** e **Manto 10º Aniversário 2024**).
+- **Itens do Clube e Mantos Clássicos (8 cartas):** Oito cartas de equipamento inspiradas em Mokdong: **Caixa da Torcida** (caixa azul-marinho e dourada puxando o ritmo em Mokdong), **Faixa de Capitão** (+3/+3 e escudo Sem Sofrer Gol), **Leoul Shop · Portão 6** (a loja oficial em Mokdong), **Cachecol Clássico Seoul E-Land**, **Cachecol Wild Leoul** e três camisas clássicas (**Manto 2015 'Wild Leoul'**, **Camisa Polo Branca 2022** e **Manto 10º Aniversário 2024**).
 - **Mascotes Rivais da K League 2 (16 cartas):** Todos os 16 mascotes adversários da temporada 2026 da K League 2.
 
 <figure>
-  <img src="/assets/articles/k-league-clash/03b-club-gear-and-kits.webp" alt="Oito cartas de itens do clube e mantos clássicos incluindo Camisa 2024, Manto 2015, Faixa de Capitão, Camisa Polo 2022, Caixa do Roddy, Leoul Shop e cachecóis" width="1400" height="871" loading="lazy" />
-  <figcaption>As oito cartas de Itens & Mantos Clássicos no fichário: três camisas históricas, Faixa de Capitão, Caixa do Roddy, Leoul Shop do Portão 6 e dois cachecóis da torcida.</figcaption>
+  <img src="/assets/articles/k-league-clash/03b-club-gear-and-kits.webp" alt="Oito cartas de itens do clube e mantos clássicos incluindo Camisa 2024, Manto 2015, Faixa de Capitão, Camisa Polo 2022, Caixa da Torcida, Leoul Shop e cachecóis" width="1400" height="871" loading="lazy" />
+  <figcaption>As oito cartas de Itens & Mantos Clássicos no fichário: três camisas históricas, Faixa de Capitão, Caixa da Torcida, Leoul Shop do Portão 6 e dois cachecóis da torcida.</figcaption>
 </figure>
 
 ## Cartas Raras de Verdade
@@ -68,7 +68,7 @@ O K League Clash TCG funciona como um jogo de cartas tático de verdade onde o �
 1. **Monte seu Baralho de 10 Cartas:** Combine atacantes, zagueiros Muralha, Lendas Históricas e Feitiços do Clube.
 2. **Jogue Seis Turnos (15' a 90'):** Cada turno representa 15 minutos de jogo. Sua Energia cresce de **3⚡ aos 15'** até **8⚡ aos 90'**.
 3. **Domine as Três Faixas do Campo:** Coloque jogadores na **Ponta Esquerda**, **Área Central** ou **Ponta Direita**. Cada unidade tem Custo, **ATQ**, **DEF** e habilidades como **Arrancada** (ataca no mesmo turno), **Muralha** (bloqueia chutes ao gol), **Bola Parada** (pressão de chute instantânea), **Armador** (compra carta), **Ataque Duplo**, **Sem Sofrer Gol** (escudo dourado), **Rugido** (dano em todos os rivais) e **Pata da Sorte** (+1⚡).
-4. **Use os Feitiços da Arquibancada:** Jogue **Jo Aram** (1⚡) para comprar duas cartas, ganhar +1⚡ e turbinar um atacante; **Kim Do-gyun** (2⚡) para fortalecer todo o time; **NUEVO** ou **Guncheong** para virar o ritmo da partida; ou **Leoul Girls** para preparar um segundo chute no mesmo turno.
+4. **Use os Feitiços da Arquibancada:** Jogue **Repórter do Seoul E-Land** (1⚡) para comprar duas cartas e dar Ímpeto e +2 ATQ ao próximo atacante; **Kim Do-gyun** (2⚡) para fortalecer todo o time; **NUEVO**, **Guncheong** ou **Caixa da Torcida** para virar o ritmo da partida; ou **Leoul Girls** para preparar um segundo chute no mesmo turno.
 5. **Encha o Medidor de Gol:** Atacar uma faixa livre envia todo o **ATQ** direto ao **Medidor de Gol**; romper um defensor envia o excesso ao gol. A cada **10 pontos**, sai **GOL!!**, registrando o autor e o minuto da partida. Quem fizer mais gols até os 90' vence.
 
 ## Desafie Amigos no PvP e Crie sua Conta de Torcedor
@@ -92,7 +92,7 @@ O jogo está integrado ao site inteiro:
 - **Deixe Comentários de Torcedor:** Role até o fim de qualquer matéria (inclusive esta!) e deixe sua opinião. Comentar em uma página rende **+25 Moedas**, e a cada **2 páginas comentadas** você recebe mais **1 Pacote Misterioso grátis**.
 - **Explore o Fliperama de Mokdong:** Reorganizamos o [Fliperama](/pt/play) com o K League Clash TCG em destaque ao lado dos 6 melhores jogos da casa (**Liga Cabeça a Cabeça**, **Defend Mokdong**, **Mascot Kart**, **Noite de Quiz E-Land**, **Seoul Song Rhythm** e **Embaixadinha do Leoul**).
 
-Esta é a **Coleção Base: Edição Mokdong (112 cartas)**, com uma futura **Expansão 2: Estrelas Rivais da K League 2** já no radar. Abra seus dois pacotes iniciais, deixe um comentário aqui embaixo para ganhar suas primeiras moedas extras e tente tirar o Joo Min-kyu 2015 Secret Rare ou a Caixa do Roddy.
+Esta é a **Coleção Base: Edição Mokdong (112 cartas)**, disponível em português, inglês e coreano, com uma futura **Expansão 2: Estrelas Rivais da K League 2** já no radar. Abra seus dois pacotes iniciais, deixe um comentário aqui embaixo para ganhar suas primeiras moedas extras e tente tirar o Joo Min-kyu 2015 Secret Rare ou a Caixa da Torcida.
 
 <div class="article-play-cta">
   <p class="apc-eyebrow">★ Coleção Base: Edição Mokdong · 112 Cartas · Grátis</p>
