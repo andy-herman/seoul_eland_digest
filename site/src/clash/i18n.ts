@@ -54,6 +54,10 @@ export interface ClashStrings {
     signUpBtn: string;
     signInBtn: string;
     signOutBtn: string;
+    exportDataBtn: string;
+    deleteAccountBtn: string;
+    deleteConfirmBtn: string;
+    privacyTermsNote: string;
     signedInAs: string;
     careerGoals: string;
     bestMatchGoals: string;
@@ -310,17 +314,21 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       signInTab: "Sign In",
       nicknameLabel: "Supporter Nickname (shown on leaderboard & PvP)",
       emailLabel: "Email",
-      passwordLabel: "Password (6+ chars)",
-      ageCheck: "I confirm I am 14 or older (only nickname & email stored).",
+      passwordLabel: "Password (8+ chars)",
+      ageCheck: "I confirm I am 14 or older and agree to the Privacy Policy and Terms of Use.",
       signUpBtn: "Create Supporter Account",
       signInBtn: "Sign In",
       signOutBtn: "Sign Out",
+      exportDataBtn: "Download My Data (JSON)",
+      deleteAccountBtn: "Delete My Account & Cloud Data",
+      deleteConfirmBtn: "Confirm Permanent Deletion",
+      privacyTermsNote: "Only your email (kept private) and nickname are stored. Delete anytime.",
       signedInAs: "Signed in as",
       careerGoals: "Career Goals",
       bestMatchGoals: "Best 90' Goals",
       packsRipped: "Packs Ripped",
       leaderboardTitle: "Mokdong Top Goalscorers",
-      cloudSetupNote: "Admins: run docs/supabase_tcg_schema.sql and set PUBLIC_SUPABASE_URL + PUBLIC_SUPABASE_ANON_KEY to turn on global cloud sync.",
+      cloudSetupNote: "Local device mode is active. Your progress stays safely in this browser.",
     },
     packsView: {
       stageHeading: "Mystery Booster Shop & Rip Stage",
@@ -571,17 +579,21 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       signInTab: "Entrar",
       nicknameLabel: "Apelido de Torcedor (ranking e PvP)",
       emailLabel: "E-mail",
-      passwordLabel: "Senha (6+ caracteres)",
-      ageCheck: "Confirmo ter 14 anos ou mais (salvamos apenas apelido e e-mail).",
+      passwordLabel: "Senha (8+ caracteres)",
+      ageCheck: "Confirmo ter 14 anos ou mais e concordo com a Política de Privacidade e os Termos de Uso.",
       signUpBtn: "Criar Conta de Torcedor",
       signInBtn: "Entrar",
       signOutBtn: "Sair",
+      exportDataBtn: "Baixar Meus Dados (JSON)",
+      deleteAccountBtn: "Apagar Minha Conta e Dados",
+      deleteConfirmBtn: "Confirmar Exclusão Permanente",
+      privacyTermsNote: "Guardamos apenas seu e-mail (privado) e apelido. Apague quando quiser.",
       signedInAs: "Conectado como",
       careerGoals: "Gols na Carreira",
       bestMatchGoals: "Recorde em 90'",
       packsRipped: "Pacotes Abertos",
       leaderboardTitle: "Artilheiros de Mokdong",
-      cloudSetupNote: "Admin: rode docs/supabase_tcg_schema.sql e configure PUBLIC_SUPABASE_URL + PUBLIC_SUPABASE_ANON_KEY.",
+      cloudSetupNote: "Modo local ativo. Seu progresso fica salvo neste navegador.",
     },
     packsView: {
       stageHeading: "Loja de Pacotes Misteriosos",

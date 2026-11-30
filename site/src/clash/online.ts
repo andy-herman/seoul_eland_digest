@@ -107,9 +107,9 @@ export async function signUpAccount(
   opts: { email: string; password: string; handle: string; save: ClashSave },
 ): Promise<{ ok: boolean; account?: SupporterAccount; error?: string; notice?: string }> {
   const email = opts.email.trim().toLowerCase();
-  const handle = opts.handle.trim().slice(0, 20);
-  if (!email.includes("@")) return { ok: false, error: "Please enter a valid email address." };
-  if (opts.password.length < 6) return { ok: false, error: "Password must be at least 6 characters." };
+  const handle = opts.handle.replace(/[<>]/g, "").trim().slice(0, 20);
+  if (!email.includes("@") || !email.includes(".")) return { ok: false, error: "Please enter a valid email address." };
+  if (opts.password.length < 8) return { ok: false, error: "Password must be at least 8 characters." };
   if (handle.length < 2) return { ok: false, error: "Supporter nickname must be at least 2 characters." };
 
   if (isCloudConfigured(cfg)) {
@@ -120,7 +120,7 @@ export async function signUpAccount(
           "Content-Type": "application/json",
           apikey: cfg.supabaseAnonKey,
         },
-        body: JSON.stringify({ email, password: opts.password, data: { handle } }),
+        body: JSON.stringify({ email, password: opts.password, data: { handle, age_confirmed_14: true } }),
       });
       const data = (await res.json()) as {
         access_token?: string;
@@ -153,7 +153,7 @@ export async function signUpAccount(
         notice: acct.accessToken ? undefined : "Check your email to confirm your supporter account!",
       };
     } catch {
-      return { ok: false, error: "Could not reach Supabase Auth. Check your connection." };
+      return { ok: false, error: "Could not reach supporter auth service. Check your connection." };
     }
   }
 
@@ -242,32 +242,120 @@ export async function signInAccount(
   return { ok: true, account: acct };
 }
 
-/** Sync local save stats/collection to Supabase `tcg_profiles` (or local user index). */
-export async function pushCloudProfile(cfg: OnlineConfig, acct: SupporterAccount, save: ClashSave): Promise<void> {
-  if (acct.mode === "supabase" && acct.accessToken && isCloudConfigured(cfg)) {
+/** Refresh an expiring Supabase JWT silently when a refreshToken is present. */
+export async function refreshAccountSession(cfg: OnlineConfig, acct: SupporterAccount): Promise<SupporterAccount> {
+  if (acct.mode !== "supabase" || !acct.refreshToken || !isCloudConfigured(cfg)) return acct;
+  try {
+    const res = await fetch(`${cfg.supabaseUrl.replace(/\/$/, "")}/auth/v1/token?grant_type=refresh_token`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: cfg.supabaseAnonKey,
+      },
+      body: JSON.stringify({ refresh_token: acct.refreshToken }),
+    });
+    if (!res.ok) return acct;
+    const data = (await res.json()) as { access_token?: string; refresh_token?: string };
+    if (data.access_token) {
+      const updated: SupporterAccount = {
+        ...acct,
+        accessToken: data.access_token,
+        refreshToken: data.refresh_token ?? acct.refreshToken,
+      };
+      saveAccountLocal(updated);
+      return updated;
+    }
+  } catch {
+    // Non-fatal offline tolerance.
+  }
+  return acct;
+}
+
+/** Permanently delete the supporter's account, profile, comments, and PvP rooms (PIPA / GDPR / LGPD). */
+export async function deleteMyAccount(
+  cfg: OnlineConfig,
+  acct: SupporterAccount,
+): Promise<{ ok: boolean; error?: string }> {
+  if (acct.mode === "supabase" && isCloudConfigured(cfg)) {
+    const fresh = await refreshAccountSession(cfg, acct);
+    if (!fresh.accessToken) return { ok: false, error: "Please sign in again before deleting your account." };
     try {
-      await fetch(`${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/tcg_profiles`, {
+      const res = await fetch(`${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/rpc/delete_my_account`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           apikey: cfg.supabaseAnonKey,
-          Authorization: `Bearer ${acct.accessToken}`,
-          Prefer: "resolution=merge-duplicates",
+          Authorization: `Bearer ${fresh.accessToken}`,
         },
-        body: JSON.stringify({
-          id: acct.id,
-          handle: acct.handle,
-          total_goals: save.totalGoals,
-          best_match_goals: save.bestMatchGoals,
-          wins: save.wins,
-          losses: save.losses,
-          draws: save.draws,
-          packs_opened: save.packsOpened,
-          cards_owned: Object.keys(save.collection).length,
-          save_json: save,
-          updated_at: new Date().toISOString(),
-        }),
+        body: "{}",
       });
+      if (!res.ok) {
+        return { ok: false, error: "Could not delete cloud account right now. Please sign in again or email hello@seoulelanddigest.com." };
+      }
+    } catch {
+      return { ok: false, error: "Network error deleting cloud account. Please try again." };
+    }
+  } else {
+    const remaining = readLocalUsers().filter((u) => u.id !== acct.id);
+    writeLocalUsers(remaining);
+  }
+  saveAccountLocal(null);
+  return { ok: true };
+}
+
+/** Build a portable JSON snapshot of a supporter's own data (GDPR Art. 20 / LGPD / PIPA). */
+export function buildUserDataExport(acct: SupporterAccount, save: ClashSave): string {
+  return JSON.stringify(
+    {
+      exportedAt: new Date().toISOString(),
+      service: "Seoul E-Land Digest — K League Clash TCG",
+      account: {
+        handle: acct.handle,
+        email: acct.email,
+        storageMode: acct.mode === "supabase" ? "cloud" : "local-browser",
+        createdAt: acct.createdAt,
+      },
+      tcgProgress: save,
+    },
+    null,
+    2,
+  );
+}
+
+/** Sync local save stats/collection to Supabase `tcg_profiles` (or local user index). */
+export async function pushCloudProfile(cfg: OnlineConfig, acct: SupporterAccount, save: ClashSave): Promise<void> {
+  if (acct.mode === "supabase" && acct.accessToken && isCloudConfigured(cfg)) {
+    try {
+      let token = acct.accessToken;
+      const send = (t: string) =>
+        fetch(`${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/tcg_profiles`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: cfg.supabaseAnonKey,
+            Authorization: `Bearer ${t}`,
+            Prefer: "resolution=merge-duplicates",
+          },
+          body: JSON.stringify({
+            id: acct.id,
+            handle: acct.handle,
+            total_goals: save.totalGoals,
+            best_match_goals: save.bestMatchGoals,
+            wins: save.wins,
+            losses: save.losses,
+            draws: save.draws,
+            packs_opened: save.packsOpened,
+            cards_owned: Object.keys(save.collection).length,
+            save_json: save,
+            age_confirmed_14: true,
+            updated_at: new Date().toISOString(),
+          }),
+        });
+      let res = await send(token);
+      if (res.status === 401 && acct.refreshToken) {
+        const refreshed = await refreshAccountSession(cfg, acct);
+        if (refreshed.accessToken) await send(refreshed.accessToken);
+      }
     } catch {
       // Non-fatal offline tolerance.
     }
@@ -305,7 +393,7 @@ export async function pullCloudProfile(cfg: OnlineConfig, acct: SupporterAccount
   }
 }
 
-/** Fetch top goalscorers leaderboard from Supabase (or local supporter roster + Mokdong club benchmarks). */
+/** Fetch top goalscorers leaderboard from the narrow read-only `tcg_leaderboard` table. */
 export async function fetchLeaderboard(
   cfg: OnlineConfig,
   me: SupporterAccount | null,
@@ -314,7 +402,7 @@ export async function fetchLeaderboard(
   if (isCloudConfigured(cfg)) {
     try {
       const res = await fetch(
-        `${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/tcg_profiles?select=handle,total_goals,best_match_goals,wins,cards_owned&order=total_goals.desc,wins.desc&limit=12`,
+        `${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/tcg_leaderboard?select=handle,total_goals,best_match_goals,wins,cards_owned&order=total_goals.desc,wins.desc&limit=12`,
         { headers: { apikey: cfg.supabaseAnonKey } },
       );
       if (res.ok) {
@@ -493,13 +581,16 @@ export async function syncOnlineRoomState(
   }
 }
 
-/** Poll the latest room state for Online PvP turn sync (clean REST polling — works through all firewalls/proxies). */
+/** Poll the latest room state for Online PvP turn sync (authenticated participant). */
 export async function fetchOnlineRoom(cfg: OnlineConfig, roomCode: string): Promise<PvpRoomInfo | null> {
   if (!isCloudConfigured(cfg)) return null;
+  const acct = loadSavedAccount();
+  const headers: Record<string, string> = { apikey: cfg.supabaseAnonKey };
+  if (acct?.accessToken) headers.Authorization = `Bearer ${acct.accessToken}`;
   try {
     const res = await fetch(
-      `${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/tcg_battles?room_code=eq.${encodeURIComponent(roomCode)}&select=*`,
-      { headers: { apikey: cfg.supabaseAnonKey } },
+      `${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/tcg_battles?room_code=eq.${encodeURIComponent(roomCode)}&select=room_code,host_handle,guest_handle,host_deck_code,guest_deck_code,status,state_json`,
+      { headers },
     );
     if (!res.ok) return null;
     const rows = (await res.json()) as {

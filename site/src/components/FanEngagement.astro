@@ -12,6 +12,8 @@ const { locale, isArticle, pagePath } = Astro.props;
 const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
 const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 const clashHref = withBase(locale === "pt" ? "/pt/play/k-league-clash" : "/play/k-league-clash");
+const privacyHref = withBase(locale === "ko" ? "/ko/privacy" : locale === "pt" ? "/pt/privacy" : "/privacy");
+const termsHref = withBase(locale === "ko" ? "/ko/terms" : locale === "pt" ? "/pt/terms" : "/terms");
 
 const copy =
   locale === "ko"
@@ -23,6 +25,10 @@ const copy =
         postBtn: "댓글 남기기 (+25 🪙)",
         ripCta: "K League Clash 팩 열기 →",
         empty: "첫 번째 서포터 댓글을 남겨보세요!",
+        deleteLabel: "삭제",
+        legalNote: "공개 댓글은 K League Clash에서 만 14세 이상 무료 서포터 계정에 로그인하면 모든 독자에게 표시됩니다(비로그인 시 이 브라우저에만 저장).",
+        privacyLabel: "개인정보 처리방침",
+        termsLabel: "이용약관",
         readToast: "📖 기사 읽기 완료! +15 🪙 ({n}/3편 읽으면 무료 미스터리 팩)",
         readPackToast: "🎁 기사 3편 읽기 달성! 무료 미스터리 팩 +1 & +15 🪙 적립!",
         commentToast: "💬 댓글 등록! +25 🪙 ({n}/2개 작성하면 무료 미스터리 팩)",
@@ -37,6 +43,10 @@ const copy =
           postBtn: "Publicar Comentário (+25 🪙)",
           ripCta: "Abrir Pacotes no K League Clash →",
           empty: "Seja o primeiro torcedor a comentar neste artigo!",
+          deleteLabel: "Apagar",
+          legalNote: "Comentários públicos exigem uma Conta de Torcedor gratuita (14+) via K League Clash; sem conta, sua nota fica salva só neste aparelho.",
+          privacyLabel: "Privacidade",
+          termsLabel: "Termos",
           readToast: "📖 Leitura concluída! +15 🪙 ({n}/3 artigos para Pacote grátis)",
           readPackToast: "🎁 3 artigos lidos! +1 Pacote Misterioso grátis e +15 🪙 no K League Clash!",
           commentToast: "💬 Comentário salvo! +25 🪙 ({n}/2 comentários para Pacote grátis)",
@@ -50,6 +60,10 @@ const copy =
           postBtn: "Post Comment (+25 🪙)",
           ripCta: "Rip Packs in K League Clash →",
           empty: "Be the first supporter to drop a comment on this piece!",
+          deleteLabel: "Delete",
+          legalNote: "Sign in with a free 14+ Supporter Account in K League Clash to publish comments globally; guest notes stay private in your browser.",
+          privacyLabel: "Privacy",
+          termsLabel: "Terms",
           readToast: "📖 Article read! +15 🪙 ({n}/3 articles toward a free Mystery Pack)",
           readPackToast: "🎁 3 Articles Read! +1 FREE Mystery Pack & +15 🪙 added to K League Clash!",
           commentToast: "💬 Comment posted! +25 🪙 ({n}/2 comments toward a free Mystery Pack)",
@@ -71,6 +85,7 @@ const copy =
       data-comment-toast={copy.commentToast}
       data-comment-pack-toast={copy.commentPackToast}
       data-empty={copy.empty}
+      data-delete-label={copy.deleteLabel}
     >
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
@@ -87,6 +102,7 @@ const copy =
       </div>
 
       <form class="mt-4 grid gap-3" data-fe-form>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="fe-hp" data-fe-hp />
         <div class="grid gap-3 sm:grid-cols-[14rem_1fr]">
           <input
             type="text"
@@ -115,6 +131,11 @@ const copy =
             {copy.postBtn}
           </button>
         </div>
+        <p class="text-[11px] leading-4 opacity-75">
+          {copy.legalNote}{" "}
+          <a href={privacyHref} class="underline" style="color:#ffe38a;">{copy.privacyLabel}</a> ·{" "}
+          <a href={termsHref} class="underline" style="color:#ffe38a;">{copy.termsLabel}</a>
+        </p>
       </form>
 
       <div class="mt-5 grid gap-3" data-fe-list>
@@ -131,7 +152,7 @@ const copy =
 </div>
 
 <script>
-  import { loadPageComments, postPageComment, recordArticleRead, type SiteComment } from "../lib/fanRewards";
+  import { deletePageComment, loadPageComments, postPageComment, recordArticleRead, type SiteComment } from "../lib/fanRewards";
   import { loadSavedAccount } from "../clash/online";
 
   const root = document.querySelector<HTMLElement>("[data-fan-engagement]");
@@ -162,8 +183,10 @@ const copy =
     const form = root.querySelector<HTMLFormElement>("[data-fe-form]");
     const authorInput = root.querySelector<HTMLInputElement>("[data-fe-author]");
     const bodyInput = root.querySelector<HTMLTextAreaElement>("[data-fe-body]");
+    const hpInput = root.querySelector<HTMLInputElement>("[data-fe-hp]");
     const statusEl = root.querySelector<HTMLElement>("[data-fe-status]");
     const listEl = root.querySelector<HTMLElement>("[data-fe-list]");
+    const deleteLabel = root.dataset.deleteLabel ?? "Delete";
 
     // Pre-fill supporter nickname if signed in
     const acct = loadSavedAccount();
@@ -178,20 +201,33 @@ const copy =
         listEl.innerHTML = `<p class="text-sm opacity-75">${escapeHtml(root?.dataset.empty ?? "")}</p>`;
         return;
       }
+      const me = loadSavedAccount();
       listEl.innerHTML = items
-        .map(
-          (c) => `
+        .map((c) => {
+          const canDelete = Boolean(!c.isCloud || (me && c.userId && c.userId === me.id));
+          return `
           <div class="fe-comment-item">
             <div class="fe-comment-head">
               <strong>🦁 ${escapeHtml(c.author)}</strong>
-              <small>${escapeHtml(c.createdAt.slice(0, 10))}</small>
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <small>${escapeHtml(c.createdAt.slice(0, 10))}</small>
+                ${canDelete ? `<button type="button" class="fe-del-btn" data-fe-delete="${escapeHtml(c.id)}">${escapeHtml(deleteLabel)}</button>` : ""}
+              </div>
             </div>
             <p>${escapeHtml(c.body)}</p>
           </div>
-        `,
-        )
+        `;
+        })
         .join("");
     }
+
+    listEl?.addEventListener("click", async (ev) => {
+      const btn = (ev.target as HTMLElement | null)?.closest<HTMLButtonElement>("[data-fe-delete]");
+      if (!btn?.dataset.feDelete) return;
+      await deletePageComment(cfg, pagePath, btn.dataset.feDelete);
+      const fresh = await loadPageComments(cfg, pagePath);
+      renderComments(fresh);
+    });
 
     void loadPageComments(cfg, pagePath).then(renderComments);
 
@@ -227,6 +263,7 @@ const copy =
         pagePath,
         author: authorInput?.value ?? "",
         body: bodyInput.value,
+        honeypot: hpInput?.value ?? "",
       });
       if (!res.ok) {
         statusEl.textContent = res.error ?? "Could not post comment.";
@@ -250,6 +287,27 @@ const copy =
 </script>
 
 <style is:global>
+  .fe-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .fe-del-btn {
+    border: 1px solid rgba(254, 202, 202, 0.35);
+    border-radius: 999px;
+    background: transparent;
+    color: #fecaca;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.1rem 0.5rem;
+    cursor: pointer;
+  }
+  .fe-del-btn:hover {
+    background: rgba(235, 0, 59, 0.25);
+  }
   .fe-comments {
     border-color: color-mix(in srgb, var(--color-gold) 32%, var(--color-rule));
     background: linear-gradient(155deg, rgba(13, 24, 77, 0.84), rgba(9, 12, 32, 0.92));

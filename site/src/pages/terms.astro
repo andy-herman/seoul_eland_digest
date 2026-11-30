@@ -4,13 +4,13 @@ import { withBase } from "../lib/paths";
 import TranslateButton from "../components/TranslateButton.astro";
 
 const CONTACT_EMAIL = "hello@seoulelanddigest.com";
-const UPDATED = "October 13, 2026";
+const UPDATED = "November 29, 2026";
 const year = new Date().getFullYear();
 ---
 
 <BaseLayout
-  title="Terms of use — Seoul E-Land Digest"
-  description="The terms for using Seoul E-Land Digest: sharing and quoting the content, accuracy and the promotion model, the games, tips, rights and takedown requests."
+  title="Terms of use - Seoul E-Land Digest"
+  description="Terms for using Seoul E-Land Digest: optional 14+ supporter accounts, supporter comments and community rules, free virtual cards in K League Clash TCG, accuracy, tips, rights and takedown requests."
 >
   <article class="mx-auto max-w-4xl">
     <header class="supporter-panel rounded-[2rem]">
@@ -61,12 +61,20 @@ const year = new Date().getFullYear();
           AI tools help with research, drafting and translation. All content is reviewed and edited by a person before it is published, and the site takes responsibility for what it publishes. See <a href={withBase("/about#sources")}>Sources, AI and the model</a>.
         </p>
 
-        <h2 id="games">The games</h2>
+        <h2 id="games">The games & virtual items</h2>
         <ul>
-          <li>The games are free and for fun. There is nothing to buy, no prizes and no accounts.</li>
-          <li>Progress is stored only in your browser and can be lost if you clear your browser data or switch devices.</li>
-          <li>Games may be changed, rebalanced or removed at any time.</li>
+          <li>All games, including K League Clash TCG, are <strong>100% free and purely for fun</strong>. Virtual Matchday Coins, Mystery Packs, and collectible cards have <strong>zero real-money value</strong>, cannot be purchased, sold, redeemed for cash, or traded outside the game, and are not gambling or paid loot boxes.</li>
+          <li>Guest progress is stored in your browser and can be lost if you clear browser data or switch devices. Optional cloud sync is available for signed-in supporters (14+).</li>
+          <li>Games, card stats, pack odds, and leaderboards may be rebalanced, reset, changed, or removed at any time without liability.</li>
           <li>Clap for Seoul uses your microphone only with your permission; please play at a sensible volume and be considerate of people around you.</li>
+        </ul>
+
+        <h2 id="accounts-comments">Supporter accounts & community comments (14+)</h2>
+        <ul>
+          <li><strong>Eligibility (14+):</strong> You must be at least 14 years old to create a Supporter Account or post public comments. Keep your password confidential and do not impersonate players, club staff, or other fans.</li>
+          <li><strong>Community rules:</strong> Keep comments respectful and matchday-focused. Do not post hate speech, harassment, threats, spam, advertisements, illegal content, malicious links, or anyone else's private personal information.</li>
+          <li><strong>Moderation & license:</strong> By posting a public comment, you grant Seoul E-Land Digest a free, non-exclusive license to display it on the page. You can delete your own comments or your entire account at any time. I reserve the right to hide or remove any comment, reset tampered leaderboard scores, or suspend/delete any account that violates these rules or abuses rate limits, without prior notice.</li>
+          <li><strong>Reporting abuse:</strong> To report an abusive comment or impersonation, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and it will be reviewed promptly.</li>
         </ul>
 
         <h2 id="tips">Tips and support</h2>

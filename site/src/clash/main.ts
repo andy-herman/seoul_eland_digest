@@ -50,7 +50,9 @@ import {
 } from "./engine";
 import { CLASH_STRINGS, type Locale } from "./i18n";
 import {
+  buildUserDataExport,
   createOnlineRoom,
+  deleteMyAccount,
   fetchLeaderboard,
   fetchOnlineRoom,
   isCloudConfigured,
@@ -149,6 +151,7 @@ export function mountClash(root: HTMLElement): void {
   let authMode: "signup" | "signin" = "signup";
   let authError = "";
   let authNotice = "";
+  let confirmingDelete = false;
   let albumFilter: "all" | "legends" | "supporters" | "items" | "holo" | "squad" | "away" | "rivals" | "missing" = "all";
   let modalCard: ClashCard | null = null;
   let modalLockedId: string | null = null;
@@ -1264,6 +1267,8 @@ export function mountClash(root: HTMLElement): void {
 
     if (showAccountModal) {
       const cloudOn = isCloudConfigured(onlineCfg);
+      const privacyHref = locale === "pt" ? "/pt/privacy" : "/privacy";
+      const termsHref = locale === "pt" ? "/pt/terms" : "/terms";
       if (account) {
         modalBody.innerHTML = `
           <div class="cl-auth-box">
@@ -1278,8 +1283,14 @@ export function mountClash(root: HTMLElement): void {
               <span><small>${escapeHtml(t.account.bestMatchGoals)}</small><b>${save.bestMatchGoals}</b></span>
               <span><small>${escapeHtml(t.account.packsRipped)}</small><b>${save.packsOpened}</b></span>
             </div>
-            <button type="button" class="cl-btn-ghost" data-auth-signout>${escapeHtml(t.account.signOutBtn)}</button>
-            ${!cloudOn ? `<p class="cl-cloud-note">${escapeHtml(t.account.cloudSetupNote)}</p>` : ""}
+            ${authError ? `<p class="cl-auth-err">${escapeHtml(authError)}</p>` : ""}
+            ${authNotice ? `<p class="cl-auth-ok">${escapeHtml(authNotice)}</p>` : ""}
+            <div style="display:grid;gap:0.45rem;">
+              <button type="button" class="cl-btn-ghost" data-auth-signout>${escapeHtml(t.account.signOutBtn)}</button>
+              <button type="button" class="cl-btn-ghost" data-auth-export>⬇ ${escapeHtml(t.account.exportDataBtn)}</button>
+              <button type="button" class="cl-btn-ghost" style="border-color:#eb003b;color:#fecaca;" data-auth-delete>🗑 ${escapeHtml(confirmingDelete ? t.account.deleteConfirmBtn : t.account.deleteAccountBtn)}</button>
+            </div>
+            <p class="cl-cloud-note">${escapeHtml(t.account.privacyTermsNote)} <a href="${privacyHref}" style="color:#ffe38a;">Privacy</a> · <a href="${termsHref}" style="color:#ffe38a;">Terms</a></p>
           </div>
         `;
       } else {
@@ -1300,15 +1311,15 @@ export function mountClash(root: HTMLElement): void {
                   : ""
               }
               <label><span>${escapeHtml(t.account.emailLabel)}</span><input type="email" name="email" required class="cl-input" placeholder="fan@example.com" /></label>
-              <label><span>${escapeHtml(t.account.passwordLabel)}</span><input type="password" name="password" required minlength="6" class="cl-input" placeholder="••••••" /></label>
+              <label><span>${escapeHtml(t.account.passwordLabel)}</span><input type="password" name="password" required minlength="8" class="cl-input" placeholder="••••••••" /></label>
               ${
                 authMode === "signup"
-                  ? `<label class="cl-age-row"><input type="checkbox" name="age14" required /><span>${escapeHtml(t.account.ageCheck)}</span></label>`
+                  ? `<label class="cl-age-row"><input type="checkbox" name="age14" required /><span>${escapeHtml(t.account.ageCheck)} (<a href="${privacyHref}" target="_blank" rel="noopener" style="color:#ffe38a;">Privacy</a> · <a href="${termsHref}" target="_blank" rel="noopener" style="color:#ffe38a;">Terms</a>)</span></label>`
                   : ""
               }
               <button type="submit" class="cl-btn-primary">${escapeHtml(authMode === "signup" ? t.account.signUpBtn : t.account.signInBtn)}</button>
             </form>
-            ${!cloudOn ? `<p class="cl-cloud-note">${escapeHtml(t.account.cloudSetupNote)}</p>` : ""}
+            <p class="cl-cloud-note">${escapeHtml(t.account.privacyTermsNote)}</p>
           </div>
         `;
       }
@@ -1696,7 +1707,7 @@ export function mountClash(root: HTMLElement): void {
   // Main Click Delegation
   root.addEventListener("click", async (ev) => {
     const target = (ev.target as HTMLElement | null)?.closest<HTMLElement>(
-      "[data-cl-tab],[data-cl-account-btn],[data-cl-music],[data-cl-mute],[data-stage-pack],[data-buy-pack],[data-instant-rip],[data-exit-rip],[data-flip-next],[data-reveal-all],[data-claim-daily],[data-select-rival],[data-deck-best],[data-deck-random],[data-deck-toggle],[data-toggle-card],[data-start-duel],[data-select-hand],[data-deploy-lane],[data-cast-selected],[data-attack-lane],[data-end-turn],[data-handoff-ready],[data-rematch],[data-back-lobby],[data-go-packs],[data-start-local-pvp],[data-copy-deck-code],[data-battle-deck-code],[data-host-online-room],[data-join-online-room],[data-cancel-room],[data-album-filter],[data-inspect-card],[data-inspect-locked],[data-auth-mode],[data-auth-signout],[data-cl-modal-close]",
+      "[data-cl-tab],[data-cl-account-btn],[data-cl-music],[data-cl-mute],[data-stage-pack],[data-buy-pack],[data-instant-rip],[data-exit-rip],[data-flip-next],[data-reveal-all],[data-claim-daily],[data-select-rival],[data-deck-best],[data-deck-random],[data-deck-toggle],[data-toggle-card],[data-start-duel],[data-select-hand],[data-deploy-lane],[data-cast-selected],[data-attack-lane],[data-end-turn],[data-handoff-ready],[data-rematch],[data-back-lobby],[data-go-packs],[data-start-local-pvp],[data-copy-deck-code],[data-battle-deck-code],[data-host-online-room],[data-join-online-room],[data-cancel-room],[data-album-filter],[data-inspect-card],[data-inspect-locked],[data-auth-mode],[data-auth-signout],[data-auth-export],[data-auth-delete],[data-cl-modal-close]",
     );
     if (!target) return;
     unlockAudio();
@@ -1728,8 +1739,48 @@ export function mountClash(root: HTMLElement): void {
     }
     if (target.hasAttribute("data-auth-signout")) {
       account = null;
+      confirmingDelete = false;
       saveAccountLocal(null);
       showAccountModal = false;
+      renderAll();
+      return;
+    }
+    if (target.hasAttribute("data-auth-export") && account) {
+      const json = buildUserDataExport(account, save);
+      const blob = new Blob([json], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `seoul-eland-digest-data-${account.handle.replace(/[^a-zA-Z0-9_-]/g, "") || "supporter"}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      authNotice = "Downloaded your JSON data export.";
+      renderModal();
+      return;
+    }
+    if (target.hasAttribute("data-auth-delete") && account) {
+      if (!confirmingDelete) {
+        confirmingDelete = true;
+        authError = "Click again to permanently delete your supporter account, cloud collection, PvP rooms and comments. This cannot be undone.";
+        renderModal();
+        return;
+      }
+      const res = await deleteMyAccount(onlineCfg, account);
+      if (!res.ok) {
+        confirmingDelete = false;
+        authError = res.error ?? "Could not delete account.";
+        renderModal();
+        return;
+      }
+      account = null;
+      confirmingDelete = false;
+      authError = "";
+      authNotice = "";
+      showAccountModal = false;
+      showToast("Your supporter account and cloud data have been permanently deleted.");
+      void refreshLeaderboard();
       renderAll();
       return;
     }

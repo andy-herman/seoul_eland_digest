@@ -5,12 +5,12 @@ import PrivacyControls from "../../components/PrivacyControls.astro";
 import TranslateButton from "../../components/TranslateButton.astro";
 
 const CONTACT_EMAIL = "hello@seoulelanddigest.com";
-const UPDATED = "13 de outubro de 2026";
+const UPDATED = "29 de novembro de 2026";
 ---
 
 <BaseLayout
-  title="Privacidade — Seoul E-Land Digest"
-  description="O que o Seoul E-Land Digest coleta (muito pouco), as estatísticas de visitas sem cookies e como desativá-las, como os jogos salvam o progresso no seu navegador e os seus direitos de privacidade."
+  title="Privacidade - Seoul E-Land Digest"
+  description="O que o Seoul E-Land Digest coleta, contas opcionais de torcedor (14+) e comentários via Supabase, estatísticas sem cookies, armazenamento dos jogos e seus direitos pela LGPD, GDPR e PIPA."
   lang="pt"
 >
   <article class="mx-auto max-w-4xl">
@@ -34,11 +34,12 @@ const UPDATED = "13 de outubro de 2026";
 
         <h2 id="summary">Em resumo</h2>
         <ul>
-          <li>Não há contas, comentários, formulários, anúncios nem cookies de rastreamento.</li>
-          <li>O site conta as visitas com o Vercel Web Analytics, que não usa cookies e não consegue identificar você. Você pode <a href="#analytics">desativá-lo</a>.</li>
-          <li>Os jogos salvam pontuações e progresso no seu próprio navegador. Esses dados nunca saem do seu aparelho, e você pode <a href="#browser-storage">apagá-los</a>.</li>
-          <li>O Clap for Seoul usa o seu microfone só enquanto você joga, e o som nunca sai do seu aparelho.</li>
-          <li>Nenhuma informação sobre você é vendida ou compartilhada para publicidade.</li>
+          <li>Ler qualquer artigo e jogar todos os jogos continua gratuito e sem precisar criar conta. Não há anúncios nem cookies de rastreamento.</li>
+          <li><strong>Contas de Torcedor opcionais (14+):</strong> se você criar uma conta gratuita no K League Clash TCG para salvar sua coleção na nuvem, entrar no ranking, jogar PvP online ou publicar comentários globais, coletamos apenas seu e-mail (mantido privado, nunca exibido publicamente) e um apelido.</li>
+          <li>Você pode <strong>baixar seus dados (JSON)</strong> ou <strong>apagar permanentemente sua conta, coleção, salas PvP e comentários</strong> a qualquer momento com um clique no menu da conta no K League Clash.</li>
+          <li>O site conta visitas com o Vercel Web Analytics, que não usa cookies e não consegue identificar você. Você pode <a href="#analytics">desativá-lo</a>.</li>
+          <li>Jogos sem conta ficam salvos apenas no seu navegador até você <a href="#browser-storage">apagá-los</a>.</li>
+          <li>Nenhuma informação sobre você é vendida, alugada ou compartilhada para publicidade.</li>
         </ul>
 
         <h2 id="who">Quem é o responsável</h2>
@@ -60,6 +61,20 @@ const UPDATED = "13 de outubro de 2026";
           As estatísticas são desativadas automaticamente se o seu navegador enviar um sinal Global Privacy Control. Você também pode desativá-las neste navegador aqui:
         </p>
         <PrivacyControls kind="analytics" locale="pt" />
+
+        <h3 id="accounts">Contas de Torcedor Opcionais, PvP e Comentários Públicos (14+)</h3>
+        <p>
+          Você nunca precisa de conta para ler o Digest ou jogar. Se você tiver <strong>14 anos ou mais</strong> e optar por criar uma Conta de Torcedor gratuita no K League Clash TCG, guardamos apenas o mínimo necessário na <strong>Supabase Inc. (AWS us-east-1, Estados Unidos)</strong>:
+        </p>
+        <ul>
+          <li><strong>Autenticação (privada):</strong> seu e-mail e um hash criptografado de senha no Supabase Auth. Seu e-mail nunca aparece publicamente nem é usado para spam.</li>
+          <li><strong>Perfil de jogo e ranking público:</strong> seu apelido, coleção de cartas (privada à sua conta via Row-Level Security) e estatísticas públicas de gols e vitórias no ranking Artilheiros de Mokdong (apenas apelido e placares são públicos).</li>
+          <li><strong>Salas PvP Online:</strong> estado temporário de partidas entre os dois participantes de uma sala criada ou acessada.</li>
+          <li><strong>Comentários da Torcida:</strong> se você publicar um comentário logado em um artigo, resumo, prévia ou guia, seu apelido, texto e data ficam visíveis naquela página. Os comentários têm limite de frequência contra spam e você pode apagar seus próprios comentários quando quiser. Comentários feitos sem login ficam apenas no seu navegador.</li>
+        </ul>
+        <p>
+          <strong>Exportação e exclusão imediata:</strong> no menu da conta dentro do K League Clash TCG você pode baixar seus dados em JSON ou apagar permanentemente sua conta, coleção, salas PvP e comentários a qualquer momento.
+        </p>
 
         <h3 id="browser-storage">Armazenamento no navegador usado pelos jogos</h3>
         <p>
@@ -101,6 +116,7 @@ const UPDATED = "13 de outubro de 2026";
         <h2 id="legal-bases">Bases legais (LGPD, GDPR e UK GDPR)</h2>
         <ul>
           <li><strong>Hospedagem e segurança:</strong> legítimo interesse em manter um site seguro e funcionando.</li>
+          <li><strong>Contas de Torcedor opcionais, PvP e comentários públicos:</strong> execução do serviço solicitado (LGPD Art. 7º, V / GDPR Art. 6(1)(b)) e consentimento expresso no cadastro (14+).</li>
           <li><strong>Estatísticas de visitas:</strong> legítimo interesse em entender quais páginas são úteis, com uma ferramenta sem cookies e de dados agregados. Você pode se opor a qualquer momento com o botão acima.</li>
           <li><strong>Armazenamento no navegador para os jogos:</strong> estritamente necessário para oferecer um recurso que você escolhe usar.</li>
           <li><strong>E-mails e contribuições:</strong> para responder a você e atender ao seu pedido.</li>
@@ -108,44 +124,34 @@ const UPDATED = "13 de outubro de 2026";
 
         <h2 id="providers">Prestadores de serviço e transferências internacionais</h2>
         <p>
-          O site depende da Vercel Inc. (hospedagem e estatísticas, EUA) e do Buy Me a Coffee (contribuições). Uma cópia espelhada do site também é servida pelo GitHub Pages (GitHub, Inc., EUA); se você visitar o espelho, o GitHub recebe as mesmas informações técnicas que a Vercel. Esses prestadores podem tratar dados nos Estados Unidos. Quando a lei exige, eles se apoiam em salvaguardas reconhecidas, como cláusulas contratuais padrão ou o EU-US Data Privacy Framework.
+          O site conta com Vercel Inc. (hospedagem e estatísticas sem cookies, EUA), Supabase Inc. (autenticação opcional, banco Postgres criptografado, ranking, salas PvP e comentários públicos; AWS us-east-1, EUA) e Buy Me a Coffee (contribuições voluntárias). Uma cópia espelhada também é servida pelo GitHub Pages (GitHub, Inc., EUA). Esses prestadores tratam dados nos Estados Unidos com salvaguardas reconhecidas, como cláusulas contratuais padrão e o EU-US Data Privacy Framework.
         </p>
 
         <h2 id="retention">Por quanto tempo os dados são guardados</h2>
         <ul>
+          <li>Contas de Torcedor, coleção na nuvem e comentários públicos: mantidos até você apagá-los no botão Excluir Conta dentro do K League Clash TCG (ou por e-mail para {CONTACT_EMAIL}), com eliminação permanente imediata.</li>
           <li>Estatísticas: o código de visitante é descartado em 24 horas; só os totais agregados são mantidos.</li>
           <li>Registros do servidor: guardados pela Vercel por um período curto, segundo as suas próprias regras.</li>
-          <li>E-mails: até que a sua solicitação seja atendida e não sejam mais necessários, ou até você pedir que eu os apague.</li>
-          <li>Dados dos jogos: no seu navegador, até você apagá-los.</li>
+          <li>E-mails: até que a sua solicitação seja atendida ou até você pedir que sejam apagados.</li>
+          <li>Dados locais dos jogos: no seu navegador, até você apagá-los.</li>
         </ul>
 
         <h2 id="rights">Seus direitos</h2>
         <p>
-          Dependendo de onde você mora, você pode ter o direito de saber quais dados pessoais eu tenho sobre você, de obter uma cópia, de corrigi-los ou apagá-los, de se opor ao seu uso ou limitá-lo e de retirar o consentimento. Como o site não tem contas, normalmente não guardo nada que identifique você além dos e-mails que você tiver enviado. Para exercer qualquer um desses direitos, escreva para <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Respondo em até 30 dias, ou antes quando a lei local fixar um prazo menor (por exemplo, 15 dias para o pedido de acesso completo pela LGPD e 10 dias para pedidos de acesso pela lei coreana). Você também tem o direito de reclamar a uma autoridade de proteção de dados, como a ANPD no Brasil, a autoridade nacional na União Europeia, o ICO no Reino Unido ou a Comissão de Proteção de Informações Pessoais (PIPC) na Coreia.
+          Pela LGPD, GDPR e PIPA, você pode consultar, baixar em formato portável, corrigir ou eliminar permanentemente seus dados. Quem tem Conta de Torcedor pode baixar o JSON ou apagar conta e comentários sozinho dentro do K League Clash TCG. Para qualquer outro pedido, escreva para <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> (prazo máximo de 30 dias, ou 15 dias para acesso completo pela LGPD e 10 dias pela PIPA). Você também pode reclamar à ANPD, ao ICO, à autoridade da UE ou à PIPC na Coreia.
         </p>
 
         <h2 id="brazil">Para leitores no Brasil</h2>
         <p>
-          Pela LGPD, você tem os direitos do artigo 18, incluindo a confirmação da existência de tratamento, o acesso, a correção, a eliminação e a informação sobre compartilhamento. Como agente de tratamento de pequeno porte, este site não indica encarregado e oferece como canal de comunicação o e-mail <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, conforme a Resolução CD/ANPD nº 2/2022. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
+          Pela LGPD, você tem todos os direitos do artigo 18, incluindo confirmação de tratamento, acesso, correção, portabilidade, eliminação e informação sobre compartilhamento. Como agente de pequeno porte, o canal oficial sob a Resolução CD/ANPD nº 2/2022 é <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> (além da exportação e exclusão imediata no K League Clash TCG).
         </p>
 
         <h2 id="korea">Para leitores na Coreia</h2>
-        <p>Pela Lei de Proteção de Informações Pessoais da Coreia (PIPA):</p>
-        <ul>
-          <li><strong>Dados tratados:</strong> dados técnicos de conexão (endereço IP, dados do navegador e do aparelho, páginas vistas) por meio da hospedagem e das estatísticas; o seu e-mail e a sua mensagem, se você escrever; os dados de apoiador compartilhados pelo Buy Me a Coffee, se você deixar uma contribuição.</li>
-          <li><strong>Finalidades:</strong> entregar e proteger o site, contar visitas, responder mensagens e agradecer aos apoiadores.</li>
-          <li><strong>Retenção:</strong> conforme descrito acima; os dados são destruídos sem demora quando a finalidade é cumprida.</li>
-          <li><strong>Fornecimento a terceiros:</strong> nenhum.</li>
-          <li><strong>Tratamento terceirizado:</strong> a hospedagem e as estatísticas de visitas são confiadas à Vercel Inc. (EUA); as contribuições são processadas pelo Buy Me a Coffee.</li>
-          <li><strong>Transferência internacional:</strong> quando você acessa o site, os dados técnicos de conexão são enviados pela rede à Vercel Inc., nos Estados Unidos, e tratados para entregar o site e contar visitas, pelos prazos indicados acima. Os contatos da Vercel estão na sua <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">política de privacidade</a>. Você pode recusar as estatísticas com o botão acima, mas não é possível recusar a transferência necessária para a hospedagem e continuar usando o site.</li>
-          <li><strong>Ferramentas de coleta automática:</strong> não são usados cookies. O armazenamento no navegador é usado só pelos jogos; você pode apagá-lo com o botão acima ou nas configurações do navegador, e recusar as estatísticas com o botão acima.</li>
-          <li><strong>Responsável pela privacidade:</strong> Andy Herman, <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</li>
-          <li><strong>Reparação:</strong> o Comitê de Mediação de Disputas sobre Informações Pessoais (www.kopico.go.kr, 1833-6972), o Centro de Privacidade da KISA (privacy.kisa.or.kr, telefone 118), a Procuradoria-Geral da Coreia (1301) e a Agência Nacional de Polícia da Coreia (182).</li>
-        </ul>
+        <p>Pela Lei de Proteção de Informações Pessoais da Coreia (PIPA), a hospedagem é confiada à Vercel Inc. (EUA) e as contas opcionais de torcedor (14+), coleção na nuvem, PvP e comentários públicos à Supabase Inc. (AWS us-east-1, EUA, <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">política de privacidade</a>), com transferência via HTTPS criptografado até a exclusão da conta. Você pode recusar a transferência ao Supabase simplesmente não criando conta. Responsável: Andy Herman (<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>).</p>
 
-        <h2 id="children">Crianças</h2>
+        <h2 id="children">Crianças e idade mínima (14+)</h2>
         <p>
-          O site e os jogos são adequados para todas as idades. Nenhuma informação pessoal é coletada de ninguém por meio deles, incluindo crianças com menos de 13 anos: não há cadastro, e os dados dos jogos ficam no aparelho. Se uma criança tiver me mandado um e-mail e um responsável quiser que a mensagem seja apagada, escreva para <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          Ler o site e jogar como convidado não coleta dados pessoais. Porém, <strong>criar uma Conta de Torcedor ou publicar comentários públicos é permitido apenas para pessoas com 14 anos ou mais</strong> (atendendo à regra de 14+ da PIPA coreana, COPPA dos EUA e LGPD). Se um menor de 14 anos tiver criado conta ou enviado e-mail, escreva para <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> para exclusão imediata.
         </p>
 
         <h2 id="changes">Mudanças nesta política</h2>
