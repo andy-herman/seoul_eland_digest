@@ -118,7 +118,7 @@ export function mountClash(root: HTMLElement): void {
     supabaseUrl: root.dataset.supabaseUrl ?? "",
     supabaseAnonKey: root.dataset.supabaseKey ?? "",
   };
-  const audio = new ClashAudio(root.dataset.song ?? "");
+  const audio = new ClashAudio("");
 
   let save = loadSave();
   let account: SupporterAccount | null = loadSavedAccount();
@@ -181,7 +181,6 @@ export function mountClash(root: HTMLElement): void {
   const hudBinder = q<HTMLElement>("[data-cl-binder]");
   const packsBadge = q<HTMLElement>("[data-cl-packs-badge]");
   const accountBtn = q<HTMLButtonElement>("[data-cl-account-btn]");
-  const musicBtn = q<HTMLButtonElement>("[data-cl-music]");
   const muteBtn = q<HTMLButtonElement>("[data-cl-mute]");
   const toastEl = q<HTMLElement>("[data-cl-toast]");
   const fxCanvas = root.querySelector<HTMLCanvasElement>("[data-cl-fx]");
@@ -204,16 +203,11 @@ export function mountClash(root: HTMLElement): void {
 
   function unlockAudio(): void {
     audio.unlock();
-    if (!audioStarted) {
-      audioStarted = true;
-      audio.startMusic();
-    }
+    audioStarted = true;
     syncAudioButtons();
   }
 
   function syncAudioButtons(): void {
-    musicBtn.textContent = `♪ ${audio.musicEnabled ? t.hud.musicOn : t.hud.musicOff}`;
-    musicBtn.setAttribute("aria-pressed", String(audio.musicEnabled));
     muteBtn.setAttribute("aria-pressed", String(audio.muted));
     muteBtn.textContent = audio.muted ? "🔇" : "🔊";
   }
@@ -368,6 +362,7 @@ export function mountClash(root: HTMLElement): void {
       >
         <div class="cl-holo-foil" aria-hidden="true"></div>
         <div class="cl-holo-sparkle" aria-hidden="true"></div>
+        <div class="cl-holo-flare" aria-hidden="true"></div>
         <div class="cl-holo-glare" aria-hidden="true"></div>
         ${opts.badgeHtml ?? ""}
 
@@ -1259,6 +1254,8 @@ export function mountClash(root: HTMLElement): void {
             data-inspect-finish="${card.finish}"
           >
             <div class="cl-holo-foil" aria-hidden="true"></div>
+            <div class="cl-holo-sparkle" aria-hidden="true"></div>
+            <div class="cl-holo-flare" aria-hidden="true"></div>
             <div class="cl-holo-glare" aria-hidden="true"></div>
             <span class="cl-slot-fin cl-fp-${card.finish}">${escapeHtml(t.finishes[card.finish].short)}</span>
             <span class="cl-slot-ovr">${card.cost}⚡</span>
@@ -1864,11 +1861,6 @@ export function mountClash(root: HTMLElement): void {
       showToast("Your supporter account and cloud data have been permanently deleted.");
       void refreshLeaderboard();
       renderAll();
-      return;
-    }
-    if (target.hasAttribute("data-cl-music")) {
-      audio.setMusicEnabled(!audio.musicEnabled);
-      syncAudioButtons();
       return;
     }
     if (target.hasAttribute("data-cl-mute")) {

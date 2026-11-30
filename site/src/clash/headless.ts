@@ -40,14 +40,15 @@ import { CLASH_STRINGS } from "./i18n";
 const violations: string[] = [];
 const fail = (m: string) => violations.push(m);
 
-// 1. Validate 112-card catalog
-if (ALL_TEMPLATES.length !== 112) fail(`Expected 112 card templates, got ${ALL_TEMPLATES.length}`);
-if (allCardIds().length !== 112) fail("allCardIds mismatch");
+// 1. Validate 111-card catalog
+if (ALL_TEMPLATES.length !== 111) fail(`Expected 111 card templates, got ${ALL_TEMPLATES.length}`);
+if (allCardIds().length !== 111) fail("allCardIds mismatch");
 if (ALL_TEMPLATES.filter((t) => t.kind === "player").length !== 35) fail("Expected 35 Home 2026 squad cards");
 if (ALL_TEMPLATES.filter((t) => t.kind === "away").length !== 35) fail("Expected 35 Away Kit 2026 alternate cards");
 if (ALL_TEMPLATES.filter((t) => t.kind === "supporter").length !== 6) fail("Expected 6 Club/Supporter/Reporter spell cards");
 if (ALL_TEMPLATES.filter((t) => t.kind === "item").length !== 8) fail("Expected 8 Club Gear & Classic Retro Kit item cards");
-if (ALL_TEMPLATES.filter((t) => t.kind === "legend").length !== 12) fail("Expected 12 Legends");
+if (ALL_TEMPLATES.filter((t) => t.kind === "legend").length !== 11) fail("Expected 11 Legends");
+if (ALL_TEMPLATES.some((t) => t.id === "l-bruno-silva")) fail("Bruno Silva should be removed from Legends");
 if (!ALL_TEMPLATES.some((t) => t.id === "c-reporter-aram")) fail("Missing Reporter Jo Aram card");
 if (!ALL_TEMPLATES.some((t) => t.id === "i-roddys-drum")) fail("Missing Roddy's Snare Drum card");
 if (!ALL_TEMPLATES.some((t) => t.id === "i-captains-band")) fail("Missing Captain's Armband card");

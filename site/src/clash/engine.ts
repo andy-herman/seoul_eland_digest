@@ -466,7 +466,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       ko: "서울 이랜드 FC 역대 최다 득점자(75경기 39골 이상). 2015년 창단 첫 해 표범 무늬 '와일드 레울' 유니폼 버전입니다.",
     },
     minFinish: "hyper",
-    serial: "01/12",
+    serial: "01/11",
     num: 18,
   },
   {
@@ -497,7 +497,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       ko: "구단 역대 최다 출전(187경기, 2015-2019) 주장이자 2018 K리그2 베스트11 골키퍼. 황금 체크 골키퍼 유니폼 버전입니다.",
     },
     minFinish: "hyper",
-    serial: "02/12",
+    serial: "02/11",
     num: 1,
     isGk: true,
   },
@@ -529,7 +529,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       ko: "서울 이랜드 역대 외국인 최다 득점자(76경기 33골, 2015-16). 2016년 뉴발란스 표범 패널 유니폼 버전입니다.",
     },
     minFinish: "hyper",
-    serial: "03/12",
+    serial: "03/11",
     num: 11,
   },
   {
@@ -560,7 +560,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       ko: "2015년 창단 초대 주장이자 2010 월드컵 미드필더. 구단 첫 표범 무늬 유니폼과 주장 완장을 착용한 카드입니다.",
     },
     minFinish: "hyper",
-    serial: "04/12",
+    serial: "04/11",
     num: 7,
   },
   {
@@ -591,7 +591,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       ko: "2015 창단 멤버이자 전 프리미어리그·2006 월드컵 국가대표 미드필더. 2015년 후반기 클래식 뉴발란스 유니폼 버전입니다.",
     },
     minFinish: "hyper",
-    serial: "05/12",
+    serial: "05/11",
     num: 4,
   },
   {
@@ -622,7 +622,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       ko: "2015년 입단 후 107경기(2015-2018)를 지키며 수비 중심을 맡았던 센터백. 2017년 홈 유니폼 버전입니다.",
     },
     minFinish: "hyper",
-    serial: "06/12",
+    serial: "06/11",
     num: 22,
   },
   {
@@ -653,7 +653,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       ko: "2020 K리그2 베스트11에 선정된 폭발적 윙어(10골 9도움). 2020년 표범 리부트 유니폼 버전입니다.",
     },
     minFinish: "hyper",
-    serial: "07/12",
+    serial: "07/11",
     num: 70,
   },
   {
@@ -684,7 +684,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       ko: "2022년 목동종합운동장 개장 첫 시즌 최전방을 이끈 아르헨티나 스트라이커. 화이트 카라 원정 유니폼 버전입니다.",
     },
     minFinish: "hyper",
-    serial: "08/12",
+    serial: "08/11",
     num: 9,
   },
   {
@@ -715,39 +715,8 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       ko: "팬들의 사랑을 받는 '체인지 준'(118경기 이상, 25골). 서울 한강 다리에서 영감을 받은 2023 스트라이프 유니폼 버전입니다.",
     },
     minFinish: "hyper",
-    serial: "09/12",
+    serial: "09/11",
     num: 16,
-  },
-  {
-    id: "l-bruno-silva",
-    kind: "legend",
-    cardType: "unit",
-    name: "Bruno Silva",
-    korean: "브루노 실바",
-    sublabel: "#29 · 2024 PLAYOFF HERO",
-    baseOvr: 79,
-    pos: "RW",
-    role: "FWD",
-    baseColor: "gold",
-    cost: 4,
-    baseAtk: 8,
-    baseHp: 6,
-    keywords: ["rush", "dead-ball"],
-    synergies: ["mokdong-icons", "brazil-flair"],
-    accent: "#EB003B",
-    artPath: "clash/legends/bruno-silva-2024.webp",
-    thumbPath: "clash/legends/bruno-silva-2024.webp",
-    era: "2024 · 10th-Anniversary Armor Kit",
-    eraKo: "2024 · 창단 10주년 유니폼",
-    sublabelKo: "#29 · 2024 승강PO 주역",
-    bio: {
-      en: "2024 top scorer (10 goals, 5 assists) who struck in the historic Promotion Playoff against Jeonbuk in the gold 10th-anniversary warrior-collar shirt.",
-      pt: "Artilheiro do time em 2024 (10 gols e 5 assistências) e autor de gol nos playoffs contra o Jeonbuk, com o manto dourado de 10 anos do clube.",
-      ko: "2024시즌 팀 최다 득점자(10골 5도움)이자 전북전 승강 플레이오프 득점자. 창단 10주년 유니폼 버전입니다.",
-    },
-    minFinish: "hyper",
-    serial: "10/12",
-    num: 29,
   },
   {
     id: "s-leoul",
@@ -777,7 +746,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       ko: "서울 이랜드 FC의 대표 표범 마스코트 레울. 배치 즉시 포효로 상대 수비수 전원에게 2 피해를 줍니다.",
     },
     minFinish: "hyper",
-    serial: "11/12",
+    serial: "10/11",
   },
   {
     id: "s-lenyang",
@@ -807,7 +776,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       ko: "레울의 장난꾸러기 파트너 레냥. 배치 시 카드 1장을 뽑고 에너지 +1⚡을 얻으며 동료를 강화합니다.",
     },
     minFinish: "hyper",
-    serial: "12/12",
+    serial: "11/11",
   },
 ];
 
@@ -1069,8 +1038,8 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     id: "i-leoul-shop",
     kind: "item",
     cardType: "spell",
-    name: "Leoul Shop · Gate 6",
-    korean: "레울샵 · 목동 6번 게이트",
+    name: "Leoul Shop · Leoul Park",
+    korean: "레울샵 · 레울파크",
     sublabel: "CLUB SHOP · 1⚡",
     sublabelKo: "구단 스토어 · 1⚡",
     baseOvr: 75,
@@ -1086,12 +1055,12 @@ const ITEM_TEMPLATES: readonly CardTemplate[] = [
     accent: "#113EAE",
     artPath: "clash/items/leoul-shop.webp",
     thumbPath: "clash/items/leoul-shop.webp",
-    era: "Est. 2025 · Mokdong South Gate 6",
-    eraKo: "2025 오픈 · 목동 남측 6번 게이트",
+    era: "Mokdong Stadium · Official Club Store",
+    eraKo: "목동 레울파크 · 실내·장외 공식 스토어",
     bio: {
-      en: "Seoul E-Land FC's official indoor club store under South Gate 6 at Mokdong Stadium. Draw 2 cards and restore +2 Energy right away!",
-      pt: "A loja oficial do Seoul E-Land FC no Portão Sul 6 de Mokdong. Compre 2 cartas e restaure +2 de Energia imediatamente!",
-      ko: "목동종합운동장 남측 6번 게이트 하단의 공식 오프라인 스토어 레울샵. 즉시 카드 2장을 뽑고 에너지 +2⚡을 회복합니다.",
+      en: "Seoul E-Land FC's official matchday store at Mokdong Stadium (indoor concourse shop and outdoor event zone booth). Draw 2 cards and restore +2 Energy right away!",
+      pt: "A loja oficial do Seoul E-Land FC no Estádio de Mokdong (loja interna e estande externo na zona de eventos). Compre 2 cartas e restaure +2 de Energia!",
+      ko: "목동종합운동장 레울파크의 공식 굿즈 스토어(실내 레울샵 및 장외 이벤트존 레울샵). 즉시 카드 2장을 뽑고 에너지 +2⚡을 회복합니다.",
     },
     minFinish: "base",
     serial: "G3/08",
@@ -1841,7 +1810,7 @@ export function castSpellFromHand(state: TcgMatchState, handIndex: number): { ok
     case "leoul-shop":
       drawCards(me, 2);
       me.energy = Math.min(9, me.energy + 2 + finishBonus);
-      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `🛍 ${card.name}: Gate 6 haul! Drew 2 cards & restored +${2 + finishBonus}⚡ Energy!` });
+      state.battleLog.push({ minute, side: state.activeSide, kind: "spell", text: `🛍 ${card.name}: Leoul Shop haul! Drew 2 cards & restored +${2 + finishBonus}⚡ Energy!` });
       break;
     case "muffler-classic":
       drawCards(me, 1);

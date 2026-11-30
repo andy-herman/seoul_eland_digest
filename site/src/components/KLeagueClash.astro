@@ -1,6 +1,5 @@
 ---
 import TranslateButton from "./TranslateButton.astro";
-import { clubPlaylistAttr } from "../lib/clubPlaylist";
 import { withBase } from "../lib/paths";
 import { CLASH_STRINGS, type Locale } from "../clash/i18n";
 
@@ -57,7 +56,6 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     data-play-base={withBase("/play/")}
     data-supabase-url={supabaseUrl}
     data-supabase-key={supabaseAnonKey}
-    data-song={clubPlaylistAttr()}
     aria-label={t.heading}
   >
     <div class="cl-topbar">
@@ -80,9 +78,8 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
         <span class="cl-hud-pill is-coins"><small>{t.hud.coins}</small><b data-cl-coins>60 🪙</b></span>
         <span class="cl-hud-pill is-goals"><small>{t.hud.goals}</small><b data-cl-goals>0 ⚽</b></span>
         <span class="cl-hud-pill"><small>{t.hud.record}</small><b data-cl-record>0-0-0</b></span>
-        <span class="cl-hud-pill"><small>{t.hud.binder}</small><b data-cl-binder>12/112</b></span>
+        <span class="cl-hud-pill"><small>{t.hud.binder}</small><b data-cl-binder>12/111</b></span>
         <button type="button" class="cl-account-btn" data-cl-account-btn>👤 {t.hud.accountBtn}</button>
-        <button type="button" class="cl-audio-btn" data-cl-music aria-pressed="true">♪ {t.hud.musicOn}</button>
         <button type="button" class="cl-audio-btn" data-cl-mute aria-pressed="false" aria-label={t.hud.mute}>🔊</button>
       </div>
     </div>
@@ -191,7 +188,7 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   .cl-btn-primary:disabled, .cl-btn-gold:disabled, .cl-btn-ghost:disabled { opacity: 0.42; cursor: not-allowed; }
   .cl-btn-primary:not(:disabled):hover, .cl-btn-gold:not(:disabled):hover { transform: translateY(-2px); }
 
-  /* 3D HOLOGRAPHIC / HYPER RARE / SECRET RARE SHADERS */
+  /* 3D HOLOGRAPHIC / FOIL / HOLO / HYPER RARE / SECRET RARE SPARKLE & FLARE SHADERS */
   .cl-card-3d {
     --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg;
     position: relative; overflow: hidden; transform-style: preserve-3d;
@@ -199,47 +196,117 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     transition: transform 0.22s ease-out; will-change: transform;
   }
   .cl-card-3d.is-tilting { transition: transform 0.05s linear; }
-  .cl-holo-foil, .cl-holo-sparkle, .cl-holo-glare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 2; }
-  .cl-finish-base .cl-holo-foil, .cl-finish-base .cl-holo-sparkle, .cl-finish-base .cl-holo-glare { opacity: 0; }
+  .cl-holo-foil, .cl-holo-sparkle, .cl-holo-glare, .cl-holo-flare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 2; }
+  .cl-finish-base .cl-holo-foil, .cl-finish-base .cl-holo-sparkle, .cl-finish-base .cl-holo-glare, .cl-finish-base .cl-holo-flare { opacity: 0; }
 
-  .cl-finish-foil { border-color: #d4a872 !important; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.36), 0 0 14px rgba(212, 168, 114, 0.3); }
+  /* Rare Foil: gleaming metallic sweep + twinkling gold/silver glints + crisp flare */
+  .cl-finish-foil {
+    border: 3px solid #f0c97a !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38), 0 0 18px rgba(240, 201, 122, 0.45), inset 0 0 16px rgba(255, 245, 204, 0.32);
+  }
   .cl-finish-foil .cl-holo-foil {
-    background: linear-gradient(115deg, transparent 22%, rgba(255, 255, 255, 0.42) 45%, rgba(255, 232, 160, 0.34) 52%, transparent 75%);
-    background-size: 220% 220%; background-position: var(--mx) var(--my); mix-blend-mode: overlay; opacity: 0.72; animation: clFoilDrift 5s ease-in-out infinite;
+    background: linear-gradient(118deg, transparent 15%, rgba(255, 255, 255, 0.62) 38%, rgba(253, 224, 71, 0.48) 48%, rgba(255, 255, 255, 0.68) 54%, transparent 76%);
+    background-size: 240% 240%; background-position: var(--mx) var(--my); mix-blend-mode: overlay; opacity: 0.88; animation: clFoilSweep 3.8s ease-in-out infinite;
+  }
+  .cl-finish-foil .cl-holo-sparkle {
+    background-image:
+      radial-gradient(2.2px 2.2px at 16% 22%, #fff, transparent 70%),
+      radial-gradient(2.5px 2.5px at 82% 28%, #fef08a, transparent 70%),
+      radial-gradient(2px 2px at 28% 72%, #fff, transparent 70%),
+      radial-gradient(2.4px 2.4px at 74% 78%, #fde68a, transparent 70%),
+      radial-gradient(1.8px 1.8px at 52% 14%, #fff, transparent 70%);
+    background-size: 115% 115%; mix-blend-mode: screen; opacity: 0.82; animation: clSparklePulse 2.2s ease-in-out infinite alternate;
+  }
+  .cl-finish-foil .cl-holo-flare {
+    background: linear-gradient(125deg, transparent 35%, rgba(255, 255, 255, 0.55) 49%, rgba(255, 236, 153, 0.35) 53%, transparent 65%);
+    background-size: 300% 300%; mix-blend-mode: screen; opacity: 0.55; animation: clFlareBeam 4.4s linear infinite;
   }
 
-  .cl-finish-holo { border: 3px solid #67e8f9 !important; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(103, 232, 249, 0.42); }
+  /* Ultra Rare Holo: vibrant rainbow refraction + diamond stardust sparkles + sweeping flare */
+  .cl-finish-holo {
+    border: 3px solid #67e8f9 !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), 0 0 28px rgba(103, 232, 249, 0.58), 0 0 12px rgba(192, 132, 252, 0.4), inset 0 0 20px rgba(103, 232, 249, 0.25);
+  }
   .cl-finish-holo .cl-holo-foil {
-    background: repeating-linear-gradient(125deg, rgba(255, 0, 128, 0.42) 0%, rgba(255, 200, 0, 0.42) 18%, rgba(0, 240, 175, 0.42) 36%, rgba(56, 189, 248, 0.48) 54%, rgba(168, 85, 247, 0.48) 72%, rgba(255, 0, 128, 0.42) 90%);
-    background-size: 260% 260%; background-position: calc(var(--mx) * 1.4) calc(var(--my) * 1.4); mix-blend-mode: color-dodge; opacity: 0.62; animation: clPrismShift 6s linear infinite;
+    background: repeating-linear-gradient(125deg, rgba(255, 40, 145, 0.52) 0%, rgba(255, 212, 50, 0.52) 16%, rgba(34, 245, 185, 0.52) 32%, rgba(56, 189, 248, 0.58) 48%, rgba(168, 85, 247, 0.58) 64%, rgba(255, 40, 145, 0.52) 80%);
+    background-size: 280% 280%; background-position: calc(var(--mx) * 1.4) calc(var(--my) * 1.4); mix-blend-mode: color-dodge; opacity: 0.78; animation: clPrismShift 4.5s linear infinite;
+  }
+  .cl-finish-holo .cl-holo-sparkle {
+    background-image:
+      radial-gradient(2.6px 2.6px at 14% 18%, #fff, transparent 68%),
+      radial-gradient(3px 3px at 84% 20%, #67e8f9, transparent 68%),
+      radial-gradient(2.4px 2.4px at 24% 62%, #f0abfc, transparent 68%),
+      radial-gradient(2.8px 2.8px at 78% 66%, #fef08a, transparent 68%),
+      radial-gradient(2.2px 2.2px at 48% 36%, #fff, transparent 68%),
+      radial-gradient(2.4px 2.4px at 60% 86%, #a5f3fc, transparent 68%);
+    background-size: 120% 120%; background-position: var(--mx) var(--my); mix-blend-mode: screen; opacity: 0.94; animation: clSparklePulse 1.7s ease-in-out infinite alternate;
+  }
+  .cl-finish-holo .cl-holo-flare {
+    background:
+      radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.75) 0%, rgba(103, 232, 249, 0.25) 14%, transparent 32%),
+      linear-gradient(120deg, transparent 34%, rgba(255, 255, 255, 0.72) 48%, rgba(103, 232, 249, 0.45) 52%, transparent 66%);
+    background-size: 100% 100%, 300% 300%; mix-blend-mode: screen; opacity: 0.7; animation: clFlareBeam 3.6s linear infinite;
   }
 
+  /* Hyper Rare: cosmic prismatic diffraction + dense dual-layer starlight + brilliant flare */
   .cl-finish-hyper {
     border: 3px solid #f0abfc !important;
-    background: radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.35), transparent 45%), radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.35), transparent 45%), linear-gradient(145deg, #1b1145 0%, #271763 45%, #0f204e 100%) !important;
+    background: radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.42), transparent 45%), radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.42), transparent 45%), linear-gradient(145deg, #1b1145 0%, #2d166e 45%, #0f2459 100%) !important;
     color: #f8faff !important;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 28px rgba(240, 171, 252, 0.58), inset 0 0 24px rgba(56, 189, 248, 0.25);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.56), 0 0 32px rgba(240, 171, 252, 0.68), 0 0 16px rgba(56, 189, 248, 0.5), inset 0 0 26px rgba(240, 171, 252, 0.32);
   }
   .cl-finish-hyper .cl-holo-foil {
-    background: repeating-linear-gradient(118deg, rgba(255, 64, 160, 0.55) 0%, rgba(255, 224, 80, 0.55) 14%, rgba(74, 222, 128, 0.52) 28%, rgba(56, 189, 248, 0.58) 42%, rgba(192, 132, 252, 0.6) 56%, rgba(255, 64, 160, 0.55) 70%);
-    background-size: 280% 280%; background-position: calc(var(--mx) * 1.6) calc(var(--my) * 1.6); mix-blend-mode: color-dodge; opacity: 0.72; animation: clPrismShift 4.8s linear infinite;
+    background: repeating-linear-gradient(118deg, rgba(255, 64, 160, 0.62) 0%, rgba(255, 224, 80, 0.62) 14%, rgba(74, 222, 128, 0.58) 28%, rgba(56, 189, 248, 0.64) 42%, rgba(192, 132, 252, 0.66) 56%, rgba(255, 64, 160, 0.62) 70%);
+    background-size: 280% 280%; background-position: calc(var(--mx) * 1.6) calc(var(--my) * 1.6); mix-blend-mode: color-dodge; opacity: 0.82; animation: clPrismShift 3.8s linear infinite;
   }
   .cl-finish-hyper .cl-holo-sparkle, .cl-finish-secret .cl-holo-sparkle {
-    background-image: radial-gradient(2px 2px at 18% 24%, #fff, transparent), radial-gradient(2.5px 2.5px at 78% 16%, #fde047, transparent), radial-gradient(2.5px 2.5px at 32% 66%, #67e8f9, transparent), radial-gradient(2px 2px at 84% 58%, #f0abfc, transparent), radial-gradient(2.5px 2.5px at 56% 84%, #fff, transparent);
-    background-size: 130% 130%; background-position: var(--mx) var(--my); mix-blend-mode: screen; opacity: 0.95; animation: clSparklePulse 2s ease-in-out infinite alternate;
+    background-image:
+      radial-gradient(2.8px 2.8px at 14% 20%, #fff, transparent 65%),
+      radial-gradient(3.2px 3.2px at 80% 14%, #fde047, transparent 65%),
+      radial-gradient(3px 3px at 26% 62%, #67e8f9, transparent 65%),
+      radial-gradient(2.8px 2.8px at 86% 56%, #f0abfc, transparent 65%),
+      radial-gradient(3px 3px at 54% 84%, #fff, transparent 65%),
+      radial-gradient(2.4px 2.4px at 42% 28%, #fef08a, transparent 65%),
+      radial-gradient(2.4px 2.4px at 68% 42%, #fff, transparent 65%),
+      radial-gradient(2.6px 2.6px at 18% 82%, #f472b6, transparent 65%);
+    background-size: 125% 125%; background-position: var(--mx) var(--my); mix-blend-mode: screen; opacity: 1; animation: clSparklePulse 1.4s ease-in-out infinite alternate;
+  }
+  .cl-finish-hyper .cl-holo-flare {
+    background:
+      radial-gradient(circle at 82% 16%, rgba(255, 255, 255, 0.9) 0%, rgba(240, 171, 252, 0.42) 15%, transparent 34%),
+      linear-gradient(122deg, transparent 32%, rgba(255, 255, 255, 0.8) 48%, rgba(240, 171, 252, 0.5) 52%, transparent 66%);
+    background-size: 100% 100%, 280% 280%; mix-blend-mode: screen; opacity: 0.78; animation: clFlareBeam 3.1s linear infinite;
   }
 
+  /* Secret Rare: 24K liquid gold prism + blazing starburst lens flare */
   .cl-finish-secret {
     border: 3px solid #fde047 !important;
-    background: radial-gradient(circle at 50% 18%, rgba(253, 224, 71, 0.42), transparent 52%), radial-gradient(circle at 18% 85%, rgba(235, 0, 59, 0.32), transparent 50%), linear-gradient(155deg, #1b1205 0%, #3a2607 48%, #0e1435 100%) !important;
+    background: radial-gradient(circle at 50% 18%, rgba(253, 224, 71, 0.5), transparent 52%), radial-gradient(circle at 18% 85%, rgba(235, 0, 59, 0.36), transparent 50%), linear-gradient(155deg, #1b1205 0%, #442b08 48%, #0e1435 100%) !important;
     color: #fffbeb !important;
-    box-shadow: 0 16px 42px rgba(0, 0, 0, 0.62), 0 0 36px rgba(253, 224, 71, 0.7), inset 0 0 28px rgba(253, 224, 71, 0.34);
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.65), 0 0 42px rgba(253, 224, 71, 0.8), 0 0 18px rgba(244, 114, 182, 0.45), inset 0 0 32px rgba(253, 224, 71, 0.42);
   }
   .cl-finish-secret .cl-holo-foil {
-    background: conic-gradient(from 0deg at var(--mx) var(--my), rgba(253, 224, 71, 0.65), rgba(244, 114, 182, 0.55), rgba(56, 189, 248, 0.58), rgba(74, 222, 128, 0.52), rgba(253, 224, 71, 0.65));
-    mix-blend-mode: color-dodge; opacity: 0.68; animation: clPrismShift 4s linear infinite;
+    background: conic-gradient(from 0deg at var(--mx) var(--my), rgba(253, 224, 71, 0.75), rgba(244, 114, 182, 0.62), rgba(56, 189, 248, 0.64), rgba(74, 222, 128, 0.58), rgba(253, 224, 71, 0.75));
+    mix-blend-mode: color-dodge; opacity: 0.76; animation: clPrismShift 3.2s linear infinite;
   }
-  .cl-holo-glare { background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.55), transparent 60%); mix-blend-mode: overlay; opacity: 0.65; }
+  .cl-finish-secret .cl-holo-flare {
+    background:
+      radial-gradient(circle at 20% 16%, rgba(255, 255, 255, 0.95) 0%, rgba(253, 224, 71, 0.5) 18%, transparent 38%),
+      radial-gradient(circle at 84% 82%, rgba(253, 224, 71, 0.7) 0%, transparent 28%),
+      linear-gradient(122deg, transparent 30%, rgba(255, 255, 255, 0.88) 48%, rgba(253, 224, 71, 0.6) 52%, transparent 66%);
+    background-size: 100% 100%, 100% 100%, 260% 260%; mix-blend-mode: screen; opacity: 0.86; animation: clFlareBeam 2.7s linear infinite;
+  }
+  .cl-holo-glare { background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.68), transparent 56%); mix-blend-mode: overlay; opacity: 0.75; }
+
+  @keyframes clFoilSweep {
+    0% { background-position: 0% 20%; }
+    50% { background-position: 100% 80%; }
+    100% { background-position: 0% 20%; }
+  }
+  @keyframes clFlareBeam {
+    0% { background-position: 0% 0%, 130% 130%; }
+    100% { background-position: 0% 0%, -40% -40%; }
+  }
 
   .cl-finish-hyper .cl-fc-nameplate p, .cl-finish-secret .cl-fc-nameplate p { color: #e2e8ff; }
   .cl-finish-hyper .cl-spell-box, .cl-finish-secret .cl-spell-box, .cl-finish-hyper .cl-ability-bar, .cl-finish-secret .cl-ability-bar {
@@ -283,12 +350,18 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
   .cl-fc-nameplate p { margin: 0.12rem 0 0; font-size: 0.72rem; font-weight: 700; color: #313b64; }
   .cl-era-tag { display: inline-block; margin-top: 0.22rem; border-radius: 999px; background: rgba(11, 23, 82, 0.85); color: #ffe38a; font-size: 0.6rem; font-weight: 900; padding: 0.1rem 0.5rem; }
 
-  .cl-tcg-stat-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.35rem; margin-top: 0.15rem; }
-  .cl-stat-atk, .cl-stat-hp { border-radius: 0.6rem; padding: 0.22rem 0.55rem; font-size: 0.85rem; font-weight: 900; }
+  .cl-tcg-stat-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.3rem; margin-top: 0.15rem; }
+  .cl-stat-atk, .cl-stat-hp {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.18rem;
+    white-space: nowrap; flex-shrink: 0; align-self: center;
+    border-radius: 0.6rem; padding: 0.22rem 0.48rem; font-size: 0.8rem; font-weight: 900; line-height: 1.1;
+  }
   .cl-stat-atk { background: #eb003b; color: #fff; }
   .cl-stat-hp { background: #113eae; color: #ffe38a; }
-  .cl-kw-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.22rem; }
-  .cl-kw-chip { border-radius: 999px; background: rgba(11, 23, 82, 0.85); color: #ffe38a; font-size: 0.6rem; font-weight: 900; padding: 0.1rem 0.4rem; }
+  .cl-kw-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem; min-width: 0; flex: 1; }
+  .cl-kw-chip { border-radius: 999px; background: rgba(11, 23, 82, 0.85); color: #ffe38a; font-size: 0.56rem; font-weight: 900; padding: 0.1rem 0.36rem; white-space: nowrap; }
+  .cl-tcg-card.is-compact .cl-tcg-stat-bar { flex-wrap: wrap; row-gap: 0.32rem; }
+  .cl-tcg-card.is-compact .cl-kw-row { order: -1; flex-basis: 100%; }
   .cl-spell-box, .cl-ability-bar {
     border: 1px solid rgba(11, 23, 82, 0.2); border-radius: 0.65rem; background: rgba(255, 255, 255, 0.72);
     padding: 0.35rem 0.55rem; font-size: 0.72rem; line-height: 1.4; text-align: center;
