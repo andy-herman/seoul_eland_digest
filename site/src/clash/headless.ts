@@ -35,8 +35,12 @@ import { CLASH_STRINGS } from "./i18n";
 const violations: string[] = [];
 const fail = (m: string) => violations.push(m);
 
-if (ALL_TEMPLATES.length !== 61) fail(`Expected 61 card templates, got ${ALL_TEMPLATES.length}`);
-if (allCardIds().length !== 61) fail("allCardIds length mismatch");
+if (ALL_TEMPLATES.length !== 68) fail(`Expected 68 card templates, got ${ALL_TEMPLATES.length}`);
+if (allCardIds().length !== 68) fail("allCardIds length mismatch");
+const supporterCount = ALL_TEMPLATES.filter((t) => t.kind === "supporter").length;
+const legendCount = ALL_TEMPLATES.filter((t) => t.kind === "legend").length;
+if (supporterCount !== 5) fail(`Expected 5 supporter/coach templates, got ${supporterCount}`);
+if (legendCount !== 12) fail(`Expected 12 legend templates, got ${legendCount}`);
 
 for (const tpl of ALL_TEMPLATES) {
   for (const fin of FINISH_ORDER) {
@@ -160,15 +164,30 @@ if (winRate(4) >= winRate(1)) fail("Tier 4 should be harder than Tier 1");
 
 {
   const save = createDefaultSave();
-  if (!buyPack(save, "mystery")) fail("Should be able to buy Mystery Pack with 80 starter coins");
-  if (save.coins !== 80 - PACK_COST.mystery) fail("Coins not deducted properly");
+  if (save.packs["hyper-vault"] !== 1) fail("Starter save should include 1 Welcome Hyper Mystery Vault");
+  if (!buyPack(save, "mystery")) fail("Should be able to buy Mystery Pack with 100 starter coins");
+  if (save.coins !== 100 - PACK_COST.mystery) fail("Coins not deducted properly");
   if (!claimDailyPack(save, "2026-11-29")) fail("Daily pack claim failed");
   if (claimDailyPack(save, "2026-11-29")) fail("Duplicate daily claim should fail");
 
   const fakeStore: Record<string, string> = { "dd-save-v1": '{"best":55}', "paw-hunt-v1": '{"found":[1]}' };
   if (syncCrossGameRewards(save, (k) => fakeStore[k] ?? null).length !== 2) fail("Cross-game rewards mismatch");
 
+  // Verify Deck Synergies & Tactical Switch hijack!
   const m = startMatch(save, "busan-ipark", 999);
+  if (!m.activeSynergies.includes("squad-2026")) fail("Starter 7-card deck should trigger squad-2026 synergy");
+  if (!m.activeSynergies.includes("brazil-flair")) fail("Starter deck with Euller/Carius/Gabriel should trigger brazil-flair synergy");
+
+  // Force rival initiative to test Tactical Switch overriding rival's stat
+  m.initiative = "rival";
+  prepareTurn(m);
+  const rivalCalled = m.pendingRivalStat!;
+  const overrideStat: StatKey = rivalCalled === "sho" ? "pac" : "sho";
+  const swRec = playHandCard(m, 0, overrideStat, false, true);
+  if (!swRec.switchUsed || swRec.stat !== overrideStat || m.switchAvailable) {
+    fail(`Tactical Switch failed: switchUsed=${swRec.switchUsed}, stat=${swRec.stat}, expected=${overrideStat}`);
+  }
+
   while (!m.finished) {
     prepareTurn(m);
     playHandCard(m, 0, m.pendingRivalStat ?? "sho", false);

@@ -55,8 +55,8 @@ const copy = isKorean
 const koCopy: Record<string, { title: string; desc: string; tags: string[] }> = {
   "k-league-clash": {
     title: "K League Clash TCG",
-    desc: "미스터리 팩을 뜯어 3D 홀로그램 하이퍼 레어와 역대 시대별 레전드(주민규·김영광·타라바이 등) 카드를 모으고 7장 덱으로 대결하는 카드 게임.",
-    tags: ["TCG 카드게임", "미스터리 팩", "하이퍼 홀로"],
+    desc: "미스터리 팩을 뜯어 3D 홀로그램 하이퍼 레어, 시대별 레전드(2015~2024), 김도균 감독·누에보·군청·레울걸스 카드를 모아 7장 덱으로 대결하는 TCG.",
+    tags: ["TCG 카드게임", "미스터리 팩", "68장 홀로"],
   },
   "defend-mokdong": {
     title: "Defend Mokdong",
@@ -141,9 +141,9 @@ const games = [
     isNew: true,
     title: isKorean ? koCopy["k-league-clash"].title : "K League Clash TCG",
     desc: isKorean ? koCopy["k-league-clash"].desc : isPortuguese
-      ? "Rasgue pacotes misteriosos metalizados para tirar cartas holográficas 3D Ultra Holo, Hyper Rare e lendas históricas com camisas de cada época (2015-2026). Monte um baralho de 7 cartas e vença todos os rivais da K League 2."
-      : "Rip open random mystery foil packs for 3D holographic Ultra Rare, Hyper Rare Prismatic, and Secret Rare cards featuring all 35 2026 stickers plus 8 club legends in their authentic era kits (2015-2024). Build a 7-card deck and battle K League 2 rivals.",
-    tags: isKorean ? koCopy["k-league-clash"].tags : isPortuguese ? ["Card Game", "Pacotes Misteriosos", "Hyper Holo"] : ["TCG Card Game", "Mystery Packs", "Hyper Holo"],
+      ? "Rasgue pacotes misteriosos para tirar cartas holográficas 3D Hyper Rare e Secret Rare: elenco 2026, 10 lendas históricas (2015-2024), técnico Kim Do-gyun, torcidas NUEVO e Guncheong, Leoul Girls e 16 mascotes."
+      : "Rip open mystery foil packs for 3D holographic Hyper Rare & Secret Rare cards across 68 collectible characters: the 2026 squad, 10 club legends in era kits (2015-2024), Head Coach Kim Do-gyun, NUEVO & Guncheong supporters, Leoul Girls cheerleaders, and 16 K2 mascots.",
+    tags: isKorean ? koCopy["k-league-clash"].tags : isPortuguese ? ["Card Game", "Pacotes Misteriosos", "68 Cartas"] : ["TCG Card Game", "Mystery Packs", "68 Cards"],
     art: [{ src: withBase("/play/clash/card.webp"), cls: "games-art-cover", w: 780, h: 344 }],
     accent: "clash",
   },

@@ -1,5 +1,5 @@
 import { CLUB_SONGS, songTitle } from "../lib/clubSongs";
-import type { AbilityId, BattleRole, CardFinish, PackTier, RivalArchetype, StatKey } from "./engine";
+import type { AbilityId, BattleRole, CardFinish, PackTier, RivalArchetype, StatKey, SynergyId } from "./engine";
 
 export type Locale = "en" | "pt";
 
@@ -22,6 +22,8 @@ export interface ClashStrings {
   finishes: Record<CardFinish, { label: string; short: string; perk: string }>;
   roles: Record<BattleRole, string>;
   abilities: Record<AbilityId, { name: string; desc: string }>;
+  synergies: Record<SynergyId, { label: string; desc: string }>;
+  walkoutBanners: Record<CardFinish, string>;
   archetypes: Record<RivalArchetype, string>;
   tiers: Record<1 | 2 | 3 | 4, string>;
   packNames: Record<PackTier, string>;
@@ -97,6 +99,10 @@ export interface ClashStrings {
     scoutBtn: string;
     scoutUsed: string;
     scoutedLabel: string;
+    switchBtn: string;
+    switchArmed: string;
+    switchUsed: string;
+    switchHint: string;
     nextRound: string;
     seeResult: string;
     roundWin: string;
@@ -125,6 +131,7 @@ export interface ClashStrings {
     holoProgress: string;
     all: string;
     legends: string;
+    supporters: string;
     holoPlus: string;
     squad: string;
     rivals: string;
@@ -179,6 +186,8 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       DEF: "DEF",
       GK: "GK",
       MASCOT: "MASCOT",
+      STAFF: "COACH",
+      SUP: "SUPPORTER",
     },
     abilities: {
       "dead-ball": { name: "Dead Ball", desc: "+3 on SHO or PAS" },
@@ -190,6 +199,25 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       "mokdong-roar": { name: "Mokdong Roar", desc: "+4 on any stat & +2 to your NEXT card" },
       "lucky-paw": { name: "Lucky Paw", desc: "+3 on PAC/PAS/DRI & cancels rival bonus" },
       "rival-flair": { name: "Mascot Flair", desc: "+2 on PAC or SHO" },
+      "tactical-plan": { name: "Tactical Plan", desc: "+3 on PAS/DEF & +4 to your NEXT card" },
+      "e3-chorus": { name: "E3 Voice", desc: "+3 on PAS/DRI & +3 to your NEXT card" },
+      "drum-thunder": { name: "Ultramarine Drums", desc: "+3 on PHY/DEF & cancels rival bonus" },
+      "leoul-girls-spark": { name: "Leoul Girls Spark", desc: "+3 on PAC/DRI & +3 to your NEXT card" },
+    },
+    synergies: {
+      founders: { label: "2015–18 Founders", desc: "2+ Early Era Legends (+2)" },
+      "mokdong-icons": { label: "Mokdong Legends", desc: "2+ Modern Era Icons (+2)" },
+      "brazil-flair": { label: "Brazil Flair", desc: "2+ Brazilian Stars (+2)" },
+      "squad-2026": { label: "2026 Squad", desc: "3+ 2026 Roster Cards (+2)" },
+      "mascot-pack": { label: "Mascot Pack", desc: "2+ Mascots (+2)" },
+      "leoul-park": { label: "Leoul Park 12th Man", desc: "2+ Coach / Supporters / Cheerleaders (+2)" },
+    },
+    walkoutBanners: {
+      base: "MATCHDAY CARD",
+      foil: "✦ RARE FOIL PULL!",
+      holo: "🌈 ULTRA RARE HOLO!",
+      hyper: "⚡ HYPER RARE PRISMATIC WALKOUT!",
+      secret: "👑 SECRET RARE 24K LEGEND!",
     },
     archetypes: {
       keeper: "Mascot Keeper",
@@ -308,6 +336,10 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       scoutBtn: "Scout Rival",
       scoutUsed: "Scouted",
       scoutedLabel: "Scouted Rival Card",
+      switchBtn: "Tactical Switch",
+      switchArmed: "Switch Armed · Pick Any Stat!",
+      switchUsed: "Switch Spent",
+      switchHint: "Tactical Switch armed! Click ANY stat on your card to hijack the rival's call.",
       nextRound: "Next Round",
       seeResult: "Full-Time Result",
       roundWin: "Seoul takes the round!",
@@ -334,8 +366,9 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       heading: "Holographic Card Binder",
       progress: "{owned} / {total} cards collected",
       holoProgress: "{holo} Holo+ · {hyper} Hyper/Secret",
-      all: "All (61)",
-      legends: "Era Legends (10)",
+      all: "All (68)",
+      legends: "Era Legends (12)",
+      supporters: "Coach & Fans (5)",
       holoPlus: "Holo / Hyper / Secret",
       squad: "Seoul Squad (35)",
       rivals: "K2 Mascots (16)",
@@ -386,6 +419,8 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       DEF: "DEF",
       GK: "GOL",
       MASCOT: "MASCOTE",
+      STAFF: "TÉCNICO",
+      SUP: "TORCIDA",
     },
     abilities: {
       "dead-ball": { name: "Bola Parada", desc: "+3 em FIN ou PAS" },
@@ -397,6 +432,25 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       "mokdong-roar": { name: "Rugido Mokdong", desc: "+4 em qualquer atributo e +2 na próxima" },
       "lucky-paw": { name: "Pata da Sorte", desc: "+3 em RIT/PAS/DRI e anula bônus rival" },
       "rival-flair": { name: "Ginga Mascote", desc: "+2 em RIT ou FIN" },
+      "tactical-plan": { name: "Prancheta Tática", desc: "+3 em PAS/DEF e +4 na PRÓXIMA carta" },
+      "e3-chorus": { name: "Voz do E3", desc: "+3 em PAS/DRI e +3 na PRÓXIMA carta" },
+      "drum-thunder": { name: "Bateria Guncheong", desc: "+3 em FIS/DEF e anula bônus rival" },
+      "leoul-girls-spark": { name: "Brilho Leoul Girls", desc: "+3 em RIT/DRI e +3 na PRÓXIMA carta" },
+    },
+    synergies: {
+      founders: { label: "Fundadores 2015–18", desc: "2+ Lendas da Era Inicial (+2)" },
+      "mokdong-icons": { label: "Ídolos de Mokdong", desc: "2+ Ídolos da Era Moderna (+2)" },
+      "brazil-flair": { label: "Ginga Brasileira", desc: "2+ Craques Brasileiros (+2)" },
+      "squad-2026": { label: "Elenco 2026", desc: "3+ Cartas do Elenco 2026 (+2)" },
+      "mascot-pack": { label: "Alcateia Mascote", desc: "2+ Mascotes (+2)" },
+      "leoul-park": { label: "12º Jogador Leoul Park", desc: "2+ Técnico / Torcida / Líderes (+2)" },
+    },
+    walkoutBanners: {
+      base: "CARTA DE JOGO",
+      foil: "✦ CARTA FOIL RARA!",
+      holo: "🌈 ULTRA RARE HOLO!",
+      hyper: "⚡ HYPER RARE PRISMÁTICA!",
+      secret: "👑 SECRET RARE OURO 24K!",
     },
     archetypes: {
       keeper: "Goleiro Mascote",
@@ -515,6 +569,10 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       scoutBtn: "Espiar Rival",
       scoutUsed: "Espiado",
       scoutedLabel: "Carta Rival Espiada",
+      switchBtn: "Virada Tática",
+      switchArmed: "Virada Armada · Escolha Qualquer Atributo!",
+      switchUsed: "Virada Usada",
+      switchHint: "Virada Tática armada! Clique em QUALQUER atributo na sua carta para trocar o duelo.",
       nextRound: "Próxima Rodada",
       seeResult: "Resultado Final",
       roundWin: "Ponto do Seoul E-Land!",
@@ -541,8 +599,9 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       heading: "Fichário Holográfico",
       progress: "{owned} / {total} cartas colecionadas",
       holoProgress: "{holo} Holo+ · {hyper} Hyper/Secret",
-      all: "Todas (61)",
-      legends: "Lendas Históricas (10)",
+      all: "Todas (68)",
+      legends: "Lendas Históricas (12)",
+      supporters: "Técnico & Torcida (5)",
       holoPlus: "Holo / Hyper / Secret",
       squad: "Elenco Seoul (35)",
       rivals: "Mascotes K2 (16)",

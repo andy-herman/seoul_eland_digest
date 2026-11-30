@@ -47,9 +47,11 @@ export const PACK_COST: Record<PackTier, number> = {
 };
 
 export type RoundWinner = "seoul" | "rival" | "draw";
-export type CardKind = "player" | "rival" | "legend";
-export type BattleRole = "FWD" | "MID" | "DEF" | "GK" | "MASCOT";
+export type CardKind = "player" | "rival" | "legend" | "supporter";
+export type BattleRole = "FWD" | "MID" | "DEF" | "GK" | "MASCOT" | "STAFF" | "SUP";
 export type RivalArchetype = "keeper" | "wall" | "engine" | "wing" | "captain";
+export type SynergyId = "founders" | "mokdong-icons" | "brazil-flair" | "squad-2026" | "mascot-pack" | "leoul-park";
+export const SYNERGY_BONUS = 2;
 
 export type AbilityId =
   | "dead-ball"
@@ -60,7 +62,11 @@ export type AbilityId =
   | "clean-sheet"
   | "mokdong-roar"
   | "lucky-paw"
-  | "rival-flair";
+  | "rival-flair"
+  | "tactical-plan"
+  | "e3-chorus"
+  | "drum-thunder"
+  | "leoul-girls-spark";
 
 export interface CardTemplate {
   id: string;
@@ -75,6 +81,7 @@ export interface CardTemplate {
   baseStats: Record<StatKey, number>;
   styles: string[];
   ability: AbilityId;
+  synergies: readonly SynergyId[];
   accent: string;
   artPath: string;
   thumbPath: string;
@@ -108,6 +115,7 @@ export interface ClashCard {
   stats: Record<StatKey, number>;
   styles: string[];
   ability: AbilityId;
+  synergies: readonly SynergyId[];
   accent: string;
   artPath: string;
   thumbPath: string;
@@ -167,6 +175,7 @@ export const STARTER_CARD_IDS: readonly string[] = [
   "p-20",
   "p-30",
   "p-90",
+  "c-kim-do-gyun",
 ] as const;
 
 export interface ClashSave {
@@ -213,8 +222,11 @@ export interface RoundRecord {
   rivalAbilityBonus: number;
   seoulRoleBonus: number;
   rivalRoleBonus: number;
+  seoulSynergyBonus: number;
+  seoulSynergyId: SynergyId | null;
   seoulCarryBonus: number;
   roarUsed: boolean;
+  switchUsed: boolean;
   shieldTriggered: boolean;
   nextCarryGranted: number;
   seoulTotal: number;
@@ -230,11 +242,13 @@ export interface MatchState {
   seoulHand: ClashCard[];
   seoulDrawPile: ClashCard[];
   rivalDeck: ClashCard[];
+  activeSynergies: SynergyId[];
   pendingRivalCard: ClashCard | null;
   pendingRivalStat: StatKey | null;
   seoulCarryBonus: number;
   scoutAvailable: boolean;
   scoutedRound: number | null;
+  switchAvailable: boolean;
   roarAvailable: boolean;
   seoulScore: number;
   rivalScore: number;
@@ -318,6 +332,8 @@ function buildPlayerTemplate(p: SquadPlayer): CardTemplate {
         def: c.def,
         phy: c.phy,
       };
+  const syn: SynergyId[] = ["squad-2026"];
+  if (p.nationality === "Brazil") syn.push("brazil-flair");
   return {
     id: playerCardId(p.num),
     kind: "player",
@@ -331,6 +347,7 @@ function buildPlayerTemplate(p: SquadPlayer): CardTemplate {
     baseStats,
     styles: c.styles,
     ability: defaultAbilityFor(role, c.styles),
+    synergies: syn,
     accent: "#0B1752",
     artPath: `h2h/stickers/${p.num}-home.webp`,
     altArtPath: `h2h/stickers/${p.num}-away.webp`,
@@ -367,6 +384,7 @@ function buildRivalTemplate(slug: OpponentSlug): CardTemplate {
     },
     styles: [tier >= 3 ? "Power Shot" : "Rapid"],
     ability: "rival-flair",
+    synergies: ["mascot-pack"],
     accent: opp.color,
     artPath: `h2h/mascot-heads/${slug}.webp`,
     thumbPath: `h2h/mascot-heads/${slug}.webp`,
@@ -375,7 +393,7 @@ function buildRivalTemplate(slug: OpponentSlug): CardTemplate {
   };
 }
 
-/** 10 Exclusive Club Legends — 8 Historic Era Icons in period-accurate Seoul E-Land uniforms (2015–2024) + Leoul & Lenyang Mascot Icons! */
+/** 12 Exclusive Club Legends — 10 Historic Era Icons in period-accurate Seoul E-Land uniforms (2015–2024) + Leoul & Lenyang Mascot Icons! */
 const LEGEND_TEMPLATES: readonly CardTemplate[] = [
   {
     id: "l-joo-min-kyu",
@@ -390,6 +408,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     baseStats: { pac: 76, sho: 86, pas: 74, dri: 78, def: 48, phy: 84 },
     styles: ["Power Shot", "Aerial"],
     ability: "aerial-power",
+    synergies: ["founders"],
     accent: "#B38259",
     artPath: "clash/legends/joo-min-kyu-2015.webp",
     thumbPath: "clash/legends/joo-min-kyu-2015.webp",
@@ -399,7 +418,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       pt: "Maior artilheiro da história do Seoul E-Land FC (39+ gols em 75 jogos entre 2015-16 e 2018), vestindo a lendária camisa inaugural de estampa de leopardo de 2015.",
     },
     minFinish: "hyper",
-    serial: "01/10",
+    serial: "01/12",
     num: 18,
   },
   {
@@ -415,6 +434,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     baseStats: { pac: 64, sho: 55, pas: 80, dri: 79, def: 87, phy: 85 },
     styles: ["Quick Reflexes", "Footwork"],
     ability: "clean-sheet",
+    synergies: ["founders"],
     accent: "#eab308",
     artPath: "clash/legends/kim-young-kwang-2018.webp",
     thumbPath: "clash/legends/kim-young-kwang-2018.webp",
@@ -424,7 +444,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       pt: "Recordista histórico de jogos pelo clube (187 partidas, 2015-2019), capitão e goleiro da Seleção da K League 2 de 2018, com a camisa quadriculada dourada.",
     },
     minFinish: "hyper",
-    serial: "02/10",
+    serial: "02/12",
     num: 1,
     isGk: true,
   },
@@ -441,6 +461,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     baseStats: { pac: 83, sho: 84, pas: 75, dri: 82, def: 46, phy: 78 },
     styles: ["Power Shot", "Rapid"],
     ability: "dead-ball",
+    synergies: ["founders", "brazil-flair"],
     accent: "#B38259",
     artPath: "clash/legends/tarabai-2016.webp",
     thumbPath: "clash/legends/tarabai-2016.webp",
@@ -450,7 +471,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       pt: "Maior artilheiro estrangeiro da história do Seoul E-Land (33 gols em 76 jogos, 2015-16), ídolo em Jamsil vestindo o manto New Balance de 2016 com painéis de leopardo.",
     },
     minFinish: "hyper",
-    serial: "03/10",
+    serial: "03/12",
     num: 11,
   },
   {
@@ -466,6 +487,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     baseStats: { pac: 75, sho: 77, pas: 85, dri: 81, def: 72, phy: 76 },
     styles: ["Pinged Pass", "Incisive Pass"],
     ability: "playmaker",
+    synergies: ["founders"],
     accent: "#B38259",
     artPath: "clash/legends/kim-jae-sung-2015.webp",
     thumbPath: "clash/legends/kim-jae-sung-2015.webp",
@@ -475,7 +497,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       pt: "Primeiro capitão da história do Seoul E-Land em 2015, meio-campista da Copa de 2010 e líder histórico de assistências, vestindo a camisa inaugural de leopardo.",
     },
     minFinish: "hyper",
-    serial: "04/10",
+    serial: "04/12",
     num: 7,
   },
   {
@@ -491,6 +513,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     baseStats: { pac: 74, sho: 68, pas: 78, dri: 74, def: 85, phy: 84 },
     styles: ["Intercept", "Bruiser"],
     ability: "iron-wall",
+    synergies: ["founders"],
     accent: "#113EAE",
     artPath: "clash/legends/cho-won-hee-2015.webp",
     thumbPath: "clash/legends/cho-won-hee-2015.webp",
@@ -500,8 +523,34 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       pt: "Contratação de peso da estreia em 2015, ex-Premier League e Copa de 2006, comandou o meio-campo com o clássico uniforme New Balance azul-marinho e dourado de 2015.",
     },
     minFinish: "hyper",
-    serial: "05/10",
+    serial: "05/12",
     num: 4,
+  },
+  {
+    id: "l-jeon-min-gwang",
+    kind: "legend",
+    name: "Jeon Min-gwang",
+    korean: "전민광",
+    sublabel: "#22 · 2017 LEGEND CB",
+    baseOvr: 78,
+    pos: "CB",
+    role: "DEF",
+    baseColor: "gold",
+    baseStats: { pac: 75, sho: 58, pas: 74, dri: 71, def: 85, phy: 86 },
+    styles: ["Aerial", "Anticipate"],
+    ability: "iron-wall",
+    synergies: ["founders"],
+    accent: "#B38259",
+    artPath: "clash/legends/jeon-min-gwang-2017.webp",
+    thumbPath: "clash/legends/jeon-min-gwang-2017.webp",
+    era: "2017 · Blended Leopard Home Kit",
+    bio: {
+      en: "2015 rookie draft pick who made 107 club appearances (2015-2018) and anchored the backline in the 2017 gold leopard-shoulder New Balance jersey.",
+      pt: "Revelado no draft de 2015 com 107 jogos pelo clube (2015-2018), foi paredão na zaga vestindo a camisa New Balance de 2017 com ombros de leopardo.",
+    },
+    minFinish: "hyper",
+    serial: "06/12",
+    num: 22,
   },
   {
     id: "l-leandro",
@@ -516,6 +565,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     baseStats: { pac: 87, sho: 80, pas: 82, dri: 86, def: 48, phy: 72 },
     styles: ["Rapid", "Technical"],
     ability: "rapid-wing",
+    synergies: ["mokdong-icons", "brazil-flair"],
     accent: "#38bdf8",
     artPath: "clash/legends/leandro-2020.webp",
     thumbPath: "clash/legends/leandro-2020.webp",
@@ -525,8 +575,34 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       pt: "Contratação recorde do clube e destaque da Seleção da K League 2 em 2020 (10 gols e 9 assistências), vestindo o uniforme de 2020 com o leopardo estilizado no peito.",
     },
     minFinish: "hyper",
-    serial: "06/10",
+    serial: "07/12",
     num: 70,
+  },
+  {
+    id: "l-cadenazzi",
+    kind: "legend",
+    name: "Felipe Cadenazzi",
+    korean: "까데나시",
+    sublabel: "#9 · 2022 MOKDONG ST",
+    baseOvr: 78,
+    pos: "ST",
+    role: "FWD",
+    baseColor: "gold",
+    baseStats: { pac: 73, sho: 84, pas: 72, dri: 76, def: 46, phy: 86 },
+    styles: ["Power Header", "Aerial"],
+    ability: "aerial-power",
+    synergies: ["mokdong-icons"],
+    accent: "#38bdf8",
+    artPath: "clash/legends/cadenazzi-2022.webp",
+    thumbPath: "clash/legends/cadenazzi-2022.webp",
+    era: "2022 · Mokdong Debut Polo Collar",
+    bio: {
+      en: "Towering Argentine #9 who led the line during Seoul E-Land's very first season at Mokdong Stadium in 2022, sporting the crisp white polo-collar leopard kit.",
+      pt: "Centroavante argentino camisa #9 que comandou o ataque na estreia do Seoul E-Land no Estádio de Mokdong em 2022, com a elegante camisa de gola polo branca.",
+    },
+    minFinish: "hyper",
+    serial: "08/12",
+    num: 9,
   },
   {
     id: "l-byun-kyung-jun",
@@ -541,6 +617,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     baseStats: { pac: 85, sho: 79, pas: 78, dri: 84, def: 54, phy: 73 },
     styles: ["Quick Step", "Technical"],
     ability: "rapid-wing",
+    synergies: ["mokdong-icons"],
     accent: "#f97316",
     artPath: "clash/legends/byun-kyung-jun-2023.webp",
     thumbPath: "clash/legends/byun-kyung-jun-2023.webp",
@@ -550,7 +627,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       pt: "Xodó da torcida conhecido como 'Change Jun' (118+ jogos e 25 gols, 2023-26), comemorando com a camisa de listras verticais de 2023 inspirada nas pontes do Rio Han.",
     },
     minFinish: "hyper",
-    serial: "07/10",
+    serial: "09/12",
     num: 16,
   },
   {
@@ -566,6 +643,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     baseStats: { pac: 84, sho: 83, pas: 79, dri: 85, def: 52, phy: 76 },
     styles: ["Finesse Shot", "Rapid"],
     ability: "dead-ball",
+    synergies: ["mokdong-icons", "brazil-flair"],
     accent: "#EB003B",
     artPath: "clash/legends/bruno-silva-2024.webp",
     thumbPath: "clash/legends/bruno-silva-2024.webp",
@@ -575,7 +653,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       pt: "Artilheiro do time em 2024 (10 gols e 5 assistências) e autor de gol nos históricos playoffs contra o Jeonbuk, com o manto dourado de 10 anos do clube.",
     },
     minFinish: "hyper",
-    serial: "08/10",
+    serial: "10/12",
     num: 29,
   },
   {
@@ -591,6 +669,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     baseStats: { pac: 81, sho: 82, pas: 77, dri: 83, def: 72, phy: 81 },
     styles: ["Power Shot", "Rapid"],
     ability: "mokdong-roar",
+    synergies: ["mokdong-icons", "mascot-pack"],
     accent: "#B38259",
     artPath: "leoul-celebrate.webp",
     thumbPath: "leoul-ready.webp",
@@ -600,7 +679,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       pt: "O leopardo mascote oficial do Seoul E-Land FC comandando a arquibancada norte de Mokdong com a camisa 2026.",
     },
     minFinish: "hyper",
-    serial: "09/10",
+    serial: "11/12",
   },
   {
     id: "s-lenyang",
@@ -615,6 +694,7 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
     baseStats: { pac: 83, sho: 76, pas: 82, dri: 85, def: 71, phy: 73 },
     styles: ["Technical", "Incisive Pass"],
     ability: "lucky-paw",
+    synergies: ["mokdong-icons", "mascot-pack"],
     accent: "#113EAE",
     artPath: "lenyang-starry.webp",
     thumbPath: "lenyang-ready.webp",
@@ -624,7 +704,136 @@ const LEGEND_TEMPLATES: readonly CardTemplate[] = [
       pt: "A mascote felina parceira do Leoul, cuja Pata da Sorte anula bônus rivais e brilha em holografia prismática.",
     },
     minFinish: "hyper",
-    serial: "10/10",
+    serial: "12/12",
+  },
+];
+
+/** 5 Matchday Spirit Cards — Head Coach Kim Do-gyun, Supporters (NUEVO & Guncheong), Leoul Girls Cheerleaders & Cheer Captain! */
+const SUPPORTER_TEMPLATES: readonly CardTemplate[] = [
+  {
+    id: "c-kim-do-gyun",
+    kind: "supporter",
+    name: "Kim Do-gyun · Head Coach",
+    korean: "김도균 감독",
+    sublabel: "HEAD COACH · MGR",
+    baseOvr: 75,
+    pos: "CAM",
+    role: "STAFF",
+    baseColor: "gold",
+    baseStats: { pac: 66, sho: 70, pas: 81, dri: 72, def: 79, phy: 76 },
+    styles: ["Pinged Pass", "Anticipate"],
+    ability: "tactical-plan",
+    synergies: ["leoul-park", "squad-2026"],
+    accent: "#0B1752",
+    artPath: "clash/club/kim-do-gyun-coach.webp",
+    thumbPath: "clash/club/kim-do-gyun-coach.webp",
+    era: "2024-26 · Touchline Architect",
+    bio: {
+      en: "Seoul E-Land FC head coach since December 2023. Guided the club to consecutive promotion playoffs with brave, front-foot pressing football.",
+      pt: "Técnico do Seoul E-Land FC desde dezembro de 2023. Levou o clube a playoffs consecutivos de acesso com futebol ofensivo e pressão alta.",
+    },
+    minFinish: "foil",
+    serial: "S1/05",
+  },
+  {
+    id: "c-nuevo",
+    kind: "supporter",
+    name: "NUEVO Supporters",
+    korean: "누에보 · E3 서포터즈",
+    sublabel: "SUPPORTERS · EST. 2018",
+    baseOvr: 74,
+    pos: "CM",
+    role: "SUP",
+    baseColor: "gold",
+    baseStats: { pac: 77, sho: 72, pas: 80, dri: 78, def: 71, phy: 75 },
+    styles: ["Incisive Pass", "Relentless"],
+    ability: "e3-chorus",
+    synergies: ["leoul-park"],
+    accent: "#113EAE",
+    artPath: "clash/club/supporters-nuevo.webp",
+    thumbPath: "clash/club/supporters-nuevo.webp",
+    era: "Est. 2018 · Section E3 Voice",
+    bio: {
+      en: "Founded in 2018, NUEVO blends 'New', 'Nu-e' (Jamsil) and 'Voice' — carrying Seoul E-Land's songs from Section E3 with megaphones, flags and nonstop energy.",
+      pt: "Fundada em 2018, a torcida NUEVO une 'Novo', 'Nu-e' (Jamsil) e 'Voz', puxando os cantos do Seoul E-Land no Setor E3 com megafones, bandeiras e paixão.",
+    },
+    minFinish: "base",
+    serial: "S2/05",
+  },
+  {
+    id: "c-guncheong",
+    kind: "supporter",
+    name: "Guncheong Drum Corps",
+    korean: "군청 · 울트라마린 서포터즈",
+    sublabel: "SUPPORTERS · EST. 2023",
+    baseOvr: 75,
+    pos: "CDM",
+    role: "SUP",
+    baseColor: "gold",
+    baseStats: { pac: 73, sho: 75, pas: 74, dri: 72, def: 80, phy: 82 },
+    styles: ["Bruiser", "Relentless"],
+    ability: "drum-thunder",
+    synergies: ["leoul-park"],
+    accent: "#0B1752",
+    artPath: "clash/club/supporters-guncheong.webp",
+    thumbPath: "clash/club/supporters-guncheong.webp",
+    era: "Est. 2023 · E3 & S Drum Ultras",
+    bio: {
+      en: "Named for Seoul E-Land's deep ultramarine navy (군청), this booming drum-and-flag supporters group shakes Leoul Park from Sections E3 and S.",
+      pt: "Batizada em homenagem ao azul-marinho profundo do clube (군청), a torcida faz o Leoul Park tremer com bumbos e bandeirões nos setores E3 e S.",
+    },
+    minFinish: "base",
+    serial: "S3/05",
+  },
+  {
+    id: "c-leoul-girls",
+    kind: "supporter",
+    name: "Leoul Girls Cheerleaders",
+    korean: "레울걸스 · 치어리더팀",
+    sublabel: "CHEER SQUAD · LEOUL PARK",
+    baseOvr: 74,
+    pos: "RW",
+    role: "SUP",
+    baseColor: "gold",
+    baseStats: { pac: 81, sho: 73, pas: 77, dri: 82, def: 68, phy: 72 },
+    styles: ["Rapid", "Technical"],
+    ability: "leoul-girls-spark",
+    synergies: ["leoul-park"],
+    accent: "#B38259",
+    artPath: "clash/club/cheerleaders-leoul-girls.webp",
+    thumbPath: "clash/club/cheerleaders-leoul-girls.webp",
+    era: "2026 · Official Cheer Squad",
+    bio: {
+      en: "Seoul E-Land FC's official cheerleading squad (레울걸스) bringing electric matchday choreography and navy-and-gold pom-pom energy to Mokdong Stadium.",
+      pt: "A equipe oficial de líderes de torcida do Seoul E-Land FC (레울걸스), levantando o Estádio de Mokdong com coreografias e pompons azul e dourado.",
+    },
+    minFinish: "base",
+    serial: "S4/05",
+  },
+  {
+    id: "c-cheer-captain",
+    kind: "supporter",
+    name: "Cheer Captain · Song Jong-min",
+    korean: "송종민 응원단장",
+    sublabel: "CHEER CAPTAIN · STANDS",
+    baseOvr: 74,
+    pos: "CAM",
+    role: "SUP",
+    baseColor: "gold",
+    baseStats: { pac: 78, sho: 78, pas: 79, dri: 76, def: 71, phy: 78 },
+    styles: ["Power Shot", "Relentless"],
+    ability: "mokdong-roar",
+    synergies: ["leoul-park"],
+    accent: "#EB003B",
+    artPath: "clash/club/cheer-captain-mokdong.webp",
+    thumbPath: "clash/club/cheer-captain-mokdong.webp",
+    era: "2026 · Leoul Park Stage Leader",
+    bio: {
+      en: "Seoul E-Land's official stadium cheer captain leading thousands of fans through '짝짝 짝짝짝 서울!' and Song of Seoul every matchday.",
+      pt: "O puxador oficial de torcida do Seoul E-Land, comandando milhares de vozes em '짝짝 짝짝짝 서울!' e na Canção de Seoul em cada partida.",
+    },
+    minFinish: "base",
+    serial: "S5/05",
   },
 ];
 
@@ -632,6 +841,7 @@ export const ALL_TEMPLATES: readonly CardTemplate[] = [
   ...SQUAD.map(buildPlayerTemplate),
   ...OPPONENT_SLUGS.map(buildRivalTemplate),
   ...LEGEND_TEMPLATES,
+  ...SUPPORTER_TEMPLATES,
 ];
 
 export const TEMPLATE_BY_ID: Record<string, CardTemplate> = Object.fromEntries(ALL_TEMPLATES.map((t) => [t.id, t]));
@@ -668,6 +878,7 @@ export function instantiateCard(templateId: string, finish: CardFinish = "base")
     stats,
     styles: tpl.styles,
     ability: tpl.ability,
+    synergies: tpl.synergies,
     accent: tpl.accent,
     artPath: useAltArt ? tpl.altArtPath! : tpl.artPath,
     thumbPath: tpl.thumbPath,
@@ -736,6 +947,7 @@ export function buildRivalDeck(slug: OpponentSlug, seed = 1): ClashCard[] {
       stats,
       styles: [arch.style],
       ability: arch.ability,
+      synergies: ["mascot-pack"],
       accent: opp.color,
       artPath: `h2h/mascot-heads/${slug}.webp`,
       thumbPath: `h2h/mascot-heads/${slug}.webp`,
@@ -761,6 +973,8 @@ export function matchingStyle(card: ClashCard, stat: StatKey): string | null {
 
 export function roleMatchupBonus(attacker: BattleRole, defender: BattleRole, stat: StatKey): number {
   if (attacker === "GK" && (stat === "def" || stat === "phy")) return ROLE_BONUS;
+  if (attacker === "STAFF" && (stat === "pas" || stat === "def")) return ROLE_BONUS;
+  if (attacker === "SUP" && defender !== "SUP") return ROLE_BONUS;
   if (attacker === "MASCOT" && defender !== "MASCOT") return ROLE_BONUS;
   if (attacker === "FWD" && defender === "DEF") return ROLE_BONUS;
   if (attacker === "DEF" && defender === "MID") return ROLE_BONUS;
@@ -813,19 +1027,59 @@ export function evaluateAbility(
     case "rival-flair":
       if (stat === "pac" || stat === "sho") bonus += 2;
       break;
+    case "tactical-plan":
+      if (stat === "pas" || stat === "def") bonus += 3;
+      carryNext = 4;
+      break;
+    case "e3-chorus":
+      if (stat === "pas" || stat === "dri") bonus += 3;
+      carryNext = 3;
+      break;
+    case "drum-thunder":
+      if (stat === "phy" || stat === "def") bonus += 3;
+      shields = true;
+      break;
+    case "leoul-girls-spark":
+      if (stat === "pac" || stat === "dri") bonus += 3;
+      carryNext = 3;
+      break;
   }
   return { bonus, shields, carryNext };
+}
+
+/** Compute active synergies from a 7-card deck (2+ cards sharing a SynergyId activates +2 for those cards). */
+export function computeDeckSynergies(cards: readonly ClashCard[]): SynergyId[] {
+  const counts: Partial<Record<SynergyId, number>> = {};
+  for (const c of cards) {
+    for (const s of c.synergies) {
+      counts[s] = (counts[s] ?? 0) + 1;
+    }
+  }
+  const active: SynergyId[] = [];
+  for (const [k, v] of Object.entries(counts) as [SynergyId, number][]) {
+    const need = k === "squad-2026" ? 3 : 2;
+    if (v >= need) active.push(k);
+  }
+  return active;
+}
+
+export function cardActiveSynergy(card: ClashCard, activeSynergies: readonly SynergyId[]): SynergyId | null {
+  for (const s of card.synergies) {
+    if (activeSynergies.includes(s)) return s;
+  }
+  return null;
 }
 
 export function previewCardStat(
   card: ClashCard,
   stat: StatKey,
-  opts?: { roar?: boolean; carry?: number },
-): { base: number; styleBonus: number; styleName: string | null; abilityBonus: number; total: number } {
+  opts?: { roar?: boolean; carry?: number; activeSynergies?: readonly SynergyId[] },
+): { base: number; styleBonus: number; styleName: string | null; abilityBonus: number; synergyBonus: number; total: number } {
   const base = card.stats[stat];
   const styleName = matchingStyle(card, stat);
   const styleBonus = styleName ? STYLE_BONUS : 0;
   const ab = evaluateAbility(card, stat);
+  const synergyBonus = opts?.activeSynergies && cardActiveSynergy(card, opts.activeSynergies) ? SYNERGY_BONUS : 0;
   const carry = opts?.carry ?? 0;
   const roar = opts?.roar ? ROAR_BONUS : 0;
   return {
@@ -833,20 +1087,23 @@ export function previewCardStat(
     styleBonus,
     styleName,
     abilityBonus: ab.bonus,
-    total: base + styleBonus + ab.bonus + carry + roar,
+    synergyBonus,
+    total: base + styleBonus + ab.bonus + synergyBonus + carry + roar,
   };
 }
 
 export function createDefaultSave(): ClashSave {
   const collection: Record<string, CollectionEntry> = {};
   for (const id of STARTER_CARD_IDS) {
-    collection[id] = { finish: id === "p-7" ? "foil" : "base", copies: 1 };
+    const startFinish: CardFinish = id === "p-7" || id === "c-kim-do-gyun" ? "foil" : "base";
+    collection[id] = { finish: startFinish, copies: 1 };
   }
   return {
     collection,
     beaten: [],
-    packs: { mystery: 2, "holo-box": 1, "hyper-vault": 0 },
-    coins: 80,
+    // Welcome PoC starter bundle: 1 guaranteed Hyper Mystery Vault + 1 Prismatic Holo Pack + 2 Mystery Packs!
+    packs: { mystery: 2, "holo-box": 1, "hyper-vault": 1 },
+    coins: 100,
     pityCounter: 0,
     packsOpened: 0,
     wins: 0,
@@ -856,7 +1113,7 @@ export function createDefaultSave(): ClashSave {
     bestStreak: 0,
     lastDaily: null,
     claimedGames: [],
-    deck: ["p-7", "p-16", "p-5", "p-10", "p-1", "p-13", "p-90"],
+    deck: ["p-7", "p-16", "p-5", "p-10", "p-1", "c-kim-do-gyun", "p-90"],
   };
 }
 
@@ -981,6 +1238,7 @@ export function startMatch(save: ClashSave, rival: OpponentSlug, seed = Date.now
   const seoulHand = shuffled.slice(0, HAND_START);
   const seoulDrawPile = shuffled.slice(HAND_START);
   const rivalDeck = buildRivalDeck(rival, seed);
+  const activeSynergies = computeDeckSynergies(shuffled);
 
   return {
     rival,
@@ -990,11 +1248,13 @@ export function startMatch(save: ClashSave, rival: OpponentSlug, seed = Date.now
     seoulHand,
     seoulDrawPile,
     rivalDeck,
+    activeSynergies,
     pendingRivalCard: null,
     pendingRivalStat: null,
     seoulCarryBonus: 0,
     scoutAvailable: true,
     scoutedRound: null,
+    switchAvailable: true,
     roarAvailable: true,
     seoulScore: 0,
     rivalScore: 0,
@@ -1027,6 +1287,7 @@ export function playHandCard(
   handIndex: number,
   chosenStat: StatKey | null,
   useRoar = false,
+  useSwitch = false,
 ): RoundRecord {
   if (state.finished || state.round > TOTAL_ROUNDS) {
     throw new Error("Match is already finished");
@@ -1041,8 +1302,11 @@ export function playHandCard(
   state.rivalDeck.shift();
 
   const chooser = state.initiative;
+  const switchUsed = Boolean(useSwitch && state.switchAvailable && chooser === "rival" && chosenStat);
+  if (switchUsed) state.switchAvailable = false;
+
   const stat: StatKey =
-    chooser === "seoul"
+    chooser === "seoul" || switchUsed
       ? (chosenStat ?? STAT_KEYS[0])
       : (state.pendingRivalStat ?? chooseRivalStat(rivalCard, state.tier, `ai-fb:${state.seed}:${state.round}`));
 
@@ -1075,6 +1339,8 @@ export function playHandCard(
 
   const seoulRoleBonus = roleMatchupBonus(seoulCard.role, rivalCard.role, stat);
   const rivalRoleBonus = roleMatchupBonus(rivalCard.role, seoulCard.role, stat);
+  const seoulSynergyId = cardActiveSynergy(seoulCard, state.activeSynergies);
+  const seoulSynergyBonus = seoulSynergyId ? SYNERGY_BONUS : 0;
   const seoulCarryBonus = state.seoulCarryBonus;
   state.seoulCarryBonus = sAb.carryNext;
 
@@ -1082,7 +1348,13 @@ export function playHandCard(
   const rivalBase = rivalCard.stats[stat];
 
   const seoulTotal =
-    seoulBase + seoulStyleBonus + seoulAbilityBonus + seoulRoleBonus + seoulCarryBonus + (roarUsed ? ROAR_BONUS : 0);
+    seoulBase +
+    seoulStyleBonus +
+    seoulAbilityBonus +
+    seoulRoleBonus +
+    seoulSynergyBonus +
+    seoulCarryBonus +
+    (roarUsed ? ROAR_BONUS : 0);
   const rivalTotal = rivalBase + rivalStyleBonus + rivalAbilityBonus + rivalRoleBonus;
 
   let winner: RoundWinner = "draw";
@@ -1116,8 +1388,11 @@ export function playHandCard(
     rivalAbilityBonus,
     seoulRoleBonus,
     rivalRoleBonus,
+    seoulSynergyBonus,
+    seoulSynergyId,
     seoulCarryBonus,
     roarUsed,
+    switchUsed,
     shieldTriggered,
     nextCarryGranted: sAb.carryNext,
     seoulTotal,
@@ -1255,9 +1530,9 @@ export function ripMysteryPack(save: ClashSave, tier: PackTier, seed = Date.now(
   const rand = rng(seed);
 
   const pityTriggered = save.pityCounter >= PITY_THRESHOLD - 1;
-  const standardPool = ALL_TEMPLATES.filter((t) => t.kind !== "legend");
-  const playerPool = standardPool.filter((t) => t.kind === "player");
-  const rivalPool = standardPool.filter((t) => t.kind === "rival");
+  const playerPool = ALL_TEMPLATES.filter((t) => t.kind === "player");
+  const rivalPool = ALL_TEMPLATES.filter((t) => t.kind === "rival");
+  const supporterPool = ALL_TEMPLATES.filter((t) => t.kind === "supporter");
   const starPlayerPool = playerPool.filter((t) => t.baseOvr >= 64);
 
   const pickedInPack = new Set<string>();
@@ -1267,14 +1542,19 @@ export function ripMysteryPack(save: ClashSave, tier: PackTier, seed = Date.now(
   const chooseTemplate = (finish: CardFinish, slot: number): CardTemplate => {
     let pool: CardTemplate[];
     if (finish === "secret") {
-      pool = rand() < 0.72 ? [...LEGEND_TEMPLATES] : starPlayerPool;
-    } else if (finish === "hyper") {
+      // Secret Rares pull heavily from Era Legends (68%), Supporters/Coach (16%), or 2026 Away-Kit Stars (16%)
       const roll = rand();
-      pool = roll < 0.4 ? [...LEGEND_TEMPLATES] : roll < 0.8 ? starPlayerPool : rivalPool;
+      pool = roll < 0.68 ? [...LEGEND_TEMPLATES] : roll < 0.84 ? supporterPool : starPlayerPool;
+    } else if (finish === "hyper") {
+      // Hyper Rares pull from Era Legends (48%), Supporters/Coach (18%), 2026 Away-Kit Stars (22%), or Rival Mascots (12%)
+      const roll = rand();
+      pool = roll < 0.48 ? [...LEGEND_TEMPLATES] : roll < 0.66 ? supporterPool : roll < 0.88 ? starPlayerPool : rivalPool;
     } else if (slot === 3 || slot === 4) {
-      pool = rand() < 0.32 ? rivalPool : starPlayerPool;
+      const roll = rand();
+      pool = roll < 0.28 ? supporterPool : roll < 0.56 ? rivalPool : starPlayerPool;
     } else {
-      pool = rand() < 0.24 ? rivalPool : playerPool;
+      const roll = rand();
+      pool = roll < 0.18 ? supporterPool : roll < 0.38 ? rivalPool : playerPool;
     }
 
     const fresh = pool.filter((t) => !pickedInPack.has(t.id));
