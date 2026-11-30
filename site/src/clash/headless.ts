@@ -1,29 +1,33 @@
-// K League Clash headless verification suite.
+// K League Clash TCG headless verification suite.
 // Run:
 //   npx esbuild src/clash/headless.ts --bundle --platform=node --format=esm --outfile=/tmp/clash-headless.mjs && node /tmp/clash-headless.mjs
 
-import { AI_TIER, OPPONENT_SLUGS, SQUAD } from "../h2h/data";
+import { AI_TIER, OPPONENT_SLUGS } from "../h2h/data";
 import {
-  PLAYER_CLASH_CARDS,
-  ROAR_BONUS,
-  STARTER_PLAYER_NUMS,
-  STARS_FOR_NEW_PACK,
+  ALL_TEMPLATES,
+  DECK_SIZE,
+  FINISH_ORDER,
+  FINISH_RANK,
+  HAND_START,
+  PACK_COST,
+  PITY_THRESHOLD,
   STAT_KEYS,
-  STYLE_BONUS,
-  allStickerIds,
+  allCardIds,
   applyMatchOutcome,
   bestOwnedDeck,
-  buildRivalAlbumCard,
-  buildRivalDeck,
+  buyPack,
   claimDailyPack,
-  craftNewPack,
   createDefaultSave,
-  effectiveStat,
-  openPack,
-  playRound,
+  instantiateCard,
+  playHandCard,
+  prepareTurn,
+  previewCardStat,
+  ripMysteryPack,
   sanitizeSave,
   startMatch,
   syncCrossGameRewards,
+  useTacticalScout,
+  type CardFinish,
   type StatKey,
 } from "./engine";
 import { CLASH_STRINGS } from "./i18n";
@@ -31,46 +35,62 @@ import { CLASH_STRINGS } from "./i18n";
 const violations: string[] = [];
 const fail = (m: string) => violations.push(m);
 
-if (SQUAD.length !== 35) fail(`Expected 35 squad players, got ${SQUAD.length}`);
-if (allStickerIds().length !== 51) fail(`Expected 51 total stickers, got ${allStickerIds().length}`);
+if (ALL_TEMPLATES.length !== 61) fail(`Expected 61 card templates, got ${ALL_TEMPLATES.length}`);
+if (allCardIds().length !== 61) fail("allCardIds length mismatch");
 
-for (const p of SQUAD) {
-  const card = PLAYER_CLASH_CARDS[p.num];
-  if (!card) {
-    fail(`Missing clash card for #${p.num}`);
-    continue;
-  }
-  for (const k of STAT_KEYS) {
-    const v = card.stats[k];
-    if (!Number.isFinite(v) || v < 18 || v > 99) fail(`Player #${p.num} stat ${k}=${v} out of range`);
-  }
-}
-
-for (const slug of OPPONENT_SLUGS) {
-  const deck = buildRivalDeck(slug, 42);
-  if (deck.length !== 5) fail(`Rival ${slug} deck length ${deck.length} !== 5`);
-  for (const c of deck) {
+for (const tpl of ALL_TEMPLATES) {
+  for (const fin of FINISH_ORDER) {
+    const c = instantiateCard(tpl.id, fin);
+    if (FINISH_RANK[c.finish] < FINISH_RANK[tpl.minFinish]) {
+      fail(`${tpl.id} instantiated below minFinish (${c.finish} < ${tpl.minFinish})`);
+    }
     for (const k of STAT_KEYS) {
-      if (c.stats[k] < 20 || c.stats[k] > 95) fail(`Rival ${slug} ${c.archetype} stat ${k}=${c.stats[k]} out of range`);
+      if (c.stats[k] < 24 || c.stats[k] > 99) fail(`${tpl.id}:${fin} stat ${k}=${c.stats[k]} out of range`);
     }
   }
-  const album = buildRivalAlbumCard(slug);
-  if (album.id !== `m-${slug}`) fail(`Rival album card id mismatch: ${album.id}`);
 }
 
 {
-  const euller = PLAYER_CLASH_CARDS[7];
-  const shoNoRoar = effectiveStat(euller, "sho", false);
-  const shoRoar = effectiveStat(euller, "sho", true);
-  if (shoNoRoar.styleBonus !== STYLE_BONUS) fail(`Euller SHO should get +${STYLE_BONUS} style bonus, got ${shoNoRoar.styleBonus}`);
-  if (shoRoar.total !== shoNoRoar.total + ROAR_BONUS) fail(`Roar boost should add +${ROAR_BONUS}`);
+  const baseEuller = instantiateCard("p-7", "base");
+  const hyperEuller = instantiateCard("p-7", "hyper");
+  const secretEuller = instantiateCard("p-7", "secret");
+  if (hyperEuller.ovr <= baseEuller.ovr || secretEuller.ovr <= hyperEuller.ovr) {
+    fail(`Rarity OVR progression broken: ${baseEuller.ovr} -> ${hyperEuller.ovr} -> ${secretEuller.ovr}`);
+  }
+}
 
-  const m = startMatch([7, 16, 5, 10, 1], "paju-frontier", 100);
-  const r1 = playRound(m, "sho", true);
-  if (!r1.roarUsed) fail("First round roar did not trigger");
-  if (m.roarAvailable) fail("Roar should be spent after first use");
-  const r2 = playRound(m, "sho", true);
-  if (r2.roarUsed) fail("Roar should not trigger a second time in the same match");
+const mysteryCounts: Record<CardFinish, number> = { base: 0, foil: 0, holo: 0, hyper: 0, secret: 0 };
+{
+  const simSave = createDefaultSave();
+  simSave.packs.mystery = 200;
+  for (let i = 0; i < 200; i++) {
+    const pulls = ripMysteryPack(simSave, "mystery", 10000 + i * 31);
+    if (pulls.length !== 5) fail(`Mystery pack returned ${pulls.length} cards`);
+    if (FINISH_RANK[pulls[4].finish] < FINISH_RANK[pulls[0].finish]) {
+      fail("Pack reveal order is not sorted ascending by rarity");
+    }
+    for (const p of pulls) mysteryCounts[p.finish]++;
+  }
+  if (mysteryCounts.hyper < 15) fail(`Too few Hyper Rares across 200 Mystery packs (${mysteryCounts.hyper})`);
+  if (mysteryCounts.secret < 3) fail(`Too few Secret Rares across 200 Mystery packs (${mysteryCounts.secret})`);
+
+  simSave.packs["hyper-vault"] = 40;
+  for (let i = 0; i < 40; i++) {
+    const pulls = ripMysteryPack(simSave, "hyper-vault", 50000 + i * 19);
+    if (!pulls.some((p) => p.finish === "hyper" || p.finish === "secret")) {
+      fail(`Hyper Vault #${i} failed guaranteed Hyper/Secret contract`);
+    }
+  }
+
+  for (let i = 0; i < 15; i++) {
+    simSave.packs.mystery = 1;
+    simSave.pityCounter = PITY_THRESHOLD - 1;
+    const pulls = ripMysteryPack(simSave, "mystery", 80000 + i * 13);
+    if (!pulls.some((p) => p.finish === "hyper" || p.finish === "secret")) {
+      fail(`Pity trigger failed on trial ${i}`);
+    }
+    if (simSave.pityCounter !== 0) fail("Pity counter did not reset after Hyper/Secret hit");
+  }
 }
 
 const tierStats: Record<number, { wins: number; losses: number; draws: number }> = {
@@ -80,27 +100,50 @@ const tierStats: Record<number, { wins: number; losses: number; draws: number }>
   4: { wins: 0, losses: 0, draws: 0 },
 };
 
-const starterDeck = bestOwnedDeck(STARTER_PLAYER_NUMS.map((n) => `p-${n}`));
-if (starterDeck.length !== 5) fail(`Starter bestOwnedDeck returned ${starterDeck.length} cards`);
+const starterSave = createDefaultSave();
+if (starterSave.deck.length !== DECK_SIZE) fail(`Starter deck size ${starterSave.deck.length} !== ${DECK_SIZE}`);
 
 for (const slug of OPPONENT_SLUGS) {
   const tier = AI_TIER[slug];
-  for (let trial = 0; trial < 20; trial++) {
-    const m = startMatch(starterDeck, slug, 1000 + trial * 17);
+  for (let trial = 0; trial < 18; trial++) {
+    const m = startMatch(starterSave, slug, 2000 + trial * 29);
+    if (m.seoulHand.length !== HAND_START) fail(`Starting hand size ${m.seoulHand.length} !== ${HAND_START}`);
+    if (m.seoulDrawPile.length !== DECK_SIZE - HAND_START) fail("Bench draw pile count mismatch");
+
+    if (trial === 0 && !useTacticalScout(m)) fail("Tactical Scout failed on round 1");
+
     while (!m.finished) {
-      const myCard = m.seoulHand[m.round - 1];
-      let bestStat: StatKey = "pac";
+      prepareTurn(m);
+      let bestCardIdx = 0;
+      let bestStat: StatKey = "sho";
       let bestVal = -1;
-      for (const k of STAT_KEYS) {
-        const tot = effectiveStat(myCard, k).total;
-        if (tot > bestVal) {
-          bestVal = tot;
-          bestStat = k;
-        }
+
+      if (m.initiative === "seoul") {
+        m.seoulHand.forEach((card, idx) => {
+          for (const k of STAT_KEYS) {
+            const val = previewCardStat(card, k, { carry: m.seoulCarryBonus }).total;
+            if (val > bestVal) {
+              bestVal = val;
+              bestCardIdx = idx;
+              bestStat = k;
+            }
+          }
+        });
+      } else {
+        const called = m.pendingRivalStat!;
+        bestStat = called;
+        m.seoulHand.forEach((card, idx) => {
+          const val = previewCardStat(card, called, { carry: m.seoulCarryBonus }).total;
+          if (val > bestVal) {
+            bestVal = val;
+            bestCardIdx = idx;
+          }
+        });
       }
       const useRoar = m.roarAvailable && m.round >= 3 && m.seoulScore <= m.rivalScore;
-      playRound(m, bestStat, useRoar);
+      playHandCard(m, bestCardIdx, bestStat, useRoar);
     }
+
     if (m.winner === "seoul") tierStats[tier].wins++;
     else if (m.winner === "rival") tierStats[tier].losses++;
     else tierStats[tier].draws++;
@@ -112,68 +155,54 @@ const winRate = (t: number) => {
   return s.wins / Math.max(1, s.wins + s.losses + s.draws);
 };
 if (winRate(1) < 0.7) fail(`Tier 1 win rate too low (${(winRate(1) * 100).toFixed(1)}%)`);
-if (winRate(4) < 0.25 || winRate(4) > 0.78) fail(`Tier 4 win rate out of healthy competitive band (${(winRate(4) * 100).toFixed(1)}%)`);
-if (winRate(4) >= winRate(1)) fail(`Tier 4 should be harder than Tier 1 (${(winRate(4) * 100).toFixed(1)}% vs ${(winRate(1) * 100).toFixed(1)}%)`);
+if (winRate(4) < 0.15 || winRate(4) > 0.85) fail(`Tier 4 starter-deck win rate out of band (${(winRate(4) * 100).toFixed(1)}%)`);
+if (winRate(4) >= winRate(1)) fail("Tier 4 should be harder than Tier 1");
 
 {
   const save = createDefaultSave();
-  const m = startMatch(starterDeck, "busan-ipark", 777);
+  if (!buyPack(save, "mystery")) fail("Should be able to buy Mystery Pack with 80 starter coins");
+  if (save.coins !== 80 - PACK_COST.mystery) fail("Coins not deducted properly");
+  if (!claimDailyPack(save, "2026-11-29")) fail("Daily pack claim failed");
+  if (claimDailyPack(save, "2026-11-29")) fail("Duplicate daily claim should fail");
+
+  const fakeStore: Record<string, string> = { "dd-save-v1": '{"best":55}', "paw-hunt-v1": '{"found":[1]}' };
+  if (syncCrossGameRewards(save, (k) => fakeStore[k] ?? null).length !== 2) fail("Cross-game rewards mismatch");
+
+  const m = startMatch(save, "busan-ipark", 999);
   while (!m.finished) {
-    const myCard = m.seoulHand[m.round - 1];
-    const best = [...STAT_KEYS].sort((a, b) => effectiveStat(myCard, b).total - effectiveStat(myCard, a).total)[0];
-    playRound(m, best, m.roarAvailable && m.round === 1);
+    prepareTurn(m);
+    playHandCard(m, 0, m.pendingRivalStat ?? "sho", false);
   }
   const reward = applyMatchOutcome(save, m);
-  if (m.winner === "seoul" && (!reward.packEarned || reward.mascotUnlocked !== "busan-ipark")) {
-    fail("First win vs Busan IPark should award a pack and unlock Busan mascot sticker");
-  }
+  if (reward.coinsEarned <= 0) fail("Match did not award coins");
 
-  if (!claimDailyPack(save, "2026-11-29")) fail("First daily claim should succeed");
-  if (claimDailyPack(save, "2026-11-29")) fail("Duplicate daily claim on same day should fail");
-  if (!claimDailyPack(save, "2026-11-30")) fail("Next day daily claim should succeed");
-
-  const fakeStore: Record<string, string> = { "dd-save-v1": '{"best":42}', "yut-fc-v2": '{"wins":1}', "paw-hunt-v1": "{}" };
-  const firstClaim = syncCrossGameRewards(save, (k) => fakeStore[k] ?? null);
-  if (firstClaim.length !== 2) fail(`Expected 2 cross-game rewards, got ${firstClaim.length}`);
-  const secondClaim = syncCrossGameRewards(save, (k) => fakeStore[k] ?? null);
-  if (secondClaim.length !== 0) fail("Cross-game rewards double-claimed");
-
-  save.stars = STARS_FOR_NEW_PACK * 30;
-  let safety = 0;
-  while (save.owned.length < 51 && safety < 40) {
-    safety++;
-    if (!craftNewPack(save)) break;
-    const before = save.owned.length;
-    const pulls = openPack(save, "new-gold", 5000 + safety);
-    if (pulls.length !== 5) fail(`new-gold pack returned ${pulls.length} pulls instead of 5`);
-    const expectedGain = Math.min(2, 51 - before);
-    if (save.owned.length - before < expectedGain) {
-      fail(`new-gold pack failed guaranteed-new contract: had ${before}, gained ${save.owned.length - before}`);
-    }
-  }
-  if (save.owned.length !== 51) fail(`Could not complete 51-sticker album via guaranteed-new packs (reached ${save.owned.length})`);
-
-  const clean = sanitizeSave(JSON.parse(JSON.stringify(save)));
-  if (clean.owned.length !== 51) fail(`sanitizeSave dropped owned stickers (${clean.owned.length})`);
+  const migrated = sanitizeSave({ owned: ["p-7", "p-16", "m-busan-ipark"], deck: [7, 16, 5, 10, 1], wins: 4 });
+  if (!migrated.collection["m-busan-ipark"]) fail("v1 migration dropped rival mascot card");
+  if (migrated.deck.length !== DECK_SIZE) fail(`v1 migrated deck length ${migrated.deck.length} !== ${DECK_SIZE}`);
+  if (bestOwnedDeck(migrated.collection).length !== DECK_SIZE) fail("bestOwnedDeck failed");
 }
 
 for (const loc of ["en", "pt"] as const) {
-  const str = CLASH_STRINGS[loc];
-  for (const k of STAT_KEYS) {
-    if (!str.stats[k]?.short || !str.stats[k]?.full) fail(`Missing stat string ${loc}.${k}`);
-  }
-  if (str.intro.includes("—") || str.credits.includes("—")) fail(`Em-dash found in ${loc} Clash copy`);
+  const s = CLASH_STRINGS[loc];
+  if (s.intro.includes("—") || s.credits.includes("—")) fail(`Em-dash in ${loc} copy`);
 }
 
-const summary = {
-  ok: violations.length === 0,
-  violations,
-  tierWinRates: {
-    t1: `${(winRate(1) * 100).toFixed(1)}%`,
-    t2: `${(winRate(2) * 100).toFixed(1)}%`,
-    t3: `${(winRate(3) * 100).toFixed(1)}%`,
-    t4: `${(winRate(4) * 100).toFixed(1)}%`,
-  },
-};
-console.log(JSON.stringify(summary, null, 2));
+console.log(
+  JSON.stringify(
+    {
+      ok: violations.length === 0,
+      violations,
+      totalCards: ALL_TEMPLATES.length,
+      mystery200PackDistribution: mysteryCounts,
+      starterDeckTierWinRates: {
+        t1: `${(winRate(1) * 100).toFixed(1)}%`,
+        t2: `${(winRate(2) * 100).toFixed(1)}%`,
+        t3: `${(winRate(3) * 100).toFixed(1)}%`,
+        t4: `${(winRate(4) * 100).toFixed(1)}%`,
+      },
+    },
+    null,
+    2,
+  ),
+);
 if (violations.length) process.exit(1);

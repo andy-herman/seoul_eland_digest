@@ -1,5 +1,5 @@
 import { CLUB_SONGS, songTitle } from "../lib/clubSongs";
-import type { PackTier, RivalArchetype, StatKey } from "./engine";
+import type { AbilityId, BattleRole, CardFinish, PackTier, RivalArchetype, StatKey } from "./engine";
 
 export type Locale = "en" | "pt";
 
@@ -14,54 +14,96 @@ export interface ClashStrings {
   translateAria: string;
   backToGames: string;
   tabs: {
-    duel: string;
     packs: string;
+    duel: string;
     album: string;
   };
   stats: Record<StatKey, { short: string; full: string }>;
-  gkNote: string;
+  finishes: Record<CardFinish, { label: string; short: string; perk: string }>;
+  roles: Record<BattleRole, string>;
+  abilities: Record<AbilityId, { name: string; desc: string }>;
   archetypes: Record<RivalArchetype, string>;
   tiers: Record<1 | 2 | 3 | 4, string>;
   packNames: Record<PackTier, string>;
-  packDesc: Record<PackTier, string>;
+  packTaglines: Record<PackTier, string>;
+  packOdds: Record<PackTier, string>;
   crossGameNames: Record<string, string>;
   hud: {
+    coins: string;
     record: string;
-    streak: string;
-    album: string;
-    stars: string;
+    binder: string;
+    holos: string;
     musicOn: string;
     musicOff: string;
     mute: string;
     unmute: string;
   };
+  packsView: {
+    stageHeading: string;
+    stageSub: string;
+    slideToRip: string;
+    tapToRip: string;
+    ripping: string;
+    tapCardFlip: string;
+    revealAll: string;
+    ripAnother: string;
+    donePack: string;
+    buyBtn: string;
+    ripBtn: string;
+    readyCount: string;
+    pityTracker: string;
+    pityArmed: string;
+    dailyTitle: string;
+    dailyReady: string;
+    dailyClaimed: string;
+    dailyBtn: string;
+    newBadge: string;
+    upgradeBadge: string;
+    dupeBadge: string;
+    tiltTip: string;
+    arcadeTitle: string;
+    arcadeDesc: string;
+    arcadeClaimed: string;
+    arcadeLocked: string;
+  };
   setup: {
     pickRival: string;
-    yourHand: string;
+    yourDeck: string;
     autoBest: string;
-    shuffleHand: string;
-    customizeDeck: string;
-    hideCustomize: string;
+    shuffleDeck: string;
+    editDeck: string;
+    doneEdit: string;
     deckHint: string;
     startDuel: string;
-    beatenTag: string;
     ladderCount: string;
+    tcgRulesTitle: string;
+    tcgRules: readonly string[];
   };
   arena: {
     roundOf: string;
-    yourPick: string;
-    rivalPick: string;
-    pickStatHint: string;
-    rivalChoosing: string;
+    yourTurnTitle: string;
+    yourTurnSub: string;
+    counterTurnTitle: string;
+    counterTurnSub: string;
+    chooseCardFirst: string;
+    chooseStatPrompt: string;
+    playCounterBtn: string;
+    yourHand: string;
+    drawPile: string;
+    carryActive: string;
     roarBtn: string;
     roarArmed: string;
     roarUsed: string;
-    styleBonus: string;
+    scoutBtn: string;
+    scoutUsed: string;
+    scoutedLabel: string;
     nextRound: string;
     seeResult: string;
     roundWin: string;
     roundLoss: string;
     roundDraw: string;
+    shieldProc: string;
+    carryGranted: string;
     vs: string;
     hiddenCard: string;
     matchWin: string;
@@ -70,44 +112,28 @@ export interface ClashStrings {
     tiebreakNote: string;
     rewardPack: string;
     rewardMascot: string;
-    rewardStars: string;
-    openPacksNow: string;
+    rewardCoins: string;
+    ripPacksNow: string;
     rematch: string;
     newRival: string;
     quitDuel: string;
     keysHint: string;
   };
-  packsView: {
-    heading: string;
-    sub: string;
-    dailyTitle: string;
-    dailyReady: string;
-    dailyClaimed: string;
-    dailyBtn: string;
-    craftTitle: string;
-    craftDesc: string;
-    craftBtn: string;
-    openBtn: string;
-    emptyPack: string;
-    newBadge: string;
-    dupeBadge: string;
-    arcadeTitle: string;
-    arcadeDesc: string;
-    arcadeClaimed: string;
-    arcadeLocked: string;
-    revealHint: string;
-  };
   albumView: {
     heading: string;
     progress: string;
+    holoProgress: string;
     all: string;
+    legends: string;
+    holoPlus: string;
     squad: string;
     rivals: string;
     missing: string;
     lockedCard: string;
-    close: string;
-    styleHeading: string;
+    legendUnlockHint: string;
     rivalUnlockHint: string;
+    copiesLabel: string;
+    close: string;
   };
   credits: string;
 }
@@ -116,21 +142,21 @@ const [SONG_2024, SONG_2022] = CLUB_SONGS;
 
 export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
   en: {
-    pageTitle: "K League Clash | Seoul E-Land Digest",
+    pageTitle: "K League Clash TCG | Seoul E-Land Digest",
     pageDescription:
-      "Tactical FC card duels featuring all 35 Seoul E-Land 2026 players and 16 K League 2 rival mascots. Win sticker packs, trigger PlayStyle bonuses, and complete the 51-sticker album.",
-    eyebrow: "Card duel · Sticker album",
+      "Collectible card game starring Seoul E-Land's 2026 squad, 16 K League 2 mascots, and 6 Mokdong Legends. Rip open random mystery foil packs, chase 3D holographic Hyper Rare and Secret Rare cards, and battle with a 7-card deck.",
+    eyebrow: "Collectible card game · Mystery packs",
     heading: "K League Clash",
-    ko: "K리그 클래시",
+    ko: "K리그 클래시 TCG",
     intro:
-      "Draft five 2026 Seoul E-Land FC cards and duel all 16 K League 2 rival mascots across five stat rounds. Match PlayStyles for +3 boosts, tear open foil packs, and complete the 51-sticker club album.",
+      "Rip open random mystery foil packs to pull 3D holographic Ultra Rare, Hyper Rare Prismatic, and Secret Rare cards. Build a 7-card deck of Seoul E-Land players, legends and mascots, then outsmart every K League 2 club in tactical hand duels.",
     translateLabel: "Português",
     translateAria: "Play K League Clash in Portuguese",
     backToGames: "All games",
     tabs: {
-      duel: "Duel Arena",
-      packs: "Open Packs",
-      album: "Sticker Album",
+      packs: "Rip Mystery Packs",
+      duel: "Card Battle",
+      album: "Holo Binder",
     },
     stats: {
       pac: { short: "PAC", full: "Pace" },
@@ -140,7 +166,31 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       def: { short: "DEF", full: "Defending" },
       phy: { short: "PHY", full: "Physical" },
     },
-    gkNote: "GK reflexes & diving boost DEF/PHY/DRI",
+    finishes: {
+      base: { label: "Base", short: "BASE", perk: "Standard Matchday Card" },
+      foil: { label: "Rare Foil", short: "FOIL", perk: "+1 all stats · Metallic shimmer" },
+      holo: { label: "Ultra Rare Holo", short: "HOLO", perk: "+2 all stats · 3D rainbow holo" },
+      hyper: { label: "Hyper Rare", short: "HYPER RARE", perk: "+4 all stats · Prismatic 3D + Hyper Surge (+2)" },
+      secret: { label: "Secret Rare", short: "SECRET ★", perk: "+6 all stats · 24K Gold-Rainbow Prism + Surge (+2)" },
+    },
+    roles: {
+      FWD: "FWD",
+      MID: "MID",
+      DEF: "DEF",
+      GK: "GK",
+      MASCOT: "MASCOT",
+    },
+    abilities: {
+      "dead-ball": { name: "Dead Ball", desc: "+3 on SHO or PAS" },
+      playmaker: { name: "Playmaker", desc: "+2 on PAS/DRI & +3 to your NEXT card" },
+      "iron-wall": { name: "Iron Wall", desc: "+3 on DEF/PHY & cancels rival bonus" },
+      "rapid-wing": { name: "Rapid Wing", desc: "+3 on PAC or DRI" },
+      "aerial-power": { name: "Aerial Power", desc: "+3 on PHY or SHO" },
+      "clean-sheet": { name: "Clean Sheet", desc: "+4 on DEF/PHY & blocks rival bonus" },
+      "mokdong-roar": { name: "Mokdong Roar", desc: "+4 on any stat & +2 to your NEXT card" },
+      "lucky-paw": { name: "Lucky Paw", desc: "+3 on PAC/PAS/DRI & cancels rival bonus" },
+      "rival-flair": { name: "Mascot Flair", desc: "+2 on PAC or SHO" },
+    },
     archetypes: {
       keeper: "Mascot Keeper",
       wall: "Mascot Wall",
@@ -155,16 +205,19 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       4: "Tier 4",
     },
     packNames: {
-      bronze: "Bronze Pack",
-      silver: "Silver Pack",
-      gold: "Gold Pack",
-      "new-gold": "Guaranteed New Pack",
+      mystery: "Mystery Matchday Pack",
+      "holo-box": "Prismatic Holo Pack",
+      "hyper-vault": "Hyper Mystery Vault",
     },
-    packDesc: {
-      bronze: "3 stickers from the 2026 squad & K League 2 mascots",
-      silver: "4 stickers · 1 guaranteed Silver+ Seoul E-Land player",
-      gold: "5 stickers · 1 guaranteed Star Player + 1 Rival Mascot",
-      "new-gold": "5 stickers · Guarantees up to 2 brand-new stickers",
+    packTaglines: {
+      mystery: "5 random cards · Foil guaranteed · 22% Hyper/Secret chase!",
+      "holo-box": "5 random cards · Holo guaranteed · 55% Hyper/Secret hit slot!",
+      "hyper-vault": "5 random cards · 100% Guaranteed Hyper Rare or Secret Rare!",
+    },
+    packOdds: {
+      mystery: "Hit slot: 36% Foil · 42% Holo · 17% Hyper · 5% Secret",
+      "holo-box": "Hit slot: 45% Holo · 40% Hyper · 15% Secret",
+      "hyper-vault": "Hit slot: 65% Hyper Rare · 35% Secret Rare",
     },
     crossGameNames: {
       "penalty-party": "Penalty Party",
@@ -183,107 +236,134 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       "keepy-uppy": "Leoul Keepy-Uppy",
     },
     hud: {
+      coins: "Coins",
       record: "W-D-L",
-      streak: "Streak",
-      album: "Album",
-      stars: "Stars",
+      binder: "Binder",
+      holos: "Holo+",
       musicOn: "Music On",
       musicOff: "Music Off",
       mute: "Mute audio",
       unmute: "Unmute audio",
     },
+    packsView: {
+      stageHeading: "Mystery Booster Shop & Rip Stage",
+      stageSub: "Earn free Matchday Coins from card battles, rip open sealed foil packs, and chase 3D holographic Hyper Rares & Secret Legends.",
+      slideToRip: "SLIDE TO RIP OPEN ✂ ━━▶",
+      tapToRip: "Drag across the top strip or click to tear open!",
+      ripping: "TEARING FOIL...",
+      tapCardFlip: "Tap the card stack to flip next ({n} left)",
+      revealAll: "Flip All Remaining",
+      ripAnother: "Rip Another Pack",
+      donePack: "Back to Pack Shop",
+      buyBtn: "Buy ({c} 🪙)",
+      ripBtn: "Rip Open ({n})",
+      readyCount: "{n} sealed",
+      pityTracker: "Hyper/Secret Pity: {n}/5 packs",
+      pityArmed: "★ NEXT PACK GUARANTEES HYPER OR SECRET RARE!",
+      dailyTitle: "Free Daily Mystery Pack",
+      dailyReady: "Claim 1 sealed Mystery Pack + 20 🪙 every day.",
+      dailyClaimed: "Daily pack claimed! Come back tomorrow.",
+      dailyBtn: "Claim Free Pack",
+      newBadge: "NEW CARD!",
+      upgradeBadge: "HOLO UPGRADE!",
+      dupeBadge: "+{n} 🪙",
+      tiltTip: "Move your cursor or finger over any Holo, Hyper Rare, or Secret Rare card to tilt the 3D hologram!",
+      arcadeTitle: "Cross-Game Bonus Packs",
+      arcadeDesc: "Play any other game on Seoul E-Land Digest in this browser to unlock free sealed packs here automatically.",
+      arcadeClaimed: "Claimed",
+      arcadeLocked: "Play to unlock",
+    },
     setup: {
-      pickRival: "1. Pick a K League 2 rival",
-      yourHand: "2. Your 5-card Seoul E-Land hand",
-      autoBest: "Best 5",
-      shuffleHand: "Random 5",
-      customizeDeck: "Edit hand",
-      hideCustomize: "Done editing",
-      deckHint: "Tap any 5 unlocked players below to build your match hand.",
-      startDuel: "Kick Off 5-Round Duel",
-      beatenTag: "Cleared",
+      pickRival: "1. Choose a K League 2 Rival",
+      yourDeck: "2. Your 7-Card TCG Battle Deck",
+      autoBest: "Best 7",
+      shuffleDeck: "Random 7",
+      editDeck: "Build Deck",
+      doneEdit: "Done Building",
+      deckHint: "Pick 7 cards from your Holo Binder (Squad, Legends & unlocked Rival Mascots).",
+      startDuel: "Draw 5 & Start Card Battle",
       ladderCount: "Rivals beaten",
+      tcgRulesTitle: "How Card Battles Work",
+      tcgRules: [
+        "Draw 5 cards from your 7-card deck (plus 2 bench draws in Rounds 2 & 3).",
+        "On your turn, play ANY card from your hand and call a stat. When the rival calls a stat first, pick the best counter card from your hand!",
+        "Trigger abilities (Iron Wall cancels rival bonuses, Playmaker boosts your next round by +3) and tilt your Hyper Rares for +2 Prismatic Surge.",
+      ],
     },
     arena: {
       roundOf: "Round {r} of 5",
-      yourPick: "Your initiative - pick a stat",
-      rivalPick: "Rival initiative",
-      pickStatHint: "Choose PAC, SHO, PAS, DRI, DEF or PHY on your card. Highlighted stats trigger a +3 PlayStyle boost.",
-      rivalChoosing: "{name} is picking a stat...",
+      yourTurnTitle: "Your Turn · Play a Card & Call a Stat",
+      yourTurnSub: "Select a card from your hand below, then pick one of its 6 stats to attack.",
+      counterTurnTitle: "Rival Calls {stat}!",
+      counterTurnSub: "{name} challenges you on {stat}. Pick the best counter card from your hand to beat it!",
+      chooseCardFirst: "Tap any card in your hand below to send it onto the pitch",
+      chooseStatPrompt: "Now click a stat on your active card (or keys 1-6) to clash!",
+      playCounterBtn: "Play Counter Card ⚔",
+      yourHand: "Your Hand ({n} cards)",
+      drawPile: "Bench Draw: {n}",
+      carryActive: "Momentum Boost Active: +{n} to this round!",
       roarBtn: "Leoul Roar (+4)",
       roarArmed: "Roar Armed (+4)",
       roarUsed: "Roar Spent",
-      styleBonus: "+3 {style}",
+      scoutBtn: "Scout Rival",
+      scoutUsed: "Scouted",
+      scoutedLabel: "Scouted Rival Card",
       nextRound: "Next Round",
       seeResult: "Full-Time Result",
       roundWin: "Seoul takes the round!",
-      roundLoss: "Rival wins the round",
-      roundDraw: "Dead level!",
+      roundLoss: "Rival takes the round",
+      roundDraw: "All square!",
+      shieldProc: "🛡 Shield canceled rival bonus!",
+      carryGranted: "⚡ +{n} Momentum queued for next round!",
       vs: "VS",
-      hiddenCard: "Rival Card",
+      hiddenCard: "Face-Down Rival",
       matchWin: "Victory at Mokdong!",
       matchLoss: "Full-Time Defeat",
       matchDraw: "Honors Even",
       tiebreakNote: "Decided on total stat margin ({m})",
-      rewardPack: "Earned {pack}!",
-      rewardMascot: "Unlocked rival sticker: {name}!",
-      rewardStars: "+{n} Sticker Stars",
-      openPacksNow: "Open Packs",
+      rewardPack: "Won {pack}!",
+      rewardMascot: "Unlocked Rival Card: {name}!",
+      rewardCoins: "+{n} Matchday Coins 🪙",
+      ripPacksNow: "Rip Your Sealed Packs",
       rematch: "Rematch",
-      newRival: "Pick Rival",
+      newRival: "Change Rival",
       quitDuel: "Back to Lobby",
-      keysHint: "Keys: 1-6 pick stat · B toggle Roar · Space/Enter continue",
-    },
-    packsView: {
-      heading: "Sticker Packs",
-      sub: "Tear open packs to unlock all 35 squad cards and 16 rival mascots. Duplicate stickers give Stars toward Guaranteed New packs.",
-      dailyTitle: "Daily Matchday Pack",
-      dailyReady: "Your free daily Silver Pack is waiting.",
-      dailyClaimed: "Claimed for today. Come back tomorrow for another Silver Pack!",
-      dailyBtn: "Claim Free Silver Pack",
-      craftTitle: "Star Forge",
-      craftDesc: "Trade 10 Sticker Stars for a Guaranteed New Gold Pack (no frustrating dead ends).",
-      craftBtn: "Forge Pack (10 ★)",
-      openBtn: "Tear Open",
-      emptyPack: "None ready",
-      newBadge: "NEW!",
-      dupeBadge: "+{n} ★",
-      arcadeTitle: "Cross-Game Arcade Rewards",
-      arcadeDesc: "Play any other game on Seoul E-Land Digest in this browser to unlock bonus packs here automatically.",
-      arcadeClaimed: "Pack claimed",
-      arcadeLocked: "Play to unlock",
-      revealHint: "Latest pack haul:",
+      keysHint: "Keys: 1-6 pick stat · B Roar · Space/Enter continue",
     },
     albumView: {
-      heading: "2026 Club Sticker Album",
-      progress: "{owned} / {total} stickers collected",
-      all: "All (51)",
+      heading: "Holographic Card Binder",
+      progress: "{owned} / {total} cards collected",
+      holoProgress: "{holo} Holo+ · {hyper} Hyper/Secret",
+      all: "All (61)",
+      legends: "Era Legends (10)",
+      holoPlus: "Holo / Hyper / Secret",
       squad: "Seoul Squad (35)",
       rivals: "K2 Mascots (16)",
       missing: "Missing",
-      lockedCard: "Open packs or beat this rival to unlock",
+      lockedCard: "Rip Mystery Packs to pull this card!",
+      legendUnlockHint: "Exclusive Hyper Rare & Secret Rare chase card! Rip Mystery, Holo, or Hyper Vault packs.",
+      rivalUnlockHint: "Pull from Mystery Packs or defeat this rival in Card Battle to unlock.",
+      copiesLabel: "Copies pulled: {n}",
       close: "Close",
-      styleHeading: "PlayStyles (+3 when matched)",
-      rivalUnlockHint: "Beat this club in Duel Arena to unlock directly, or pull from packs.",
     },
-    credits: `Player ratings are fan-made for K League Clash. Leoul, Lenyang and the songs ${songTitle(SONG_2024, "en")} and ${songTitle(SONG_2022, "en")} belong to Seoul E-Land FC. K League 2 rival mascots belong to their clubs and are used with permission.`,
+    credits: `Card ratings and abilities are fan-made for K League Clash TCG. Leoul, Lenyang and the songs ${songTitle(SONG_2024, "en")} and ${songTitle(SONG_2022, "en")} belong to Seoul E-Land FC. K League 2 rival mascots belong to their clubs and are used with permission.`,
   },
   pt: {
-    pageTitle: "K League Clash | Seoul E-Land Digest",
+    pageTitle: "K League Clash TCG | Seoul E-Land Digest",
     pageDescription:
-      "Duelos táticos de cartas estilo FC com os 35 jogadores do Seoul E-Land 2026 e os 16 mascotes rivais da K League 2. Abra pacotes, ative bônus de estilo e complete o álbum de 51 figurinhas.",
-    eyebrow: "Duelo de cartas · Álbum de figurinhas",
+      "Jogo de cartas colecionáveis com o elenco 2026 do Seoul E-Land, 16 mascotes da K League 2 e 6 Lendas de Mokdong. Rasgue pacotes misteriosos, cace cartas holográficas Hyper Rare e Secret Rare e duele com um baralho de 7 cartas.",
+    eyebrow: "Jogo de cartas colecionáveis · Pacotes misteriosos",
     heading: "K League Clash",
-    ko: "K리그 클래시",
+    ko: "K리그 클래시 TCG",
     intro:
-      "Escale cinco cartas do elenco 2026 do Seoul E-Land e encare os 16 mascotes rivais da K League 2 em duelos de cinco rodadas. Combine PlayStyles para ganhar +3, abra pacotes brilhantes e complete o álbum de 51 figurinhas.",
+      "Rasgue pacotes misteriosos metalizados para tirar cartas holográficas 3D Ultra Holo, Hyper Rare Prismáticas e Secret Rare. Monte seu baralho de 7 cartas com jogadores, lendas e mascotes e vença os clubes da K League 2.",
     translateLabel: "English",
     translateAria: "Play K League Clash in English",
     backToGames: "Todos os jogos",
     tabs: {
-      duel: "Arena de Duelo",
-      packs: "Abrir Pacotes",
-      album: "Álbum de Figurinhas",
+      packs: "Rasgar Pacotes",
+      duel: "Batalha de Cartas",
+      album: "Fichário Holo",
     },
     stats: {
       pac: { short: "RIT", full: "Ritmo" },
@@ -293,7 +373,31 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       def: { short: "DEF", full: "Defesa" },
       phy: { short: "FIS", full: "Físico" },
     },
-    gkNote: "Reflexo e defesa do goleiro reforçam DEF/FIS/DRI",
+    finishes: {
+      base: { label: "Base", short: "BASE", perk: "Carta padrão de jogo" },
+      foil: { label: "Foil Rara", short: "FOIL", perk: "+1 em todos atributos · Brilho metálico" },
+      holo: { label: "Ultra Holo", short: "HOLO", perk: "+2 em tudo · Holografia arco-íris 3D" },
+      hyper: { label: "Hyper Rare", short: "HYPER RARE", perk: "+4 em tudo · Prisma 3D + Pulso Hyper (+2)" },
+      secret: { label: "Secret Rare", short: "SECRET ★", perk: "+6 em tudo · Ouro Prismático 24K + Pulso (+2)" },
+    },
+    roles: {
+      FWD: "ATA",
+      MID: "MEI",
+      DEF: "DEF",
+      GK: "GOL",
+      MASCOT: "MASCOTE",
+    },
+    abilities: {
+      "dead-ball": { name: "Bola Parada", desc: "+3 em FIN ou PAS" },
+      playmaker: { name: "Maestro", desc: "+2 em PAS/DRI e +3 na PRÓXIMA carta" },
+      "iron-wall": { name: "Muralha", desc: "+3 em DEF/FIS e anula bônus rival" },
+      "rapid-wing": { name: "Flecha", desc: "+3 em RIT ou DRI" },
+      "aerial-power": { name: "Jogo Aéreo", desc: "+3 em FIS ou FIN" },
+      "clean-sheet": { name: "Gol Fechado", desc: "+4 em DEF/FIS e bloqueia bônus rival" },
+      "mokdong-roar": { name: "Rugido Mokdong", desc: "+4 em qualquer atributo e +2 na próxima" },
+      "lucky-paw": { name: "Pata da Sorte", desc: "+3 em RIT/PAS/DRI e anula bônus rival" },
+      "rival-flair": { name: "Ginga Mascote", desc: "+2 em RIT ou FIN" },
+    },
     archetypes: {
       keeper: "Goleiro Mascote",
       wall: "Zagueiro Mascote",
@@ -308,16 +412,19 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       4: "Nível 4",
     },
     packNames: {
-      bronze: "Pacote Bronze",
-      silver: "Pacote Prata",
-      gold: "Pacote Ouro",
-      "new-gold": "Pacote Inédito",
+      mystery: "Pacote Misterioso",
+      "holo-box": "Pacote Prismático Holo",
+      "hyper-vault": "Cofre Hyper Misterioso",
     },
-    packDesc: {
-      bronze: "3 figurinhas do elenco 2026 e mascotes da K League 2",
-      silver: "4 figurinhas · 1 jogador Prata+ do Seoul E-Land garantido",
-      gold: "5 figurinhas · 1 craque titular + 1 mascote rival garantidos",
-      "new-gold": "5 figurinhas · Garante até 2 figurinhas inéditas no álbum",
+    packTaglines: {
+      mystery: "5 cartas aleatórias · Foil garantida · 22% chance de Hyper/Secret!",
+      "holo-box": "5 cartas aleatórias · Holo garantida · 55% chance de Hyper/Secret!",
+      "hyper-vault": "5 cartas aleatórias · 100% Hyper Rare ou Secret Rare garantida!",
+    },
+    packOdds: {
+      mystery: "Carta 5: 36% Foil · 42% Holo · 17% Hyper · 5% Secret",
+      "holo-box": "Carta 5: 45% Holo · 40% Hyper · 15% Secret",
+      "hyper-vault": "Carta 5: 65% Hyper Rare · 35% Secret Rare",
     },
     crossGameNames: {
       "penalty-party": "A Festa dos Pênaltis",
@@ -336,89 +443,116 @@ export const CLASH_STRINGS: Record<Locale, ClashStrings> = {
       "keepy-uppy": "Embaixadinha do Leoul",
     },
     hud: {
+      coins: "Moedas",
       record: "V-E-D",
-      streak: "Sequência",
-      album: "Álbum",
-      stars: "Estrelas",
+      binder: "Fichário",
+      holos: "Holo+",
       musicOn: "Música Ligada",
       musicOff: "Música Desligada",
       mute: "Silenciar som",
       unmute: "Ativar som",
     },
+    packsView: {
+      stageHeading: "Loja de Pacotes Misteriosos",
+      stageSub: "Ganhe Moedas de Jogo em batalhas, rasgue pacotes lacrados e cace cartas holográficas 3D Hyper Rare e Lendas Secretas.",
+      slideToRip: "DESLIZE PARA RASGAR ✂ ━━▶",
+      tapToRip: "Arraste pela faixa superior ou clique para rasgar o pacote!",
+      ripping: "RASGANDO O LACRE...",
+      tapCardFlip: "Toque na pilha para virar a próxima ({n} restantes)",
+      revealAll: "Revelar Todas",
+      ripAnother: "Rasgar Outro Pacote",
+      donePack: "Voltar à Loja",
+      buyBtn: "Comprar ({c} 🪙)",
+      ripBtn: "Rasgar ({n})",
+      readyCount: "{n} lacrados",
+      pityTracker: "Garantia Hyper/Secret: {n}/5 pacotes",
+      pityArmed: "★ PRÓXIMO PACOTE GARANTE HYPER OU SECRET RARE!",
+      dailyTitle: "Pacote Misterioso Diário",
+      dailyReady: "Resgate 1 Pacote Misterioso lacrado + 20 🪙 todo dia.",
+      dailyClaimed: "Resgatado hoje! Volte amanhã.",
+      dailyBtn: "Resgatar Pacote Grátis",
+      newBadge: "NOVA CARTA!",
+      upgradeBadge: "EVOLUIU HOLO!",
+      dupeBadge: "+{n} 🪙",
+      tiltTip: "Passe o mouse ou o dedo sobre qualquer carta Holo, Hyper Rare ou Secret Rare para inclinar a holografia 3D!",
+      arcadeTitle: "Pacotes Bônus dos Outros Jogos",
+      arcadeDesc: "Jogue os outros jogos do Seoul E-Land Digest neste navegador para ganhar pacotes grátis aqui automaticamente.",
+      arcadeClaimed: "Liberado",
+      arcadeLocked: "Jogue para liberar",
+    },
     setup: {
-      pickRival: "1. Escolha o rival da K League 2",
-      yourHand: "2. Sua mão de 5 cartas do Seoul E-Land",
-      autoBest: "Melhores 5",
-      shuffleHand: "5 aleatórias",
-      customizeDeck: "Montar mão",
-      hideCustomize: "Pronto",
-      deckHint: "Toque em 5 jogadores desbloqueados abaixo para montar sua mão.",
-      startDuel: "Iniciar Duelo (5 rodadas)",
-      beatenTag: "Vencido",
+      pickRival: "1. Escolha o Rival da K League 2",
+      yourDeck: "2. Seu Baralho de 7 Cartas",
+      autoBest: "Melhores 7",
+      shuffleDeck: "7 Aleatórias",
+      editDeck: "Montar Baralho",
+      doneEdit: "Concluir",
+      deckHint: "Escolha 7 cartas do seu Fichário Holo (Elenco, Lendas e Mascotes desbloqueados).",
+      startDuel: "Comprar 5 e Iniciar Batalha",
       ladderCount: "Rivais vencidos",
+      tcgRulesTitle: "Como Funciona o Jogo de Cartas",
+      tcgRules: [
+        "Compre 5 cartas do seu baralho de 7 (mais 2 compras do banco nas Rodadas 2 e 3).",
+        "Na sua vez, jogue QUALQUER carta da mão e escolha um atributo. Quando o rival desafia primeiro, escolha a melhor carta da mão para rebater!",
+        "Ative habilidades (Muralha anula bônus rival, Maestro dá +3 na próxima) e aproveite o Pulso Prismático (+2) das Hyper Rares.",
+      ],
     },
     arena: {
       roundOf: "Rodada {r} de 5",
-      yourPick: "Sua vez - escolha um atributo",
-      rivalPick: "Vez do rival",
-      pickStatHint: "Escolha RIT, FIN, PAS, DRI, DEF ou FIS na sua carta. Atributos destacados dão +3 de PlayStyle.",
-      rivalChoosing: "{name} está escolhendo um atributo...",
+      yourTurnTitle: "Sua Vez · Jogue uma Carta e Escolha o Atributo",
+      yourTurnSub: "Escolha uma carta da sua mão abaixo e depois clique em um dos 6 atributos.",
+      counterTurnTitle: "O Rival Chamou {stat}!",
+      counterTurnSub: "{name} desafiou em {stat}. Escolha a melhor carta da sua mão para contra-atacar!",
+      chooseCardFirst: "Toque em qualquer carta da sua mão abaixo para entrar em campo",
+      chooseStatPrompt: "Agora clique em um atributo na sua carta (ou teclas 1-6) para duelar!",
+      playCounterBtn: "Jogar Contra-Ataque ⚔",
+      yourHand: "Sua Mão ({n} cartas)",
+      drawPile: "Banco: {n}",
+      carryActive: "Embalo Ativo: +{n} nesta rodada!",
       roarBtn: "Rugido do Leoul (+4)",
       roarArmed: "Rugido Armado (+4)",
       roarUsed: "Rugido Usado",
-      styleBonus: "+3 {style}",
+      scoutBtn: "Espiar Rival",
+      scoutUsed: "Espiado",
+      scoutedLabel: "Carta Rival Espiada",
       nextRound: "Próxima Rodada",
       seeResult: "Resultado Final",
       roundWin: "Ponto do Seoul E-Land!",
-      roundLoss: "O rival levou a rodada",
+      roundLoss: "O rival venceu a rodada",
       roundDraw: "Tudo igual!",
+      shieldProc: "🛡 Muralha anulou o bônus rival!",
+      carryGranted: "⚡ +{n} de Embalo para a próxima rodada!",
       vs: "X",
-      hiddenCard: "Carta Rival",
+      hiddenCard: "Carta Rival Oculta",
       matchWin: "Vitória em Mokdong!",
       matchLoss: "Fim de Jogo - Derrota",
       matchDraw: "Empate em Campo",
       tiebreakNote: "Decidido no saldo total de atributos ({m})",
       rewardPack: "Ganhou {pack}!",
-      rewardMascot: "Figurinha rival desbloqueada: {name}!",
-      rewardStars: "+{n} Estrelas de Figurinha",
-      openPacksNow: "Abrir Pacotes",
+      rewardMascot: "Desbloqueou Carta Rival: {name}!",
+      rewardCoins: "+{n} Moedas de Jogo 🪙",
+      ripPacksNow: "Rasgar Seus Pacotes",
       rematch: "Revanche",
       newRival: "Outro Rival",
       quitDuel: "Voltar ao Lobby",
       keysHint: "Teclas: 1-6 escolhe atributo · B Rugido · Espaço/Enter avança",
     },
-    packsView: {
-      heading: "Pacotes de Figurinhas",
-      sub: "Rasgue pacotes para colecionar os 35 jogadores e os 16 mascotes rivais. Repetidas viram Estrelas para forjar pacotes inéditos.",
-      dailyTitle: "Pacote Diário de Jogo",
-      dailyReady: "Seu Pacote Prata grátis de hoje está pronto.",
-      dailyClaimed: "Resgatado hoje. Volte amanhã para outro Pacote Prata!",
-      dailyBtn: "Resgatar Pacote Prata Grátis",
-      craftTitle: "Forja de Estrelas",
-      craftDesc: "Troque 10 Estrelas por um Pacote Inédito garantido para completar o álbum sem travar.",
-      craftBtn: "Forjar Pacote (10 ★)",
-      openBtn: "Abrir Pacote",
-      emptyPack: "Sem pacotes",
-      newBadge: "NOVA!",
-      dupeBadge: "+{n} ★",
-      arcadeTitle: "Bônus dos Outros Jogos",
-      arcadeDesc: "Jogue outros jogos do Seoul E-Land Digest neste navegador para liberar pacotes bônus automaticamente aqui.",
-      arcadeClaimed: "Pacote liberado",
-      arcadeLocked: "Jogue para liberar",
-      revealHint: "Figurinhas do último pacote:",
-    },
     albumView: {
-      heading: "Álbum de Figurinhas 2026",
-      progress: "{owned} / {total} figurinhas colecionadas",
-      all: "Todas (51)",
+      heading: "Fichário Holográfico",
+      progress: "{owned} / {total} cartas colecionadas",
+      holoProgress: "{holo} Holo+ · {hyper} Hyper/Secret",
+      all: "Todas (61)",
+      legends: "Lendas Históricas (10)",
+      holoPlus: "Holo / Hyper / Secret",
       squad: "Elenco Seoul (35)",
       rivals: "Mascotes K2 (16)",
       missing: "Faltando",
-      lockedCard: "Abra pacotes ou vença este rival para liberar",
+      lockedCard: "Rasgue Pacotes Misteriosos para conseguir esta carta!",
+      legendUnlockHint: "Carta exclusiva Hyper Rare e Secret Rare! Rasgue pacotes Misteriosos, Holo ou Cofre Hyper.",
+      rivalUnlockHint: "Tire em Pacotes Misteriosos ou vença este rival na Batalha de Cartas.",
+      copiesLabel: "Cópias tiradas: {n}",
       close: "Fechar",
-      styleHeading: "PlayStyles (+3 quando combina)",
-      rivalUnlockHint: "Vença este clube na Arena para liberar direto, ou tire nos pacotes.",
     },
-    credits: `As notas das cartas são criações de torcedor para o K League Clash. Leoul, Lenyang e as músicas ${songTitle(SONG_2024, "pt")} e ${songTitle(SONG_2022, "pt")} pertencem ao Seoul E-Land FC. Os mascotes rivais da K League 2 pertencem aos seus clubes e são usados com permissão.`,
+    credits: `As notas e habilidades são criações de torcedor para o K League Clash TCG. Leoul, Lenyang e as músicas ${songTitle(SONG_2024, "pt")} e ${songTitle(SONG_2022, "pt")} pertencem ao Seoul E-Land FC. Os mascotes rivais da K League 2 pertencem aos seus clubes e são usados com permissão.`,
   },
 };
