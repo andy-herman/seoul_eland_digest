@@ -1,0 +1,359 @@
+---
+import TranslateButton from "./TranslateButton.astro";
+import { clubPlaylistAttr } from "../lib/clubPlaylist";
+import { withBase } from "../lib/paths";
+import { KEEPY_STRINGS, type Locale } from "../keepy/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const t = KEEPY_STRINGS[locale];
+const isPt = locale === "pt";
+const gamesHref = isPt ? "/pt/play" : "/play";
+---
+
+<div class="kp-page">
+  <header class="supporter-panel rounded-[1.25rem] sm:rounded-[2rem]">
+    <div class="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-3 p-4 sm:p-7">
+      <div class="min-w-0">
+        <p class="eyebrow">{t.eyebrow}</p>
+        <h1 class="mt-2 max-w-3xl text-[1.75rem] font-black uppercase leading-[1.02] tracking-tight sm:text-4xl">
+          {t.heading} <span class="kp-ko">{t.ko}</span>
+        </h1>
+        <p class="mt-2 max-w-3xl text-sm leading-6 sm:text-base" style="color: var(--color-link);">{t.intro}</p>
+      </div>
+      {
+        isPt ? (
+          <TranslateButton href="/play/keepy-uppy" code="EN" label={t.translateLabel} ariaLabel={t.translateAria} />
+        ) : (
+          <TranslateButton href="/pt/play/keepy-uppy" code="PT" label={t.translateLabel} ariaLabel={t.translateAria} />
+        )
+      }
+    </div>
+  </header>
+
+  <section
+    class="kp-cabinet"
+    data-keepy-root
+    data-locale={locale}
+    data-play-base={withBase("/play/")}
+    data-dash-base={withBase("/play/dash/")}
+    data-song={clubPlaylistAttr()}
+    aria-label={t.heading}
+  >
+    <div class="kp-controls-top">
+      <div class="kp-pill-group">
+        <button type="button" class="kp-seg is-active" data-kp-hero="leoul" aria-pressed="true">🦁 {t.heroes.leoul}</button>
+        <button type="button" class="kp-seg" data-kp-hero="lenyang" aria-pressed="false">🐱 {t.heroes.lenyang}</button>
+      </div>
+      <div class="kp-pill-group">
+        <button type="button" class="kp-seg is-active" data-kp-mode="endless" aria-pressed="true">∞ {t.modes.endless}</button>
+        <button type="button" class="kp-seg" data-kp-mode="daily" aria-pressed="false">🌬 {t.modes.daily}</button>
+      </div>
+      <div class="kp-pill-group">
+        <button type="button" class="kp-seg" data-kp-music aria-pressed="true">♪ {t.hud.musicOn}</button>
+        <button type="button" class="kp-seg" data-kp-mute aria-pressed="false" aria-label={t.hud.mute}>🔊</button>
+      </div>
+    </div>
+
+    <div class="kp-hud">
+      <span class="kp-stat is-gold"><small>{t.hud.juggles}</small><b data-kp-juggles>0</b></span>
+      <span class="kp-stat"><small>{t.hud.score}</small><b data-kp-score>0</b></span>
+      <span class="kp-stat"><small>{t.hud.combo}</small><b data-kp-combo>x1</b></span>
+      <span class="kp-stat"><small>{t.hud.wind}</small><b data-kp-wind>{t.hud.calm}</b></span>
+      <span class="kp-stat"><small>{t.hud.best}</small><b data-kp-best>0</b></span>
+    </div>
+
+    <div class="kp-stage-shell">
+      <canvas class="kp-canvas" data-kp-canvas width="560" height="720"></canvas>
+
+      <div class="kp-over" data-kp-over hidden>
+        <div class="kp-over-card">
+          <img src={withBase("/play/leoul-wave.webp")} alt="" width="86" height="110" />
+          <h2>{t.over.title}</h2>
+          <p class="kp-over-medal" data-kp-over-medal></p>
+          <div class="kp-over-grid">
+            <span><small>{t.over.juggles}</small><b data-kp-over-juggles>0</b></span>
+            <span><small>{t.over.score}</small><b data-kp-over-score>0</b></span>
+            <span><small>{t.over.bestCombo}</small><b data-kp-over-combo>0</b></span>
+          </div>
+          <div class="kp-over-actions">
+            <button type="button" class="kp-btn-primary" data-kp-again>↻ {t.over.again}</button>
+            <button type="button" class="kp-btn-gold" data-kp-share>📋 {t.over.copyShare}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="kp-keys-hint">{t.keysHint}</p>
+  </section>
+
+  <div class="kp-footer-row">
+    <a class="kp-back-link" href={withBase(gamesHref)}>← {t.backToGames}</a>
+    <p class="kp-credits">{t.credits}</p>
+  </div>
+</div>
+
+<script>
+  import "../keepy/main";
+</script>
+
+<style is:global>
+  .kp-page {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .kp-ko {
+    color: var(--color-gold-light);
+    font-size: 0.6em;
+    font-weight: 800;
+    vertical-align: middle;
+  }
+
+  .kp-cabinet {
+    display: grid;
+    justify-items: center;
+    gap: 0.75rem;
+    border: 3px solid var(--color-navy);
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, #0d1a4b 0%, #090e29 100%);
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+    padding: 0.9rem;
+    color: #f7f8ff;
+  }
+
+  @media (min-width: 640px) {
+    .kp-cabinet {
+      padding: 1.25rem;
+    }
+  }
+
+  .kp-controls-top {
+    width: min(100%, 34rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem;
+  }
+
+  .kp-pill-group {
+    display: flex;
+    gap: 0.3rem;
+  }
+
+  .kp-seg {
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: #dbe1ff;
+    font-size: 0.76rem;
+    font-weight: 800;
+    padding: 0.34rem 0.75rem;
+    cursor: pointer;
+  }
+
+  .kp-seg.is-active {
+    border-color: #0b1752;
+    background: #ffe38a;
+    color: #121731;
+  }
+
+  .kp-hud {
+    width: min(100%, 34rem);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  @media (max-width: 480px) {
+    .kp-hud {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .kp-stat {
+    display: grid;
+    justify-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 0.75rem;
+    background: rgba(9, 12, 32, 0.72);
+    padding: 0.32rem 0.35rem;
+  }
+
+  .kp-stat small {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #a8aec9;
+  }
+
+  .kp-stat b {
+    font-size: 0.92rem;
+    font-weight: 900;
+  }
+
+  .kp-stat.is-gold b {
+    color: #ffe38a;
+  }
+
+  .kp-stage-shell {
+    position: relative;
+    width: min(100%, 26rem);
+    border: 3px solid #0b1752;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+  }
+
+  .kp-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 560 / 720;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .kp-over {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(9, 12, 32, 0.76);
+    backdrop-filter: blur(4px);
+  }
+
+  .kp-over[hidden] {
+    display: none;
+  }
+
+  .kp-over-card {
+    width: min(100%, 21rem);
+    display: grid;
+    justify-items: center;
+    gap: 0.65rem;
+    text-align: center;
+    border: 3px solid #ffe38a;
+    border-radius: 1.25rem;
+    background: #0d1747;
+    padding: 1.15rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+
+  .kp-over-card img {
+    height: 5.8rem;
+    width: auto;
+  }
+
+  .kp-over-card h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #ffe38a;
+  }
+
+  .kp-over-medal {
+    margin: 0;
+    border-radius: 999px;
+    background: rgba(255, 227, 138, 0.16);
+    border: 1px solid #ffe38a;
+    color: #ffe38a;
+    font-size: 0.78rem;
+    font-weight: 900;
+    padding: 0.2rem 0.75rem;
+  }
+
+  .kp-over-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+  }
+
+  .kp-over-grid span {
+    display: grid;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 0.75rem;
+    background: rgba(9, 12, 32, 0.7);
+    padding: 0.45rem 0.35rem;
+  }
+
+  .kp-over-grid small {
+    font-size: 0.62rem;
+    text-transform: uppercase;
+    color: #a8aec9;
+  }
+
+  .kp-over-grid b {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: #ffe38a;
+  }
+
+  .kp-over-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.25rem;
+  }
+
+  .kp-btn-primary,
+  .kp-btn-gold {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    border: 3px solid #0b1752;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 #090c20;
+    color: #121731;
+    font-size: 0.86rem;
+    font-weight: 900;
+    padding: 0.5rem 1.05rem;
+    cursor: pointer;
+  }
+
+  .kp-btn-primary {
+    background: #ffe38a;
+  }
+
+  .kp-btn-gold {
+    background: linear-gradient(135deg, #f3cb74 0%, #d4a872 100%);
+  }
+
+  .kp-keys-hint {
+    margin: 0;
+    font-size: 0.75rem;
+    color: #a8aec9;
+    text-align: center;
+  }
+
+  .kp-footer-row {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .kp-back-link {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--color-gold-light);
+    text-decoration: none;
+  }
+
+  .kp-credits {
+    max-width: 48rem;
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+</style>

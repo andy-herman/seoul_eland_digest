@@ -4,13 +4,13 @@ import TranslateButton from "../../components/TranslateButton.astro";
 import { withBase } from "../../lib/paths";
 
 const CONTACT_EMAIL = "hello@seoulelanddigest.com";
-const UPDATED = "13 de outubro de 2026";
+const UPDATED = "29 de novembro de 2026";
 const year = new Date().getFullYear();
 ---
 
 <BaseLayout
-  title="Termos de uso — Seoul E-Land Digest"
-  description="Os termos para usar o Seoul E-Land Digest: compartilhar e citar o conteúdo, a precisão e o modelo de acesso, os jogos, as contribuições e os pedidos de direitos autorais e remoção."
+  title="Termos de uso - Seoul E-Land Digest"
+  description="Termos de uso do Seoul E-Land Digest: contas opcionais de torcedor (14+), regras de comentários, cartas virtuais gratuitas no K League Clash TCG, precisão, contribuições e pedidos de remoção."
   lang="pt"
 >
   <article class="mx-auto max-w-4xl">
@@ -63,12 +63,20 @@ const year = new Date().getFullYear();
           Ferramentas de IA ajudam na pesquisa, na redação e na tradução. Todo o conteúdo é revisado e editado por uma pessoa antes de ser publicado, e o site assume a responsabilidade pelo que publica. Veja <a href={withBase("/pt/about#sources")}>Fontes, IA e o modelo</a>.
         </p>
 
-        <h2 id="games">Os jogos</h2>
+        <h2 id="games">Os jogos e itens virtuais</h2>
         <ul>
-          <li>Os jogos são gratuitos e servem para diversão. Não há nada para comprar, nem prêmios, nem contas.</li>
-          <li>O progresso fica salvo só no seu navegador e pode se perder se você apagar os dados do navegador ou trocar de aparelho.</li>
-          <li>Os jogos podem ser alterados, rebalanceados ou retirados a qualquer momento.</li>
+          <li>Todos os jogos, incluindo o K League Clash TCG, são <strong>100% gratuitos e feitos apenas para diversão</strong>. Moedas virtuais, Pacotes Misteriosos e cartas colecionáveis <strong>não têm valor em dinheiro real</strong>, não podem ser comprados, vendidos ou trocados por dinheiro e não constituem apostas nem caixas pagas.</li>
+          <li>O progresso como convidado fica salvo no navegador e pode ser perdido ao limpar dados. Contas opcionais (14+) oferecem sincronização na nuvem.</li>
+          <li>Jogos, cartas, probabilidades e rankings podem ser alterados, rebalanceados ou removidos a qualquer momento.</li>
           <li>O Clap for Seoul usa o seu microfone só com a sua permissão; jogue num volume razoável e respeite quem estiver por perto.</li>
+        </ul>
+
+        <h2 id="accounts-comments">Contas de torcedor e comentários (14+)</h2>
+        <ul>
+          <li><strong>Idade mínima (14+):</strong> é preciso ter 14 anos ou mais para criar uma Conta de Torcedor ou publicar comentários públicos. Não se passe por jogadores, membros do clube ou outros torcedores.</li>
+          <li><strong>Regras da comunidade:</strong> mantenha os comentários respeitosos. É proibido publicar discurso de ódio, assédio, spam, propaganda, conteúdo ilegal, links maliciosos ou dados pessoais de terceiros.</li>
+          <li><strong>Moderação e licença:</strong> ao publicar um comentário, você autoriza sua exibição gratuita na página. Você pode apagar seus próprios comentários ou toda a sua conta quando quiser. Reservo o direito de ocultar ou remover comentários, corrigir placares manipulados ou suspender contas que violem estas regras sem aviso prévio.</li>
+          <li><strong>Denúncias:</strong> para denunciar abuso ou falsidade ideológica, escreva para <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</li>
         </ul>
 
         <h2 id="tips">Contribuições e apoio</h2>

@@ -5,12 +5,12 @@ import PrivacyControls from "../components/PrivacyControls.astro";
 import TranslateButton from "../components/TranslateButton.astro";
 
 const CONTACT_EMAIL = "hello@seoulelanddigest.com";
-const UPDATED = "October 13, 2026";
+const UPDATED = "November 29, 2026";
 ---
 
 <BaseLayout
-  title="Privacy — Seoul E-Land Digest"
-  description="What Seoul E-Land Digest collects (very little), the cookieless analytics and how to turn them off, how the games store progress in your browser, and your privacy rights."
+  title="Privacy - Seoul E-Land Digest"
+  description="What Seoul E-Land Digest collects, optional 14+ supporter accounts and comments (hosted on Supabase), cookieless analytics, browser game saves, and your privacy rights under US, Korean PIPA, EU/UK GDPR and Brazilian LGPD law."
 >
   <article class="mx-auto max-w-4xl">
     <header class="supporter-panel rounded-[2rem]">
@@ -31,11 +31,13 @@ const UPDATED = "October 13, 2026";
       <div class="prose-eland digest-body mx-auto">
         <h2 id="summary">The short version</h2>
         <ul>
-          <li>There are no accounts, no comments, no forms, no ads and no tracking cookies.</li>
+          <li>Reading every article and playing every game stays free and requires no account. There are no ads, no ad trackers, and no tracking cookies.</li>
+          <li><strong>Optional Supporter Accounts (14+ only):</strong> If you choose to create an account for K League Clash TCG cloud saves, the Mokdong Top Goalscorers leaderboard, Online PvP Rooms, public comments, or optional new-article email updates, we collect only your email address (kept strictly private, never shown publicly), a display nickname, your country of residence, and your preferred language (English, Korean, or Portuguese).</li>
+          <li><strong>Opt-in article emails:</strong> New-article notifications are strictly opt-in and include a one-click <a href="/unsubscribe">unsubscribe</a> link in every email (you can also toggle them anytime in your account menu).</li>
+          <li>You can <strong>download your data (JSON)</strong> or <strong>permanently delete your account, cloud saves, PvP rooms and comments</strong> anytime with one button inside K League Clash's account menu.</li>
           <li>The site counts visits with Vercel Web Analytics, which uses no cookies and cannot identify you. You can <a href="#analytics">turn it off</a>.</li>
-          <li>The games save scores and progress in your own browser. That data never leaves your device, and you can <a href="#browser-storage">clear it</a>.</li>
-          <li>Clap for Seoul uses your microphone only while you play, and the sound never leaves your device.</li>
-          <li>Nothing about you is sold or shared for advertising.</li>
+          <li>Guest game saves and reading/comment pack progress stay in your own browser until you <a href="#browser-storage">clear them</a>.</li>
+          <li>Nothing about you is ever sold, rented, or shared for advertising.</li>
         </ul>
 
         <h2 id="who">Who is responsible</h2>
@@ -57,6 +59,22 @@ const UPDATED = "October 13, 2026";
           Analytics is skipped automatically if your browser sends a Global Privacy Control signal. You can also turn it off in this browser here:
         </p>
         <PrivacyControls kind="analytics" />
+
+        <h3 id="accounts">Optional Supporter Accounts, PvP & Public Comments (14+ only)</h3>
+        <p>
+          You never need an account to read the Digest or play any game. If you are <strong>14 or older</strong> and choose to create a free Supporter Account inside K League Clash TCG, we store the minimum information needed to run those features on <strong>Supabase Inc. (AWS us-east-1, United States)</strong>:
+        </p>
+        <ul>
+          <li><strong>Authentication & email preferences (private):</strong> your email address, salted password hash, country of residence, preferred digest language (English, Korean, or Portuguese), and optional new-article email opt-in status stored inside Supabase. Your email address is never displayed publicly, never shared with third parties, and you can unsubscribe in one click via <a href="/unsubscribe">/unsubscribe</a> or your account menu.</li>
+          <li><strong>Contact inquiries:</strong> if you submit a message through the inquiry form on the <a href={withBase("/about#contact")}>About page</a>, your name, email address, topic, and message are stored privately in Supabase solely for the site administrator to read and reply, and are deleted once resolved or upon request.</li>
+          <li><strong>Cookieless page-view counter:</strong> alongside Vercel Web Analytics, pages send a lightweight, cookieless aggregated daily view count (page path and language only, with no IP addresses, cookies, or personal identifiers). Turning off visitor statistics above or sending Global Privacy Control disables both counters automatically.</li>
+          <li><strong>Game profile & public leaderboard:</strong> your chosen supporter nickname, K League Clash TCG card collection and deck save (private to your account via Row-Level Security), and public goal/win totals shown on the Mokdong Top Goalscorers leaderboard (only your nickname and stats are public, never your email or save file).</li>
+          <li><strong>Live Online PvP Rooms:</strong> temporary match state and deck codes shared only between the two participants in a room you host or join.</li>
+          <li><strong>Supporter Comments:</strong> if you post a public comment on an article, match digest, preview, or guide while signed in, your display nickname, comment text, page URL, and timestamp are stored and displayed publicly on that page. Comments are rate-limited to prevent spam, and you can delete your own comments at any time. Guest comments written without signing in stay solely in your own browser and are not uploaded.</li>
+        </ul>
+        <p>
+          <strong>Self-service data export & permanent deletion:</strong> open your Supporter Account menu inside K League Clash TCG at any time to download a complete JSON copy of your data or permanently delete your account, profile, PvP rooms, and comments immediately. You can also email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> for manual deletion.
+        </p>
 
         <h3 id="browser-storage">Browser storage used by the games</h3>
         <p>
@@ -98,6 +116,7 @@ const UPDATED = "October 13, 2026";
         <h2 id="legal-bases">Legal bases (EU, UK and Brazil)</h2>
         <ul>
           <li><strong>Hosting and security:</strong> legitimate interests in running a safe, working website.</li>
+          <li><strong>Optional Supporter Accounts, PvP & Public Comments:</strong> performance of the service you requested (GDPR Art. 6(1)(b) / LGPD Art. 7(V)) and your explicit consent at sign-up (14+ age confirmation).</li>
           <li><strong>Visitor statistics:</strong> legitimate interests in understanding which pages are useful, using a cookieless, aggregated tool. You can object at any time with the switch above.</li>
           <li><strong>Browser storage for the games:</strong> strictly necessary to provide a feature you choose to use.</li>
           <li><strong>Emails and tips:</strong> to respond to you and handle your request.</li>
@@ -105,44 +124,44 @@ const UPDATED = "October 13, 2026";
 
         <h2 id="providers">Service providers and international transfers</h2>
         <p>
-          The site relies on Vercel Inc. (hosting and analytics, USA) and Buy Me a Coffee (tips). A mirror of the site is also served by GitHub Pages (GitHub, Inc., USA); if you visit the mirror, GitHub receives the same technical information that Vercel does. These providers may process data in the United States. Where the law requires it, they rely on recognised safeguards such as standard contractual clauses or the EU-US Data Privacy Framework.
+          The site relies on Vercel Inc. (hosting and cookieless analytics, USA), Supabase Inc. (optional supporter authentication, encrypted Postgres database, leaderboard, PvP rooms, and public comments; AWS East US / us-east-1, USA), and Buy Me a Coffee (voluntary tips). A mirror of the site is also served by GitHub Pages (GitHub, Inc., USA); if you visit the mirror, GitHub receives the same technical information that Vercel does. These providers process data in the United States and rely on recognized international transfer safeguards such as Standard Contractual Clauses (SCCs) and the EU-US Data Privacy Framework where required.
         </p>
 
         <h2 id="retention">How long data is kept</h2>
         <ul>
+          <li>Optional Supporter Accounts, cloud game saves & public comments: kept until you delete them via the one-click Delete Account button in K League Clash TCG (or email {CONTACT_EMAIL}), at which point they are permanently erased without delay.</li>
           <li>Analytics: the visitor hash is discarded after 24 hours; only aggregated totals are kept.</li>
           <li>Server logs: kept by Vercel for a short period under its own retention rules.</li>
           <li>Emails: until your request is handled and no longer needed, or until you ask me to delete them.</li>
-          <li>Game data: in your browser until you clear it.</li>
+          <li>Local game saves: in your browser until you clear them.</li>
         </ul>
 
         <h2 id="rights">Your rights</h2>
         <p>
-          Depending on where you live, you may have the right to know what personal data I hold about you, to get a copy, to have it corrected or deleted, to object to or restrict its use, and to withdraw consent. Because the site has no accounts, I usually hold nothing that identifies you beyond any emails you have sent. To use any of these rights, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. I will reply within 30 days at the latest, or sooner where local law sets a shorter deadline (for example, 10 days for access requests under Korea's Personal Information Protection Act and 15 days for full access requests under Brazil's LGPD). You also have the right to complain to your data protection authority, such as your national authority in the EU, the Information Commissioner's Office in the UK, the ANPD in Brazil or the Personal Information Protection Commission in Korea.
+          Depending on where you live, you may have the right to know what personal data I hold about you, to get a portable copy, to have it corrected or permanently deleted, to object to or restrict its use, and to withdraw consent. If you created a Supporter Account, you can export your JSON data or permanently delete your account and comments yourself inside K League Clash TCG. For any other request, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. I will reply within 30 days at the latest, or sooner where local law sets a shorter deadline (10 days under Korea's PIPA and 15 days under Brazil's LGPD). You also have the right to complain to your data protection authority (EU national authority, UK ICO, Brazil ANPD, or Korea PIPC).
         </p>
 
         <h2 id="korea">For readers in Korea</h2>
-        <p>Under Korea's Personal Information Protection Act:</p>
+        <p>Under Korea's Personal Information Protection Act (PIPA):</p>
         <ul>
-          <li><strong>Items processed:</strong> technical connection data (IP address, browser and device details, pages viewed) through hosting and analytics; your email address and message if you write; supporter details shared by Buy Me a Coffee if you leave a tip.</li>
-          <li><strong>Purposes:</strong> delivering and securing the site, counting visits, replying to messages and thanking supporters.</li>
-          <li><strong>Retention:</strong> as set out above; data is destroyed without delay once its purpose is met.</li>
+          <li><strong>Items processed:</strong> technical connection data (IP address, browser and device details, pages viewed) through hosting and analytics; if you create an optional 14+ Supporter Account, your email address (private), chosen nickname, game save/stats, PvP room state, and comments you choose to post; your email and message if you write; supporter details shared by Buy Me a Coffee if you leave a tip.</li>
+          <li><strong>Purposes:</strong> delivering and securing the site, counting visits, authenticating optional supporter accounts, syncing K League Clash TCG progress and leaderboards, displaying public comments and preventing spam, replying to messages, and thanking supporters.</li>
+          <li><strong>Retention and destruction:</strong> as set out above; account data and comments are permanently deleted immediately upon self-service deletion or request using irrecoverable electronic deletion.</li>
           <li><strong>Provision to third parties:</strong> none.</li>
-          <li><strong>Entrusted processing:</strong> hosting and visitor statistics are entrusted to Vercel Inc. (USA); tips are processed by Buy Me a Coffee.</li>
-          <li><strong>Overseas transfer:</strong> when you visit, technical connection data is sent over the network to Vercel Inc. in the United States and processed for delivering the site and counting visits, for the periods above. Vercel's contact details are in its <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>. You can refuse the visitor statistics with the switch above, but the transfer needed for hosting cannot be refused if you want to use the site.</li>
-          <li><strong>Automatic collection tools:</strong> no cookies are used. Browser storage is used only for the games; you can delete it with the button above or in your browser settings, and refuse analytics with the switch above.</li>
+          <li><strong>Entrusted processing & overseas transfer:</strong> (1) Hosting and visitor statistics are entrusted to <strong>Vercel Inc. (USA)</strong>; (2) Optional Supporter Accounts, game saves, PvP rooms and public comments are entrusted to <strong>Supabase Inc. (AWS us-east-1, USA)</strong>, transferred over TLS-encrypted HTTPS when you sign up, sync, or comment, and retained until account deletion (<a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase privacy policy</a>); (3) Voluntary tips are processed by Buy Me a Coffee. You may refuse the Supabase transfer by not creating an account (all articles and games remain playable without one), and refuse analytics with the switch above.</li>
+          <li><strong>Automatic collection tools:</strong> no advertising or tracking cookies are used. Browser local storage is used for game saves and optional sign-in session tokens; you can delete it with the button above or in your browser settings.</li>
           <li><strong>Privacy officer:</strong> Andy Herman, <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</li>
-          <li><strong>Remedies:</strong> the Personal Information Dispute Mediation Committee (www.kopico.go.kr, 1833-6972), the KISA Privacy Center (privacy.kisa.or.kr, phone 118), the Supreme Prosecutors' Office (1301) and the Korean National Police Agency (182).</li>
+          <li><strong>Remedies:</strong> Personal Information Dispute Mediation Committee (www.kopico.go.kr, 1833-6972), KISA Privacy Center (privacy.kisa.or.kr, phone 118), Supreme Prosecutors' Office (1301), and Korean National Police Agency (182).</li>
         </ul>
 
         <h2 id="brazil">For readers in Brazil</h2>
         <p>
-          Under the LGPD you have the rights listed in Article 18, including confirmation of processing, access, correction, deletion and information about sharing. As a small-scale processing agent, this site does not appoint a data protection officer (encarregado); under ANPD Resolution CD/ANPD No. 2/2022 it offers <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> as the channel for exercising them. You may also complain to the Autoridade Nacional de Proteção de Dados (ANPD).
+          Under the LGPD you have the rights listed in Article 18, including confirmation of processing, access, correction, portability, deletion, and information about sharing. As a small-scale processing agent, this site does not appoint a data protection officer (encarregado); under ANPD Resolution CD/ANPD No. 2/2022 it offers <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> (plus self-service export and deletion inside K League Clash TCG) as the channel for exercising your rights. You may also complain to the Autoridade Nacional de Proteção de Dados (ANPD).
         </p>
 
-        <h2 id="children">Children</h2>
+        <h2 id="children">Children and age requirement (14+)</h2>
         <p>
-          The site and the games are suitable for all ages. No personal information is collected from anyone through them, including children under 13: there are no sign-ups, and game data stays on the device. If a child has emailed me and a parent would like the message deleted, email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+          Reading the Digest and playing the games as a guest are suitable for general audiences and collect no personal information. However, <strong>creating a Supporter Account or posting public comments is strictly restricted to users aged 14 or older</strong> (complying with Korea's PIPA 14+ rule, US COPPA under-13 rule, and Brazil's LGPD). We do not knowingly collect personal data from children under 14. If you believe a child under 14 has created an account or emailed us, please contact <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> and we will immediately and permanently delete the account and all associated data.
         </p>
 
         <h2 id="changes">Changes to this policy</h2>

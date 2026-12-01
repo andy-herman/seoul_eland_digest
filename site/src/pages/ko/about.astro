@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TranslateButton from "../../components/TranslateButton.astro";
+import InquiryForm from "../../components/InquiryForm.astro";
 import { withBase } from "../../lib/paths";
 import { safeGetCollection } from "../../lib/safeContent";
 import { getPreMatchPreviews } from "../../lib/prematchPreviews";
@@ -14,17 +15,13 @@ const previews = getPreMatchPreviews("ko").length;
 
 // The games open in English for now (no Korean game pages yet), so links go to /play/<slug>.
 const games = [
-  { slug: "tifo-master", title: "Tifo Master", desc: "목동 북측 스탠드의 카드섹션을 직접 설계하고 관중석이 들어 올리는 장면을 본 뒤, 잘못된 카드를 든 팬을 찾아내는 게임." },
-  { slug: "yut-nori", title: "Yut Nori FC", desc: "축구장 위에서 펼치는 윷놀이. 컴퓨터와 겨루거나 한 기기로 친구와 함께 즐길 수 있다." },
-  { slug: "clap-for-seoul", title: "Clap for Seoul", desc: "마이크가 컨트롤러다. 구단 노래 박자에 맞춰 박수 치고 응원해 팀을 골문 앞으로 밀어 준다. 탭 모드도 있다." },
-  { slug: "take-five", title: "Take Five", desc: "패스, 침투, 마무리를 하나씩 직접 녹화해 골을 완성하는 1인 5대5 축구. 12개 레벨과 이번 시즌 경기가 들어 있다." },
-  { slug: "paw-hunt", title: "레냥의 발자국 찾기", desc: "사이트 전체에서 벌이는 보물찾기. 수수께끼를 풀고 숨겨진 발자국 21개를 모두 찾으면 인증서를 받는다." },
-  { slug: "seoul-song", title: "Seoul Song Rhythm", desc: "레울, 레냥, 목동 서포터즈와 함께 구단 노래 두 곡에 맞춰 북을 치는 리듬 게임. 쉬움, 보통, 어려움 난이도가 있다." },
-  { slug: "mascot-kart", title: "Leoul Racing", desc: "다른 K리그2 마스코트들과 겨루는 카트 레이스. 2개 컵, 8개 트랙." },
+  { slug: "k-league-clash", title: "K League Clash TCG", desc: "대표 112장 한국어 지원 트레이딩 카드 게임. 미스터리 팩으로 2026 홈·원정 선수단, 시대별 레전드 10명, 김도균 감독, 서울 이랜드 리포터, 서포터즈, 리더, 서포터즈 드럼, 주장 완장, 레울샵, 클래식 유니폼을 모아 90분 PvP를 펼친다." },
   { slug: "head-to-head", title: "Head-to-Head League", desc: "실제 2026 선수단으로 5인 팀을 이끌고 실시간 순위표와 함께 16경기 시즌을 치른다." },
-  { slug: "balloon-battle", title: "Waterbomb", desc: "6개 월드와 6번의 보스전에서 라이벌 마스코트를 물풍선에 가두는 게임." },
-  { slug: "dribble-dash", title: "Dribble Dash", desc: "공을 몰고 끝없이 달리며 태클을 뛰어넘고 마스코트 앨범을 채우는 게임." },
-  { slug: "penalty-party", title: "Penalty Party", desc: "레울로 페널티킥을 차거나 레냥으로 골문을 지키며 마스코트 카드 12장을 모으는 게임." },
+  { slug: "defend-mokdong", title: "Defend Mokdong", desc: "실제 2026 선수단 능력치로 라이벌 마스코트 웨이브와 보스를 막아내는 목동 타워 디펜스." },
+  { slug: "mascot-kart", title: "Leoul Racing", desc: "다른 K리그2 마스코트들과 겨루는 카트 레이스. 2개 컵, 8개 트랙." },
+  { slug: "quiz-night", title: "E-Land Quiz Night", desc: "2026 시즌 기록, 선수단 등번호, 실루엣 등 100개 이상 문제로 즐기는 데일리 10 퀴즈." },
+  { slug: "seoul-song", title: "Seoul Song Rhythm", desc: "레울, 레냥, 목동 서포터즈와 함께 구단 노래 두 곡에 맞춰 북을 치는 리듬 게임. 쉬움, 보통, 어려움 난이도가 있다." },
+  { slug: "keepy-uppy", title: "Leoul Keepy-Uppy", desc: "목동 잔디 위에서 바람과 라이벌 마스코트를 피해 공을 띄우는 원터치 리프팅 게임." },
 ];
 
 const sections = [
@@ -179,8 +176,9 @@ const sections = [
 
         <h2 id="contact">연락처</h2>
         <p>
-          정정, 제보, 번역 수정, 개인정보 문의, 저작권 및 게시 중단 요청은 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>으로 보내 주길 바란다. 모든 메일을 읽고, 며칠 안에 답하려고 한다.
+          정정, 제보, 번역 수정, 개인정보 문의, 저작권 및 게시 중단 요청은 아래 양식이나 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>으로 보내 주길 바란다. 모든 문의를 읽고 며칠 안에 답하려고 한다.
         </p>
+        <InquiryForm locale="ko" />
         <p>
           정책: <a href={withBase("/ko/privacy")}>개인정보 처리방침</a> · <a href={withBase("/ko/terms")}>이용약관</a> · <a href={withBase("/ko/credits")}>출처 및 고지</a>
         </p>

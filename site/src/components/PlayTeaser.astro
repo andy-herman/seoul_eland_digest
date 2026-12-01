@@ -10,127 +10,163 @@ const isPortuguese = locale === "pt";
 const isKorean = locale === "ko";
 const copy = isKorean
   ? {
-      href: "/ko/play",
-      eyebrow: "게임 · 영어판 먼저 공개",
-      title: "레울·레냥과 함께하는 미니게임",
-      desc: "11개 게임의 한국어 허브입니다. 게임 본편 한국어판도 이어서 준비합니다.",
-      cta: "게임 보기",
+      href: "/ko/play/k-league-clash",
+      allHref: "/ko/play",
+      eyebrow: "★ 대표 게임 · 112장 90분 TCG · 한국어 완전 지원",
+      title: "K League Clash TCG",
+      desc: "미스터리 포일 팩을 뜯어 2026 홈·원정 선수단, 시대별 레전드, 김도균 감독, 서울 이랜드 리포터, 서포터즈 드럼, 레울샵, 클래식 유니폼까지 112장을 모으고 90분 PvP에 도전하세요.",
+      cta: "한국어로 팩 뜯고 시작하기",
+      allLabel: "전체 아케이드 보기",
     }
   : isPortuguese
     ? {
-      href: "/pt/play",
-      eyebrow: "Novo · Jogos dos mascotes",
-      title: "Jogue com o Leoul e o Lenyang",
-      desc: "Cobre pênaltis na Festa dos Pênaltis e drible os mascotes dos outros 16 clubes da K League 2 na Corrida do Drible.",
-      cta: "Jogar",
+      href: "/pt/play/k-league-clash",
+      allHref: "/pt/play",
+      eyebrow: "★ Destaque · TCG de 112 Cartas · Pacotes ao ler e comentar",
+      title: "K League Clash TCG",
+      desc: "Rasgue pacotes misteriosos atrás de 112 cartas (elenco Casa & Reserva, 10 lendas, Kim Do-gyun, Repórter do Seoul E-Land, Caixa da Torcida, Leoul Shop e mantos clássicos) e jogue partidas PvP de 90 minutos.",
+      cta: "Jogar K League Clash",
+      allLabel: "Todos os jogos do fliperama",
     }
     : {
-      href: "/play",
-      eyebrow: "New · Mascot games",
-      title: "Play with Leoul & Lenyang",
-      desc: "Take penalties in Penalty Party, then dribble past all 16 other K League 2 mascots in Dribble Dash.",
-      cta: "Play",
+      href: "/play/k-league-clash",
+      allHref: "/play",
+      eyebrow: "★ Flagship Game · 112-Card TCG · Earn packs reading & commenting",
+      title: "K League Clash TCG",
+      desc: "Rip mystery foil packs for 112 holographic cards (2026 Home & Away kits, 10 Era Legends, Kim Do-gyun, Seoul E-Land Reporter, Supporters Drums, Captain's Armband, Leoul Shop and classic jerseys), then battle in 90-minute PvP.",
+      cta: "Play K League Clash",
+      allLabel: "Browse the Mokdong Arcade",
     };
 ---
 
-<a href={withBase(copy.href)} class="play-teaser supporter-panel mb-8 rounded-[1.5rem] sm:mb-10">
-  <img class="play-teaser-leoul" src={withBase("/play/leoul-wave.webp")} alt="" width="446" height="618" loading="lazy" />
-  <span class="play-teaser-copy">
+<div class="play-teaser supporter-panel mb-8 rounded-[1.5rem] sm:mb-10">
+  <div class="play-teaser-cards" aria-hidden="true">
+    <img class="ptc-left" src={withBase("/play/clash/club/reporter-jo-aram.webp")} alt="" width="329" height="660" loading="lazy" />
+    <img class="ptc-center" src={withBase("/play/clash/legends/joo-min-kyu-2015.webp")} alt="" width="329" height="660" loading="lazy" />
+    <img class="ptc-right" src={withBase("/play/leoul-wave.webp")} alt="" width="446" height="618" loading="lazy" />
+  </div>
+  <div class="play-teaser-copy">
     <span class="eyebrow">{copy.eyebrow}</span>
     <span class="play-teaser-title">{copy.title}</span>
     <span class="play-teaser-desc">{copy.desc}</span>
-  </span>
-  <span class="play-teaser-cta">{copy.cta} <span aria-hidden="true">→</span></span>
-  <img class="play-teaser-lenyang" src={withBase("/play/lenyang-ready.webp")} alt="" width="440" height="480" loading="lazy" />
-</a>
+    <div class="play-teaser-links">
+      <a href={withBase(copy.href)} class="play-teaser-cta">{copy.cta} <span aria-hidden="true">→</span></a>
+      <a href={withBase(copy.allHref)} class="play-teaser-secondary">{copy.allLabel} →</a>
+    </div>
+  </div>
+</div>
 
 <style>
   .play-teaser {
     position: relative;
     display: grid;
     align-items: center;
-    gap: 0.9rem;
-    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    grid-template-columns: 1fr;
     color: var(--color-ink);
-    padding: 1rem 1.1rem;
-    text-decoration: none;
-    transition: transform 0.15s ease;
+    padding: 1.15rem 1.2rem;
+    overflow: hidden;
+    border-color: rgba(255, 227, 138, 0.35);
+    background:
+      radial-gradient(circle at 12% 20%, rgba(253, 224, 71, 0.14), transparent 42%),
+      radial-gradient(circle at 88% 80%, rgba(103, 232, 249, 0.14), transparent 40%),
+      linear-gradient(135deg, #0b1752 0%, #090c20 100%);
   }
 
-  .play-teaser:hover {
-    transform: translateY(-2px);
+  .play-teaser-cards {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 0.2rem;
+    height: 6.2rem;
   }
 
-  .play-teaser:focus-visible {
-    outline: 3px solid var(--color-gold-light);
-    outline-offset: 3px;
-  }
-
-  .play-teaser img {
-    position: relative;
+  .play-teaser-cards img {
     width: auto;
-    height: 4.8rem;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
   }
 
-  .play-teaser-lenyang,
-  .play-teaser-cta {
-    display: none;
-  }
+  .ptc-left { height: 5.2rem; transform: rotate(-7deg) translateX(0.5rem); }
+  .ptc-center { height: 6.2rem; z-index: 2; }
+  .ptc-right { height: 5.4rem; transform: rotate(7deg) translateX(-0.5rem); }
 
   .play-teaser-copy {
     position: relative;
     display: grid;
-    gap: 0.2rem;
+    gap: 0.32rem;
   }
 
   .play-teaser-title {
-    font-size: 1.15rem;
+    font-size: 1.35rem;
     font-weight: 900;
-    line-height: 1.15;
+    line-height: 1.08;
+    color: #fff;
   }
 
   .play-teaser-desc {
     color: var(--color-link);
     font-size: 0.9rem;
-    line-height: 1.4;
+    line-height: 1.48;
   }
 
-  @media (min-width: 640px) {
+  .play-teaser-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.35rem;
+  }
+
+  .play-teaser-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 2px solid var(--color-navy);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #fff1b8 0%, #f5c95c 100%);
+    box-shadow: 0 3px 0 var(--color-navy);
+    color: #15182a;
+    font-size: 0.88rem;
+    font-weight: 900;
+    padding: 0.48rem 1.15rem;
+    text-decoration: none;
+    transition: transform 0.14s ease;
+  }
+
+  .play-teaser-cta:hover {
+    transform: translateY(-2px);
+  }
+
+  .play-teaser-secondary {
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: #ffe38a;
+    text-decoration: none;
+  }
+
+  .play-teaser-secondary:hover {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 720px) {
     .play-teaser {
-      grid-template-columns: auto 1fr auto auto;
-      padding: 1rem 1.5rem;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      padding: 1.25rem 1.65rem;
     }
 
-    .play-teaser img {
-      height: 6rem;
+    .play-teaser-cards {
+      height: 7.4rem;
+      padding-left: 0.25rem;
     }
 
-    .play-teaser-lenyang {
-      display: block;
-    }
-
-    .play-teaser-cta {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      border: 3px solid var(--color-navy);
-      border-radius: 999px;
-      background: #ffe38a;
-      box-shadow: 0 4px 0 var(--color-navy);
-      color: #15182a;
-      font-weight: 900;
-      padding: 0.55rem 1.1rem;
-    }
+    .ptc-left { height: 6.1rem; }
+    .ptc-center { height: 7.4rem; }
+    .ptc-right { height: 6.3rem; }
 
     .play-teaser-title {
-      font-size: 1.4rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .play-teaser {
-      transition: none;
+      font-size: 1.65rem;
     }
   }
 </style>

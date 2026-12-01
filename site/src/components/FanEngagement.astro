@@ -1,0 +1,401 @@
+---
+import { withBase } from "../lib/paths";
+import type { Locale } from "../lib/i18n";
+
+interface Props {
+  locale: Locale;
+  isArticle: boolean;
+  pagePath: string;
+}
+
+const { locale, isArticle, pagePath } = Astro.props;
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
+const clashHref = withBase(locale === "ko" ? "/ko/play/k-league-clash" : locale === "pt" ? "/pt/play/k-league-clash" : "/play/k-league-clash");
+const privacyHref = withBase(locale === "ko" ? "/ko/privacy" : locale === "pt" ? "/pt/privacy" : "/privacy");
+const termsHref = withBase(locale === "ko" ? "/ko/terms" : locale === "pt" ? "/pt/terms" : "/terms");
+
+const copy =
+  locale === "ko"
+    ? {
+        heading: "서포터즈 댓글 & 팩 리워드",
+        sub: "기사를 읽고(+15pt, 3편당 미스터리 팩 1개) 댓글을 남기면(+25pt, 2개당 미스터리 팩 1개) K League Clash TCG 포인트와 무료 팩이 적립됩니다.",
+        namePlaceholder: "서포터 닉네임",
+        bodyPlaceholder: "경기 소감이나 응원 메시지를 남겨보세요...",
+        postBtn: "댓글 남기기 (+25 🪙)",
+        ripCta: "K League Clash 팩 열기 →",
+        empty: "첫 번째 서포터 댓글을 남겨보세요!",
+        deleteLabel: "삭제",
+        legalNote: "공개 댓글은 K League Clash에서 만 14세 이상 무료 서포터 계정에 로그인하면 모든 독자에게 표시됩니다(비로그인 시 이 브라우저에만 저장).",
+        privacyLabel: "개인정보 처리방침",
+        termsLabel: "이용약관",
+        readToast: "📖 기사 읽기 완료! +15 🪙 ({n}/3편 읽으면 무료 미스터리 팩)",
+        readPackToast: "🎁 기사 3편 읽기 달성! 무료 미스터리 팩 +1 & +15 🪙 적립!",
+        commentToast: "💬 댓글 등록! +25 🪙 ({n}/2개 작성하면 무료 미스터리 팩)",
+        commentPackToast: "🎁 댓글 리워드 달성! 무료 미스터리 팩 +1 & +25 🪙 적립!",
+      }
+    : locale === "pt"
+      ? {
+          heading: "Comentários da Torcida & Recompensas",
+          sub: "Leia artigos (+15 pts, 1 Pacote Misterioso a cada 3 leituras) e comente (+25 pts, 1 Pacote a cada 2 comentários) para ganhar pontos e pacotes grátis no K League Clash TCG!",
+          namePlaceholder: "Seu apelido de torcedor",
+          bodyPlaceholder: "Deixe sua opinião sobre o jogo ou o elenco...",
+          postBtn: "Publicar Comentário (+25 🪙)",
+          ripCta: "Abrir Pacotes no K League Clash →",
+          empty: "Seja o primeiro torcedor a comentar neste artigo!",
+          deleteLabel: "Apagar",
+          legalNote: "Comentários públicos exigem uma Conta de Torcedor gratuita (14+) via K League Clash; sem conta, sua nota fica salva só neste aparelho.",
+          privacyLabel: "Privacidade",
+          termsLabel: "Termos",
+          readToast: "📖 Leitura concluída! +15 🪙 ({n}/3 artigos para Pacote grátis)",
+          readPackToast: "🎁 3 artigos lidos! +1 Pacote Misterioso grátis e +15 🪙 no K League Clash!",
+          commentToast: "💬 Comentário salvo! +25 🪙 ({n}/2 comentários para Pacote grátis)",
+          commentPackToast: "🎁 Bônus de comentário! +1 Pacote Misterioso grátis e +25 🪙 no K League Clash!",
+        }
+      : {
+          heading: "Supporter Comments & Pack Rewards",
+          sub: "Read articles (+15 pts, free Mystery Pack every 3 reads) and drop comments (+25 pts, free Mystery Pack every 2 comments) to unlock cards in K League Clash TCG!",
+          namePlaceholder: "Supporter nickname",
+          bodyPlaceholder: "Share your matchday take, tactical thoughts, or player shoutout...",
+          postBtn: "Post Comment (+25 🪙)",
+          ripCta: "Rip Packs in K League Clash →",
+          empty: "Be the first supporter to drop a comment on this piece!",
+          deleteLabel: "Delete",
+          legalNote: "Sign in with a free 14+ Supporter Account in K League Clash to publish comments globally; guest notes stay private in your browser.",
+          privacyLabel: "Privacy",
+          termsLabel: "Terms",
+          readToast: "📖 Article read! +15 🪙 ({n}/3 articles toward a free Mystery Pack)",
+          readPackToast: "🎁 3 Articles Read! +1 FREE Mystery Pack & +15 🪙 added to K League Clash!",
+          commentToast: "💬 Comment posted! +25 🪙 ({n}/2 comments toward a free Mystery Pack)",
+          commentPackToast: "🎁 Comment Bonus! +1 FREE Mystery Pack & +25 🪙 added to K League Clash!",
+        };
+---
+
+{
+  isArticle && (
+    <section
+      class="fe-comments mx-auto mt-10 max-w-5xl rounded-2xl border p-5 sm:p-7"
+      data-fan-engagement
+      data-page-path={pagePath}
+      data-clash-href={clashHref}
+      data-supabase-url={supabaseUrl}
+      data-supabase-key={supabaseAnonKey}
+      data-read-toast={copy.readToast}
+      data-read-pack-toast={copy.readPackToast}
+      data-comment-toast={copy.commentToast}
+      data-comment-pack-toast={copy.commentPackToast}
+      data-empty={copy.empty}
+      data-delete-label={copy.deleteLabel}
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-black tracking-tight text-white sm:text-xl">{copy.heading}</h2>
+          <p class="mt-1 text-xs leading-5 sm:text-sm" style="color: var(--color-link);">{copy.sub}</p>
+        </div>
+        <a
+          href={clashHref}
+          class="inline-flex items-center gap-1 rounded-full px-4 py-2 text-xs font-black no-underline"
+          style="background: #ffe38a; color: #0b1752;"
+        >
+          🎁 {copy.ripCta}
+        </a>
+      </div>
+
+      <form class="mt-4 grid gap-3" data-fe-form>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="fe-hp" data-fe-hp />
+        <div class="grid gap-3 sm:grid-cols-[14rem_1fr]">
+          <input
+            type="text"
+            name="author"
+            maxlength="24"
+            placeholder={copy.namePlaceholder}
+            class="fe-input"
+            data-fe-author
+          />
+          <textarea
+            name="body"
+            rows="2"
+            maxlength="500"
+            required
+            placeholder={copy.bodyPlaceholder}
+            class="fe-input"
+            data-fe-body
+          ></textarea>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs font-bold text-amber-300" data-fe-status aria-live="polite"></p>
+          <button
+            type="submit"
+            class="inline-flex cursor-pointer items-center rounded-full border-2 border-[#0b1752] bg-[#ffe38a] px-5 py-2 text-xs font-black text-[#0b1752] transition hover:-translate-y-0.5"
+          >
+            {copy.postBtn}
+          </button>
+        </div>
+        <p class="text-[11px] leading-4 opacity-75">
+          {copy.legalNote}{" "}
+          <a href={privacyHref} class="underline" style="color:#ffe38a;">{copy.privacyLabel}</a> ·{" "}
+          <a href={termsHref} class="underline" style="color:#ffe38a;">{copy.termsLabel}</a>
+        </p>
+      </form>
+
+      <div class="mt-5 grid gap-3" data-fe-list>
+        <p class="text-sm opacity-75">{copy.empty}</p>
+      </div>
+    </section>
+  )
+}
+
+<div class="fe-toast" data-fe-toast hidden role="status" aria-live="polite">
+  <span data-fe-toast-msg></span>
+  <a href={clashHref} class="fe-toast-link">{copy.ripCta}</a>
+  <button type="button" class="fe-toast-close" data-fe-toast-close aria-label="Close">✕</button>
+</div>
+
+<script>
+  import { deletePageComment, loadPageComments, postPageComment, recordArticleRead, type SiteComment } from "../lib/fanRewards";
+  import { loadSavedAccount } from "../clash/online";
+
+  const root = document.querySelector<HTMLElement>("[data-fan-engagement]");
+  const toastEl = document.querySelector<HTMLElement>("[data-fe-toast]");
+  const toastMsg = document.querySelector<HTMLElement>("[data-fe-toast-msg]");
+  const toastClose = document.querySelector<HTMLButtonElement>("[data-fe-toast-close]");
+
+  let toastTimer: number | null = null;
+  function showRewardToast(msg: string): void {
+    if (!toastEl || !toastMsg) return;
+    toastMsg.textContent = msg;
+    toastEl.hidden = false;
+    if (toastTimer !== null) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      toastEl.hidden = true;
+    }, 6500);
+  }
+  toastClose?.addEventListener("click", () => {
+    if (toastEl) toastEl.hidden = true;
+  });
+
+  if (root) {
+    const pagePath = root.dataset.pagePath ?? window.location.pathname;
+    const cfg = {
+      supabaseUrl: root.dataset.supabaseUrl ?? "",
+      supabaseAnonKey: root.dataset.supabaseKey ?? "",
+    };
+    const form = root.querySelector<HTMLFormElement>("[data-fe-form]");
+    const authorInput = root.querySelector<HTMLInputElement>("[data-fe-author]");
+    const bodyInput = root.querySelector<HTMLTextAreaElement>("[data-fe-body]");
+    const hpInput = root.querySelector<HTMLInputElement>("[data-fe-hp]");
+    const statusEl = root.querySelector<HTMLElement>("[data-fe-status]");
+    const listEl = root.querySelector<HTMLElement>("[data-fe-list]");
+    const deleteLabel = root.dataset.deleteLabel ?? "Delete";
+
+    // Pre-fill supporter nickname if signed in
+    const acct = loadSavedAccount();
+    if (acct && authorInput && !authorInput.value) authorInput.value = acct.handle;
+
+    const escapeHtml = (s: string) =>
+      s.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch] ?? ch));
+
+    function renderComments(items: SiteComment[]): void {
+      if (!listEl) return;
+      if (!items.length) {
+        listEl.innerHTML = `<p class="text-sm opacity-75">${escapeHtml(root?.dataset.empty ?? "")}</p>`;
+        return;
+      }
+      const me = loadSavedAccount();
+      listEl.innerHTML = items
+        .map((c) => {
+          const canDelete = Boolean(!c.isCloud || (me && c.userId && c.userId === me.id));
+          return `
+          <div class="fe-comment-item">
+            <div class="fe-comment-head">
+              <strong>🦁 ${escapeHtml(c.author)}</strong>
+              <div style="display:flex;align-items:center;gap:0.5rem;">
+                <small>${escapeHtml(c.createdAt.slice(0, 10))}</small>
+                ${canDelete ? `<button type="button" class="fe-del-btn" data-fe-delete="${escapeHtml(c.id)}">${escapeHtml(deleteLabel)}</button>` : ""}
+              </div>
+            </div>
+            <p>${escapeHtml(c.body)}</p>
+          </div>
+        `;
+        })
+        .join("");
+    }
+
+    listEl?.addEventListener("click", async (ev) => {
+      const btn = (ev.target as HTMLElement | null)?.closest<HTMLButtonElement>("[data-fe-delete]");
+      if (!btn?.dataset.feDelete) return;
+      await deletePageComment(cfg, pagePath, btn.dataset.feDelete);
+      const fresh = await loadPageComments(cfg, pagePath);
+      renderComments(fresh);
+    });
+
+    void loadPageComments(cfg, pagePath).then(renderComments);
+
+    // Article read detection: trigger once user scrolls past 45% OR reads for 8 seconds
+    let readTriggered = false;
+    const checkRead = () => {
+      if (readTriggered) return;
+      readTriggered = true;
+      const grant = recordArticleRead(pagePath);
+      if (!grant.alreadyClaimed) {
+        const msg =
+          grant.packs > 0
+            ? (root.dataset.readPackToast ?? "")
+            : (root.dataset.readToast ?? "").replace("{n}", String(grant.readsTowardPack));
+        showRewardToast(msg);
+      }
+    };
+    const onScroll = () => {
+      const scrollable = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (window.scrollY / scrollable >= 0.45) {
+        window.removeEventListener("scroll", onScroll);
+        checkRead();
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.setTimeout(checkRead, 8000);
+
+    // Handle posting a comment
+    form?.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      if (!bodyInput || !statusEl) return;
+      const res = await postPageComment(cfg, {
+        pagePath,
+        author: authorInput?.value ?? "",
+        body: bodyInput.value,
+        honeypot: hpInput?.value ?? "",
+      });
+      if (!res.ok) {
+        statusEl.textContent = res.error ?? "Could not post comment.";
+        return;
+      }
+      bodyInput.value = "";
+      const fresh = await loadPageComments(cfg, pagePath);
+      renderComments(fresh);
+      if (res.reward && !res.reward.alreadyClaimed) {
+        const msg =
+          res.reward.packs > 0
+            ? (root.dataset.commentPackToast ?? "")
+            : (root.dataset.commentToast ?? "").replace("{n}", String(res.reward.commentsTowardPack));
+        statusEl.textContent = msg;
+        showRewardToast(msg);
+      } else {
+        statusEl.textContent = "✓ Comment added!";
+      }
+    });
+  }
+</script>
+
+<style is:global>
+  .fe-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .fe-del-btn {
+    border: 1px solid rgba(254, 202, 202, 0.35);
+    border-radius: 999px;
+    background: transparent;
+    color: #fecaca;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.1rem 0.5rem;
+    cursor: pointer;
+  }
+  .fe-del-btn:hover {
+    background: rgba(235, 0, 59, 0.25);
+  }
+  .fe-comments {
+    border-color: color-mix(in srgb, var(--color-gold) 32%, var(--color-rule));
+    background: linear-gradient(155deg, rgba(13, 24, 77, 0.84), rgba(9, 12, 32, 0.92));
+  }
+
+  .fe-input {
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0.8rem;
+    background: rgba(9, 12, 32, 0.72);
+    color: #f7f8ff;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.88rem;
+  }
+
+  .fe-input:focus {
+    outline: 2px solid #ffe38a;
+    border-color: #ffe38a;
+  }
+
+  .fe-comment-item {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.9rem;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 0.7rem 0.9rem;
+  }
+
+  .fe-comment-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: #ffe38a;
+  }
+
+  .fe-comment-head small {
+    color: #a8aec9;
+  }
+
+  .fe-comment-item p {
+    margin: 0.3rem 0 0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #e6ebff;
+    white-space: pre-wrap;
+  }
+
+  .fe-toast {
+    position: fixed;
+    right: 1rem;
+    bottom: 1rem;
+    z-index: 80;
+    max-width: min(92vw, 24rem);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    border: 2px solid #ffe38a;
+    border-radius: 1rem;
+    background: rgba(11, 23, 82, 0.96);
+    color: #f7f8ff;
+    font-size: 0.82rem;
+    font-weight: 800;
+    padding: 0.7rem 0.9rem;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  }
+
+  .fe-toast[hidden] {
+    display: none;
+  }
+
+  .fe-toast-link {
+    border-radius: 999px;
+    background: #ffe38a;
+    color: #0b1752;
+    font-size: 0.74rem;
+    font-weight: 900;
+    padding: 0.25rem 0.7rem;
+    text-decoration: none;
+  }
+
+  .fe-toast-close {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: #c2c7df;
+    font-weight: 900;
+    cursor: pointer;
+  }
+</style>

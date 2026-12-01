@@ -1,0 +1,25 @@
+name: Keep Supabase project awake
+
+on:
+  schedule:
+    # Run every 3 days at 04:15 UTC so Supabase Free tier never pauses after 7 days of inactivity
+    - cron: "15 4 */3 * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lightweight read-only leaderboard ping
+        env:
+          SUPABASE_URL: ${{ secrets.PUBLIC_SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Supabase secrets not configured; skipping ping."
+            exit 0
+          fi
+          curl -fsS \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            "${SUPABASE_URL%/}/rest/v1/tcg_leaderboard?select=handle&limit=1" >/dev/null
+          echo "Supabase keep-alive ping succeeded."

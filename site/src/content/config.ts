@@ -106,6 +106,8 @@ const articleSchema = z.object({
   player: z.string().optional(),
   /** Short label shown on the card and list, e.g. "Part 1". */
   part: z.string().optional(),
+  /** Optional custom Open Graph preview image path under public/. */
+  ogImage: z.string().optional(),
   order: z.number().default(0),
   tags: z.array(z.string()).default([]),
 });

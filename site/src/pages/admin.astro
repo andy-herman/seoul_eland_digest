@@ -1,0 +1,567 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
+---
+
+<BaseLayout
+  title="Admin Dashboard | Seoul E-Land Digest"
+  description="Private site administration dashboard."
+  robots="noindex, nofollow"
+>
+  <section
+    class="adm-shell mx-auto max-w-6xl"
+    data-admin-root
+    data-supabase-url={supabaseUrl}
+    data-supabase-key={supabaseAnonKey}
+  >
+    <header class="supporter-panel rounded-[1.5rem] p-5 sm:p-7">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="eyebrow">Private Operations · Server-Verified RBAC</p>
+          <h1 class="mt-2 text-2xl font-black uppercase tracking-tight sm:text-4xl">Seoul E-Land Digest Admin</h1>
+          <p class="mt-1 text-sm" style="color: var(--color-link);" data-adm-sub>
+            Sign in with your verified Admin account to view visitors, reader inquiries, subscribers, and comment moderation.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2" data-adm-actions hidden>
+          <button type="button" class="adm-btn" data-adm-refresh>↻ Refresh</button>
+          <button type="button" class="adm-btn is-ghost" data-adm-signout>Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Login Gate -->
+    <div class="adm-card mt-6 max-w-md mx-auto" data-adm-login>
+      <h2 class="m-0 text-lg font-black text-white">Admin Sign In</h2>
+      <p class="mt-1 text-xs" style="color: var(--color-link);">
+        Access is strictly enforced inside Postgres (<code>app_private.admin_users</code>). Regular supporter accounts cannot read admin data.
+      </p>
+      <p class="adm-err mt-3" data-adm-err hidden></p>
+      <form class="mt-4 grid gap-3" data-adm-login-form>
+        <label class="grid gap-1 text-xs font-extrabold text-slate-200">
+          <span>Admin Email</span>
+          <input type="email" name="email" required class="adm-input" placeholder="you@seoulelanddigest.com" />
+        </label>
+        <label class="grid gap-1 text-xs font-extrabold text-slate-200">
+          <span>Password</span>
+          <input type="password" name="password" required minlength="8" class="adm-input" placeholder="••••••••" />
+        </label>
+        <button type="submit" class="adm-btn is-gold mt-1">Sign In to Admin</button>
+      </form>
+    </div>
+
+    <!-- Verified Admin Dashboard -->
+    <div class="mt-6 grid gap-5" data-adm-board hidden>
+      <div class="adm-kpi-grid" data-adm-kpis></div>
+
+      <div class="adm-tabs" role="tablist">
+        <button type="button" class="adm-tab is-active" data-adm-tab="visitors">📈 Visitors & Top Pages</button>
+        <button type="button" class="adm-tab" data-adm-tab="inquiries">📬 Inquiries <span class="adm-pill" data-adm-inq-badge>0</span></button>
+        <button type="button" class="adm-tab" data-adm-tab="subscribers">✉️ Subscribers & Emails</button>
+        <button type="button" class="adm-tab" data-adm-tab="comments">💬 Comment Moderation</button>
+        <button type="button" class="adm-tab" data-adm-tab="supporters">🦁 All Supporters</button>
+      </div>
+
+      <div class="adm-card" data-adm-panel="visitors"></div>
+      <div class="adm-card" data-adm-panel="inquiries" hidden></div>
+      <div class="adm-card" data-adm-panel="subscribers" hidden></div>
+      <div class="adm-card" data-adm-panel="comments" hidden></div>
+      <div class="adm-card" data-adm-panel="supporters" hidden></div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { loadSavedAccount, refreshAccountSession, saveAccountLocal, signInAccount, type SupporterAccount } from "../clash/online";
+
+  interface DashboardData {
+    summary: {
+      totalSupporters: number;
+      emailSubscribers: number;
+      subscribersByLang: Record<string, number>;
+      supportersByCountry: Record<string, number>;
+      viewsToday: number;
+      views7d: number;
+      views30d: number;
+      openInquiries: number;
+      totalComments: number;
+      hiddenComments: number;
+      totalGoals: number;
+      totalPacks: number;
+    };
+    topPages: { page_slug: string; locale: string; views: number }[];
+    dailyViews: { day: string; views: number }[];
+    inquiries: { id: string; name: string; email: string; category: string; locale: string; message: string; status: string; created_at: string }[];
+    comments: { id: string; page_slug: string; author_handle: string; body: string; hidden: boolean; created_at: string }[];
+    supporters: {
+      id: string;
+      handle: string;
+      email: string;
+      country_code: string;
+      preferred_lang: string;
+      email_opt_in: boolean;
+      unsubscribe_token: string;
+      total_goals: number;
+      wins: number;
+      cards_owned: number;
+      packs_opened: number;
+      created_at: string;
+    }[];
+  }
+
+  const rootEl = document.querySelector<HTMLElement>("[data-admin-root]");
+  if (rootEl) {
+    const root: HTMLElement = rootEl;
+    const cfg = {
+      supabaseUrl: (root.dataset.supabaseUrl ?? "").replace(/\/$/, ""),
+      supabaseAnonKey: root.dataset.supabaseKey ?? "",
+    };
+    const loginCard = root.querySelector<HTMLElement>("[data-adm-login]")!;
+    const loginForm = root.querySelector<HTMLFormElement>("[data-adm-login-form]")!;
+    const errEl = root.querySelector<HTMLElement>("[data-adm-err]")!;
+    const subEl = root.querySelector<HTMLElement>("[data-adm-sub]")!;
+    const actionsEl = root.querySelector<HTMLElement>("[data-adm-actions]")!;
+    const boardEl = root.querySelector<HTMLElement>("[data-adm-board]")!;
+    const kpisEl = root.querySelector<HTMLElement>("[data-adm-kpis]")!;
+    const inqBadge = root.querySelector<HTMLElement>("[data-adm-inq-badge]")!;
+
+    let acct: SupporterAccount | null = loadSavedAccount();
+    let dash: DashboardData | null = null;
+    let activeTab = "visitors";
+    let subLangFilter = "all";
+
+    const esc = (s: unknown) =>
+      String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] ?? c));
+
+    async function callRpc<T>(fn: string, body: Record<string, unknown> = {}): Promise<{ ok: boolean; data?: T; error?: string }> {
+      if (!acct?.accessToken || !cfg.supabaseUrl) return { ok: false, error: "Not signed in." };
+      const send = (token: string) =>
+        fetch(`${cfg.supabaseUrl}/rest/v1/rpc/${fn}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: cfg.supabaseAnonKey,
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(body),
+        });
+      let res = await send(acct.accessToken);
+      if (res.status === 401 && acct.refreshToken) {
+        acct = await refreshAccountSession(cfg, acct);
+        if (acct.accessToken) res = await send(acct.accessToken);
+      }
+      if (!res.ok) {
+        const j = (await res.json().catch(() => ({}))) as { message?: string };
+        return { ok: false, error: j.message || `HTTP ${res.status}` };
+      }
+      const txt = await res.text();
+      return { ok: true, data: txt ? (JSON.parse(txt) as T) : undefined };
+    }
+
+    function showError(msg: string): void {
+      errEl.textContent = msg;
+      errEl.hidden = !msg;
+    }
+
+    function renderAll(): void {
+      if (!dash) return;
+      const s = dash.summary;
+      const byLang = s.subscribersByLang || {};
+      inqBadge.textContent = String(s.openInquiries);
+      kpisEl.innerHTML = `
+        <div class="adm-kpi"><small>Views (Today / 7d / 30d)</small><strong>${s.viewsToday} / ${s.views7d} / ${s.views30d}</strong></div>
+        <div class="adm-kpi"><small>Opted-In Email Subscribers</small><strong>${s.emailSubscribers}</strong><span>EN ${byLang.en ?? 0} · KO ${byLang.ko ?? 0} · PT ${byLang.pt ?? 0}</span></div>
+        <div class="adm-kpi"><small>Supporter Accounts</small><strong>${s.totalSupporters}</strong><span>${s.totalGoals} goals · ${s.totalPacks} packs</span></div>
+        <div class="adm-kpi"><small>Open Inquiries</small><strong>${s.openInquiries}</strong><span>${s.totalComments} comments (${s.hiddenComments} hidden)</span></div>
+      `;
+
+      // Tab 1: Visitors & Top Pages
+      const maxDaily = Math.max(1, ...dash.dailyViews.map((d) => d.views));
+      const dailyHtml = dash.dailyViews.length
+        ? dash.dailyViews
+            .map(
+              (d) => `
+          <div class="adm-bar-row">
+            <span>${esc(d.day)}</span>
+            <div class="adm-bar-track"><i style="width:${Math.max(4, Math.round((d.views / maxDaily) * 100))}%"></i></div>
+            <strong>${d.views}</strong>
+          </div>
+        `,
+            )
+            .join("")
+        : `<p class="adm-muted">Page views will appear here automatically as readers visit pages.</p>`;
+
+      const countryHtml = Object.entries(s.supportersByCountry || {}).length
+        ? Object.entries(s.supportersByCountry)
+            .map(([code, cnt]) => `<span class="adm-chip">${esc(code)}: ${cnt}</span>`)
+            .join("")
+        : `<span class="adm-muted">No supporters yet</span>`;
+
+      const topHtml = dash.topPages.length
+        ? `<table class="adm-table"><thead><tr><th>Page</th><th>Locale</th><th>30d Views</th></tr></thead><tbody>${dash.topPages
+            .map((p) => `<tr><td><code>${esc(p.page_slug)}</code></td><td>${esc(p.locale.toUpperCase())}</td><td><strong>${p.views}</strong></td></tr>`)
+            .join("")}</tbody></table>`
+        : `<p class="adm-muted">No visits recorded yet.</p>`;
+
+      root.querySelector<HTMLElement>('[data-adm-panel="visitors"]')!.innerHTML = `
+        <div class="grid gap-6 lg:grid-cols-2">
+          <div>
+            <h2 class="adm-h2">Daily Page Views (Last 14 Days)</h2>
+            <div class="mt-3 grid gap-2">${dailyHtml}</div>
+            <h3 class="adm-h2 mt-6">Supporters by Country</h3>
+            <div class="mt-2 flex flex-wrap gap-2">${countryHtml}</div>
+          </div>
+          <div>
+            <h2 class="adm-h2">Top Pages (30 Days)</h2>
+            <div class="adm-scroll mt-3">${topHtml}</div>
+          </div>
+        </div>
+      `;
+
+      // Tab 2: Inquiries Inbox
+      const inqHtml = dash.inquiries.length
+        ? dash.inquiries
+            .map(
+              (q) => `
+          <article class="adm-item ${q.status === "resolved" ? "is-dim" : ""}">
+            <div class="adm-item-head">
+              <div>
+                <strong>${esc(q.name)}</strong>
+                <a href="mailto:${encodeURIComponent(q.email)}" class="adm-mail">${esc(q.email)}</a>
+                <span class="adm-chip">${esc(q.category)}</span>
+                <span class="adm-chip">${esc(q.locale.toUpperCase())}</span>
+                <span class="adm-chip ${q.status === "open" ? "is-warn" : ""}">${esc(q.status)}</span>
+              </div>
+              <small>${esc(q.created_at.slice(0, 16).replace("T", " "))}</small>
+            </div>
+            <p class="adm-msg">${esc(q.message)}</p>
+            <div class="adm-item-actions">
+              <button type="button" class="adm-btn" data-inq-toggle="${esc(q.id)}" data-next-status="${q.status === "open" ? "resolved" : "open"}">
+                ${q.status === "open" ? "✓ Mark Resolved" : "↺ Reopen"}
+              </button>
+              <button type="button" class="adm-btn is-danger" data-inq-del="${esc(q.id)}">🗑 Delete</button>
+            </div>
+          </article>
+        `,
+            )
+            .join("")
+        : `<p class="adm-muted">No reader inquiries yet. Messages sent via About → Contact appear here.</p>`;
+
+      root.querySelector<HTMLElement>('[data-adm-panel="inquiries"]')!.innerHTML = `
+        <h2 class="adm-h2">Reader Inquiries Inbox (${dash.inquiries.length})</h2>
+        <div class="mt-3 grid gap-3">${inqHtml}</div>
+      `;
+
+      // Tab 3: Email Subscribers + Broadcast Helper
+      const opted = dash.supporters.filter((u) => u.email_opt_in && (subLangFilter === "all" || u.preferred_lang === subLangFilter));
+      const subRows = opted.length
+        ? `<table class="adm-table"><thead><tr><th>Handle</th><th>Email</th><th>Country</th><th>Language</th><th>Joined</th></tr></thead><tbody>${opted
+            .map(
+              (u) =>
+                `<tr><td><strong>${esc(u.handle)}</strong></td><td>${esc(u.email)}</td><td>${esc(u.country_code)}</td><td><span class="adm-chip">${esc(u.preferred_lang.toUpperCase())}</span></td><td>${esc(u.created_at.slice(0, 10))}</td></tr>`,
+            )
+            .join("")}</tbody></table>`
+        : `<p class="adm-muted">No opted-in subscribers in this filter yet.</p>`;
+
+      root.querySelector<HTMLElement>('[data-adm-panel="subscribers"]')!.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="adm-h2">Opted-In Article Email Subscribers (${opted.length})</h2>
+          <div class="flex flex-wrap gap-2">
+            ${["all", "en", "ko", "pt"]
+              .map(
+                (l) =>
+                  `<button type="button" class="adm-btn ${subLangFilter === l ? "is-gold" : "is-ghost"}" data-sub-lang="${l}">${l === "all" ? "All" : l.toUpperCase()}</button>`,
+              )
+              .join("")}
+            <button type="button" class="adm-btn" data-export-subs>⬇ Export CSV</button>
+          </div>
+        </div>
+        <div class="adm-scroll mt-3">${subRows}</div>
+        <div class="adm-broadcast mt-6">
+          <h3 class="adm-h2">Send New Article Email Update (EN / KO / PT)</h3>
+          <p class="adm-muted mt-1">Run this locally whenever you publish a new article (uses your free Resend account to send each subscriber their exact preferred language with a one-click unsubscribe link):</p>
+          <pre class="adm-code">python3 scripts/send_article_update_email.py \\
+  --slug 2026-k-league-clash-tcg \\
+  --title-en "Introducing K League Clash TCG" \\
+  --title-ko "K League Clash TCG 공개" \\
+  --title-pt "Conheça o K League Clash TCG" \\
+  --dry-run</pre>
+        </div>
+      `;
+
+      // Tab 4: Comment Moderation
+      const cmHtml = dash.comments.length
+        ? dash.comments
+            .map(
+              (c) => `
+          <article class="adm-item ${c.hidden ? "is-dim" : ""}">
+            <div class="adm-item-head">
+              <div>
+                <strong>🦁 ${esc(c.author_handle)}</strong>
+                <code>${esc(c.page_slug)}</code>
+                ${c.hidden ? `<span class="adm-chip is-warn">HIDDEN</span>` : ""}
+              </div>
+              <small>${esc(c.created_at.slice(0, 16).replace("T", " "))}</small>
+            </div>
+            <p class="adm-msg">${esc(c.body)}</p>
+            <div class="adm-item-actions">
+              <button type="button" class="adm-btn" data-cm-hide="${esc(c.id)}" data-next-hidden="${c.hidden ? "false" : "true"}">
+                ${c.hidden ? "👁 Unhide" : "🙈 Hide"}
+              </button>
+              <button type="button" class="adm-btn is-danger" data-cm-del="${esc(c.id)}">🗑 Delete</button>
+            </div>
+          </article>
+        `,
+            )
+            .join("")
+        : `<p class="adm-muted">No public supporter comments yet.</p>`;
+
+      root.querySelector<HTMLElement>('[data-adm-panel="comments"]')!.innerHTML = `
+        <h2 class="adm-h2">Comment Moderation Queue (${dash.comments.length})</h2>
+        <div class="mt-3 grid gap-3">${cmHtml}</div>
+      `;
+
+      // Tab 5: All Supporters
+      const supRows = dash.supporters.length
+        ? `<table class="adm-table"><thead><tr><th>Handle</th><th>Email</th><th>Country</th><th>Lang</th><th>Emails</th><th>Goals</th><th>Cards</th><th>Joined</th></tr></thead><tbody>${dash.supporters
+            .map(
+              (u) =>
+                `<tr><td><strong>${esc(u.handle)}</strong></td><td>${esc(u.email)}</td><td>${esc(u.country_code)}</td><td>${esc(u.preferred_lang.toUpperCase())}</td><td>${u.email_opt_in ? "✅" : "—"}</td><td>${u.total_goals}</td><td>${u.cards_owned}</td><td>${esc(u.created_at.slice(0, 10))}</td></tr>`,
+            )
+            .join("")}</tbody></table>`
+        : `<p class="adm-muted">No registered supporters yet.</p>`;
+
+      root.querySelector<HTMLElement>('[data-adm-panel="supporters"]')!.innerHTML = `
+        <h2 class="adm-h2">Registered Supporter Accounts (${dash.supporters.length})</h2>
+        <div class="adm-scroll mt-3">${supRows}</div>
+      `;
+
+      root.querySelectorAll<HTMLElement>("[data-adm-tab]").forEach((btn) => {
+        btn.classList.toggle("is-active", btn.dataset.admTab === activeTab);
+      });
+      root.querySelectorAll<HTMLElement>("[data-adm-panel]").forEach((panel) => {
+        panel.hidden = panel.dataset.admPanel !== activeTab;
+      });
+    }
+
+    async function loadDashboard(): Promise<void> {
+      showError("");
+      const res = await callRpc<DashboardData>("admin_get_dashboard");
+      if (!res.ok || !res.data) {
+        dash = null;
+        boardEl.hidden = true;
+        actionsEl.hidden = true;
+        loginCard.hidden = false;
+        if (acct) {
+          showError(
+            res.error?.includes("Forbidden")
+              ? `Signed in as ${acct.email}, which is not an Admin account. Add your user_id to app_private.admin_users in Supabase SQL Editor.`
+              : res.error || "Please sign in with your Admin account.",
+          );
+        }
+        return;
+      }
+      dash = res.data;
+      loginCard.hidden = true;
+      actionsEl.hidden = false;
+      boardEl.hidden = false;
+      subEl.textContent = `Signed in as Admin (${acct?.email ?? ""}) · Live Supabase production data.`;
+      renderAll();
+    }
+
+    loginForm.addEventListener("submit", async (ev) => {
+      ev.preventDefault();
+      showError("");
+      const fd = new FormData(loginForm);
+      const res = await signInAccount(cfg, {
+        email: String(fd.get("email") ?? ""),
+        password: String(fd.get("password") ?? ""),
+      });
+      if (!res.ok || !res.account) {
+        showError(res.error ?? "Sign in failed.");
+        return;
+      }
+      acct = res.account;
+      await loadDashboard();
+    });
+
+    root.addEventListener("click", async (ev) => {
+      const t = (ev.target as HTMLElement | null)?.closest<HTMLElement>(
+        "[data-adm-tab],[data-adm-refresh],[data-adm-signout],[data-sub-lang],[data-export-subs],[data-inq-toggle],[data-inq-del],[data-cm-hide],[data-cm-del]",
+      );
+      if (!t) return;
+
+      if (t.dataset.admTab) {
+        activeTab = t.dataset.admTab;
+        renderAll();
+      } else if (t.hasAttribute("data-adm-refresh")) {
+        await loadDashboard();
+      } else if (t.hasAttribute("data-adm-signout")) {
+        acct = null;
+        dash = null;
+        saveAccountLocal(null);
+        boardEl.hidden = true;
+        actionsEl.hidden = true;
+        loginCard.hidden = false;
+        showError("");
+      } else if (t.dataset.subLang) {
+        subLangFilter = t.dataset.subLang;
+        renderAll();
+      } else if (t.hasAttribute("data-export-subs") && dash) {
+        const rows = dash.supporters.filter((u) => u.email_opt_in && (subLangFilter === "all" || u.preferred_lang === subLangFilter));
+        const csv = [
+          "email,handle,country_code,preferred_lang,unsubscribe_token,created_at",
+          ...rows.map((u) =>
+            [u.email, u.handle, u.country_code, u.preferred_lang, u.unsubscribe_token, u.created_at]
+              .map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`)
+              .join(","),
+          ),
+        ].join("\n");
+        const blob = new Blob([csv], { type: "text/csv" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `seoul-eland-subscribers-${subLangFilter}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      } else if (t.dataset.inqToggle) {
+        await callRpc("admin_set_inquiry_status", { p_id: t.dataset.inqToggle, p_status: t.dataset.nextStatus });
+        await loadDashboard();
+      } else if (t.dataset.inqDel) {
+        await callRpc("admin_delete_inquiry", { p_id: t.dataset.inqDel });
+        await loadDashboard();
+      } else if (t.dataset.cmHide) {
+        await callRpc("admin_set_comment_hidden", { p_id: t.dataset.cmHide, p_hidden: t.dataset.nextHidden === "true" });
+        await loadDashboard();
+      } else if (t.dataset.cmDel) {
+        await callRpc("admin_delete_comment", { p_id: t.dataset.cmDel });
+        await loadDashboard();
+      }
+    });
+
+    if (acct?.mode === "supabase" && acct.accessToken) {
+      void loadDashboard();
+    }
+  }
+</script>
+
+<style is:global>
+  .adm-card {
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 1.25rem;
+    background: rgba(11, 23, 82, 0.56);
+    padding: 1.25rem;
+    color: #fff;
+  }
+  .adm-input {
+    width: 100%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0.7rem;
+    background: rgba(9, 12, 32, 0.78);
+    padding: 0.55rem 0.78rem;
+    color: #fff;
+    font-size: 0.88rem;
+  }
+  .adm-btn {
+    border: 1px solid rgba(255, 227, 138, 0.45);
+    border-radius: 999px;
+    background: rgba(17, 62, 174, 0.55);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 0.42rem 0.95rem;
+    cursor: pointer;
+  }
+  .adm-btn.is-gold { background: #ffe38a; color: #0b1752; border-color: #0b1752; }
+  .adm-btn.is-ghost { background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.2); }
+  .adm-btn.is-danger { background: rgba(235, 0, 59, 0.25); border-color: #eb003b; color: #fecaca; }
+  .adm-err {
+    border: 1px solid #eb003b;
+    border-radius: 0.75rem;
+    background: rgba(235, 0, 59, 0.2);
+    padding: 0.55rem 0.8rem;
+    font-size: 0.8rem;
+    color: #fecaca;
+  }
+  .adm-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 0.85rem;
+  }
+  .adm-kpi {
+    border: 1px solid rgba(255, 227, 138, 0.26);
+    border-radius: 1.1rem;
+    background: rgba(9, 12, 32, 0.72);
+    padding: 0.95rem 1.05rem;
+    display: grid;
+    gap: 0.2rem;
+  }
+  .adm-kpi small { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9fb0db; font-weight: 800; }
+  .adm-kpi strong { font-size: 1.55rem; font-weight: 900; color: #ffe38a; }
+  .adm-kpi span { font-size: 0.74rem; color: #cbd5f5; }
+  .adm-tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .adm-tab {
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(9, 12, 32, 0.7);
+    color: #d6dcf5;
+    font-size: 0.8rem;
+    font-weight: 800;
+    padding: 0.42rem 0.95rem;
+    cursor: pointer;
+  }
+  .adm-tab.is-active { background: #ffe38a; color: #0b1752; border-color: #ffe38a; }
+  .adm-pill {
+    display: inline-block;
+    margin-left: 0.3rem;
+    border-radius: 999px;
+    background: #eb003b;
+    color: #fff;
+    font-size: 0.68rem;
+    padding: 0.05rem 0.42rem;
+  }
+  .adm-h2 { margin: 0; font-size: 1.05rem; font-weight: 900; color: #ffe38a; }
+  .adm-muted { font-size: 0.84rem; color: #9fb0db; }
+  .adm-scroll { overflow-x: auto; }
+  .adm-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .adm-table th, .adm-table td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  .adm-table th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9fb0db; }
+  .adm-bar-row { display: grid; grid-template-columns: 6rem 1fr 3rem; align-items: center; gap: 0.6rem; font-size: 0.78rem; }
+  .adm-bar-track { height: 0.65rem; border-radius: 999px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+  .adm-bar-track i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #b38259, #ffe38a); }
+  .adm-chip {
+    display: inline-block;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #eaf0ff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.12rem 0.5rem;
+  }
+  .adm-chip.is-warn { background: rgba(235, 0, 59, 0.28); color: #fecaca; }
+  .adm-item {
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 0.95rem;
+    background: rgba(9, 12, 32, 0.68);
+    padding: 0.85rem 1rem;
+  }
+  .adm-item.is-dim { opacity: 0.62; }
+  .adm-item-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; align-items: center; }
+  .adm-mail { color: #67e8f9; font-size: 0.8rem; margin-left: 0.45rem; }
+  .adm-msg { margin: 0.55rem 0; font-size: 0.88rem; line-height: 1.5; color: #eaf0ff; white-space: pre-wrap; }
+  .adm-item-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .adm-code {
+    margin-top: 0.5rem;
+    overflow-x: auto;
+    border-radius: 0.8rem;
+    background: #060918;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 0.8rem;
+    font-size: 0.78rem;
+    color: #ffe38a;
+  }
+</style>

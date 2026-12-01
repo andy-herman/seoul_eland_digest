@@ -1,0 +1,194 @@
+---
+import type { Locale } from "../lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
+
+const copy =
+  locale === "ko"
+    ? {
+        heading: "문의 보내기",
+        sub: "정정 요청, 제보, 게임 버그, 개인정보 문의 등을 남겨 주시면 관리자 대시보드로 바로 전달됩니다.",
+        name: "이름 또는 닉네임",
+        email: "답변 받을 이메일",
+        category: "문의 유형",
+        cats: [
+          ["general", "일반 문의 / 피드백"],
+          ["correction", "기사 정정 / 번역 수정"],
+          ["bug", "게임 버그 신고"],
+          ["rights", "저작권 / 출처 문의"],
+          ["privacy", "개인정보 / 계정 문의"],
+          ["partnership", "협업 / 기타"],
+        ],
+        message: "내용 (최소 5자)",
+        submit: "문의 보내기",
+        sending: "전송 중...",
+        ok: "문의가 접수되었습니다! 확인 후 이메일로 답변드리겠습니다.",
+        err: "전송에 실패했습니다. 잠시 후 다시 시도하거나 hello@seoulelanddigest.com으로 이메일을 보내 주세요.",
+      }
+    : locale === "pt"
+      ? {
+          heading: "Envie uma mensagem",
+          sub: "Dúvidas, correções de tradução, bugs nos jogos ou pedidos de privacidade vão direto para o painel do editor.",
+          name: "Seu nome ou apelido",
+          email: "E-mail para resposta",
+          category: "Assunto",
+          cats: [
+            ["general", "Feedback / Mensagem geral"],
+            ["correction", "Correção de artigo ou tradução"],
+            ["bug", "Erro em algum jogo"],
+            ["rights", "Direitos autorais / créditos"],
+            ["privacy", "Privacidade / conta"],
+            ["partnership", "Parcerias / imprensa"],
+          ],
+          message: "Sua mensagem (mínimo 5 caracteres)",
+          submit: "Enviar mensagem",
+          sending: "Enviando...",
+          ok: "Mensagem recebida! Obrigado pelo contato, responderei por e-mail em breve.",
+          err: "Não foi possível enviar agora. Tente novamente ou escreva para hello@seoulelanddigest.com.",
+        }
+      : {
+          heading: "Send an inquiry",
+          sub: "Corrections, feedback, game bug reports, rights notices, or privacy requests go straight to my admin inbox.",
+          name: "Your name or supporter handle",
+          email: "Email for reply",
+          category: "Topic",
+          cats: [
+            ["general", "General feedback / question"],
+            ["correction", "Match report or translation correction"],
+            ["bug", "Game bug report"],
+            ["rights", "Rights / credit request"],
+            ["privacy", "Privacy / account request"],
+            ["partnership", "Press / collaboration"],
+          ],
+          message: "Your message (at least 5 characters)",
+          submit: "Send inquiry",
+          sending: "Sending...",
+          ok: "Inquiry received! Thanks for writing in. I will reply by email soon.",
+          err: "Could not send right now. Please try again or email hello@seoulelanddigest.com.",
+        };
+---
+
+<div
+  class="inq-box mt-6 rounded-2xl border p-5 sm:p-6"
+  data-inq-root
+  data-locale={locale}
+  data-supabase-url={supabaseUrl}
+  data-supabase-key={supabaseAnonKey}
+  data-sending={copy.sending}
+  data-ok={copy.ok}
+  data-err={copy.err}
+>
+  <h3 class="mt-0 text-lg font-black" style="color: var(--color-navy);">{copy.heading}</h3>
+  <p class="mt-1 text-sm" style="color: var(--color-editorial-muted);">{copy.sub}</p>
+
+  <form class="mt-4 grid gap-3" data-inq-form>
+    <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="inq-hp" />
+    <div class="grid gap-3 sm:grid-cols-2">
+      <label class="grid gap-1 text-xs font-extrabold" style="color: var(--color-navy);">
+        <span>{copy.name}</span>
+        <input type="text" name="name" required minlength="1" maxlength="60" class="inq-input" />
+      </label>
+      <label class="grid gap-1 text-xs font-extrabold" style="color: var(--color-navy);">
+        <span>{copy.email}</span>
+        <input type="email" name="email" required maxlength="120" class="inq-input" />
+      </label>
+    </div>
+    <label class="grid gap-1 text-xs font-extrabold" style="color: var(--color-navy);">
+      <span>{copy.category}</span>
+      <select name="category" class="inq-input">
+        {copy.cats.map(([val, label]) => <option value={val}>{label}</option>)}
+      </select>
+    </label>
+    <label class="grid gap-1 text-xs font-extrabold" style="color: var(--color-navy);">
+      <span>{copy.message}</span>
+      <textarea name="message" rows="4" required minlength="5" maxlength="2000" class="inq-input"></textarea>
+    </label>
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <p class="m-0 text-xs font-bold" style="color: var(--color-navy);" data-inq-status aria-live="polite"></p>
+      <button
+        type="submit"
+        class="inline-flex cursor-pointer items-center rounded-full border-2 border-[#0b1752] bg-[#0b1752] px-5 py-2 text-xs font-black text-[#ffe38a] transition hover:opacity-90"
+      >
+        {copy.submit}
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>("[data-inq-root]");
+  const form = box?.querySelector<HTMLFormElement>("[data-inq-form]");
+  const statusEl = box?.querySelector<HTMLElement>("[data-inq-status]");
+
+  form?.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (!box || !statusEl) return;
+    const fd = new FormData(form);
+    if (String(fd.get("website") ?? "").trim()) return;
+
+    const sbUrl = (box.dataset.supabaseUrl ?? "").replace(/\/$/, "");
+    const sbKey = box.dataset.supabaseKey ?? "";
+    const name = String(fd.get("name") ?? "").replace(/[<>]/g, "").trim();
+    const email = String(fd.get("email") ?? "").trim();
+    const category = String(fd.get("category") ?? "general");
+    const message = String(fd.get("message") ?? "").replace(/<[^>]+>/g, "").trim();
+
+    if (!sbUrl || !sbKey) {
+      statusEl.textContent = box.dataset.err ?? "Unavailable.";
+      return;
+    }
+
+    statusEl.textContent = box.dataset.sending ?? "Sending...";
+    try {
+      const res = await fetch(`${sbUrl}/rest/v1/rpc/submit_site_inquiry`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: sbKey },
+        body: JSON.stringify({
+          p_name: name,
+          p_email: email,
+          p_category: category,
+          p_locale: box.dataset.locale ?? "en",
+          p_message: message,
+        }),
+      });
+      if (!res.ok) {
+        const err = (await res.json().catch(() => ({}))) as { message?: string };
+        statusEl.textContent = err.message || (box.dataset.err ?? "Error sending inquiry.");
+        return;
+      }
+      form.reset();
+      statusEl.textContent = box.dataset.ok ?? "Sent!";
+    } catch {
+      statusEl.textContent = box.dataset.err ?? "Error sending inquiry.";
+    }
+  });
+</script>
+
+<style>
+  .inq-box {
+    background: #fff;
+    border-color: #e7dac9;
+  }
+  .inq-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .inq-input {
+    width: 100%;
+    border: 1px solid #d5c7b2;
+    border-radius: 0.7rem;
+    background: #fbf7ef;
+    padding: 0.52rem 0.75rem;
+    color: #0b1752;
+    font-size: 0.88rem;
+  }
+</style>

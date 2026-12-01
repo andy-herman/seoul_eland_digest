@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import QuizNight from "../../components/QuizNight.astro";
+import { QUIZ_STRINGS } from "../../quiz/i18n";
+
+const t = QUIZ_STRINGS.en;
+---
+
+<BaseLayout title={t.pageTitle} description={t.pageDescription} ogImage="/play/quiz/og-quiz.jpg">
+  <QuizNight locale="en" />
+</BaseLayout>

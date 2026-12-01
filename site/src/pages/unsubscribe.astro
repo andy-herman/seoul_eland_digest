@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/paths";
+
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
+---
+
+<BaseLayout
+  title="Unsubscribe | Seoul E-Land Digest"
+  description="Unsubscribe from Seoul E-Land Digest article update emails in one click."
+  robots="noindex, nofollow"
+>
+  <section
+    class="supporter-panel mx-auto max-w-2xl rounded-[1.5rem] p-6 sm:p-10"
+    data-unsub-root
+    data-supabase-url={supabaseUrl}
+    data-supabase-key={supabaseAnonKey}
+  >
+    <p class="eyebrow">Email Preferences</p>
+    <h1 class="mt-3 text-2xl font-black uppercase tracking-tight sm:text-4xl">Article Email Updates</h1>
+    <p class="mt-4 text-base leading-7" style="color: var(--color-link);" data-unsub-status>
+      Checking your unsubscribe link...
+    </p>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <a
+        href={withBase("/")}
+        class="inline-flex items-center rounded-full px-5 py-2.5 text-sm font-black no-underline"
+        style="background: #ffe38a; color: #0b1752;"
+      >
+        Back to Seoul E-Land Digest →
+      </a>
+      <a
+        href={withBase("/play/k-league-clash")}
+        class="inline-flex items-center rounded-full border border-white/25 px-5 py-2.5 text-sm font-bold text-white no-underline"
+      >
+        Manage Account in K League Clash
+      </a>
+    </div>
+  </section>
+
+  <script>
+    const root = document.querySelector<HTMLElement>("[data-unsub-root]");
+    const statusEl = document.querySelector<HTMLElement>("[data-unsub-status]");
+    if (root && statusEl) {
+      const sbUrl = (root.dataset.supabaseUrl ?? "").replace(/\/$/, "");
+      const sbKey = root.dataset.supabaseKey ?? "";
+      const token = new URLSearchParams(window.location.search).get("token")?.trim() ?? "";
+      const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+      if (!token || !uuidRe.test(token)) {
+        statusEl.textContent =
+          "No valid unsubscribe token was found in this link. You can also turn off article emails anytime inside your K League Clash account menu or by emailing hello@seoulelanddigest.com.";
+      } else if (!sbUrl || !sbKey) {
+        statusEl.textContent = "Email preferences service is unavailable right now. Please email hello@seoulelanddigest.com.";
+      } else {
+        fetch(`${sbUrl}/rest/v1/rpc/unsubscribe_by_token`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", apikey: sbKey },
+          body: JSON.stringify({ p_token: token }),
+        })
+          .then((r) => (r.ok ? r.json() : false))
+          .then((ok) => {
+            statusEl.textContent = ok
+              ? "You have been unsubscribed from Seoul E-Land Digest article update emails. Your K League Clash card collection and account remain untouched."
+              : "This unsubscribe link has already been used or is no longer active. If you still receive emails, contact hello@seoulelanddigest.com.";
+          })
+          .catch(() => {
+            statusEl.textContent = "Could not complete unsubscribe right now. Please retry or email hello@seoulelanddigest.com.";
+          });
+      }
+    }
+  </script>
+</BaseLayout>
