@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, alan-carius, player-profile]
 
 A Parte 13 foi [Ahn Joo-wan](/pt/articles/2026-season-review-ahn-joo-wan), o adolescente que chegou mais rápido do que qualquer um planejava. A Parte 14 é a história oposta: o jogador que o Seoul contratou para fazer diferença no meio de 2025 e por quem teve de esperar até o fim de maio de 2026. Carius tem sido o meio-campista mais talentoso do clube quando está em campo, e a pergunta, com seis jogos restantes, é quanto desse talento o corpo vai deixá-lo mostrar.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+A avaliação da 27ª rodada segurou a nota porque, desde Cheonan, ele tinha participado de muitas boas jogadas e de nenhum gol. A reta final mudou isso. Contra o Gimhae marcou o 600º gol da história do clube, um cruzamento que passou por todo mundo, e deu o passe para o primeiro gol da carreira de Son Hyuk-chan. Contra o Chungnam Asan entrou para a última meia hora e fez o lançamento diagonal que Euller transformou no primeiro gol, sua quarta assistência na temporada. Contra o Gyeongnam foi o jogador mais agudo em campo no segundo tempo. Foi titular na semifinal, chutou perto do gol depois de receber de Euller no início do segundo tempo e saiu quando o desenho mudou. A maior parte de seus minutos ainda vem do banco. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: B.** Antes, B menos na 27ª rodada. Um gol e duas assistências na reta final são a produção final que a avaliação pedia.
+
 ## A temporada em um parágrafo
 
 Carius é brasileiro, revelado pelo Volta Redonda, com passagem pela base do Flamengo e carreira que passou por Áustria, Turquia e Japão antes da Arábia Saudita. Chegou de lá em junho de 2025 como artilheiro da segunda divisão saudita, 20 gols e 8 assistências em 33 jogos pelo Al-Adalah, e recebeu a camisa 10 para jogar ao lado de Euller. Na estreia, em Cheongju, em 5 de julho de 2025, entrou no segundo tempo, tentou passar por um marcador nos acréscimos e caiu sem contato: tendão de Aquiles direito rompido. Passou sete meses se recuperando no Brasil, voltou ao grupo para a pré-temporada, e o clube o segurou de propósito. Foi relacionado pela primeira vez na 10ª rodada, jogou pela primeira vez na 11ª e marcou seu primeiro gol na K League saindo do banco contra o Jeonnam, na 14ª, o gol da vitória no fim que levou o Seoul ao segundo lugar. Em julho fez a melhor partida individual de qualquer jogador do elenco neste ano, um gol e duas assistências contra o Cheonan e o prêmio de melhor da 19ª rodada. Desde o meio do ano é peça fixa do time principal, o meia pela esquerda no 4-3-3 de Kim Do-gyun. Também está há oito jogos sem gol nem assistência, e ele mesmo disse que o tendão ainda dói.
@@ -65,14 +73,8 @@ O Seoul disputou 26 jogos de liga. Carius perdeu os nove primeiros por causa do 
 
 Carius tem sido o que o Seoul esperava em lampejos e o que temia no intervalo entre eles. O gol da vitória contra o Jeonnam e a atuação contra o Cheonan estão entre as contribuições individuais mais importantes da temporada do Seoul, e ele virou titular do melhor time de um elenco que perdeu apenas um jogo de liga desde a pausa do meio do ano. Mas um camisa 10 com dois gols e duas assistências, nenhum deles desde julho, ainda não carregou o ataque do jeito que o clube o contratou para carregar. Kim Do-gyun disse em agosto que Carius sempre teve esse nível e que as expectativas do clube "são muito mais altas do que isso". Os últimos seis são onde ele vai poder mostrar.
 
-**Nota até aqui: B menos.** A nota é por dois jogos decisivos e pelo fato de ele estar jogando depois de um rompimento do Aquiles. Não é maior porque, nos oito jogos desde o Cheonan, ele participou de muitas boas jogadas e de nenhum dos gols.
+**Nota na 27ª rodada: B menos.** A nota é por dois jogos decisivos e pelo fato de ele estar jogando depois de um rompimento do Aquiles. Não é maior porque, nos oito jogos desde o Cheonan, ele participou de muitas boas jogadas e de nenhum dos gols.
 
-
-## Atualização após a semifinal dos playoffs
-
-A avaliação da 27ª rodada segurou a nota porque, desde Cheonan, ele tinha participado de muitas boas jogadas e de nenhum gol. A reta final mudou isso. Contra o Gimhae marcou o 600º gol da história do clube, um cruzamento que passou por todo mundo, e deu o passe para o primeiro gol da carreira de Son Hyuk-chan. Contra o Chungnam Asan entrou para a última meia hora e fez o lançamento diagonal que Euller transformou no primeiro gol, sua quarta assistência na temporada. Contra o Gyeongnam foi o jogador mais agudo em campo no segundo tempo. Foi titular na semifinal, chutou perto do gol depois de receber de Euller no início do segundo tempo e saiu quando o desenho mudou. A maior parte de seus minutos ainda vem do banco. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: B.** Antes, B menos na 27ª rodada. Um gol e duas assistências na reta final são a produção final que a avaliação pedia.
 
 ## Registro jogo a jogo
 
@@ -95,5 +97,12 @@ A avaliação da 27ª rodada segurou a nota porque, desde Cheonan, ele tinha par
 | 25 | Chungbuk Cheongju (F) | V 2-0 | Titular, saiu aos 87' | | | Gol no início anulado por impedimento |
 | 26 | Suwon Samsung (C) | D 0-1 | Titular, saiu aos 69' | | | Cruzamento para a cabeçada de Park na trave |
 | 27 | Daegu (C) | V 2-1 | Reserva, 61' | | | Amarelo |
+| 28 | Gimpo (F) | V 1-0 | Reserva, no intervalo | | | |
+| 29 | Gimhae (C) | V 6-2 | Titular, saiu aos 75 | 1 | 1 | 600º gol do clube; assistência para Son Hyuk-chan |
+| 31 | Yongin (F) | D 2-4 | Titular, saiu aos 62 | | | |
+| 32 | Jeonnam (C) | V 3-2 | Reserva, no intervalo | | | |
+| 33 | Chungnam Asan (C) | E 1-1 | Reserva, entrou aos 62 | | 1 | Lançamento diagonal para o gol de Euller |
+| 34 | Gyeongnam (F) | V 2-0 | Reserva, entrou | | | O mais agudo do 2º tempo |
+| Semi PO | Busan (C) | E 1-1, classificado | Titular, saiu no 2º tempo | | | Chute para fora após passe de Euller |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Correção a digests anteriores: o gol da vitória contra o Jeonnam saiu de uma sobra após o calcanhar bloqueado de Park Chang-hwan, e não de um passe de Euller, ele não levou amarelo em Cheongju na 25ª rodada, e saiu no intervalo contra o Chungnam Asan. A Parte 15 vem em seguida.

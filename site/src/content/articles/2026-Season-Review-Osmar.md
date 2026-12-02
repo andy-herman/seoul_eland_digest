@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, osmar, player-profile]
 
 Part 11 covered [Son Hyuk-chan](/articles/2026-season-review-son-hyuk-chan), the man who ran on in the 22nd minute against Seongnam when Osmar limped off with his ankle. Part 12 is the player he replaced, the oldest man in the squad and the one whose presence changes Seoul's results more than anyone's.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+A new contract the day before Gimpo, and then the run-in the Round 27 review predicted on a per-match basis. A clean sheet at Gimpo with a blocked shot and the last fifteen minutes spent heading Gimpo's crosses away. Forty-two of 51 passes against Gimhae in the rain. A headed goal from Euller's corner at Yongin, his third of the season, with 100 of 105 passes completed. The armband against Jeonnam, where he was fouled for the first penalty. He missed Chungnam Asan injured, returned in midfield at Gyeongnam, and started in the back line in the semi-final, after which Busan scored no legal goal. The reason the grade was not already an A was availability, and he missed one more match. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: A minus.** Up from B plus at Round 27. The A is for the run-in. The minus is for a twelfth missed match and the four conceded at Yongin with him on the pitch.
+
 ## The season in one paragraph
 
 Osmar turned 38 in June. He re-signed in December alongside Kim Oh-kyu, said the move from FC Seoul to Mokdong had been "the right choice," and started the year in his tenth straight season in the No. 5 shirt. Then his body kept interrupting. He felt a muscle go in Round 2 against Gyeongnam and missed three matches. He came back at halftime against Suwon FC and scored, played three more, and disappeared for a month after the win at Ansan in April. He returned against Seongnam in May and lasted 22 minutes before an aerial duel turned his ankle. That was eleven matches missed out of 26. Since the World Cup break he has played every minute of all ten, and the numbers attached to him are hard to argue with: Seoul have won ten, drawn four and lost once in the 15 league matches he has played, and they were unbeaten in his first 13, nine wins and four draws, before the Suwon Samsung defeat. He has two goals, two assists and no bookings. He has also spent part of August as an experiment in midfield that his manager called off inside a half, and he was on the pitch for the set-piece goals that cost Seoul points at Seongnam and against Suwon. The case for Osmar is the record with him. The case against is the record without him, which is why he matters so much.
@@ -72,14 +80,8 @@ His K League career stands at 365 appearances: 282 in K League 1 with FC Seoul, 
 
 On the evidence of the minutes he has played, Osmar has been Seoul's most important defender and one of the three or four most important players in the squad. Seoul are a top-two side with him and a mid-table side without him, and he has been available for just over half the season. That is both the compliment and the complaint. He has been calm, clean and useful at both ends, and the one experiment that asked him to be something else did not work. If he plays all six, Seoul's chances of second place go up. If he misses two, they go down.
 
-**Grade so far: B plus.** On a per-match basis this is an A season. The eleven matches he missed, and the set-piece goals conceded on his watch in August and September, keep it at B plus.
+**Grade at Round 27: B plus.** On a per-match basis this is an A season. The eleven matches he missed, and the set-piece goals conceded on his watch in August and September, keep it at B plus.
 
-
-## Update after the playoff semi-final
-
-A new contract the day before Gimpo, and then the run-in the Round 27 review predicted on a per-match basis. A clean sheet at Gimpo with a blocked shot and the last fifteen minutes spent heading Gimpo's crosses away. Forty-two of 51 passes against Gimhae in the rain. A headed goal from Euller's corner at Yongin, his third of the season, with 100 of 105 passes completed. The armband against Jeonnam, where he was fouled for the first penalty. He missed Chungnam Asan injured, returned in midfield at Gyeongnam, and started in the back line in the semi-final, after which Busan scored no legal goal. The reason the grade was not already an A was availability, and he missed one more match. The match log below still runs to Round 27.
-
-**Grade so far: A minus.** Up from B plus at Round 27. The A is for the run-in. The minus is for a twelfth missed match and the four conceded at Yongin with him on the pitch.
 
 ## Match log
 
@@ -106,5 +108,12 @@ A new contract the day before Gimpo, and then the run-in the Round 27 review pre
 | 25 | Chungbuk Cheongju (A) | W 2-0 | 90 | | 1 | Corner recycled for Ahn Joo-wan's curler; clean sheet |
 | 26 | Suwon Samsung (H) | L 0-1 | 90 | | | First loss in a match he played |
 | 27 | Daegu (H) | W 2-1 | 90 | | | 365th K League match; header off his own post |
+| 28 | Gimpo (A) | W 1-0 | Start | | | Renewed the day before; clean sheet |
+| 29 | Gimhae (H) | W 6-2 | Start, off 75 | | | 42 of 51 passes; first booking of the season |
+| 31 | Yongin (A) | L 2-4 | Start | 1 | | Header from Euller's corner; 100 of 105 passes |
+| 32 | Jeonnam (H) | W 3-2 | Start | | | Captain; fouled for the first penalty |
+| 33 | Chungnam Asan (H) | D 1-1 | Injured | | | |
+| 34 | Gyeongnam (A) | W 2-0 | Start, replaced | | | In midfield |
+| PO semi | Busan (H) | D 1-1, through | Start | | | In the back line |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. One correction to earlier digests: Osmar was born in June 1988 and has been 38, not 37, since June, and his goal against Suwon FC came from a free kick, with the official assist credited to Park Jae-yong. Part 13 follows.

@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, park-jae-yong, player-profile]
 
 Part 1 of this series covered [Euller](/articles/2026-season-review-euller), the player every opponent plans for. Part 2 is the player those plans keep freeing up. Same format: what he has done well, where the same mistakes repeat, and what his strengths mean for the six matches left.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+Three goals in six starts since Round 27, all from open play or a set piece, none from the spot: the equalizer against Gimhae, along with the lay-off for Carius's goal four minutes later; the rebound against Jeonnam; and the header from Euller's free kick that put Seoul level with Busan in the semi-final, his third goal against Busan this season. He also made the back-heel in the move for Cho Jun-hyun's goal at Yongin. Twelve league goals and none of them penalties. The old criticism has not gone away. He drew blanks at Gimpo and against Chungnam Asan, was quiet for long spells against Jeonnam before the rebound, and the chances that would have closed the tiebreaker gap to Suwon FC were still not all taken. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: A minus.** Up from B plus at Round 27. The step up is for the goal that sent Seoul to the final. It stops at A minus because the quiet halves are still there.
+
 ## The season in one paragraph
 
 Park Jae-yong arrived in December from Jeonbuk, where he had spent two years behind foreign strikers and played 13 league matches in 2025. He said in January that Seoul E-Land had wanted him "strongly," that he believed they could go up, and that his target was ten goal involvements; he later revised it to 16, to match his shirt. Through Round 27 he has 10 goals and 4 assists, is the only Korean striker in the division in double figures, and scored the winner against Daegu in his hundredth K League appearance. The ten goals have come off his head, his knee, his calf, his left foot and his right foot, and four of them were rebounds or scrambles. He has also gone missing for stretches: three matches without a goal in September, a Sports Chosun piece on September 15 naming him as tired and silent, a manager who says publicly that "he still has ups and downs," and a season conversion rate of one goal every six shots. He is, in other words, exactly the striker a promotion-chasing second-division side needs and exactly the one it worries about.
@@ -70,14 +78,8 @@ How the ten went in: two headers, one knee, one calf, one left foot, five right 
 
 The best Korean striker in the division by output, on a side that is not built to feed one man, and a player whose season has been a run of short bursts with quiet weeks between them. Ten goals from a striker who was expected to hit double figures in involvements, not goals, is a season that has exceeded its brief. Six more goalless halves would be a season that ended one goal short.
 
-**Grade so far: B plus.** The plus is for the ten goals, the aerial numbers and the Daegu winner. The absence of an A is for September, and for the chances that would have made the tiebreaker irrelevant.
+**Grade at Round 27: B plus.** The plus is for the ten goals, the aerial numbers and the Daegu winner. The absence of an A is for September, and for the chances that would have made the tiebreaker irrelevant.
 
-
-## Update after the playoff semi-final
-
-Three goals in six starts since Round 27, all from open play or a set piece, none from the spot: the equalizer against Gimhae, along with the lay-off for Carius's goal four minutes later; the rebound against Jeonnam; and the header from Euller's free kick that put Seoul level with Busan in the semi-final, his third goal against Busan this season. He also made the back-heel in the move for Cho Jun-hyun's goal at Yongin. Twelve league goals and none of them penalties. The old criticism has not gone away. He drew blanks at Gimpo and against Chungnam Asan, was quiet for long spells against Jeonnam before the rebound, and the chances that would have closed the tiebreaker gap to Suwon FC were still not all taken. The match log below still runs to Round 27.
-
-**Grade so far: A minus.** Up from B plus at Round 27. The step up is for the goal that sent Seoul to the final. It stops at A minus because the quiet halves are still there.
 
 ## Match log
 
@@ -109,5 +111,12 @@ Three goals in six starts since Round 27, all from open play or a set piece, non
 | 25 | Chungbuk Cheongju (A) | W 2-0 | Start | | | Rested on 79 |
 | 26 | Suwon Samsung (H) | L 0-1 | Start | | | Header saved, header off the post |
 | 27 | Daegu (H) | W 2-1 | Start | 1 | | Winner in his 100th K League match; Round MVP |
+| 28 | Gimpo (A) | W 1-0 | Start, off 82 | | | Shot saved before half-time |
+| 29 | Gimhae (H) | W 6-2 | Start, off 83 | 1 | 1 | Equalizer from a corner; lay-off for Carius |
+| 31 | Yongin (A) | L 2-4 | Start | | | Back-heel in the move for Cho Jun-hyun's goal |
+| 32 | Jeonnam (H) | W 3-2 | Start, off 77 | 1 | | Rebound of an Euller shot |
+| 33 | Chungnam Asan (H) | D 1-1 | Start | | | |
+| 34 | Gyeongnam (A) | W 2-0 | Unused sub | | | Rested |
+| PO semi | Busan (H) | D 1-1, through | Start, off 84 | 1 | | Headed equalizer; third goal v Busan this season |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. One correction to earlier digests: the official assist on his Hwaseong goal was Byun Kyung-jun's, not Euller's. This log was corrected on September 22: he started Round 11 and was an unused substitute in Round 15, not the other way around. Part 3 follows.

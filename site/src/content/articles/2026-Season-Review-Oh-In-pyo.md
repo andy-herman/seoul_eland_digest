@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, oh-in-pyo, player-profile]
 
 Part 6 covered [Park Chang-hwan](/articles/2026-season-review-park-chang-hwan), whose runs from midfield Seoul cannot do without. Part 7 is the full-back who set up Park's clincher against Seongnam, finished two moves himself, and whose three missed matches in April showed how much the side leans on him.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+A starter in six of the seven matches since Round 27 and a substitute at Gyeongnam. The volley against Gimhae that the league counted as an assist was his fifth of the season, joint most in the squad, and his pass started the move for Cho Jun-hyun's goal at Yongin. Against Busan he made the cutback for Seoul's first chance and was active on the right until he went down holding his right hamstring in stoppage time. Kim Do-gyun said it would not be easy for him to play in the final. The quiet stretch the Round 27 review described is partly answered. The aerial numbers and the hamstring are not. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: B plus.** Unchanged from Round 27. A useful run-in that neither lifts nor lowers the grade, and an injury that may cost him the biggest match of the season.
+
 ## The season in one paragraph
 
 Oh In-pyo came back to Seoul E-Land last October after 18 months of military service at Gimcheon Sangmu, having played three matches for the club before he enlisted in 2024. The headline when he returned was that he wanted to win the last three and go up. Seoul went out in the playoffs at Seongnam instead, and 2026 has been his first full season in Seoul colors. He has started all 23 league matches he was fit for, played 90 minutes in 21 of them, scored twice and set up four. He played every minute of the first eight matches, missed three in April through injury, and has barely left the pitch since. He played wing-back in the spring three-back system, left back at Gimhae on the night Kim Do-gyun declared a back four, and right back in every back-four match since July. FotMob rates him the best full-back in the division. Both goals came within a fortnight from the same kind of run, from deep, that nobody followed.
@@ -72,14 +80,8 @@ His 7.33 average rating is the highest of any K League 2 full-back on FotMob, an
 
 A full-back who came back from the army last October, walked into the side and has not left it except through injury, is the best-rated player in his position in the division by the one measure that counts them all, and has six goal involvements from the back. The flaws are real, in the air and in the two meetings with the leaders, and the goals have stopped for five weeks. But Seoul won one of three without him and 13 of 23 with him. That is the case.
 
-**Grade so far: B plus.** The plus is for the goals at Gimhae and Suwon FC, the four assists and the minutes. The absence of an A is for the aerial numbers, the quiet stretch since the middle of August, and the two nights against Suwon Samsung.
+**Grade at Round 27: B plus.** The plus is for the goals at Gimhae and Suwon FC, the four assists and the minutes. The absence of an A is for the aerial numbers, the quiet stretch since the middle of August, and the two nights against Suwon Samsung.
 
-
-## Update after the playoff semi-final
-
-A starter in six of the seven matches since Round 27 and a substitute at Gyeongnam. The volley against Gimhae that the league counted as an assist was his fifth of the season, joint most in the squad, and his pass started the move for Cho Jun-hyun's goal at Yongin. Against Busan he made the cutback for Seoul's first chance and was active on the right until he went down holding his right hamstring in stoppage time. Kim Do-gyun said it would not be easy for him to play in the final. The quiet stretch the Round 27 review described is partly answered. The aerial numbers and the hamstring are not. The match log below still runs to Round 27.
-
-**Grade so far: B plus.** Unchanged from Round 27. A useful run-in that neither lifts nor lowers the grade, and an injury that may cost him the biggest match of the season.
 
 ## Match log
 
@@ -111,5 +113,12 @@ A starter in six of the seven matches since Round 27 and a substitute at Gyeongn
 | 25 | Chungbuk Cheongju (A) | W 2-0 | 90 | | | Clean sheet |
 | 26 | Suwon Samsung (H) | L 0-1 | 90 | | | Late cross for Gabriel |
 | 27 | Daegu (H) | W 2-1 | 90 | | | Right wing-back; four chances created |
+| 28 | Gimpo (A) | W 1-0 | Start | | | |
+| 29 | Gimhae (H) | W 6-2 | Start | | 1 | Volley counted as an assist; booked |
+| 31 | Yongin (A) | L 2-4 | Start | | | Pass that started Cho Jun-hyun's goal |
+| 32 | Jeonnam (H) | W 3-2 | Start | | | |
+| 33 | Chungnam Asan (H) | D 1-1 | Start | | | |
+| 34 | Gyeongnam (A) | W 2-0 | Sub | | | On for Kim Hyun-woo |
+| PO semi | Busan (H) | D 1-1, through | Start, off in stoppage time | | | Early cutback; right hamstring |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. One correction to earlier coverage: he played left back, not right back, in the win at Gimhae, and his goal there was an empty-net finish rather than a header. Part 8 follows.

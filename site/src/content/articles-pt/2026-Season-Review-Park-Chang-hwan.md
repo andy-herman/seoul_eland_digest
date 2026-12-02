@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, park-chang-hwan, player-profile]
 
 A Parte 5 tratou de [Kim Oh-kyu](/pt/articles/2026-season-review-kim-oh-kyu), o capitão lá atrás. A Parte 6 é o vice-capitão no meio, o jogador que Kim Do-gyun diz nunca ficar sem energia e aquele sem o qual o Seoul já teve de jogar duas vezes por causa da forma como ele a gasta.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Voltou da suspensão em Gimpo com a braçadeira, finalizou no primeiro tempo para a defesa da tarde e deu o passe para o gol de Kim Hyun contra o Gimhae. Depois, um ligamento rompido no tornozelo em Yongin aos 21 minutos, que o tirou do jogo contra o Jeonnam e de boa parte do jogo contra o Chungnam Asan, e que talvez também tenha custado o resultado em Yongin. Voltou no intervalo contra o Asan, foi titular contra o Gyeongnam e está na lista de indicados à seleção da K League 2. A semifinal foi seu pior jogo no pior momento: Kim Do-gyun disse que ele e Cho Jun-hyun não estavam em boa condição e pressionaram um tempo atrasados, e por isso o desenho mudou para três zagueiros. Oito cartões amarelos, o número que a avaliação da 27ª rodada chamou de única coisa que ele controla totalmente. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: B mais.** Igual à da 27ª rodada. A indicação à seleção e a lesão que ele não podia evitar pedem que a nota se mantenha. A semifinal pede que não suba.
+
 ## A temporada em um parágrafo
 
 Park Chang-hwan entrou em 2026 com contrato novo. Com um ano ainda restante no acordo antigo, o clube lhe deu um novo contrato de três anos, até 2028, no dia de Ano-Novo, depois de um 2025 em que um meio-campista que nunca tinha marcado como profissional marcou seis. Ele foi titular em 23 das 24 partidas de liga em que esteve disponível, marcou duas vezes, deu três assistências e liderou o elenco em distância percorrida. Fez o primeiro gol contra o Gimpo e o gol que definiu o jogo contra o Seongnam, deu o passe para o gol recordista de Ahn Joo-wan contra o Cheonan na noite de sua centésima partida pelo clube, e usou a braçadeira quando Kim Oh-kyu não começou jogando. Também levou oito cartões amarelos. O quinto lhe custou o 0-0 em Hwaseong em agosto. O oitavo, por derrubar Luis depois de ele mesmo perder a bola contra o Suwon Samsung, lhe custou o jogo contra o Daegu. Pela contagem do FotMob, ninguém em seu grupo de comparação recuperou a bola mais vezes, e ninguém cometeu mais faltas. Os dois números descrevem o mesmo jogador.
@@ -74,14 +82,8 @@ Os totais de interceptações e recuperações são os mais altos entre os meio-
 
 Um meio-campista que corre pelo time inteiro, acrescentou gols e assistências a isso, e cujas duas ausências obrigaram o treinador a remontar o meio de campo. As duas ausências foram culpa dele mesmo. Aos 24 anos, com contrato até 2028 e a braçadeira no braço quando o capitão não começa, ele já é o jogador em torno de quem o meio de campo é montado. O próximo passo é estar lá toda semana.
 
-**Nota até aqui: B mais.** O B mais é pelo motor, pelas recuperações e pelos gols e assistências nos momentos certos. Seria um A menos sem os oito amarelos e os dois jogos perdidos, que são a única coisa do seu jogo que depende inteiramente dele.
+**Nota na 27ª rodada: B mais.** O B mais é pelo motor, pelas recuperações e pelos gols e assistências nos momentos certos. Seria um A menos sem os oito amarelos e os dois jogos perdidos, que são a única coisa do seu jogo que depende inteiramente dele.
 
-
-## Atualização após a semifinal dos playoffs
-
-Voltou da suspensão em Gimpo com a braçadeira, finalizou no primeiro tempo para a defesa da tarde e deu o passe para o gol de Kim Hyun contra o Gimhae. Depois, um ligamento rompido no tornozelo em Yongin aos 21 minutos, que o tirou do jogo contra o Jeonnam e de boa parte do jogo contra o Chungnam Asan, e que talvez também tenha custado o resultado em Yongin. Voltou no intervalo contra o Asan, foi titular contra o Gyeongnam e está na lista de indicados à seleção da K League 2. A semifinal foi seu pior jogo no pior momento: Kim Do-gyun disse que ele e Cho Jun-hyun não estavam em boa condição e pressionaram um tempo atrasados, e por isso o desenho mudou para três zagueiros. Oito cartões amarelos, o número que a avaliação da 27ª rodada chamou de única coisa que ele controla totalmente. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: B mais.** Igual à da 27ª rodada. A indicação à seleção e a lesão que ele não podia evitar pedem que a nota se mantenha. A semifinal pede que não suba.
 
 ## Registro jogo a jogo
 
@@ -113,5 +115,12 @@ Voltou da suspensão em Gimpo com a braçadeira, finalizou no primeiro tempo par
 | 25 | Chungbuk Cheongju (F) | V 2-0 | 90 | | | Amarelo |
 | 26 | Suwon Samsung (C) | D 0-1 | 90 | | | Capitão; oitavo amarelo |
 | 27 | Daegu (C) | V 2-1 | Suspenso | | | |
+| 28 | Gimpo (F) | V 1-0 | Titular | | | Capitão após a suspensão; melhor chance do 1º tempo |
+| 29 | Gimhae (C) | V 6-2 | Titular | | 1 | Passe para o gol de Kim Hyun |
+| 31 | Yongin (F) | D 2-4 | Titular, saiu aos 21 | | | Ligamento do tornozelo rompido |
+| 32 | Jeonnam (C) | V 3-2 | Lesionado | | | |
+| 33 | Chungnam Asan (C) | E 1-1 | Reserva, no intervalo | | | Voltou de lesão, dois chutes |
+| 34 | Gyeongnam (F) | V 2-0 | Titular, substituído | | | |
+| Semi PO | Busan (C) | E 1-1, classificado | Titular | | | Técnico: fora de boa condição |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Uma correção a digests anteriores: seu gol contra o Gimpo foi uma finalização de pé esquerdo aos 14 minutos, não de pé direito aos 13. A Parte 7 vem em seguida.

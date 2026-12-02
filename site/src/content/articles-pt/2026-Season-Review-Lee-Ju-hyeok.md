@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, lee-ju-hyeok, player-profile]
 
 A Parte 8 tratou de [Kim Hyun](/pt/articles/2026-season-review-kim-hyun), o veterano que entra para mirar as cabeçadas. A Parte 9 é o oposto dele em quase tudo: um ponta de 22 anos e 176 centímetros em sua primeira temporada profissional completa, que começa os jogos para que outros os terminem. Lee Ju-hyeok tem sido um dos jovens mais usados por Kim Do-gyun, e o seu ano é uma boa medida do que essa função pede e do que ela rende.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Uma titularidade desde a 27ª rodada, em Gimpo, quando foi substituído no intervalo por Alan Carius, e uma entrada nos acréscimos da semifinal, quando saíram Oh In-pyo e Euller. Pouco demais para mexer na nota, e o último passe que a avaliação pedia não teve chance de aparecer. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: C mais.** Igual à da 27ª rodada.
+
 ## A temporada em um parágrafo
 
 Lee Ju-hyeok chegou ao Seoul E-Land em junho de 2025 como novato em livre contratação, vindo da Universidade Sun Moon, onde fora titular numa temporada de quatro títulos, e marcou na estreia profissional, em Ansan, naquele julho, com um voleio de tesoura após cruzamento de Euller. Terminou 2025 com dois gols em 15 jogos de liga. Em fevereiro disse ao Ilgan Sports que "este ano a gente sobe, sem discussão", fixou dez participações em gol como meta, e escolheu o acesso em vez do prêmio de Jogador Revelação porque "o time vem primeiro". Até a 27ª rodada tem 18 jogos, dez como titular, 869 minutos, um gol e uma assistência. O gol e a assistência saíram ambos contra o Suwon FC. Ele também sofreu o pênalti que completou o hat-trick de Euller, e foi expulso contra o Chungnam Asan em maio. Nascido em junho de 2004, conta como jogador sub-22, o que pesa mais na K League 2 do que na primeira divisão.
@@ -64,14 +72,8 @@ Ele não jogou 90 minutos em nenhuma partida de liga nesta temporada. A atuaçã
 
 Lee Ju-hyeok tem sido um jovem útil no elenco de um time que precisa deles, e ainda não mais do que isso. O gol e a assistência contra o Suwon FC, o pênalti contra o Ansan e uma função de pressão que o treinador elogiou em público são uma contribuição real. Também o é a regra que permite a Kim Do-gyun usar o banco por inteiro. O cartão vermelho em Asan, a produção modesta de finalizações e a ausência de uma única partida de 90 minutos são a outra metade da conta.
 
-**Nota até aqui: C mais.** Um ponta de rodízio confiável e incansável, cujos jogos como titular tornam possíveis as substituições do Seoul. O último passe e a finalização precisam chegar antes que a nota suba.
+**Nota na 27ª rodada: C mais.** Um ponta de rodízio confiável e incansável, cujos jogos como titular tornam possíveis as substituições do Seoul. O último passe e a finalização precisam chegar antes que a nota suba.
 
-
-## Atualização após a semifinal dos playoffs
-
-Uma titularidade desde a 27ª rodada, em Gimpo, quando foi substituído no intervalo por Alan Carius, e uma entrada nos acréscimos da semifinal, quando saíram Oh In-pyo e Euller. Pouco demais para mexer na nota, e o último passe que a avaliação pedia não teve chance de aparecer. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: C mais.** Igual à da 27ª rodada.
 
 ## Registro jogo a jogo
 
@@ -97,5 +99,7 @@ Uma titularidade desde a 27ª rodada, em Gimpo, quando foi substituído no inter
 | 25 | Chungbuk Cheongju (F) | V 2-0 | Reserva, 79 | | | No lugar de Euller |
 | 26 | Suwon Samsung (C) | D 0-1 | Reserva não utilizado | | | |
 | 27 | Daegu (C) | V 2-1 | Titular, saiu no intervalo | | | Cruzamento originou o gol anulado de Euller |
+| 28 | Gimpo (F) | V 1-0 | Titular, saiu no intervalo | | | |
+| Semi PO | Busan (C) | E 1-1, classificado | Reserva, acréscimos | | | |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Uma correção a digests anteriores: contra o Gyeongnam ele saiu no intervalo numa tripla substituição, não depois de uma hora. A Parte 10 vem em seguida.

@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, son-hyuk-chan, player-profile]
 
 A Parte 10 foi [Cho Jun-hyun](/pt/articles/2026-season-review-cho-jun-hyun), cujo primeiro gol como profissional abriu o placar contra o Daegu. A Parte 11 é o defensor que entrou na última meia hora daquele jogo e levou amarelo três minutos depois, seu quarto cartão amarelo na temporada. Ele também é cria do clube de um jeito que ninguém mais no elenco é, e a história do seu ano é a de um jovem aprendendo o que uma corrida pelo acesso exige de um reserva.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+O melhor mês da carreira, com um custo. Em Gimpo entrou na lateral esquerda e fez o desarme em Paulinho que garantiu o jogo sem sofrer gols. Contra o Gimhae entrou no intervalo e marcou o primeiro gol da carreira, um jogador da base finalizando rasteiro no canto oposto. O amarelo dez minutos antes foi o quinto da temporada, algo que a avaliação da 27ª rodada já tinha apontado, e a suspensão o tirou da derrota em Yongin. Foi titular na lateral contra o Gyeongnam, deu o passe para o segundo gol de Kim Hyun numa arrancada pela direita, sua primeira assistência na liga na temporada, e começou jogando a semifinal. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: B.** Antes, B menos na 27ª rodada. Um gol, uma assistência, um desarme que salvou o resultado e a titularidade na semifinal pesam mais que a suspensão, mas por pouco.
+
 ## A temporada em um parágrafo
 
 Son Hyuk-chan entrou no time sub-12 do Seoul E-Land em 2016, foi gandula, passou pelos times sub-15 e sub-18, jogou dois anos na Universidade Yongin como ponta e, em janeiro de 2025, tornou-se o primeiro jogador da história do clube a chegar ao time principal passando por todas as categorias. Jogou uma vez na liga no ano passado, uma escalação surpresa como titular contra o Jeonnam que durou cerca de 15 minutos. Nesta temporada ficou fora da lista nas quatro primeiras rodadas, depois foi titular em sete dos oito jogos da 5ª à 12ª rodada, numa linha de quatro em Daegu e depois como ala e lateral pela esquerda. A partir de meados de maio virou reserva, saiu da lista durante quase todo o verão e foi expulso na derrota na Copa da Coreia para um time da terceira divisão em julho. Voltou como a substituição de intervalo pela esquerda. Até a 27ª rodada tem 16 jogos, 8 como titular e 1.160 minutos nos 26 jogos de liga do Seoul, nenhum gol e nenhuma assistência, e suas digitais em três gols do Seoul creditados a outra pessoa. Também tem quatro cartões amarelos, e o quinto traz um jogo de suspensão.
@@ -69,14 +77,8 @@ Os números avançados são dos provedores de dados e cobrem 999 minutos, a cont
 
 Um defensor de elenco útil que teve uma boa primavera, uma noite ruim em junho contra o Cheongju e uma pior na copa, e que passou a segunda metade da temporada como a opção de intervalo pelo lado esquerdo. Fez mais pelos gols do Seoul do que uma coluna de assistências vazia mostra, e menos para manter sua vaga do que o início da temporada prometia.
 
-**Nota até aqui: B menos.** A nota é pelas partidas como titular na primavera, pelas cobranças que levaram a três gols e por uma versatilidade que o treinador continua usando. Fica abaixo de um B por causa da bola longa contra o Cheongju, da expulsão na Copa da Coreia e de quatro cartões amarelos numa função de reserva.
+**Nota na 27ª rodada: B menos.** A nota é pelas partidas como titular na primavera, pelas cobranças que levaram a três gols e por uma versatilidade que o treinador continua usando. Fica abaixo de um B por causa da bola longa contra o Cheongju, da expulsão na Copa da Coreia e de quatro cartões amarelos numa função de reserva.
 
-
-## Atualização após a semifinal dos playoffs
-
-O melhor mês da carreira, com um custo. Em Gimpo entrou na lateral esquerda e fez o desarme em Paulinho que garantiu o jogo sem sofrer gols. Contra o Gimhae entrou no intervalo e marcou o primeiro gol da carreira, um jogador da base finalizando rasteiro no canto oposto. O amarelo dez minutos antes foi o quinto da temporada, algo que a avaliação da 27ª rodada já tinha apontado, e a suspensão o tirou da derrota em Yongin. Foi titular na lateral contra o Gyeongnam, deu o passe para o segundo gol de Kim Hyun numa arrancada pela direita, sua primeira assistência na liga na temporada, e começou jogando a semifinal. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: B.** Antes, B menos na 27ª rodada. Um gol, uma assistência, um desarme que salvou o resultado e a titularidade na semifinal pesam mais que a suspensão, mas por pouco.
 
 ## Registro jogo a jogo
 
@@ -100,6 +102,11 @@ O melhor mês da carreira, com um custo. Em Gimpo entrou na lateral esquerda e f
 | 25 | Chungbuk Cheongju (F) | V 2-0 | Reserva não utilizado | | | |
 | 26 | Suwon Samsung (C) | D 0-1 | Reserva, intervalo | | | Escanteio para a cabeçada livre de Kim Oh-kyu |
 | 27 | Daegu (C) | V 2-1 | Reserva, aos 61 minutos | | | Quarto amarelo, a um da suspensão |
+| 28 | Gimpo (F) | V 1-0 | Reserva, entrou aos 59 | | | Desarme em Paulinho garantiu o placar |
+| 29 | Gimhae (C) | V 6-2 | Reserva, no intervalo | 1 | | Primeiro gol da carreira; quinto amarelo |
+| 31 | Yongin (F) | D 2-4 | Suspenso | | | |
+| 34 | Gyeongnam (F) | V 2-0 | Titular | | 1 | Arrancada pela direita para o 2º de Kim Hyun |
+| Semi PO | Busan (C) | E 1-1, classificado | Titular | | | |
 
 Fora da lista nas rodadas 1 a 4, 16, 18, 20 e 21.
 

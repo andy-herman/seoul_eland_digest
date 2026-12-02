@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, seo-jin-seok, player-profile]
 
 A Parte 19 tratou de [Kim Joo-hwan](/pt/articles/2026-season-review-kim-joo-hwan). A Parte 20 é o jovem meio-campista que segurou o meio do campo durante a maior parte da primavera, quando o Seoul saiu de um começo com derrotas para o grupo dos três primeiros, e que depois sumiu da escalação quando o desenho mudou em julho.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+De volta ao elenco depois do verão fora dele. Entradas curtas contra o Gimhae e em Yongin, e depois o tempo contra o Jeonnam que Kim Do-gyun destacou: entrou no intervalo para dar passe e inversões de jogo, fez três passes decisivos e três interceptações, e o técnico disse que ele fez exatamente o que foi pedido. Levou amarelo nos acréscimos desse jogo e foi titular no meio-campo contra o Gyeongnam. Não entrou em campo na semifinal. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: C mais.** Igual à da 27ª rodada. Um bom tempo e uma titularidade são um passo de volta à primavera, ainda não o bastante para mudar a nota.
+
 ## A temporada em um parágrafo
 
 Seo Jin-seok chegou a Mokdong vindo da Universidade de Yongin antes da temporada de 2025, um meio-campista canhoto que o clube apresentou pelo passe e pelas bolas paradas, e ele disse na época que queria copiar a calma de Osmar com a bola. O ano de estreia rendeu 18 jogos e um gol, uma cobrança de falta de canhota em Bucheon em setembro. Esta temporada começou com três partidas no banco. A saída de Seo Jae-min para o Incheon tinha deixado um buraco no meio, Euller se machucou em Cheonan na 4ª rodada, e Kim Do-gyun recorreu aos seus jovens. Seo foi titular em nove das doze partidas de liga entre a 4ª e a 15ª rodada, e o Seoul venceu seis delas. Ele não terminou nenhuma. Depois que o 3-4-3 foi aposentado em Gimhae em julho, Yoon Seok-ju assumiu a função ao lado de Park Chang-hwan, e Seo ficou fora da relação por nove partidas seguidas antes de uma participação de três minutos contra o Daegu. Sua linha nas 26 partidas de liga do Seoul: 11 jogos, 596 minutos, nenhum gol, nenhuma assistência, nenhum cartão.
@@ -63,14 +71,8 @@ Os números de passe, defesa e chances são do FotMob. Sua passagem mais longa e
 
 Seo Jin-seok foi uma peça útil do time que subiu na tabela em abril e maio, um jovem meio-campista que correu muito, passou com segurança e esteve em campo na maioria das vitórias. Também foi um jogador que o treinador tirou cedo todas as vezes, que não acrescentou nada em nenhuma das duas áreas, e que saiu completamente da relação quando o sistema mudou e um meio-campista mais adequado voltou de cirurgia. É uma contribuição real com um teto baixo.
 
-**Nota até aqui: C mais.** O mais é pela primavera, seis vitórias em nove jogos como titular aos 22 anos. O C é pela linha estatística vazia e pelo verão que passou fora da relação.
+**Nota na 27ª rodada: C mais.** O mais é pela primavera, seis vitórias em nove jogos como titular aos 22 anos. O C é pela linha estatística vazia e pelo verão que passou fora da relação.
 
-
-## Atualização após a semifinal dos playoffs
-
-De volta ao elenco depois do verão fora dele. Entradas curtas contra o Gimhae e em Yongin, e depois o tempo contra o Jeonnam que Kim Do-gyun destacou: entrou no intervalo para dar passe e inversões de jogo, fez três passes decisivos e três interceptações, e o técnico disse que ele fez exatamente o que foi pedido. Levou amarelo nos acréscimos desse jogo e foi titular no meio-campo contra o Gyeongnam. Não entrou em campo na semifinal. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: C mais.** Igual à da 27ª rodada. Um bom tempo e uma titularidade são um passo de volta à primavera, ainda não o bastante para mudar a nota.
 
 ## Registro jogo a jogo
 
@@ -90,5 +92,9 @@ De volta ao elenco depois do verão fora dele. Entradas curtas contra o Gimhae e
 | 16 | Gimhae (F) | V 3-1 | Reserva, 8 | | | Estreia da linha de quatro |
 | 18 a 26 | | | Fora da relação | | | Nove partidas seguidas |
 | 27 | Daegu (C) | V 2-1 | Reserva, 86 | | | Entrou no lugar de Baek Ji-woong, uma arrancada e um cruzamento |
+| 29 | Gimhae (C) | V 6-2 | Reserva, entrou aos 88 | | | |
+| 31 | Yongin (F) | D 2-4 | Reserva, entrou aos 80 | | | |
+| 32 | Jeonnam (C) | V 3-2 | Reserva, no intervalo | | | Três passes decisivos, três interceptações; amarelo |
+| 34 | Gyeongnam (F) | V 2-0 | Titular | | | |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e de relatos da imprensa coreana. A Parte 21 vem em seguida.

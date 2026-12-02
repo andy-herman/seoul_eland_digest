@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, gabriel-santos, player-profile]
 
 A Parte 17 tratou de [Byun Kyung-jun](/pt/articles/2026-season-review-byun-kyung-jun), um ponta cuja temporada terminou em agosto com a convocação para o Gimcheon. A Parte 18 é o outro tipo de atacante de lado neste elenco: o estrangeiro que chegou como solução para o lado esquerdo e passou a maior parte de 2026 esperando para ser uma.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Uma titularidade desde a 27ª rodada, contra o Jeonnam, quando foi substituído no intervalo por Alan Carius, e vinte minutos saindo do banco contra o Chungnam Asan. Nenhuma participação em gol. (O Gabriel que marcou duas vezes contra o Seoul em Yongin é o atacante brasileiro do próprio Yongin, não este.) O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: C.** Igual à da 27ª rodada.
+
 ## A temporada em um parágrafo
 
 Gabriel chegou ao Seoul E-Land em julho de 2025 vindo do Chungbuk Cheongju, onde tinha 8 gols e 3 assistências em 21 jogos de liga e, três semanas antes, fora capitão do Cheongju numa vitória por 2-1 sobre o Seoul, dando os passes para os dois gols. Disse na assinatura que viera à Coreia para ser artilheiro, marcou na estreia pelo Seoul contra o Suwon Samsung, e depois ficou treze meses sem marcar na liga. Seu 2026 começou bem e deu errado em menos de uma hora: um cruzamento da esquerda para a cabeçada de Park Jae-yong na estreia, depois uma saída de carrinho do gramado do Big Bird com uma lesão no segundo tempo. Até a 27ª rodada tem 12 jogos, só quatro como titular, 1 gol, 1 assistência e 555 minutos, e ficou fora da relação em 14 dos 26 jogos do Seoul. O único gol valeu alguma coisa: uma cabeçada aos 83 minutos em Seongnam que transformou uma derrota em empate.
@@ -67,14 +75,8 @@ Em 2025 ele também jogou 21 partidas de liga pelo Chungbuk Cheongju (8 gols, 3 
 
 O 2026 de Gabriel é uma temporada de um cruzamento e uma cabeçada, separados por seis meses em que ele quase não esteve lá. A cabeçada foi importante e o cruzamento abriu a temporada. Nenhum dos dois muda o fato de que um atacante estrangeiro que marcou nove vezes em 2025 esteve na relação em menos da metade dos jogos do Seoul e não saiu vencedor em nenhum jogo que começou. Se estiver em forma, é um jogador útil para os últimos 20 minutos de um time que vai passar as seis semanas finais furando blocos baixos. Se não estiver, o clube terá uma decisão a tomar sobre essa vaga no inverno.
 
-**Nota até aqui: C.** O ponto em Seongnam e a assistência na estreia a mantêm fora da faixa D. Catorze relações perdidas e quatro jogos como titular sem vitória a mantêm bem longe do B.
+**Nota na 27ª rodada: C.** O ponto em Seongnam e a assistência na estreia a mantêm fora da faixa D. Catorze relações perdidas e quatro jogos como titular sem vitória a mantêm bem longe do B.
 
-
-## Atualização após a semifinal dos playoffs
-
-Uma titularidade desde a 27ª rodada, contra o Jeonnam, quando foi substituído no intervalo por Alan Carius, e vinte minutos saindo do banco contra o Chungnam Asan. Nenhuma participação em gol. (O Gabriel que marcou duas vezes contra o Seoul em Yongin é o atacante brasileiro do próprio Yongin, não este.) O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: C.** Igual à da 27ª rodada.
 
 ## Registro jogo a jogo
 
@@ -97,5 +99,7 @@ Uma titularidade desde a 27ª rodada, contra o Jeonnam, quando foi substituído 
 | 25 | Chungbuk Cheongju (F) | V 2-0 | Fora da relação | | | |
 | 26 | Suwon Samsung (C) | D 0-1 | Reserva, 21 | | | Cabeçada no fim defendida |
 | 27 | Daegu (C) | V 2-1 | Fora da relação | | | |
+| 32 | Jeonnam (C) | V 3-2 | Titular, saiu no intervalo | | | |
+| 33 | Chungnam Asan (C) | E 1-1 | Reserva, entrou aos 70 | | | |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Uma correção a digests anteriores: a súmula oficial registra a entrada de Gabriel em Seongnam aos 79 minutos, não aos 77, e no intervalo contra o Gyeongnam na 2ª rodada, não depois de uma hora de jogo. A Parte 19 vem em seguida.

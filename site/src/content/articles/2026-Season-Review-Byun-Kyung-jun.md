@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, byeon-gyeong-jun, player-profile]
 
 Part 16 covered [Bae Seo-jun](/articles/2026-season-review-bae-seo-jun). Part 17 is the only player in the series whose season is already finished. Byun Kyung-jun played his last match for Seoul E-Land at Busan on August 2, set up the winner, and reported to the army the next morning. By the simplest count, his goals at Paju and his cutback at Busan turned two draws into wins: four of the 48 points Seoul carry into the run-in.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+Not regraded. His season ended at Busan on August 2, the night before he began military service, so nothing since Round 27 bears on it. The grade below is his final one for 2026. The rest of this review is the original Round 27 assessment, left as written.
+
+**Grade so far: B.** Final. Unchanged from Round 27.
+
 ## The season in one paragraph
 
 Byun went into 2026 in a new shirt, the 11 he had wanted since he was a boy, after three years in 16 and a 2024 season of 10 goals and 6 assists that took Seoul to their first promotion playoff. He was seriously injured just before the opener and missed the first six rounds. On April 2 the Military Manpower Administration confirmed he was one of 14 players accepted for Gimcheon Sangmu, enlisting August 3 for 18 months, so from his first match back the clock was running. He came on at Paju on April 11 and scored twice in five minutes, scored again at Ansan eight days later, and headed the assist for Park Jae-yong against Hwaseong the week after that: four goal involvements in his first three appearances. Then eight appearances without one, most of them off the bench. Then Busan, where he came on after half an hour, beat his man on the left and cut the ball back for Park Jae-yong's winner. Twelve appearances, two starts, 560 minutes, three goals, two assists. He will not be back before the season ends: his service runs to February 2028.
@@ -63,14 +71,8 @@ He will not play in them. What he leaves is a gap and a template.
 
 Half a season, 560 minutes, five goal involvements, four of them in wins, and a farewell that won a match against a direct rival. He said as he left that he had no doubt Seoul would go up and that he would watch every match from Gimcheon. If they do, the four points from Paju and Busan will be part of the reason.
 
-**Grade so far: B.** A role player who did his role: decisive off the bench in April and again on his last night. The absence of a plus is for the eight blank matches between them.
+**Grade at Round 27: B.** A role player who did his role: decisive off the bench in April and again on his last night. The absence of a plus is for the eight blank matches between them.
 
-
-## Update after the playoff semi-final
-
-Not regraded. His season ended at Busan on August 2, the night before he began military service, so nothing since Round 27 bears on it. The grade below is his final one for 2026. The match log below still runs to Round 27.
-
-**Grade so far: B.** Final. Unchanged from Round 27.
 
 ## Match log
 

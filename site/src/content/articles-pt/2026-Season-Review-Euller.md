@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, euller, player-profile]
 
 Esta é a primeira de uma avaliação jogador a jogador da temporada de 2026 do Seoul E-Land, escrita com seis jogos a disputar e não depois do último, porque os últimos seis serão julgados exatamente contra o que segue. Cada texto faz três coisas: o que o jogador fez bem neste ano, onde os erros se repetiram, e quais são suas forças e como o clube deve usá-las daqui em diante. Começamos pelo jogador com quem todo adversário começa.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Sete partidas desde a 27ª rodada, contando a semifinal, e ele esteve no centro da maioria delas. O gol da vitória em Gimpo, dois contra o Gimhae (um deles de pé direito), o escanteio do gol de Osmar em Yongin e uma cabeçada no travessão no mesmo jogo, os dois pênaltis contra o Jeonnam, a finalização após o lançamento de Carius contra o Chungnam Asan e a falta que Park Jae-yong cabeceou para o gol contra o Busan. São seis gols e duas assistências nos seis jogos em que foi titular. Contra o Gyeongnam começou no banco. Catorze gols na liga são a melhor temporada da carreira, e ele está na lista de indicados à seleção da K League 2. Duas ressalvas: quatro dos catorze foram de pênalti, e ele saiu do jogo contra o Jeonnam com o que o intérprete chamou de dor no tendão de Aquiles, assunto sobre o qual o clube não se pronunciou. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: A.** Antes, A menos na 27ª rodada. O menos era pelo início de temporada sem gols e pelos minutos, e a reta final eliminou os dois motivos.
+
 ## A temporada em um parágrafo
 
 Euller entrou em 2026 como o rei das assistências da K League 2, finalista a melhor jogador, e o homem que Kim Do-gyun disse valer metade do ataque do Seoul. Jogou 25 dos 26 jogos da liga, marcou 8 gols e deu 5 assistências, foi eleito melhor da rodada pelo primeiro hat-trick da carreira que venceu o Ansan em agosto, entrou na seleção da rodada cinco vezes, e foi o jogador mais bem avaliado do clube pelos sites de estatísticas em quase todo mês. Também passou os primeiros nove jogos sem marcar, foi substituído antes dos 85 minutos em 19 dos 25, perdeu um jogo por lesão na coxa, foi tirado de campo com o que seu treinador chamou de problema respiratório, e disse à imprensa em agosto que todo adversário agora sabe exatamente o que ele faz e se prepara para isso. Os dois parágrafos são verdadeiros, e o segundo é o preço do primeiro.
@@ -68,14 +76,8 @@ Os gols se dividem em dois pênaltis, uma falta direta e cinco em jogo corrido. 
 
 Pela produção bruta, um passo abaixo de 2025: oito e cinco contra onze e onze no mesmo ponto. Pelo contexto, o jogador ofensivo mais importante do terceiro colocado da divisão, marcado de acordo, e ainda quinto da liga em participações em gol. As fraquezas são reais e em grande parte estruturais: ele é protegido fisicamente, é alvo tático, e sua finalização em jogo corrido não acompanhou sua criação. As forças são as que vencem corridas de acesso em novembro, quando jogos contra defesas cansadas e recuadas são decididos por uma entrega. O Seoul precisa de 62 ou 63 pontos para ter confiança no segundo lugar. O pé esquerdo de Euller é a fonte mais provável dos dois ou três gols entre 60 e 63.
 
-**Nota até aqui: A menos.** O menos é pelos nove jogos sem gol na abertura da temporada e pelos minutos que ele ainda não consegue jogar. O A é por tudo desde julho.
+**Nota na 27ª rodada: A menos.** O menos é pelos nove jogos sem gol na abertura da temporada e pelos minutos que ele ainda não consegue jogar. O A é por tudo desde julho.
 
-
-## Atualização após a semifinal dos playoffs
-
-Sete partidas desde a 27ª rodada, contando a semifinal, e ele esteve no centro da maioria delas. O gol da vitória em Gimpo, dois contra o Gimhae (um deles de pé direito), o escanteio do gol de Osmar em Yongin e uma cabeçada no travessão no mesmo jogo, os dois pênaltis contra o Jeonnam, a finalização após o lançamento de Carius contra o Chungnam Asan e a falta que Park Jae-yong cabeceou para o gol contra o Busan. São seis gols e duas assistências nos seis jogos em que foi titular. Contra o Gyeongnam começou no banco. Catorze gols na liga são a melhor temporada da carreira, e ele está na lista de indicados à seleção da K League 2. Duas ressalvas: quatro dos catorze foram de pênalti, e ele saiu do jogo contra o Jeonnam com o que o intérprete chamou de dor no tendão de Aquiles, assunto sobre o qual o clube não se pronunciou. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: A.** Antes, A menos na 27ª rodada. O menos era pelo início de temporada sem gols e pelos minutos, e a reta final eliminou os dois motivos.
 
 ## Registro jogo a jogo
 
@@ -107,5 +109,12 @@ Sete partidas desde a 27ª rodada, contando a semifinal, e ele esteve no centro 
 | 25 | Chungbuk Cheongju (F) | V 2-0 | 79 | | 1 | Cruzamento para a cabeçada de Ahn Joo-wan; seleção da rodada |
 | 26 | Suwon Samsung (C) | D 0-1 | 90 | | | Apagado |
 | 27 | Daegu (C) | V 2-1 | 81 | | | Gol no rebote anulado; iniciou a jogada da vitória |
+| 28 | Gimpo (F) | V 1-0 | Titular, saiu aos 87 | 1 | | Gol da vitória, de fora para dentro pela direita |
+| 29 | Gimhae (C) | V 6-2 | Titular | 2 | | Pé direito e depois uma falta |
+| 31 | Yongin (F) | D 2-4 | Titular | | 1 | Escanteio para Osmar; cabeçada no travessão |
+| 32 | Jeonnam (C) | V 3-2 | Titular, saiu aos 84 | 2 | | Dois pênaltis; saiu com dor no tendão |
+| 33 | Chungnam Asan (C) | E 1-1 | Titular | 1 | | 14º gol na liga, recorde da carreira |
+| 34 | Gyeongnam (F) | V 2-0 | Reserva não utilizado | | | Poupado |
+| Semi PO | Busan (C) | E 1-1, classificado | Titular, saiu nos acréscimos | | 1 | Falta do gol de empate |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. A Parte 2 sai durante a pausa.

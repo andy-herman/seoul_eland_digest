@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, park-jae-yong, player-profile]
 
 A Parte 1 desta série tratou de [Euller](/pt/articles/2026-season-review-euller), o jogador para quem todo adversário se prepara. A Parte 2 é o jogador que esses planos continuam liberando. Mesmo formato: o que ele fez bem, onde os mesmos erros se repetem, e o que suas forças significam para os seis jogos restantes.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Três gols em seis jogos como titular desde a 27ª rodada, nenhum de pênalti: o empate contra o Gimhae, junto com o passe para o gol de Carius quatro minutos depois; o rebote contra o Jeonnam; e a cabeçada após a falta de Euller que empatou contra o Busan na semifinal, seu terceiro gol contra o Busan na temporada. Ele também deu o toque de calcanhar na jogada do gol de Cho Jun-hyun em Yongin. Doze gols na liga, nenhum de pênalti. A crítica antiga continua de pé. Passou em branco em Gimpo e contra o Chungnam Asan, sumiu por longos períodos contra o Jeonnam antes do rebote, e as chances que teriam fechado a diferença de gols para o Suwon FC continuaram não sendo todas aproveitadas. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: A menos.** Antes, B mais na 27ª rodada. A subida é pelo gol que levou o Seoul à final. Para no A menos porque os tempos apagados continuam lá.
+
 ## A temporada em um parágrafo
 
 Park Jae-yong chegou em dezembro vindo do Jeonbuk, onde passara dois anos atrás de atacantes estrangeiros e jogara 13 partidas de liga em 2025. Disse em janeiro que o Seoul E-Land o quisera "fortemente", que acreditava que o time podia subir, e que sua meta eram dez participações em gol; depois revisou para 16, para bater com a camisa. Até a 27ª rodada tem 10 gols e 4 assistências, é o único centroavante coreano da divisão com dois dígitos, e marcou o gol da vitória contra o Daegu em sua centésima partida na K League. Os dez gols saíram da cabeça, do joelho, da panturrilha, do pé esquerdo e do pé direito, e quatro deles foram rebotes ou bolas de confusão. Ele também sumiu por trechos: três jogos sem marcar em setembro, uma matéria do Sports Chosun em 15 de setembro citando-o como cansado e apagado, um treinador que diz em público que "ele ainda tem altos e baixos", e uma taxa de conversão de um gol a cada seis finalizações. É, em outras palavras, exatamente o centroavante de que um time da segunda divisão em busca do acesso precisa e exatamente aquele com quem se preocupa.
@@ -70,14 +78,8 @@ Como os dez entraram: duas cabeçadas, um joelho, uma panturrilha, um pé esquer
 
 O melhor centroavante coreano da divisão em produção, num time que não foi montado para alimentar um homem só, e um jogador cuja temporada foi uma série de rajadas curtas com semanas apagadas entre elas. Dez gols de um centroavante de quem se esperavam dois dígitos em participações, não em gols, é uma temporada que superou a encomenda. Seis tempos sem gol a mais seria uma temporada que terminou um gol curta.
 
-**Nota até aqui: B mais.** O mais é pelos dez gols, pelos números aéreos e pelo gol contra o Daegu. A ausência de um A é por setembro, e pelas chances que teriam tornado o desempate irrelevante.
+**Nota na 27ª rodada: B mais.** O mais é pelos dez gols, pelos números aéreos e pelo gol contra o Daegu. A ausência de um A é por setembro, e pelas chances que teriam tornado o desempate irrelevante.
 
-
-## Atualização após a semifinal dos playoffs
-
-Três gols em seis jogos como titular desde a 27ª rodada, nenhum de pênalti: o empate contra o Gimhae, junto com o passe para o gol de Carius quatro minutos depois; o rebote contra o Jeonnam; e a cabeçada após a falta de Euller que empatou contra o Busan na semifinal, seu terceiro gol contra o Busan na temporada. Ele também deu o toque de calcanhar na jogada do gol de Cho Jun-hyun em Yongin. Doze gols na liga, nenhum de pênalti. A crítica antiga continua de pé. Passou em branco em Gimpo e contra o Chungnam Asan, sumiu por longos períodos contra o Jeonnam antes do rebote, e as chances que teriam fechado a diferença de gols para o Suwon FC continuaram não sendo todas aproveitadas. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: A menos.** Antes, B mais na 27ª rodada. A subida é pelo gol que levou o Seoul à final. Para no A menos porque os tempos apagados continuam lá.
 
 ## Registro jogo a jogo
 
@@ -109,5 +111,12 @@ Três gols em seis jogos como titular desde a 27ª rodada, nenhum de pênalti: o
 | 25 | Chungbuk Cheongju (F) | V 2-0 | Titular | | | Poupado aos 79 |
 | 26 | Suwon Samsung (C) | D 0-1 | Titular | | | Cabeçada defendida, cabeçada na trave |
 | 27 | Daegu (C) | V 2-1 | Titular | 1 | | Gol da vitória na centésima partida na K League; melhor da rodada |
+| 28 | Gimpo (F) | V 1-0 | Titular, saiu aos 82 | | | Chute defendido antes do intervalo |
+| 29 | Gimhae (C) | V 6-2 | Titular, saiu aos 83 | 1 | 1 | Empate após escanteio; passe para Carius |
+| 31 | Yongin (F) | D 2-4 | Titular | | | Calcanhar na jogada do gol de Cho Jun-hyun |
+| 32 | Jeonnam (C) | V 3-2 | Titular, saiu aos 77 | 1 | | Rebote de um chute de Euller |
+| 33 | Chungnam Asan (C) | E 1-1 | Titular | | | |
+| 34 | Gyeongnam (F) | V 2-0 | Reserva não utilizado | | | Poupado |
+| Semi PO | Busan (C) | E 1-1, classificado | Titular, saiu aos 84 | 1 | | Gol de cabeça do empate; terceiro contra o Busan no ano |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Uma correção a digests anteriores: a assistência oficial em seu gol contra o Hwaseong foi de Byun Kyung-jun, não de Euller. Este registro foi corrigido em 22 de setembro: ele começou a 11ª rodada como titular e ficou no banco sem entrar na 15ª, e não o contrário. A Parte 3 vem em seguida.

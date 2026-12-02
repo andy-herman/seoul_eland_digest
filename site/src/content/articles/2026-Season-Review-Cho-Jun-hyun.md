@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, cho-jun-hyun, player-profile]
 
 Part 9 was [Lee Ju-hyeok](/articles/2026-season-review-lee-ju-hyeok), who started on the left against Daegu. Part 10 is the midfielder who started in the middle that night because Park Chang-hwan was suspended, and scored the goal that opened the most important home win of the season. For most of the summer he was not playing at all, which is the other half of the story.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+The Round 27 grade was mostly about the stretch in which he barely played. Since then he has been a regular: starts at Gimpo, against Jeonnam and Chungnam Asan and in the semi-final, and substitute appearances in every other match. His best afternoon came in a defeat. On for the injured Park Chang-hwan after 21 minutes at Yongin, he had four shots, two on target, and scored the goal that made it 3-2. Against Jeonnam his shot struck Kim Ju-yeop's arm for the second penalty. The semi-final went the other way. He was booked in the first half, was replaced early in the second, and Kim Do-gyun named him with Park Chang-hwan as the midfielders who were not in good condition and pressed late. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: B minus.** Up from C plus at Round 27. The minutes and the Yongin goal lift it. The semi-final stops it at B minus.
+
 ## The season in one paragraph
 
 Cho Jun-hyun arrived from Suwon FC in December, a 21-year-old who had left Soongsil University after two years, played eight K League 1 matches in two seasons, and been called to the domestic camp before the Under-23 Asian Cup. The club presented him as a forward-carrying midfielder, and the press as the replacement for Seo Jae-min, who had left for Incheon. He said he wanted to be remembered as a core member of a promotion team. He started six of the first nine matches, had a rehearsed set-piece goal against Seongnam ruled out in May, and then lost his place: between Round 14 and Round 26 he started once and sat unused on the bench six times. With Park Chang-hwan banned for Daegu, Kim Do-gyun gave him the start, and on 29 minutes he followed up his own saved shot to score his first goal as a professional, in his 24th league match. He was booked nine minutes later and replaced on the hour.
@@ -65,14 +73,8 @@ Six of his nine starts came in the first nine rounds. From Round 14 to Round 26 
 
 A spring starter who became a summer spectator and then scored one of the season's most important goals. The Daegu night does not undo three months on the bench, and 902 minutes with no assists is not the core-member season he promised in December. But he has done the thing a squad midfielder is kept for, which is to step in when the first choice is missing and not let the team drop.
 
-**Grade so far: C plus.** The plus is for Daegu and the ball-carrying numbers. The rest of the grade is for the stretch from Round 14 to Round 26, in which he played about two hours of football.
+**Grade at Round 27: C plus.** The plus is for Daegu and the ball-carrying numbers. The rest of the grade is for the stretch from Round 14 to Round 26, in which he played about two hours of football.
 
-
-## Update after the playoff semi-final
-
-The Round 27 grade was mostly about the stretch in which he barely played. Since then he has been a regular: starts at Gimpo, against Jeonnam and Chungnam Asan and in the semi-final, and substitute appearances in every other match. His best afternoon came in a defeat. On for the injured Park Chang-hwan after 21 minutes at Yongin, he had four shots, two on target, and scored the goal that made it 3-2. Against Jeonnam his shot struck Kim Ju-yeop's arm for the second penalty. The semi-final went the other way. He was booked in the first half, was replaced early in the second, and Kim Do-gyun named him with Park Chang-hwan as the midfielders who were not in good condition and pressed late. The match log below still runs to Round 27.
-
-**Grade so far: B minus.** Up from C plus at Round 27. The minutes and the Yongin goal lift it. The semi-final stops it at B minus.
 
 ## Match log
 
@@ -101,6 +103,13 @@ The Round 27 grade was mostly about the stretch in which he barely played. Since
 | 25 | Chungbuk Cheongju (A) | W 2-0 | Sub, 3 | | | |
 | 26 | Suwon Samsung (H) | L 0-1 | Sub, 12 | | | On for the injured Baek Ji-woong |
 | 27 | Daegu (H) | W 2-1 | Start, 62 | 1 | | First professional goal; booked |
+| 28 | Gimpo (A) | W 1-0 | Start, off 59 | | | Follow-up over the bar |
+| 29 | Gimhae (H) | W 6-2 | Sub, 83 | | | |
+| 31 | Yongin (A) | L 2-4 | Sub, 21 | 1 | | On for the injured Park Chang-hwan; four shots |
+| 32 | Jeonnam (H) | W 3-2 | Start | | | Shot hit the arm for the second penalty |
+| 33 | Chungnam Asan (H) | D 1-1 | Start | | | |
+| 34 | Gyeongnam (A) | W 2-0 | Sub | | | On for Park Chang-hwan |
+| PO semi | Busan (H) | D 1-1, through | Start, off in 2nd half | | | Booked |
 
 Minutes per match are from the data providers and exclude stoppage time, which is why they sum to less than the official 902.
 

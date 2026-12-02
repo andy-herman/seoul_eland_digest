@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, bae-seo-jun, player-profile]
 
 A Parte 15 tratou de [Kang Hyeon-je](/pt/articles/2026-season-review-kang-hyeon-je). A Parte 16 é o lateral esquerdo que passou a temporada meio dentro do time. Bae Seo-jun começou oito jogos de liga como titular, terminou um, e é o nome na nossa linha de quatro prevista para Gimpo em 9 de outubro.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Duas titularidades desde a 27ª rodada, e foi substituído no intervalo nas duas: como ala esquerdo contra o Gimhae e como lateral esquerdo em Yongin, quando Kim Do-gyun reorganizou a defesa no intervalo com o Seoul perdendo por 2 a 1. Não foi relacionado contra o Jeonnam e não voltou a ser titular. A avaliação da 27ª rodada o descrevia como um jogador que cumpre seu papel em cerca de metade de cada jogo que começa. A reta final manteve a metade e perdeu o papel. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: C.** Antes, C mais na 27ª rodada. O mais era por Cheonan e Cheongju; duas substituições no intervalo e a vaga perdida o retiram.
+
 ## A temporada em um parágrafo
 
 Bae chegou do Daejeon em junho de 2025, um lateral canhoto que fora titular em todos os jogos da campanha da Coreia até a semifinal do Mundial Sub-20 de 2023 e que não jogara um minuto de liga pelo Daejeon naquele primeiro semestre. Disse ao assinar que o Seoul lhe parecera organizado e intimidador quando o enfrentou pelo Suwon Samsung, e que daria tudo para levar o time ao acesso. Jogou 16 vezes na segunda metade de 2025. Em 2026 tem 13 jogos, 657 minutos, nenhum gol e uma assistência, o passe em profundidade para o empate de Carius contra o Cheonan em julho. Entrou do banco cinco vezes no primeiro semestre, ficou fora da lista de relacionados de meados de maio ao fim de julho, ganhou a lateral esquerda quando a linha de quatro voltou, e depois continuou a perdê-la no intervalo. Fez 22 anos em dezembro, portanto já não conta para a regra do sub-22.
@@ -66,14 +74,8 @@ Jogos, minutos, gols, assistências e cartões são os números oficiais do club
 
 Um lateral limpo e de pensamento ofensivo que ainda não mostrou que consegue manter a titularidade por um jogo inteiro, quanto mais por uma temporada inteira. A assistência contra o Cheonan, os números de passe e o jogo sem gols sofridos em Cheongju são reais. Também são os números de duelo, as cinco saídas no intervalo e os dois meses fora da lista.
 
-**Nota até aqui: C mais.** Um jogador de elenco útil que cumpriu o seu papel em mais ou menos metade de cada jogo que começou. O mais é por Cheonan e Cheongju.
+**Nota na 27ª rodada: C mais.** Um jogador de elenco útil que cumpriu o seu papel em mais ou menos metade de cada jogo que começou. O mais é por Cheonan e Cheongju.
 
-
-## Atualização após a semifinal dos playoffs
-
-Duas titularidades desde a 27ª rodada, e foi substituído no intervalo nas duas: como ala esquerdo contra o Gimhae e como lateral esquerdo em Yongin, quando Kim Do-gyun reorganizou a defesa no intervalo com o Seoul perdendo por 2 a 1. Não foi relacionado contra o Jeonnam e não voltou a ser titular. A avaliação da 27ª rodada o descrevia como um jogador que cumpre seu papel em cerca de metade de cada jogo que começa. A reta final manteve a metade e perdeu o papel. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: C.** Antes, C mais na 27ª rodada. O mais era por Cheonan e Cheongju; duas substituições no intervalo e a vaga perdida o retiram.
 
 ## Registro jogo a jogo
 
@@ -97,5 +99,8 @@ Duas titularidades desde a 27ª rodada, e foi substituído no intervalo nas duas
 | 25 | Chungbuk Cheongju (F) | V 2-0 | 89 | | | Sem gols sofridos |
 | 26 | Suwon Samsung (C) | D 0-1 | 45 | | | Saiu numa troca preparada para o intervalo |
 | 27 | Daegu (C) | V 2-1 | Reserva não utilizado | | | Linha de três |
+| 29 | Gimhae (C) | V 6-2 | Titular, saiu no intervalo | | | Ala esquerdo |
+| 31 | Yongin (F) | D 2-4 | Titular, saiu no intervalo | | | Lateral esquerdo |
+| 32 | Jeonnam (C) | V 3-2 | Fora da lista | | | |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Uma correção a digests anteriores: ele não jogou contra o Gyeongnam na 2ª rodada, e o empate de Carius contra o Cheonan na 19ª rodada foi oficialmente assistência dele. A Parte 17 vem em seguida.

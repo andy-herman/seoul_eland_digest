@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, osmar, player-profile]
 
 A Parte 11 tratou de [Son Hyuk-chan](/pt/articles/2026-season-review-son-hyuk-chan), o homem que entrou aos 22 minutos contra o Seongnam quando Osmar saiu mancando com o tornozelo. A Parte 12 é o jogador que ele substituiu, o mais velho do elenco e aquele cuja presença muda os resultados do Seoul mais do que a de qualquer outro.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Contrato renovado na véspera do jogo em Gimpo, e depois a reta final que a avaliação da 27ª rodada previa jogo a jogo. Sem sofrer gols em Gimpo, com um chute bloqueado e os últimos quinze minutos afastando de cabeça os cruzamentos do adversário. Quarenta e dois de 51 passes contra o Gimhae debaixo de chuva. Um gol de cabeça após escanteio de Euller em Yongin, o terceiro da temporada, com 100 de 105 passes certos. A braçadeira contra o Jeonnam, jogo em que sofreu a falta do primeiro pênalti. Perdeu o jogo contra o Chungnam Asan por lesão, voltou no meio-campo contra o Gyeongnam e foi titular na defesa na semifinal, depois da qual o Busan não marcou nenhum gol válido. O motivo de a nota ainda não ser A era a disponibilidade, e ele perdeu mais uma partida. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: A menos.** Antes, B mais na 27ª rodada. O A é pela reta final. O menos é por mais um jogo perdido e pelos quatro gols sofridos em Yongin com ele em campo.
+
 ## A temporada em um parágrafo
 
 Osmar completou 38 anos em junho. Renovou em dezembro junto com Kim Oh-kyu, disse que a troca do FC Seoul por Mokdong tinha sido "a escolha certa", e começou o ano em sua décima temporada seguida com a camisa 5. Depois o corpo não parou de interromper. Sentiu um músculo na 2ª rodada contra o Gyeongnam e perdeu três jogos. Voltou no intervalo contra o Suwon FC e marcou, jogou mais três, e sumiu por um mês depois da vitória sobre o Ansan em abril. Voltou contra o Seongnam em maio e durou 22 minutos até uma disputa pelo alto torcer seu tornozelo. Foram onze jogos perdidos de 26. Desde a pausa da Copa do Mundo ele jogou todos os minutos dos dez jogos, e os números ligados a ele são difíceis de contestar: o Seoul venceu dez, empatou quatro e perdeu um dos 15 jogos de liga que ele disputou, e estava invicto em seus primeiros 13, nove vitórias e quatro empates, antes da derrota para o Suwon Samsung. Ele tem dois gols, duas assistências e nenhum cartão. Também passou parte de agosto como uma experiência no meio-campo que o treinador desfez antes do fim de um tempo, e estava em campo nos gols de bola parada que custaram pontos ao Seoul em Seongnam e contra o Suwon. O argumento a favor de Osmar é o retrospecto com ele. O argumento contra é o retrospecto sem ele, e é por isso que ele importa tanto.
@@ -72,14 +80,8 @@ Sua carreira na K League soma 365 jogos: 282 na K League 1 pelo FC Seoul, 79 na 
 
 Pelos minutos que jogou, Osmar foi o defensor mais importante do Seoul e um dos três ou quatro jogadores mais importantes do elenco. O Seoul é um time de primeiros dois lugares com ele e um time de meio de tabela sem ele, e ele esteve disponível em pouco mais da metade da temporada. Isso é ao mesmo tempo o elogio e a queixa. Foi calmo, limpo e útil nas duas áreas, e a única experiência que pediu que ele fosse outra coisa não funcionou. Se jogar os seis, as chances do Seoul de ficar em segundo sobem. Se perder dois, caem.
 
-**Nota até aqui: B mais.** Jogo a jogo, esta é uma temporada de A. Os onze jogos que ele perdeu, e os gols de bola parada sofridos sob sua guarda em agosto e setembro, a mantêm em B mais.
+**Nota na 27ª rodada: B mais.** Jogo a jogo, esta é uma temporada de A. Os onze jogos que ele perdeu, e os gols de bola parada sofridos sob sua guarda em agosto e setembro, a mantêm em B mais.
 
-
-## Atualização após a semifinal dos playoffs
-
-Contrato renovado na véspera do jogo em Gimpo, e depois a reta final que a avaliação da 27ª rodada previa jogo a jogo. Sem sofrer gols em Gimpo, com um chute bloqueado e os últimos quinze minutos afastando de cabeça os cruzamentos do adversário. Quarenta e dois de 51 passes contra o Gimhae debaixo de chuva. Um gol de cabeça após escanteio de Euller em Yongin, o terceiro da temporada, com 100 de 105 passes certos. A braçadeira contra o Jeonnam, jogo em que sofreu a falta do primeiro pênalti. Perdeu o jogo contra o Chungnam Asan por lesão, voltou no meio-campo contra o Gyeongnam e foi titular na defesa na semifinal, depois da qual o Busan não marcou nenhum gol válido. O motivo de a nota ainda não ser A era a disponibilidade, e ele perdeu mais uma partida. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: A menos.** Antes, B mais na 27ª rodada. O A é pela reta final. O menos é por mais um jogo perdido e pelos quatro gols sofridos em Yongin com ele em campo.
 
 ## Registro jogo a jogo
 
@@ -106,5 +108,12 @@ Contrato renovado na véspera do jogo em Gimpo, e depois a reta final que a aval
 | 25 | Chungbuk Cheongju (F) | V 2-0 | 90 | | 1 | Escanteio reciclado para o chute colocado de Ahn Joo-wan; sem sofrer gol |
 | 26 | Suwon Samsung (C) | D 0-1 | 90 | | | Primeira derrota num jogo em que ele atuou |
 | 27 | Daegu (C) | V 2-1 | 90 | | | 365º jogo na K League; cabeçada na própria trave |
+| 28 | Gimpo (F) | V 1-0 | Titular | | | Renovou na véspera; sem sofrer gols |
+| 29 | Gimhae (C) | V 6-2 | Titular, saiu aos 75 | | | 42 de 51 passes; primeiro amarelo do ano |
+| 31 | Yongin (F) | D 2-4 | Titular | 1 | | Cabeçada após escanteio de Euller; 100 de 105 passes |
+| 32 | Jeonnam (C) | V 3-2 | Titular | | | Capitão; sofreu o primeiro pênalti |
+| 33 | Chungnam Asan (C) | E 1-1 | Lesionado | | | |
+| 34 | Gyeongnam (F) | V 2-0 | Titular, substituído | | | No meio-campo |
+| Semi PO | Busan (C) | E 1-1, classificado | Titular | | | Na linha de defesa |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Uma correção a digests anteriores: Osmar nasceu em junho de 1988 e tem 38 anos, não 37, desde junho, e seu gol contra o Suwon FC saiu de uma falta, com a assistência oficial creditada a Park Jae-yong. A Parte 13 vem em seguida.

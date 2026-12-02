@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, ahn-joo-wan, player-profile]
 
 A Parte 12 tratou de [Osmar](/pt/articles/2026-season-review-osmar), o jogador mais velho do elenco. A Parte 13 é o mais novo, nascido em abril de 2009, 21 anos depois de Osmar, e o único jogador do time que passou o verão correndo por trás das defesas em vez de trocar passes na frente delas.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Mais minutos e mais uma participação em gol. Entrou contra o Gimhae e chutou no alvo em dois minutos, entrou em Yongin, foi titular pela esquerda do ataque contra o Chungnam Asan e de novo contra o Gyeongnam, quando segurou a bola sob pressão e a rolou para o primeiro gol de Kim Hyun, sua primeira assistência na liga na temporada. Na semifinal entrou quando Kim Do-gyun mudou para três zagueiros. Nenhum gol desde a 27ª rodada. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: B.** Igual à da 27ª rodada. Duas titularidades e uma assistência confirmam a nota sem movê-la.
+
 ## A temporada em um parágrafo
 
 Ahn Joo-wan era jogador da base do Suwon Samsung, no colégio Maetan, até o ano passado. Mudou-se para o colégio Sinpyeong no inverno, venceu o torneio nacional de primavera dos colégios com dez gols, quatro deles na final, e assinou com o Seoul E-Land em março. Cinco dias depois, em 21 de março, em Cheonan, entrou quando faltava um quarto de hora e se tornou o jogador mais jovem a entrar em campo na história da K League 2, com 16 anos, 11 meses e 7 dias. Fez mais duas entradas curtas na primavera, depois passou maio na Arábia Saudita com a seleção sub-17 da Coreia, marcando o gol de empate contra os Emirados Árabes e ajudando a garantir a vaga na Copa do Mundo. Voltou à rotação em julho. Em 24 de julho, de novo contra o Cheonan, saiu do banco e marcou com 17 anos, 3 meses e 10 dias, o goleador mais jovem da história da K League 1 e 2. Fez sua primeira partida como titular em agosto, contra o Ansan. Em 4 de setembro, em Cheongju, cabeceou para as redes o cruzamento de Euller e depois colocou no ângulo um segundo, o jogador mais jovem da história da K League a marcar duas vezes numa partida, e foi eleito o melhor da rodada. Oito dias depois, quase 5.000 torcedores do Suwon Samsung o vaiaram a cada toque na bola, e ele saiu no intervalo. Em 26 jogos de liga: 14 partidas, quatro como titular, 585 minutos, três gols, nenhuma assistência.
@@ -64,14 +72,8 @@ Os recordes: estreia mais jovem da K League 2, 16 anos, 11 meses e 7 dias, super
 
 Ahn Joo-wan deu ao Seoul algo que o elenco não tinha depois da saída de Byun Kyung-jun, e três recordes de que o clube ainda vai falar daqui a vinte anos. Também foi titular em apenas quatro jogos, sumiu na única tarde em que o adversário era o líder, e teve o equivalente a dois gols em boas corridas desfeitos pelo tempo de bola. Para um aluno do segundo ano do ensino médio, é uma temporada notável. Para um jogador de um time que briga pelo acesso, é uma temporada promissora com muito ainda a fazer.
 
-**Nota até aqui: B.** Três gols em 585 minutos, um prêmio de melhor da rodada e uma nova saída para o ataque valem um B sólido. A tarde contra o Suwon, os impedimentos e a falta de partidas como titular o impedem de subir.
+**Nota na 27ª rodada: B.** Três gols em 585 minutos, um prêmio de melhor da rodada e uma nova saída para o ataque valem um B sólido. A tarde contra o Suwon, os impedimentos e a falta de partidas como titular o impedem de subir.
 
-
-## Atualização após a semifinal dos playoffs
-
-Mais minutos e mais uma participação em gol. Entrou contra o Gimhae e chutou no alvo em dois minutos, entrou em Yongin, foi titular pela esquerda do ataque contra o Chungnam Asan e de novo contra o Gyeongnam, quando segurou a bola sob pressão e a rolou para o primeiro gol de Kim Hyun, sua primeira assistência na liga na temporada. Na semifinal entrou quando Kim Do-gyun mudou para três zagueiros. Nenhum gol desde a 27ª rodada. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: B.** Igual à da 27ª rodada. Duas titularidades e uma assistência confirmam a nota sem movê-la.
 
 ## Registro jogo a jogo
 
@@ -92,5 +94,11 @@ Mais minutos e mais uma participação em gol. Entrou contra o Gimhae e chutou n
 | 25 | Chungbuk Cheongju (F) | V 2-0 | Titular, saiu aos 86 | 2 | | De cabeça e colocado; dois gols num jogo mais jovem da K League; melhor da rodada |
 | 26 | Suwon Samsung (C) | D 0-1 | Titular, saiu no intervalo | | | Vaiado pela torcida do Suwon |
 | 27 | Daegu (C) | V 2-1 | Entrou no intervalo | | | Três defesas forçadas de Han Tae-hee |
+| 28 | Gimpo (F) | V 1-0 | Reserva, entrou aos 82 | | | |
+| 29 | Gimhae (C) | V 6-2 | Reserva, entrou aos 75 | | | Chute no alvo em dois minutos |
+| 31 | Yongin (F) | D 2-4 | Reserva, entrou aos 62 | | | |
+| 33 | Chungnam Asan (C) | E 1-1 | Titular, saiu aos 70 | | | |
+| 34 | Gyeongnam (F) | V 2-0 | Titular, substituído | | 1 | Passe para o 1º de Kim Hyun |
+| Semi PO | Busan (C) | E 1-1, classificado | Reserva, 2º tempo | | | Entrou na mudança para três zagueiros |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Uma correção a notas anteriores: Ahn veio da base do Suwon Samsung, no colégio Maetan, e não da do Seoul E-Land, chegou ao clube em março, e contra o Cheonan em julho entrou aos 53 minutos e marcou aos 64. A Parte 14 vem em seguida.

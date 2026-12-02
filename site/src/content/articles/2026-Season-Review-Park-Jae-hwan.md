@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, park-jae-hwan, player-profile]
 
 Part 21 covered [Yoon Seok-ju](/articles/2026-season-review-yoon-seok-ju), the midfielder who came into the side when Kim Do-gyun switched to a back four. Part 22 is the defender who went out of it at the same moment. Park Jae-hwan started nine of Seoul's first fifteen league matches and has not played a minute since.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+One appearance since Round 27: a start in the back four at Gyeongnam, where Seoul's rotated side kept a clean sheet and he sent one effort high over the bar. Still a fringe player. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: C.** Unchanged from Round 27.
+
 ## The season in one paragraph
 
 Park Jae-hwan arrived from Gyeongnam in January as the answer to a specific question: who replaces the departed Kim Ha-jun in the defense. He is 191 centimeters, left-footed, strong in the air, and had played 36 league matches for Gyeongnam in 2025. He said on signing that he was aiming to play every match in full, to help build the division's meanest defense, and to get five goals or assists himself. He began the season on the bench, came into the back three against Busan in Round 3, and from May he was a regular: six straight starts from Gimpo to Cheongju, the best of them a clean sheet at Jeonnam. The last of them was the 2-1 home defeat to a Cheongju side that had not won all season, and his loose touch in the box gave them the equalizer. Then the break came, the 3-4-3 went, and Kim built his new back four around Baek Ji-woong, Kim Oh-kyu and Osmar. Park sat on the bench, unused, for nine straight matches. In August the club signed Caio Marcelo, another left-footed center back, and since Round 25 Park has not been in the matchday squad at all. No injury has been reported. His line through Seoul's 26 league matches: 10 appearances, 803 minutes, no goals, no assists, no cards.
@@ -65,14 +73,8 @@ Park Jae-hwan arrived from Gyeongnam in January as the answer to a specific ques
 
 Park Jae-hwan did a reasonable job in the system he was signed for. He won his headers, stayed out of the referee's book, started the move that won the Gimpo match and helped keep the clean sheet at Jeonnam. He also made the mistake that let Cheongju back into the match they won at Mokdong, never became the organizer Kim said the defense lacked, and was on the wrong side of the tactical change at the break. When the club signed a left-footed center back in August, it said most of what needs saying about where he stands.
 
-**Grade so far: C.** Nine starts and some real value in the air, but a fringe player since July, and not through injury.
+**Grade at Round 27: C.** Nine starts and some real value in the air, but a fringe player since July, and not through injury.
 
-
-## Update after the playoff semi-final
-
-One appearance since Round 27: a start in the back four at Gyeongnam, where Seoul's rotated side kept a clean sheet and he sent one effort high over the bar. Still a fringe player. The match log below still runs to Round 27.
-
-**Grade so far: C.** Unchanged from Round 27.
 
 ## Match log
 
@@ -92,5 +94,6 @@ One appearance since Round 27: a start in the back four at Gyeongnam, where Seou
 | 15 | Chungbuk Cheongju (H) | L 1-2 | Start, 90 | | | Loose touch for the equalizer, last start |
 | 16 to 24 | | | Did not play | | | Unused substitute nine straight matches |
 | 25 to 27 | | | Not in the squad | | | Caio Marcelo signed in August |
+| 34 | Gyeongnam (A) | W 2-0 | Start | | | Clean sheet |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. Two corrections to earlier digests: Cheongju's equalizer in Round 15 was scored by Lee Jong-eon, not Lee Jung-won, and the Round 10 penalty came from a Gimpo handball on Park Jae-hwan's delivery rather than a foul won by Euller. Part 23 reviews the manager.

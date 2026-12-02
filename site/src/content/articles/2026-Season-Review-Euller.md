@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, euller, player-profile]
 
 This is the first of a player-by-player review of Seoul E-Land's 2026 season, written with six matches to go rather than after the last one, because the last six will be judged against exactly what follows. Each piece does three things: what the player has done well this year, where the mistakes have repeated, and what his strengths are and how the club should use them from here. We start with the player every opponent starts with.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+Seven matches since Round 27, counting the semi-final, and he was at the center of most of them. The winner at Gimpo, two against Gimhae (one of them with his right foot), the corner for Osmar's goal at Yongin and a header against the bar there, both penalties against Jeonnam, the finish from Carius's diagonal against Chungnam Asan, and the free kick that Park Jae-yong headed in against Busan. That is six goals and two assists in the six matches he started. He began the Gyeongnam match on the bench. Fourteen league goals is the best season of his career, and he is on the K League 2 Best XI shortlist. Two cautions: four of the fourteen are penalties, and he left the Jeonnam match with what the interpreter called Achilles pain, which the club has not addressed since. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: A.** Up from A minus at Round 27. The minus was for the goalless spring and the minutes; the run-in removed both reasons.
+
 ## The season in one paragraph
 
 Euller came into 2026 as the reigning K League 2 assist king, an MVP finalist, and the man Kim Do-gyun said was worth half of Seoul's attack. He has played 25 of 26 league matches, scored 8 goals and made 5 assists, won a Round MVP for the first career hat trick that beat Ansan in August, made the round's Best XI five times, and been the club's highest-rated player by the statistics sites in almost every month. He has also scored zero goals in his first nine matches, been withdrawn before the 85th minute in 19 of his 25, missed a match with a hamstring, been taken off with what his manager called a breathing problem, and told the press in August that every opponent now knows exactly what he does and prepares for it. Both of those paragraphs are true, and the second is the price of the first.
@@ -68,14 +76,8 @@ The goals break down as two penalties, one direct free kick, and five from open 
 
 By raw output, a step down from 2025: eight and five against eleven and eleven at the same point. By context, the most important attacking player in the division's third-placed side, marked accordingly, and still fifth in the league for goal involvements. The weaknesses are real and mostly structural: he is protected physically, he is targeted tactically, and his finishing from open play has not matched his creation. The strengths are the ones that win promotion races in November, when matches against tired, deep defenses are decided by one delivery. Seoul need 62 or 63 points to be confident of second. Euller's left foot is the most likely source of the two or three goals between 60 and 63.
 
-**Grade so far: A minus.** The minus is for the nine goalless matches to open the season and the minutes he cannot yet play. The A is for everything since July.
+**Grade at Round 27: A minus.** The minus is for the nine goalless matches to open the season and the minutes he cannot yet play. The A is for everything since July.
 
-
-## Update after the playoff semi-final
-
-Seven matches since Round 27, counting the semi-final, and he was at the center of most of them. The winner at Gimpo, two against Gimhae (one of them with his right foot), the corner for Osmar's goal at Yongin and a header against the bar there, both penalties against Jeonnam, the finish from Carius's diagonal against Chungnam Asan, and the free kick that Park Jae-yong headed in against Busan. That is six goals and two assists in the six matches he started. He began the Gyeongnam match on the bench. Fourteen league goals is the best season of his career, and he is on the K League 2 Best XI shortlist. Two cautions: four of the fourteen are penalties, and he left the Jeonnam match with what the interpreter called Achilles pain, which the club has not addressed since. The match log below still runs to Round 27.
-
-**Grade so far: A.** Up from A minus at Round 27. The minus was for the goalless spring and the minutes; the run-in removed both reasons.
 
 ## Match log
 
@@ -107,5 +109,12 @@ Seven matches since Round 27, counting the semi-final, and he was at the center 
 | 25 | Chungbuk Cheongju (A) | W 2-0 | 79 | | 1 | Cross for Ahn Joo-wan's header; Best XI |
 | 26 | Suwon Samsung (H) | L 0-1 | 90 | | | Quiet |
 | 27 | Daegu (H) | W 2-1 | 81 | | | Rebound goal ruled out; started the winning move |
+| 28 | Gimpo (A) | W 1-0 | Start, off 87 | 1 | | Winner, curled in from the right |
+| 29 | Gimhae (H) | W 6-2 | Start | 2 | | Right foot, then a free kick |
+| 31 | Yongin (A) | L 2-4 | Start | | 1 | Corner for Osmar; header off the bar |
+| 32 | Jeonnam (H) | W 3-2 | Start, off 84 | 2 | | Two penalties; left with tendon pain |
+| 33 | Chungnam Asan (H) | D 1-1 | Start | 1 | | 14th league goal, a career best |
+| 34 | Gyeongnam (A) | W 2-0 | Unused sub | | | Rested |
+| PO semi | Busan (H) | D 1-1, through | Start, off in stoppage time | | 1 | Free kick for the equalizer |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. Part 2 follows during the break.

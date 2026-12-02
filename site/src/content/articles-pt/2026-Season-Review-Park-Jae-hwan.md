@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, park-jae-hwan, player-profile]
 
 A Parte 21 tratou de [Yoon Seok-ju](/pt/articles/2026-season-review-yoon-seok-ju), o meio-campista que entrou no time quando Kim Do-gyun mudou para a linha de quatro. A Parte 22 é o defensor que saiu dele no mesmo momento. Park Jae-hwan foi titular em nove das primeiras quinze partidas de liga do Seoul e não jogou um minuto desde então.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Uma partida desde a 27ª rodada: titular na linha de quatro contra o Gyeongnam, quando o time alternativo do Seoul não sofreu gols e ele mandou uma finalização por cima do travessão. Continua sendo um jogador de rotação. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: C.** Igual à da 27ª rodada.
+
 ## A temporada em um parágrafo
 
 Park Jae-hwan chegou do Gyeongnam em janeiro como resposta a uma pergunta específica: quem substitui Kim Ha-jun, que tinha deixado o clube, na defesa. Ele tem 191 centímetros, é canhoto, forte no jogo aéreo, e tinha disputado 36 partidas de liga pelo Gyeongnam em 2025. Disse ao assinar que queria jogar todas as partidas do começo ao fim, ajudar a montar a defesa menos vazada da divisão, e somar ele mesmo cinco gols ou assistências. Começou a temporada no banco, entrou na linha de três contra o Busan na 3ª rodada, e a partir de maio foi titular regular: seis jogos seguidos como titular de Gimpo a Cheongju, o melhor deles sem sofrer gols em Jeonnam. O último foi a derrota por 2 a 1 em casa para um Cheongju que não tinha vencido na temporada, e um domínio solto dele dentro da área deu o empate ao adversário. Então veio a pausa, o 3-4-3 foi embora, e Kim montou sua nova linha de quatro em torno de Baek Ji-woong, Kim Oh-kyu e Osmar. Park ficou no banco, sem entrar, por nove partidas seguidas. Em agosto o clube contratou Caio Marcelo, outro zagueiro canhoto, e desde a 25ª rodada Park não entrou mais na relação. Nenhuma lesão foi informada. Sua linha nas 26 partidas de liga do Seoul: 10 jogos, 803 minutos, nenhum gol, nenhuma assistência, nenhum cartão.
@@ -65,14 +73,8 @@ Os números defensivos e de passe de 2026 são do FotMob. Sua décima aparição
 
 Park Jae-hwan fez um trabalho razoável no sistema para o qual foi contratado. Ganhou suas bolas aéreas, ficou longe do cartão, iniciou a jogada que venceu o jogo contra o Gimpo e ajudou a manter o zero em Jeonnam. Também cometeu o erro que devolveu o Cheongju ao jogo que o adversário venceu em Mokdong, nunca se tornou o organizador que Kim disse faltar à defesa, e ficou do lado errado da mudança tática na pausa. Quando o clube contratou um zagueiro canhoto em agosto, disse quase tudo o que precisa ser dito sobre a situação dele.
 
-**Nota até aqui: C.** Nove jogos como titular e algum valor real no jogo aéreo, mas um jogador de fim de elenco desde julho, e não por lesão.
+**Nota na 27ª rodada: C.** Nove jogos como titular e algum valor real no jogo aéreo, mas um jogador de fim de elenco desde julho, e não por lesão.
 
-
-## Atualização após a semifinal dos playoffs
-
-Uma partida desde a 27ª rodada: titular na linha de quatro contra o Gyeongnam, quando o time alternativo do Seoul não sofreu gols e ele mandou uma finalização por cima do travessão. Continua sendo um jogador de rotação. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: C.** Igual à da 27ª rodada.
 
 ## Registro jogo a jogo
 
@@ -92,5 +94,6 @@ Uma partida desde a 27ª rodada: titular na linha de quatro contra o Gyeongnam, 
 | 15 | Chungbuk Cheongju (C) | D 1-2 | Titular, 90 | | | Domínio solto no empate, último jogo como titular |
 | 16 a 24 | | | Não jogou | | | Reserva não utilizado em nove partidas seguidas |
 | 25 a 27 | | | Fora da relação | | | Caio Marcelo contratado em agosto |
+| 34 | Gyeongnam (F) | V 2-0 | Titular | | | Sem sofrer gols |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e de relatos da imprensa coreana. Duas correções a digests anteriores: o empate do Cheongju na 15ª rodada foi marcado por Lee Jong-eon, não por Lee Jung-won, e o pênalti da 10ª rodada veio de um toque de mão do Gimpo num cruzamento de Park Jae-hwan, e não de uma falta sofrida por Euller. A Parte 23 avalia o treinador.

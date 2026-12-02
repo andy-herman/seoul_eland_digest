@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, ahn-joo-wan, player-profile]
 
 Part 12 covered [Osmar](/articles/2026-season-review-osmar), the oldest player in the squad. Part 13 is the youngest, born in April 2009, 21 years after Osmar, and the one player in the side who has spent the summer running past defenses rather than passing around them.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+More minutes, one more goal involvement. He came on against Gimhae and had a shot on target within two minutes, came on at Yongin, started on the left of the front three against Chungnam Asan, and started again at Gyeongnam, where he held the ball up under pressure and laid it back for Kim Hyun's opener, his first league assist of the season. In the semi-final he came on when Kim Do-gyun changed to a back three. No goal since Round 27. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: B.** Unchanged from Round 27. Two starts and an assist confirm the grade without moving it.
+
 ## The season in one paragraph
 
 Ahn Joo-wan was a Suwon Samsung academy player at Maetan High School until last year. He moved to Sinpyeong High School over the winter, won the spring national high school tournament with ten goals including four in the final, and signed for Seoul E-Land in March. Five days later, on March 21 at Cheonan, he came on with a quarter of an hour left and became the youngest player ever to appear in K League 2, at 16 years, 11 months and 7 days. He played two more cameos in the spring, then spent May in Saudi Arabia with Korea's under-17 team, scoring the equalizer against the UAE and helping them qualify for the World Cup. He came back into the rotation in July. On July 24, against Cheonan again, he came off the bench and scored at 17 years, 3 months and 10 days, the youngest goalscorer in the history of K League 1 and 2. He made his first start in August against Ansan. On September 4 at Cheongju he headed in Euller's cross and then curled in a second, the youngest player in K League history to score twice in a match, and was named Round MVP. Eight days later, nearly 5,000 Suwon Samsung supporters booed him every time he touched the ball, and he came off at halftime. Through 26 league matches: 14 appearances, four starts, 585 minutes, three goals, no assists.
@@ -64,14 +72,8 @@ The records: youngest K League 2 appearance, 16 years, 11 months, 7 days, breaki
 
 Ahn Joo-wan has given Seoul something the squad did not have after Byun Kyung-jun left, and three records the club will still be talking about in twenty years. He has also started only four matches, gone missing on the one afternoon when the opponent was the league leader, and had two goals' worth of good runs undone by timing. For a second-year high school student, that is a remarkable season. For a player on a promotion side, it is a promising one with a lot still to do.
 
-**Grade so far: B.** Three goals in 585 minutes, a Round MVP and a new outlet for the attack earn a strong B. The Suwon afternoon, the offsides and the lack of starts keep it from higher.
+**Grade at Round 27: B.** Three goals in 585 minutes, a Round MVP and a new outlet for the attack earn a strong B. The Suwon afternoon, the offsides and the lack of starts keep it from higher.
 
-
-## Update after the playoff semi-final
-
-More minutes, one more goal involvement. He came on against Gimhae and had a shot on target within two minutes, came on at Yongin, started on the left of the front three against Chungnam Asan, and started again at Gyeongnam, where he held the ball up under pressure and laid it back for Kim Hyun's opener, his first league assist of the season. In the semi-final he came on when Kim Do-gyun changed to a back three. No goal since Round 27. The match log below still runs to Round 27.
-
-**Grade so far: B.** Unchanged from Round 27. Two starts and an assist confirm the grade without moving it.
 
 ## Match log
 
@@ -92,5 +94,11 @@ More minutes, one more goal involvement. He came on against Gimhae and had a sho
 | 25 | Chungbuk Cheongju (A) | W 2-0 | Start, off 86 | 2 | | Header and curler; youngest brace in K League history; Round MVP |
 | 26 | Suwon Samsung (H) | L 0-1 | Start, off at halftime | | | Booed by the Suwon end |
 | 27 | Daegu (H) | W 2-1 | Sub at halftime | | | Three saves forced from Han Tae-hee |
+| 28 | Gimpo (A) | W 1-0 | Sub, 82 | | | |
+| 29 | Gimhae (H) | W 6-2 | Sub, 75 | | | Shot on target within two minutes |
+| 31 | Yongin (A) | L 2-4 | Sub, 62 | | | |
+| 33 | Chungnam Asan (H) | D 1-1 | Start, off 70 | | | |
+| 34 | Gyeongnam (A) | W 2-0 | Start, replaced | | 1 | Lay-off for Kim Hyun's first |
+| PO semi | Busan (H) | D 1-1, through | Sub, 2nd half | | | On when the shape changed to a back three |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. One correction to earlier notes: Ahn came through Suwon Samsung's academy at Maetan High School, not Seoul E-Land's, joined the club in March, and against Cheonan in July he came on in the 53rd minute and scored in the 64th. Part 14 follows.

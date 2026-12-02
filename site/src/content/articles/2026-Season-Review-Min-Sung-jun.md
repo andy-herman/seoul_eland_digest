@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, min-sung-jun, player-profile]
 
 Part 2 covered [Park Jae-yong](/articles/2026-season-review-park-jae-yong), the striker who scores with whatever arrives. Part 3 is the man at the other end, the one Seoul E-Land signed to replace the goalkeeper who carried them through the second half of 2025. He has not missed a minute, and the story of his season is how many of those minutes decided points.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+Every minute of the run-in and the semi-final, and two clean sheets in it: Gimpo, where he helped see out the last fifteen minutes, and Gyeongnam, where he made two late saves from the same substitute. Against Jeonnam he made four saves, the best of them from Mirandinha at 3-1. Against Busan he saved from Kim Jin-hyuk early, from a shot inside the box before half-time and from Kim Min-hyuk after the hour, and the result that sent Seoul to the final depended on him for the second time in four days. The other side of the ledger is Yongin, where his mix-up with Caio over a back pass gave away the second of four goals, and a misjudged ball on the wet surface against Gimhae that he recovered at the second attempt. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: B plus.** Up from B at Round 27. The plus is for Gyeongnam and Busan. Yongin keeps it out of the A range.
+
 ## The season in one paragraph
 
 Min Sung-jun arrived on Christmas Day as the best goalkeeper in K League 2: 31 matches, 25 goals conceded and a league-high 15 clean sheets for the Incheon side that won the title, and the Best XI award that came with it, the first honor of his career. Seoul needed him because Gu Sung-yun, who had kept ten clean sheets in 19 matches after joining in the summer of 2025, left for FC Seoul, and the backup went to Cheongju. Min said on signing that he had come to win the league, "no matter what." Through Round 27 he has played all 26 of Seoul's league matches and all 2,687 official minutes, kept seven clean sheets and conceded 30. He made the save of the season from a Demetrius header at Hwaseong, made five saves to keep Suwon Samsung to one goal in the biggest match of the season, and cost Seoul two points at Seongnam by coming for a corner he could not reach. His save percentage is down about twelve points on last season. His manager says the second half of the year has been steadier than the first, and the numbers agree.
@@ -70,14 +78,8 @@ The split is the most useful line in the table. Rounds 1 to 16: 19 goals concede
 
 A goalkeeper who has played every minute, kept seven clean sheets, won points at Jeonnam, Busan and Hwaseong largely by himself, and improved as the season went on is doing the job he was signed for. He has not been the dominant presence of 2025. The save rate is down, the corners around him keep causing trouble, one of them was his fault, and the pressure on his distribution against Suwon Samsung showed where opponents will push. He has been reliable, and in a handful of matches decisive, but he has not been the difference-maker Seoul's big Christmas signing was sold as.
 
-**Grade so far: B.** The grade rests on the availability, the Hwaseong save and a second half of the season that has been clearly better than the first. The Seongnam corner, the penalties and a save rate twelve points below last year keep it out of the B plus range.
+**Grade at Round 27: B.** The grade rests on the availability, the Hwaseong save and a second half of the season that has been clearly better than the first. The Seongnam corner, the penalties and a save rate twelve points below last year keep it out of the B plus range.
 
-
-## Update after the playoff semi-final
-
-Every minute of the run-in and the semi-final, and two clean sheets in it: Gimpo, where he helped see out the last fifteen minutes, and Gyeongnam, where he made two late saves from the same substitute. Against Jeonnam he made four saves, the best of them from Mirandinha at 3-1. Against Busan he saved from Kim Jin-hyuk early, from a shot inside the box before half-time and from Kim Min-hyuk after the hour, and the result that sent Seoul to the final depended on him for the second time in four days. The other side of the ledger is Yongin, where his mix-up with Caio over a back pass gave away the second of four goals, and a misjudged ball on the wet surface against Gimhae that he recovered at the second attempt. The match log below still runs to Round 27.
-
-**Grade so far: B plus.** Up from B at Round 27. The plus is for Gyeongnam and Busan. Yongin keeps it out of the A range.
 
 ## Match log
 
@@ -109,5 +111,12 @@ Every minute of the run-in and the semi-final, and two clean sheets in it: Gimpo
 | 25 | Chungbuk Cheongju (A) | W 2-0 | 90 | | | Clean sheet; strong on García's headers |
 | 26 | Suwon Samsung (H) | L 0-1 | 90 | | | Five saves; 19th-minute pass cut out, saved his own mistake |
 | 27 | Daegu (H) | W 2-1 | 90 | | | Late save and block; dropped an offside volley into his net |
+| 28 | Gimpo (A) | W 1-0 | Start | | | Clean sheet |
+| 29 | Gimhae (H) | W 6-2 | Start | | | Recovered a misjudged ball in the rain |
+| 31 | Yongin (A) | L 2-4 | Start | | | Mix-up with Caio for the second goal |
+| 32 | Jeonnam (H) | W 3-2 | Start | | | Four saves, one from Mirandinha at 3-1 |
+| 33 | Chungnam Asan (H) | D 1-1 | Start | | | Equalizer deflected in off Caio |
+| 34 | Gyeongnam (A) | W 2-0 | Start | | | Clean sheet, two late saves |
+| PO semi | Busan (H) | D 1-1, through | Start | | | Saves from Kim Jin-hyuk and Kim Min-hyuk |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. Corrections to earlier digests: the Round 26 digest said he had two straight clean sheets before Suwon, when he had one, and the Round 5 digest's claim that he captained the side is not supported by the lineups, which list Kim Oh-kyu. Part 4 follows.

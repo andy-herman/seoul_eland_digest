@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, baek-ji-woong, player-profile]
 
 Part 3 covered [Min Sung-jun](/articles/2026-season-review-min-sung-jun), the last line of the defense. Part 4 is the player who has stood in front of him in more places than anyone else in the squad, and who ended Round 27 as the player of the match against Daegu.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+The card count the Round 27 review worried about never cost him a match. He went through six league rounds and the semi-final on four yellow cards, one from a ban, and was not booked once, as far as the broadcasts showed, including the night at Gyeongnam when a caution would have ruled him out of the semi-final. On the pitch he moved wherever the manager needed him: the switch of play for Euller's goal against Gimhae, center back against Jeonnam (67 of 70 passes) and Chungnam Asan (100 of 102), and center back then midfield against Busan, where he was the player brought down in the penalty appeal that was reviewed and turned down. Kim Do-gyun chose him for that midfield role for his work rate, his aerial duels and his defending. The one mark against him is Yongin, where he gave away the penalty seven minutes after dropping into the back line. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: B plus.** Unchanged from Round 27. The discipline answers one of the reasons for withholding an A. The Yongin penalty is another reason of the same kind.
+
 ## The season in one paragraph
 
 Baek Ji-woong is 22, came to Seoul E-Land from Jeju International University in the summer of 2024, scored the playoff equalizer against Jeonnam that sent the club into the 2024 promotion playoff, and was one of three finalists for the K League 2 Young Player award in 2025 after 34 matches, 1 goal and 4 assists spread across midfield, the wings and the second striker role. In January, at the Bangkok camp, he said he did not want to hear that he still looked like a rookie, set himself 5 goals and 5 assists, and said the position where he showed his value best was defensive midfield. Kim Do-gyun named him the player who most needed to grow this year and said he would fix him there. It did not last. By May Baek was telling reporters that his "identity this season is defender, center back," and through Round 27 he has played 25 of Seoul's 26 league matches, 22 of them as a starter, 2,179 minutes, with 4 goals, his first assist of the season against Daegu, and two Round Best XI selections. He has also scored an own goal at Suwon FC, made the error at home to Paju that his manager called "absurd" in the press room, and gone into the run-in one yellow card from a suspension. He is the most improved player in the squad, and the one whose mistakes have cost the most points.
@@ -73,14 +81,8 @@ Advanced numbers are FotMob's. The four goals: a stoppage-time finish at Daegu, 
 
 He came into the year as a midfielder who needed a position. He has one now. He is Seoul's most improved player, a center back with four goals and a midfielder's passing, and the player his manager trusted to replace a suspended vice-captain in the six-point match with Daegu. He has also made the two most costly individual errors of Seoul's second round robin. Both of those things will be true in December, and which one people remember depends on the next six matches.
 
-**Grade so far: B plus.** The plus is for four goals, the move to center back and the Daegu performance. The absence of an A is for Suwon FC and Paju, the four points they cost, and the card count he carries into October.
+**Grade at Round 27: B plus.** The plus is for four goals, the move to center back and the Daegu performance. The absence of an A is for Suwon FC and Paju, the four points they cost, and the card count he carries into October.
 
-
-## Update after the playoff semi-final
-
-The card count the Round 27 review worried about never cost him a match. He went through six league rounds and the semi-final on four yellow cards, one from a ban, and was not booked once, as far as the broadcasts showed, including the night at Gyeongnam when a caution would have ruled him out of the semi-final. On the pitch he moved wherever the manager needed him: the switch of play for Euller's goal against Gimhae, center back against Jeonnam (67 of 70 passes) and Chungnam Asan (100 of 102), and center back then midfield against Busan, where he was the player brought down in the penalty appeal that was reviewed and turned down. Kim Do-gyun chose him for that midfield role for his work rate, his aerial duels and his defending. The one mark against him is Yongin, where he gave away the penalty seven minutes after dropping into the back line. The match log below still runs to Round 27.
-
-**Grade so far: B plus.** Unchanged from Round 27. The discipline answers one of the reasons for withholding an A. The Yongin penalty is another reason of the same kind.
 
 ## Match log
 
@@ -112,5 +114,12 @@ The card count the Round 27 review worried about never cost him a match. He went
 | 25 | Chungbuk Cheongju (A) | W 2-0 | Start, 90 | | | Back at center back; clean sheet |
 | 26 | Suwon Samsung (H) | L 0-1 | Start, off 78 | | | Went off injured |
 | 27 | Daegu (H) | W 2-1 | Start, off 86 | | 1 | Cross for Cho Jun-hyun's goal, pass for Park Jae-yong's winner; FotMob player of the match |
+| 28 | Gimpo (A) | W 1-0 | Start | | | |
+| 29 | Gimhae (H) | W 6-2 | Start | | | Switch of play before Euller's first goal |
+| 31 | Yongin (A) | L 2-4 | Start | | | Midfield, then center back; gave away the penalty |
+| 32 | Jeonnam (H) | W 3-2 | Start | | | Center back, 67 of 70 passes |
+| 33 | Chungnam Asan (H) | D 1-1 | Start | | | 100 of 102 passes |
+| 34 | Gyeongnam (A) | W 2-0 | Sub, HT | | | Still on four yellow cards |
+| PO semi | Busan (H) | D 1-1, through | Start | | | Center back, then midfield; penalty appeal turned down |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. Two corrections to earlier digests: his equalizer at Busan was a right-footed volley after the goalkeeper parried Carius's corner, not a header, and he did not play every minute in March and April, having come off after 62 minutes against Busan and with a head injury against Suwon FC. Part 5 follows.

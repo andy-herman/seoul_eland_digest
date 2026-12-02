@@ -28,6 +28,11 @@ const t = ko
       grade: "평점",
       players: "명",
       average: "평점 분포",
+      trendUp: "상승",
+      trendDown: "하락",
+      trendSame: "변동 없음",
+      since: "27라운드",
+      legend: "27라운드 대비",
     }
   : pt
   ? {
@@ -40,6 +45,11 @@ const t = ko
       grade: "Nota",
       players: "jogadores",
       average: "Distribuição das notas",
+      trendUp: "Subiu",
+      trendDown: "Caiu",
+      trendSame: "Sem mudança",
+      since: "na 27ª rodada",
+      legend: "Em relação à 27ª rodada",
     }
   : {
       groups: { GK: "Goalkeeper", DF: "Defenders", MF: "Midfielders", FW: "Forwards", ST: "The manager" },
@@ -51,6 +61,11 @@ const t = ko
       grade: "Grade",
       players: "players",
       average: "Grade spread",
+      trendUp: "Up",
+      trendDown: "Down",
+      trendSame: "Unchanged",
+      since: "at Round 27",
+      legend: "Since Round 27",
     };
 
 const [articles, roster] = await Promise.all([
@@ -58,14 +73,24 @@ const [articles, roster] = await Promise.all([
   getOfficialRosterWithPhotos(),
 ]);
 
-// A review can carry several grade lines: the original verdict and later
-// dated updates appended below it. The hub shows the last one. The Korean
-// files write the modifier as a sign ("B+"), so accept that form too.
-const GRADE_RE = ko
-  ? /\*\*(?:현재 )?평점(?:은|):\s*([A-D])(?:\s+(플러스|마이너스)|([+-]))?\.?\*\*/g
-  : pt
-    ? /\*\*Nota até aqui:\s*([A-D])(?:\s+(mais|menos))?\.?\*\*/g
-    : /\*\*Grade so far:\s*([A-D])(?:\s+(plus|minus))?\.?\*\*/g;
+// The current grade is the "Grade so far" line (the dated update at the top
+// of each review). The original verdict is labelled "Grade at Round 27" and
+// is used for the trend arrow. The Korean files write the modifier as a sign
+// ("B+"), so accept that form too.
+const MOD = ko ? "(?:\\s+(플러스|마이너스)|([+-]))?" : pt ? "(?:\\s+(mais|menos))?" : "(?:\\s+(plus|minus))?";
+const gradeRe = (label: string) => new RegExp(`\\*\\*${label}:\\s*([A-D])${MOD}\\.?\\*\\*`);
+const GRADE_RE = gradeRe(ko ? "현재 평점" : pt ? "Nota até aqui" : "Grade so far");
+const PREV_RE = gradeRe(ko ? "27라운드 평점" : pt ? "Nota na 27ª rodada" : "Grade at Round 27");
+
+// Best to worst; used for the spread and to compare grades for the trend.
+const GRADE_ORDER = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D"];
+
+function toGrade(m?: RegExpMatchArray) {
+  if (!m) return undefined;
+  const mod = m[2] ?? (m[3] === "+" ? "plus" : m[3] === "-" ? "minus" : undefined);
+  const sign = mod === "plus" || mod === "mais" || mod === "플러스" ? "+" : mod === "minus" || mod === "menos" || mod === "마이너스" ? "-" : "";
+  return `${m[1]}${sign}`;
+}
 
 function groupOf(position: string): keyof typeof t.groups {
   if (/goal/i.test(position)) return "GK";
@@ -78,13 +103,16 @@ const reviews = articles
   .filter((a) => a.data.series === (pt ? "Avaliação da Temporada" : "Season Review"))
   .map((a) => {
     const player = roster.find((p) => p.slug === a.data.player);
-    const m = [...(a.body ?? "").matchAll(GRADE_RE)].at(-1);
-    const mod = m?.[2] ?? (m?.[3] === "+" ? "plus" : m?.[3] === "-" ? "minus" : undefined);
-    const grade = m ? `${m[1]}${mod === "plus" || mod === "mais" || mod === "플러스" ? "+" : mod === "minus" || mod === "menos" || mod === "마이너스" ? "-" : ""}` : undefined;
+    const m = a.body?.match(GRADE_RE) ?? undefined;
+    const grade = toGrade(m);
+    const previous = toGrade(a.body?.match(PREV_RE) ?? undefined);
+    const delta = previous && grade ? GRADE_ORDER.indexOf(previous) - GRADE_ORDER.indexOf(grade) : undefined;
+    const trend: "up" | "down" | "same" | undefined =
+      delta === undefined ? undefined : delta > 0 ? "up" : delta < 0 ? "down" : "same";
     const name = a.data.title.replace(/^[^:]*:\s*/, "").split(/,\s*/)[0];
     const subtitle = a.data.title.replace(/^[^:]*:\s*/, "").split(/,\s*/).slice(1).join(", ");
     const sub = subtitle ? subtitle.charAt(0).toUpperCase() + subtitle.slice(1) : "";
-    return { entry: a, player, name, grade, letter: m?.[1], subtitle: sub, slug: a.id.replace(/\.md$/, "") };
+    return { entry: a, player, name, grade, previous, trend, letter: m?.[1], subtitle: sub, slug: a.id.replace(/\.md$/, "") };
   })
   .filter((r) => r.player || !r.entry.data.player)
   .sort((a, b) => a.entry.data.order - b.entry.data.order);
@@ -101,10 +129,18 @@ const PT_POS: Record<string, string> = { Goalkeeper: "Goleiro", Defender: "Defen
 const KO_POS: Record<string, string> = { Goalkeeper: "골키퍼", Defender: "수비수", Midfielder: "미드필더", Forward: "공격수", Attacker: "공격수" };
 const posLabel = (pos: string) => (ko ? KO_POS[pos] ?? pos : pt ? PT_POS[pos] ?? pos : pos);
 
-const gradeOrder = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D"];
-const spread = gradeOrder
+const spread = GRADE_ORDER
   .map((g) => ({ g, n: reviews.filter((r) => r.grade === g).length }))
   .filter((x) => x.n > 0);
+
+const TREND = {
+  up: { icon: "▲", label: t.trendUp, style: "background: #15803d; color: #fff;" },
+  down: { icon: "▼", label: t.trendDown, style: "background: #b91c1c; color: #fff;" },
+  same: { icon: "=", label: t.trendSame, style: "background: color-mix(in srgb, white 30%, var(--color-navy)); color: #fff;" },
+} as const;
+const trendText = (r: { trend?: keyof typeof TREND; previous?: string }) =>
+  r.trend ? `${TREND[r.trend].label} (${r.previous} ${t.since})` : "";
+const counts = (k: keyof typeof TREND) => reviews.filter((r) => r.trend === k).length;
 
 const gradeStyle = (letter?: string) =>
   letter === "A"
@@ -122,6 +158,17 @@ const gradeStyle = (letter?: string) =>
     ))}
     <span class="metadata-chip">{reviews.length} {t.players}</span>
   </div>
+  {reviews.some((r) => r.trend) && (
+    <div class="-mt-5 mb-8 flex flex-wrap items-center gap-2">
+      <span class="text-xs font-black uppercase tracking-[0.16em]" style="color: var(--color-muted);">{t.legend}</span>
+      {(["up", "down", "same"] as const).filter((k) => counts(k) > 0).map((k) => (
+        <span class="metadata-chip inline-flex items-center gap-1.5">
+          <span class="inline-flex h-4 w-4 items-center justify-center rounded-full text-[0.55rem] font-black" style={TREND[k].style} aria-hidden="true">{TREND[k].icon}</span>
+          {TREND[k].label} × {counts(k)}
+        </span>
+      ))}
+    </div>
+  )}
 
   {groups.map((g) => (
     <section class="mb-12">
@@ -150,9 +197,12 @@ const gradeStyle = (letter?: string) =>
                   loading="lazy"
                 />
                 {r.grade && (
-                  <div class="absolute right-3 top-3 flex h-14 w-14 flex-col items-center justify-center rounded-xl shadow-lg" style={gradeStyle(r.letter)} aria-label={`${t.grade} ${r.grade}`}>
-                    <span class="text-[0.5rem] font-black uppercase tracking-[0.14em] opacity-70">{t.grade}</span>
-                    <span class="text-2xl font-black leading-none">{r.grade}</span>
+                  <div class="absolute right-3 top-3 flex h-14 w-14 flex-col items-center justify-center rounded-xl shadow-lg" style={gradeStyle(r.letter)} role="img" aria-label={`${t.grade} ${r.grade}${r.trend ? `, ${trendText(r)}` : ""}`} title={r.trend ? trendText(r) : undefined}>
+                    <span class="text-[0.5rem] font-black uppercase tracking-[0.14em] opacity-70" aria-hidden="true">{t.grade}</span>
+                    <span class="text-2xl font-black leading-none" aria-hidden="true">{r.grade}</span>
+                    {r.trend && (
+                      <span class="absolute -bottom-2 -left-2 flex h-6 w-6 items-center justify-center rounded-full text-[0.7rem] font-black shadow-md ring-2 ring-white/80" style={TREND[r.trend].style} aria-hidden="true">{TREND[r.trend].icon}</span>
+                    )}
                   </div>
                 )}
                 {r.entry.data.part && (

@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, lee-ju-hyeok, player-profile]
 
 Part 8 covered [Kim Hyun](/articles/2026-season-review-kim-hyun), the veteran who comes on to aim for heads. Part 9 is his opposite in almost every way: a 22-year-old, 176-centimeter winger in his first full professional season, who starts matches so that other people can finish them. Lee Ju-hyeok has been one of Kim Do-gyun's most-used young players, and his year is a good measure of what that role asks and what it gets.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+One start since Round 27, at Gimpo, where he was replaced at half-time by Alan Carius, and a stoppage-time appearance in the semi-final when Oh In-pyo and Euller came off. Too little to move the grade, and the final ball the review asked for has not had a chance to arrive. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: C plus.** Unchanged from Round 27.
+
 ## The season in one paragraph
 
 Lee Ju-hyeok joined Seoul E-Land in June 2025 as a rookie free agent from Sun Moon University, where he had started in a four-trophy season, and scored on his professional debut at Ansan that July with a scissor kick from Euller's cross. He finished 2025 with two goals in 15 league matches. In February he told Ilgan Sports that "this year we go up, no question," named ten attacking points as his target, and picked promotion over the Young Player award because "the team comes first." Through Round 27 he has 18 appearances, ten starts, 869 minutes, one goal and one assist. The goal and the assist both came against Suwon FC. He also won the penalty that completed Euller's hat trick, and he was sent off at Chungnam Asan in May. Born in June 2004, he counts as an under-22 player, which matters more in K League 2 than it does in the top flight.
@@ -64,14 +72,8 @@ He has not played 90 minutes in any league match this season. His longest outing
 
 Lee Ju-hyeok has been a useful young squad player in a side that needs them, and not yet more than that. The Suwon FC goal and assist, the Ansan penalty and a pressing role his manager has praised in public are a real contribution. So is the rule that lets Kim Do-gyun use his bench in full. The red card at Asan, the modest shot output and the absence of a single 90-minute appearance are the other half of the ledger.
 
-**Grade so far: C plus.** A dependable, hard-running rotation winger whose starts make Seoul's substitutions possible. The final ball and the finishing need to arrive before the grade moves.
+**Grade at Round 27: C plus.** A dependable, hard-running rotation winger whose starts make Seoul's substitutions possible. The final ball and the finishing need to arrive before the grade moves.
 
-
-## Update after the playoff semi-final
-
-One start since Round 27, at Gimpo, where he was replaced at half-time by Alan Carius, and a stoppage-time appearance in the semi-final when Oh In-pyo and Euller came off. Too little to move the grade, and the final ball the review asked for has not had a chance to arrive. The match log below still runs to Round 27.
-
-**Grade so far: C plus.** Unchanged from Round 27.
 
 ## Match log
 
@@ -97,5 +99,7 @@ One start since Round 27, at Gimpo, where he was replaced at half-time by Alan C
 | 25 | Chungbuk Cheongju (A) | W 2-0 | Sub, 79 | | | On for Euller |
 | 26 | Suwon Samsung (H) | L 0-1 | Unused substitute | | | |
 | 27 | Daegu (H) | W 2-1 | Start, off halftime | | | Cross led to Euller's disallowed goal |
+| 28 | Gimpo (A) | W 1-0 | Start, off at HT | | | |
+| PO semi | Busan (H) | D 1-1, through | Sub, stoppage time | | | |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. One correction to earlier digests: against Gyeongnam he came off at halftime in a triple change, not after an hour. Part 10 follows.

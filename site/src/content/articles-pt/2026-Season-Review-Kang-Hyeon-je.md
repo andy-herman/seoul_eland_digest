@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, kang-hyeon-je, player-profile]
 
 A Parte 14 tratou de [Carius](/pt/articles/2026-season-review-alan-carius), cuja volta pela esquerda mudou o desenho do ataque do Seoul. A Parte 15 é um dos jogadores que essa mudança deixou de lado. Kang Hyeon-je foi titular em dez dos primeiros onze jogos do Seoul depois da sua estreia e jogou menos de meia hora de liga desde a pausa da Copa do Mundo.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+De volta ao time nas três últimas rodadas da liga. Foi titular no meio-campo contra o Jeonnam, quando cabeceou para fora um cruzamento de Euller, e contra o Chungnam Asan, quando saiu no intervalo para a volta de Park Chang-hwan, e jogou no ataque contra o Gyeongnam depois de subir do meio-campo. Na semifinal entrou nos acréscimos. Nenhuma participação em gol desde a 27ª rodada. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: C mais.** Igual à da 27ª rodada.
+
 ## A temporada em um parágrafo
 
 Kang chegou do Pohang no fim de dezembro, um meia ofensivo de 23 anos com fama de aparecer nos grandes momentos: o gol que selou a final da Copa da Coreia de 2024 na prorrogação, e um gol da vitória nos acréscimos em Gwangju em 2025. Disse que sua meta eram dez participações em gol e que queria ser lembrado como um jogador que ajudou o clube a subir. Não jogou nas quatro primeiras rodadas, estreou pelo Seoul em Daegu na 5ª rodada e foi o melhor em campo: um gol, uma assistência, o prêmio de melhor da 5ª rodada e uma vaga na seleção da rodada. Foi titular em todos os jogos da 5ª à 15ª rodada, exceto na derrota para o Chungnam Asan, em que entrou do banco, quase sempre pela direita do trio de ataque, uma vez como ala direito. Somou uma assistência contra o Gimpo na 10ª rodada. Depois da pausa, Kim Do-gyun passou para a linha de quatro, Carius voltou ao time, Ahn Joo-wan surgiu na ponta, e Kang passou de titular a peça de reposição: três aparições curtas saindo do banco, seis jogos fora da relação, e no banco sem entrar nos dois últimos.
@@ -63,14 +71,8 @@ As três participações em gol vieram nas suas seis primeiras partidas. Não te
 
 A temporada de Kang são dois tempos que não parecem do mesmo jogador. De março ao início de junho ele foi titular num time que subiu para o grupo dos três primeiros, e sua estreia em Daegu foi uma das melhores atuações individuais da primavera. Desde julho jogou menos de meia hora. Parte disso é circunstância: um sistema novo, um Carius em forma, um adolescente que tomou conta da ponta esquerda. Parte é que ele não passou por um marcador nem participou de um gol desde maio, e os jogadores à frente dele, sim.
 
-**Nota até aqui: C mais.** O mais é pelo prêmio de melhor da 5ª rodada e pelas dez partidas como titular na sequência que colocou o Seoul na briga. O C é pelas oito aparições sem participação em gol e por um verão passado quase todo fora da relação.
+**Nota na 27ª rodada: C mais.** O mais é pelo prêmio de melhor da 5ª rodada e pelas dez partidas como titular na sequência que colocou o Seoul na briga. O C é pelas oito aparições sem participação em gol e por um verão passado quase todo fora da relação.
 
-
-## Atualização após a semifinal dos playoffs
-
-De volta ao time nas três últimas rodadas da liga. Foi titular no meio-campo contra o Jeonnam, quando cabeceou para fora um cruzamento de Euller, e contra o Chungnam Asan, quando saiu no intervalo para a volta de Park Chang-hwan, e jogou no ataque contra o Gyeongnam depois de subir do meio-campo. Na semifinal entrou nos acréscimos. Nenhuma participação em gol desde a 27ª rodada. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: C mais.** Igual à da 27ª rodada.
 
 ## Registro jogo a jogo
 
@@ -93,5 +95,9 @@ De volta ao time nas três últimas rodadas da liga. Foi titular no meio-campo c
 | 22 | Ansan (C) | V 3-1 | Reserva, 90+2' | | | |
 | 26 | Suwon Samsung (C) | D 0-1 | Reserva não utilizado | | | |
 | 27 | Daegu (C) | V 2-1 | Reserva não utilizado | | | |
+| 32 | Jeonnam (C) | V 3-2 | Titular | | | Cabeçada perto da trave |
+| 33 | Chungnam Asan (C) | E 1-1 | Titular, saiu no intervalo | | | |
+| 34 | Gyeongnam (F) | V 2-0 | Titular | | | Avançou para o ataque |
+| Semi PO | Busan (C) | E 1-1, classificado | Reserva, acréscimos | | | |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Correção a digests anteriores: seu gol em Daegu foi com o pé, após a bola ajeitada de cabeça por Kim Oh-kyu, e não com o joelho, saiu na estreia pelo Seoul e não na estreia como profissional, e seu nome em coreano é 강현제. A Parte 16 vem em seguida.
