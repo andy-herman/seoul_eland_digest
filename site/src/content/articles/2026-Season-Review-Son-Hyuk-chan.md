@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, son-hyuk-chan, player-profile]
 
 Part 10 was [Cho Jun-hyun](/articles/2026-season-review-cho-jun-hyun), whose first professional goal opened the scoring against Daegu. Part 11 is the defender who came on for the last half hour of that match and was booked three minutes later, his fourth yellow card of the season. He is also the club's own product in a way nobody else in the squad is, and the story of his year is a young player learning what a promotion race asks of a substitute.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+The best month of his career, with one cost attached. At Gimpo he came on at left back and made the tackle on Paulinho that kept the clean sheet. Against Gimhae he came on at half-time and scored the first goal of his career, an academy product finishing low into the far corner. The booking ten minutes before it was his fifth of the season, which the Round 27 review had warned about, and the ban kept him out of the defeat at Yongin. He started at full back at Gyeongnam and made Kim Hyun's second goal with a run up the right, his first league assist of the season, and he started the semi-final. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: B.** Up from B minus at Round 27. A goal, an assist, a match-saving tackle and a semi-final start outweigh the suspension, but only just.
+
 ## The season in one paragraph
 
 Son Hyuk-chan joined Seoul E-Land's under-12 side in 2016, was a ball boy, went through the under-15 and under-18 teams, spent two years at Yongin University as a winger, and in January 2025 became the first player in club history to reach the first team through every age group. He played once in the league last year, a surprise start against Jeonnam that lasted about 15 minutes. This season he was not in the squad for the first four rounds, then started seven of the eight matches from Round 5 to Round 12, in a back four at Daegu and at left wing-back and left back after that. From mid-May he became a substitute, dropped out of the squad for most of the summer, and was sent off in the Korea Cup defeat to a third-tier side in July. He has come back as the halftime replacement on the left. Through Round 27 he has 16 appearances, 8 starts and 1,160 minutes in Seoul's 26 league matches, no goals and no assists, and his fingerprints on three Seoul goals that were credited to someone else. He also has four yellow cards, and the fifth brings a one-match ban.
@@ -69,14 +77,8 @@ Advanced numbers are from the data providers and cover 999 minutes, their count 
 
 A useful squad defender who had a good spring, a bad June night against Cheongju and a worse one in the cup, and who has spent the second half of the season as the left side's halftime option. He has done more for Seoul's goal tally than an empty assist column shows, and less to keep his place than the start of the season promised.
 
-**Grade so far: B minus.** The grade is for the spring starts, the deliveries that led to three goals and a versatility the manager keeps using. It stops short of a B because of the long ball at Cheongju, the Korea Cup dismissal and four yellow cards in a bench role.
+**Grade at Round 27: B minus.** The grade is for the spring starts, the deliveries that led to three goals and a versatility the manager keeps using. It stops short of a B because of the long ball at Cheongju, the Korea Cup dismissal and four yellow cards in a bench role.
 
-
-## Update after the playoff semi-final
-
-The best month of his career, with one cost attached. At Gimpo he came on at left back and made the tackle on Paulinho that kept the clean sheet. Against Gimhae he came on at half-time and scored the first goal of his career, an academy product finishing low into the far corner. The booking ten minutes before it was his fifth of the season, which the Round 27 review had warned about, and the ban kept him out of the defeat at Yongin. He started at full back at Gyeongnam and made Kim Hyun's second goal with a run up the right, his first league assist of the season, and he started the semi-final. The match log below still runs to Round 27.
-
-**Grade so far: B.** Up from B minus at Round 27. A goal, an assist, a match-saving tackle and a semi-final start outweigh the suspension, but only just.
 
 ## Match log
 
@@ -100,6 +102,11 @@ The best month of his career, with one cost attached. At Gimpo he came on at lef
 | 25 | Chungbuk Cheongju (A) | W 2-0 | Unused sub | | | |
 | 26 | Suwon Samsung (H) | L 0-1 | Sub, halftime | | | Corner for Kim Oh-kyu's free header |
 | 27 | Daegu (H) | W 2-1 | Sub, 61st minute | | | Fourth yellow, one from a ban |
+| 28 | Gimpo (A) | W 1-0 | Sub, 59 | | | Tackle on Paulinho saved the clean sheet |
+| 29 | Gimhae (H) | W 6-2 | Sub, HT | 1 | | First career goal; fifth yellow card |
+| 31 | Yongin (A) | L 2-4 | Suspended | | | |
+| 34 | Gyeongnam (A) | W 2-0 | Start | | 1 | Run up the right for Kim Hyun's second |
+| PO semi | Busan (H) | D 1-1, through | Start | | | |
 
 Not in the squad for Rounds 1 to 4, 16, 18, 20 and 21.
 

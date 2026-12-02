@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, cho-jun-hyun, player-profile]
 
 A Parte 9 foi [Lee Ju-hyeok](/pt/articles/2026-season-review-lee-ju-hyeok), titular pela esquerda contra o Daegu. A Parte 10 é o meio-campista que foi titular pelo meio naquela noite porque Park Chang-hwan estava suspenso, e que marcou o gol que abriu a vitória em casa mais importante da temporada. Durante quase todo o verão ele não jogou, e essa é a outra metade da história.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+A nota da 27ª rodada se devia sobretudo ao período em que ele quase não jogou. Desde então virou figura constante: titular em Gimpo, contra o Jeonnam, contra o Chungnam Asan e na semifinal, e reserva utilizado em todas as outras partidas. Sua melhor tarde veio numa derrota. Entrou no lugar de Park Chang-hwan, lesionado, aos 21 minutos em Yongin, chutou quatro vezes, duas no alvo, e marcou o gol do 3 a 2. Contra o Jeonnam, seu chute bateu no braço de Kim Ju-yeop e gerou o segundo pênalti. A semifinal foi para o outro lado. Levou amarelo no primeiro tempo, foi substituído no início do segundo, e Kim Do-gyun o citou junto com Park Chang-hwan como os meio-campistas que não estavam em boa condição e pressionaram atrasados. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: B menos.** Antes, C mais na 27ª rodada. Os minutos e o gol em Yongin sobem a nota. A semifinal a segura no B menos.
+
 ## A temporada em um parágrafo
 
 Cho Jun-hyun chegou do Suwon FC em dezembro, um jovem de 21 anos que deixara a Universidade Soongsil depois de dois anos, jogara oito partidas de K League 1 em duas temporadas e fora convocado para o treinamento nacional antes da Copa da Ásia Sub-23. O clube o apresentou como um meio-campista que conduz a bola para frente, e a imprensa como o substituto de Seo Jae-min, que saíra para o Incheon. Ele disse que queria ser lembrado como peça central de um time que subiu. Foi titular em seis dos nove primeiros jogos, teve um gol de bola parada ensaiada anulado contra o Seongnam em maio, e então perdeu a vaga: entre a 14ª e a 26ª rodada foi titular uma vez e ficou no banco sem entrar seis vezes. Com Park Chang-hwan suspenso para o jogo contra o Daegu, Kim Do-gyun o escalou, e aos 29 minutos ele acompanhou a própria finalização defendida para marcar seu primeiro gol como profissional, em sua 24ª partida de liga. Levou amarelo nove minutos depois e foi substituído perto da hora de jogo.
@@ -65,14 +73,8 @@ Seis de suas nove partidas como titular vieram nas nove primeiras rodadas. Da 14
 
 Um titular da primavera que virou espectador no verão e depois marcou um dos gols mais importantes da temporada. A noite contra o Daegu não desfaz três meses no banco, e 902 minutos sem assistência não é a temporada de peça central que ele prometeu em dezembro. Mas ele fez aquilo para que um meio-campista de elenco é mantido: entrar quando o titular falta e não deixar o time cair.
 
-**Nota até aqui: C mais.** O mais é pelo Daegu e pelos números de condução. O resto da nota é pelo trecho da 14ª à 26ª rodada, em que ele jogou cerca de duas horas de futebol.
+**Nota na 27ª rodada: C mais.** O mais é pelo Daegu e pelos números de condução. O resto da nota é pelo trecho da 14ª à 26ª rodada, em que ele jogou cerca de duas horas de futebol.
 
-
-## Atualização após a semifinal dos playoffs
-
-A nota da 27ª rodada se devia sobretudo ao período em que ele quase não jogou. Desde então virou figura constante: titular em Gimpo, contra o Jeonnam, contra o Chungnam Asan e na semifinal, e reserva utilizado em todas as outras partidas. Sua melhor tarde veio numa derrota. Entrou no lugar de Park Chang-hwan, lesionado, aos 21 minutos em Yongin, chutou quatro vezes, duas no alvo, e marcou o gol do 3 a 2. Contra o Jeonnam, seu chute bateu no braço de Kim Ju-yeop e gerou o segundo pênalti. A semifinal foi para o outro lado. Levou amarelo no primeiro tempo, foi substituído no início do segundo, e Kim Do-gyun o citou junto com Park Chang-hwan como os meio-campistas que não estavam em boa condição e pressionaram atrasados. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: B menos.** Antes, C mais na 27ª rodada. Os minutos e o gol em Yongin sobem a nota. A semifinal a segura no B menos.
 
 ## Registro jogo a jogo
 
@@ -101,6 +103,13 @@ A nota da 27ª rodada se devia sobretudo ao período em que ele quase não jogou
 | 25 | Chungbuk Cheongju (F) | V 2-0 | Reserva, 3 | | | |
 | 26 | Suwon Samsung (C) | D 0-1 | Reserva, 12 | | | Entrou no lugar de Baek Ji-woong, lesionado |
 | 27 | Daegu (C) | V 2-1 | Titular, 62 | 1 | | Primeiro gol como profissional; amarelo |
+| 28 | Gimpo (F) | V 1-0 | Titular, saiu aos 59 | | | Rebote por cima do travessão |
+| 29 | Gimhae (C) | V 6-2 | Reserva, entrou aos 83 | | | |
+| 31 | Yongin (F) | D 2-4 | Reserva, entrou aos 21 | 1 | | Entrou no lugar de Park Chang-hwan; quatro chutes |
+| 32 | Jeonnam (C) | V 3-2 | Titular | | | Chute no braço gerou o 2º pênalti |
+| 33 | Chungnam Asan (C) | E 1-1 | Titular | | | |
+| 34 | Gyeongnam (F) | V 2-0 | Reserva, entrou | | | Entrou no lugar de Park Chang-hwan |
+| Semi PO | Busan (C) | E 1-1, classificado | Titular, saiu no 2º tempo | | | Amarelo |
 
 Os minutos por jogo são dos provedores de dados e excluem os acréscimos, e por isso somam menos que os 902 oficiais.
 

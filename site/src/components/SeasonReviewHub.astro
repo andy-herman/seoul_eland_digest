@@ -73,14 +73,14 @@ const [articles, roster] = await Promise.all([
   getOfficialRosterWithPhotos(),
 ]);
 
-// A review can carry several grade lines: the original verdict and later
-// dated updates appended below it. The hub shows the last one. The Korean
-// files write the modifier as a sign ("B+"), so accept that form too.
-const GRADE_RE = ko
-  ? /\*\*(?:현재 )?평점(?:은|):\s*([A-D])(?:\s+(플러스|마이너스)|([+-]))?\.?\*\*/g
-  : pt
-    ? /\*\*Nota até aqui:\s*([A-D])(?:\s+(mais|menos))?\.?\*\*/g
-    : /\*\*Grade so far:\s*([A-D])(?:\s+(plus|minus))?\.?\*\*/g;
+// The current grade is the "Grade so far" line (the dated update at the top
+// of each review). The original verdict is labelled "Grade at Round 27" and
+// is used for the trend arrow. The Korean files write the modifier as a sign
+// ("B+"), so accept that form too.
+const MOD = ko ? "(?:\\s+(플러스|마이너스)|([+-]))?" : pt ? "(?:\\s+(mais|menos))?" : "(?:\\s+(plus|minus))?";
+const gradeRe = (label: string) => new RegExp(`\\*\\*${label}:\\s*([A-D])${MOD}\\.?\\*\\*`);
+const GRADE_RE = gradeRe(ko ? "현재 평점" : pt ? "Nota até aqui" : "Grade so far");
+const PREV_RE = gradeRe(ko ? "27라운드 평점" : pt ? "Nota na 27ª rodada" : "Grade at Round 27");
 
 // Best to worst; used for the spread and to compare grades for the trend.
 const GRADE_ORDER = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D"];
@@ -103,12 +103,9 @@ const reviews = articles
   .filter((a) => a.data.series === (pt ? "Avaliação da Temporada" : "Season Review"))
   .map((a) => {
     const player = roster.find((p) => p.slug === a.data.player);
-    const matches = [...(a.body ?? "").matchAll(GRADE_RE)];
-    const m = matches.at(-1);
+    const m = a.body?.match(GRADE_RE) ?? undefined;
     const grade = toGrade(m);
-    // Trend: the first grade line is the Round 27 verdict, the last is the
-    // newest update. Only reviews with an update get a trend.
-    const previous = matches.length > 1 ? toGrade(matches[0]) : undefined;
+    const previous = toGrade(a.body?.match(PREV_RE) ?? undefined);
     const delta = previous && grade ? GRADE_ORDER.indexOf(previous) - GRADE_ORDER.indexOf(grade) : undefined;
     const trend: "up" | "down" | "same" | undefined =
       delta === undefined ? undefined : delta > 0 ? "up" : delta < 0 ? "down" : "same";

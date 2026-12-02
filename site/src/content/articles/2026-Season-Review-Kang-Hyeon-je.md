@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, kang-hyeon-je, player-profile]
 
 Part 14 covered [Carius](/articles/2026-season-review-alan-carius), whose return on the left changed the shape of Seoul's attack. Part 15 is one of the players that change moved aside. Kang Hyeon-je started ten of Seoul's first eleven matches after his debut and has played less than half an hour of league football since the World Cup break.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+Back in the team for the last three league rounds. He started in midfield against Jeonnam, where he headed an Euller cross just wide, and against Chungnam Asan, where he made way at half-time for the returning Park Chang-hwan, and he led the line at Gyeongnam after moving up from midfield. In the semi-final he came on in stoppage time. No goal involvement since Round 27. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: C plus.** Unchanged from Round 27.
+
 ## The season in one paragraph
 
 Kang arrived from Pohang in late December, a 23-year-old attacking midfielder with a reputation for big moments: the clinching goal in extra time of the 2024 Korea Cup final, and a stoppage-time winner at Gwangju in 2025. He said his target was ten goal involvements and that he wanted to be remembered as a player who helped the club go up. He did not play in the first four rounds, then made his Seoul debut at Daegu in Round 5 and was the best player on the pitch: a goal, an assist, the league's Round 5 MVP award and a place in the Round Best XI. He started every match from Round 5 to Round 15 except the loss at Chungnam Asan, where he came off the bench, usually on the right of the front three, once at right wing-back. He added an assist against Gimpo in Round 10. After the break, Kim Do-gyun moved to a back four, Carius came back into the side, Ahn Joo-wan emerged on the wing, and Kang went from starter to spare part: three short substitute appearances, six matches out of the squad, and unused on the bench for the last two.
@@ -63,14 +71,8 @@ All three of his goal involvements came in his first six appearances. He has not
 
 Kang's season is two halves that do not look like the same player. From March to early June he was a regular in a side that climbed into the top three, and his Daegu debut was one of the best individual performances of the spring. Since July he has played less than half an hour. Some of that is circumstance: a new system, a fit Carius, a teenager who made the left wing his own. Some of it is that he has not beaten a man or created a goal since May, and the players ahead of him have.
 
-**Grade so far: C plus.** The plus is for the Round 5 MVP and ten starts in the run that put Seoul in the race. The C is for eight appearances without a goal involvement and a summer spent mostly out of the squad.
+**Grade at Round 27: C plus.** The plus is for the Round 5 MVP and ten starts in the run that put Seoul in the race. The C is for eight appearances without a goal involvement and a summer spent mostly out of the squad.
 
-
-## Update after the playoff semi-final
-
-Back in the team for the last three league rounds. He started in midfield against Jeonnam, where he headed an Euller cross just wide, and against Chungnam Asan, where he made way at half-time for the returning Park Chang-hwan, and he led the line at Gyeongnam after moving up from midfield. In the semi-final he came on in stoppage time. No goal involvement since Round 27. The match log below still runs to Round 27.
-
-**Grade so far: C plus.** Unchanged from Round 27.
 
 ## Match log
 
@@ -93,5 +95,9 @@ Back in the team for the last three league rounds. He started in midfield agains
 | 22 | Ansan (H) | W 3-1 | Sub, 90+2' | | | |
 | 26 | Suwon Samsung (H) | L 0-1 | Unused substitute | | | |
 | 27 | Daegu (H) | W 2-1 | Unused substitute | | | |
+| 32 | Jeonnam (H) | W 3-2 | Start | | | Header just wide |
+| 33 | Chungnam Asan (H) | D 1-1 | Start, off at HT | | | |
+| 34 | Gyeongnam (A) | W 2-0 | Start | | | Moved up front |
+| PO semi | Busan (H) | D 1-1, through | Sub, stoppage time | | | |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. Correction to earlier digests: his goal at Daegu was struck with his foot from Kim Oh-kyu's headed knockdown, not off his knee, it came on his Seoul debut rather than his first-team debut, and his Korean name is 강현제. Part 16 follows.

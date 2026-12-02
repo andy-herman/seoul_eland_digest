@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, min-sung-jun, player-profile]
 
 A Parte 2 tratou de [Park Jae-yong](/pt/articles/2026-season-review-park-jae-yong), o centroavante que marca com o que chega. A Parte 3 é o homem do outro lado do campo, aquele que o Seoul E-Land contratou para substituir o goleiro que carregou o time no segundo turno de 2025. Ele não perdeu um minuto, e a história da sua temporada é quantos desses minutos decidiram pontos.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Todos os minutos da reta final e da semifinal, com dois jogos sem sofrer gols: Gimpo, onde ajudou a segurar os últimos quinze minutos, e Gyeongnam, onde fez duas defesas no fim contra o mesmo reserva. Contra o Jeonnam fez quatro defesas, a melhor delas em chute de Mirandinha com o placar em 3 a 1. Contra o Busan defendeu Kim Jin-hyuk no início, um chute de dentro da área antes do intervalo e Kim Min-hyuk depois dos 60 minutos, e pela segunda vez em quatro dias o resultado dependeu dele. Do outro lado da balança está Yongin, onde a confusão com Caio num recuo entregou o segundo de quatro gols, e uma bola mal calculada no gramado molhado contra o Gimhae, que ele recuperou na segunda tentativa. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: B mais.** Antes, B na 27ª rodada. O mais é por Gyeongnam e Busan. Yongin o mantém fora da faixa do A.
+
 ## A temporada em um parágrafo
 
 Min Sung-jun chegou no dia de Natal como o melhor goleiro da K League 2: 31 jogos, 25 gols sofridos e 15 jogos sem sofrer gol, recorde da liga, pelo Incheon campeão, e o prêmio de seleção da temporada que veio junto, a primeira honraria da carreira. O Seoul precisava dele porque Gu Sung-yun, que ficara dez jogos sem sofrer gol em 19 partidas depois de chegar no meio de 2025, saiu para o FC Seoul, e o reserva foi para o Cheongju. Min disse ao assinar que viera para ser campeão "de qualquer jeito". Até a 27ª rodada ele jogou todas as 26 partidas de liga do Seoul e todos os 2.687 minutos oficiais, ficou sete jogos sem sofrer gol e levou 30. Fez a defesa da temporada numa cabeçada de Demetrius em Hwaseong, fez cinco defesas para segurar o Suwon Samsung em um gol no maior jogo do ano, e custou dois pontos ao Seoul em Seongnam ao sair num escanteio que não conseguiu alcançar. Seu aproveitamento de defesas caiu cerca de doze pontos em relação à temporada passada. O treinador diz que o segundo turno tem sido mais estável que o primeiro, e os números concordam.
@@ -70,14 +78,8 @@ A divisão é a linha mais útil da tabela. Rodadas 1 a 16: 19 gols sofridos em 
 
 Um goleiro que jogou todos os minutos, ficou sete jogos sem sofrer gol, ganhou pontos em Jeonnam, Busan e Hwaseong quase sozinho e melhorou ao longo da temporada está fazendo o trabalho para o qual foi contratado. Ele não foi a presença dominante de 2025. O aproveitamento caiu, os escanteios em volta dele continuam dando problema, um deles foi culpa dele, e a pressão sobre sua saída de bola contra o Suwon Samsung mostrou onde os adversários vão apertar. Ele tem sido confiável, e decisivo num punhado de jogos, mas não foi o diferencial que a grande contratação de Natal do Seoul prometia ser.
 
-**Nota até aqui: B.** A nota se apoia na disponibilidade, na defesa em Hwaseong e num segundo turno claramente melhor que o primeiro. O escanteio de Seongnam, os pênaltis e um aproveitamento doze pontos abaixo do ano passado a mantêm fora da faixa do B mais.
+**Nota na 27ª rodada: B.** A nota se apoia na disponibilidade, na defesa em Hwaseong e num segundo turno claramente melhor que o primeiro. O escanteio de Seongnam, os pênaltis e um aproveitamento doze pontos abaixo do ano passado a mantêm fora da faixa do B mais.
 
-
-## Atualização após a semifinal dos playoffs
-
-Todos os minutos da reta final e da semifinal, com dois jogos sem sofrer gols: Gimpo, onde ajudou a segurar os últimos quinze minutos, e Gyeongnam, onde fez duas defesas no fim contra o mesmo reserva. Contra o Jeonnam fez quatro defesas, a melhor delas em chute de Mirandinha com o placar em 3 a 1. Contra o Busan defendeu Kim Jin-hyuk no início, um chute de dentro da área antes do intervalo e Kim Min-hyuk depois dos 60 minutos, e pela segunda vez em quatro dias o resultado dependeu dele. Do outro lado da balança está Yongin, onde a confusão com Caio num recuo entregou o segundo de quatro gols, e uma bola mal calculada no gramado molhado contra o Gimhae, que ele recuperou na segunda tentativa. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: B mais.** Antes, B na 27ª rodada. O mais é por Gyeongnam e Busan. Yongin o mantém fora da faixa do A.
 
 ## Registro jogo a jogo
 
@@ -109,5 +111,12 @@ Todos os minutos da reta final e da semifinal, com dois jogos sem sofrer gols: G
 | 25 | Chungbuk Cheongju (F) | V 2-0 | 90 | | | Sem sofrer gol; firme nas cabeçadas de García |
 | 26 | Suwon Samsung (C) | D 0-1 | 90 | | | Cinco defesas; passe interceptado aos 19, defendeu o próprio erro |
 | 27 | Daegu (C) | V 2-1 | 90 | | | Defesa e bloqueio no fim; deixou entrar um voleio já impedido |
+| 28 | Gimpo (F) | V 1-0 | Titular | | | Sem sofrer gols |
+| 29 | Gimhae (C) | V 6-2 | Titular | | | Recuperou uma bola mal calculada na chuva |
+| 31 | Yongin (F) | D 2-4 | Titular | | | Confusão com Caio no segundo gol |
+| 32 | Jeonnam (C) | V 3-2 | Titular | | | Quatro defesas, uma de Mirandinha no 3 a 1 |
+| 33 | Chungnam Asan (C) | E 1-1 | Titular | | | Empate desviado em Caio |
+| 34 | Gyeongnam (F) | V 2-0 | Titular | | | Sem sofrer gols, duas defesas no fim |
+| Semi PO | Busan (C) | E 1-1, classificado | Titular | | | Defesas contra Kim Jin-hyuk e Kim Min-hyuk |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Correções a digests anteriores: o digest da 26ª rodada disse que ele vinha de dois jogos seguidos sem sofrer gol antes do Suwon, quando era um, e a afirmação do digest da 5ª rodada de que ele foi o capitão não é sustentada pelas escalações, que apontam Kim Oh-kyu. A Parte 4 vem em seguida.

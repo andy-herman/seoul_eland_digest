@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, oh-in-pyo, player-profile]
 
 A Parte 6 tratou de [Park Chang-hwan](/pt/articles/2026-season-review-park-chang-hwan), cujas infiltrações do meio de campo o Seoul não pode dispensar. A Parte 7 é o lateral que deu o passe para o gol de Park que definiu o jogo contra o Seongnam, concluiu duas jogadas ele mesmo, e cujos três jogos perdidos em abril mostraram o quanto o time depende dele.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Titular em seis das sete partidas desde a 27ª rodada e reserva contra o Gyeongnam. O voleio contra o Gimhae que a liga contou como assistência foi o quinto passe para gol da temporada, a marca mais alta do elenco ao lado de outro jogador, e foi dele o passe que iniciou a jogada do gol de Cho Jun-hyun em Yongin. Contra o Busan fez o passe para trás da primeira chance do Seoul e foi ativo pela direita até cair com a mão no posterior da coxa direita nos acréscimos. Kim Do-gyun disse que não será fácil ele jogar a final. O período apagado descrito na avaliação da 27ª rodada foi em parte respondido. Os números no jogo aéreo e a lesão, não. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: B mais.** Igual à da 27ª rodada. Uma reta final útil, que não sobe nem baixa a nota, e uma lesão que pode tirá-lo do jogo mais importante do ano.
+
 ## A temporada em um parágrafo
 
 Oh In-pyo voltou ao Seoul E-Land em outubro passado depois de 18 meses de serviço militar no Gimcheon Sangmu, tendo feito três jogos pelo clube antes de se alistar em 2024. A manchete na volta foi que ele queria vencer os três últimos jogos e subir. Em vez disso, o Seoul caiu nos playoffs em Seongnam, e 2026 é sua primeira temporada completa com a camisa do clube. Ele foi titular em todas as 23 partidas de liga em que esteve em condições, jogou 90 minutos em 21 delas, marcou duas vezes e deu quatro assistências. Jogou todos os minutos das oito primeiras rodadas, perdeu três jogos em abril por lesão e quase não saiu de campo desde então. Jogou de ala no esquema com três zagueiros do primeiro semestre, de lateral esquerdo em Gimhae na noite em que Kim Do-gyun anunciou a linha de quatro, e de lateral direito em todos os jogos com linha de quatro desde julho. O FotMob o avalia como o melhor lateral da divisão. Os dois gols vieram com duas semanas de diferença, do mesmo tipo de arrancada de trás que ninguém acompanhou.
@@ -72,14 +80,8 @@ Sua média de 7,33 é a mais alta entre os laterais da K League 2 no FotMob, e s
 
 Um lateral que voltou do exército em outubro passado, entrou no time e não saiu mais a não ser por lesão, é o jogador mais bem avaliado da sua posição na divisão pela única medida que compara todos, e tem seis participações em gol vindo de trás. As falhas são reais, no alto e nos dois encontros com o líder, e os gols pararam há cinco semanas. Mas o Seoul venceu um de três jogos sem ele e 13 de 23 com ele. Esse é o argumento.
 
-**Nota até aqui: B mais.** O mais é pelos gols em Gimhae e contra o Suwon FC, pelas quatro assistências e pelos minutos. A ausência de um A é pelos números no alto, pela fase apagada desde meados de agosto e pelas duas noites contra o Suwon Samsung.
+**Nota na 27ª rodada: B mais.** O mais é pelos gols em Gimhae e contra o Suwon FC, pelas quatro assistências e pelos minutos. A ausência de um A é pelos números no alto, pela fase apagada desde meados de agosto e pelas duas noites contra o Suwon Samsung.
 
-
-## Atualização após a semifinal dos playoffs
-
-Titular em seis das sete partidas desde a 27ª rodada e reserva contra o Gyeongnam. O voleio contra o Gimhae que a liga contou como assistência foi o quinto passe para gol da temporada, a marca mais alta do elenco ao lado de outro jogador, e foi dele o passe que iniciou a jogada do gol de Cho Jun-hyun em Yongin. Contra o Busan fez o passe para trás da primeira chance do Seoul e foi ativo pela direita até cair com a mão no posterior da coxa direita nos acréscimos. Kim Do-gyun disse que não será fácil ele jogar a final. O período apagado descrito na avaliação da 27ª rodada foi em parte respondido. Os números no jogo aéreo e a lesão, não. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: B mais.** Igual à da 27ª rodada. Uma reta final útil, que não sobe nem baixa a nota, e uma lesão que pode tirá-lo do jogo mais importante do ano.
 
 ## Registro jogo a jogo
 
@@ -111,5 +113,12 @@ Titular em seis das sete partidas desde a 27ª rodada e reserva contra o Gyeongn
 | 25 | Chungbuk Cheongju (F) | V 2-0 | 90 | | | Sem sofrer gol |
 | 26 | Suwon Samsung (C) | D 0-1 | 90 | | | Cruzamento no fim para Gabriel |
 | 27 | Daegu (C) | V 2-1 | 90 | | | Ala direito; quatro chances criadas |
+| 28 | Gimpo (F) | V 1-0 | Titular | | | |
+| 29 | Gimhae (C) | V 6-2 | Titular | | 1 | Voleio contado como assistência; amarelo |
+| 31 | Yongin (F) | D 2-4 | Titular | | | Passe que iniciou o gol de Cho Jun-hyun |
+| 32 | Jeonnam (C) | V 3-2 | Titular | | | |
+| 33 | Chungnam Asan (C) | E 1-1 | Titular | | | |
+| 34 | Gyeongnam (F) | V 2-0 | Reserva, entrou | | | Entrou no lugar de Kim Hyun-woo |
+| Semi PO | Busan (C) | E 1-1, classificado | Titular, saiu nos acréscimos | | | Passe para trás no início; posterior direito |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Uma correção à cobertura anterior: ele jogou de lateral esquerdo, não direito, na vitória em Gimhae, e seu gol ali foi uma finalização com o gol vazio, não de cabeça. A Parte 8 vem em seguida.

@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, kim-joo-hwan, player-profile]
 
 A Parte 18 tratou de [Gabriel](/pt/articles/2026-season-review-gabriel), um atacante cuja temporada foi um cruzamento e uma cabeçada. A Parte 19 é um defensor cuja temporada foi algo parecido num tom mais baixo: um lateral de elenco que começa jogando quando o plano pede, faz o trabalho que lhe dão e quase sempre é o primeiro a sair.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Mais três jogos como titular na lateral esquerda, em Gimpo, contra o Jeonnam e contra o Chungnam Asan, e um tempo em Yongin depois da saída de Bae Seo-jun. Foi substituído aos 59 minutos em Gimpo, quando o Seoul passou a jogar com dois atacantes. Nossa prévia da semifinal o esperava como titular contra o Busan, mas quem jogou foi Son Hyuk-chan. Continua sem participação em gol e continua sendo uma opção de reposição, que é o que a nota original descrevia. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: C mais.** Igual à da 27ª rodada.
+
 ## A temporada em um parágrafo
 
 Kim Joo-hwan chegou ao Seoul E-Land em janeiro de 2025 numa troca com o Ulsan HD que mandou o goleiro Moon Jung-in no sentido contrário. O clube o descreveu como um lateral-direito ofensivo, com velocidade para o apoio e muito fôlego, e ele disse que escolheu o Seoul depois de ver os playoffs de 2024 porque não era "um time que deveria ficar na K League 2". Jogou 20 partidas de liga no ano passado, deu duas assistências e foi titular na derrota nos playoffs para o Seongnam. Em 2026 tem sido peça de rodízio: 11 jogos nas 26 partidas de liga do Seoul, sete como titular, 614 minutos, nenhum gol, nenhuma assistência e um cartão amarelo. Jogou de lateral-direito, lateral-esquerdo e ala pelos dois lados. Não terminou uma única partida. E em 19 de setembro, no jogo que o Seoul mais precisava vencer, Kim Do-gyun o escalou como ala esquerdo contra o Daegu, o tirou por volta da hora de jogo como planejado, e o Seoul venceu por 2-1.
@@ -71,14 +79,8 @@ Somando as 11 partidas, o Seoul tem V6 E2 D3. Ele esteve em 19 das 26 relações
 
 Kim Joo-hwan é um lateral de elenco que fez quase tudo o que lhe pediram e pouco além disso. Esteve disponível quando necessário, jogou pelos dois lados e foi titular em sete jogos nos quais o Seoul perdeu só duas vezes. Também não contribuiu em nada no ataque, nunca durou 90 minutos e passou seis semanas do verão totalmente fora do rodízio. O jogo contra o Daegu foi o seu melhor, e lembrou que no desenho certo, pela hora certa, ele é útil.
 
-**Nota até aqui: C mais.** Um substituto confiável que não prejudicou o time e cuja melhor atuação veio na vitória mais importante. O mais é pelo Daegu. Sem produção ofensiva ou um jogo completo, não pode ser mais alta.
+**Nota na 27ª rodada: C mais.** Um substituto confiável que não prejudicou o time e cuja melhor atuação veio na vitória mais importante. O mais é pelo Daegu. Sem produção ofensiva ou um jogo completo, não pode ser mais alta.
 
-
-## Atualização após a semifinal dos playoffs
-
-Mais três jogos como titular na lateral esquerda, em Gimpo, contra o Jeonnam e contra o Chungnam Asan, e um tempo em Yongin depois da saída de Bae Seo-jun. Foi substituído aos 59 minutos em Gimpo, quando o Seoul passou a jogar com dois atacantes. Nossa prévia da semifinal o esperava como titular contra o Busan, mas quem jogou foi Son Hyuk-chan. Continua sem participação em gol e continua sendo uma opção de reposição, que é o que a nota original descrevia. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: C mais.** Igual à da 27ª rodada.
 
 ## Registro jogo a jogo
 
@@ -101,5 +103,9 @@ Mais três jogos como titular na lateral esquerda, em Gimpo, contra o Jeonnam e 
 | 24 | Seongnam (F) | E 1-1 | Reserva não utilizado | | | |
 | 26 | Suwon Samsung (C) | D 0-1 | Reserva não utilizado | | | |
 | 27 | Daegu (C) | V 2-1 | Titular, 61 | | | Ala esquerdo, melhor nota da temporada, 6,8, troca planejada |
+| 28 | Gimpo (F) | V 1-0 | Titular, saiu aos 59 | | | |
+| 31 | Yongin (F) | D 2-4 | Reserva, no intervalo | | | |
+| 32 | Jeonnam (C) | V 3-2 | Titular | | | Lateral esquerdo |
+| 33 | Chungnam Asan (C) | E 1-1 | Titular | | | |
 
 Fora da relação nas rodadas 7, 8, 13, 15, 19, 23 e 25. Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Uma correção a digests anteriores: o plano de Kim Do-gyun, antes do jogo contra o Daegu, de trocar o lado esquerdo se referia ao lateral-esquerdo, e foi cumprido quando Son Hyuk-chan substituiu Kim Joo-hwan aos 61, não com a saída de Lee Ju-hyeok no intervalo. A Parte 20 vem em seguida.

@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, alan-carius, player-profile]
 
 Part 13 was [Ahn Joo-wan](/articles/2026-season-review-ahn-joo-wan), the teenager who arrived faster than anyone planned. Part 14 is the opposite story: the player Seoul signed to make a difference in the summer of 2025 and then had to wait for until the end of May 2026. Carius has been the club's most talented midfielder when he has been on the pitch, and the question with six matches left is how much of that talent his body will let him show.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+The Round 27 review held the grade down because he had been involved in plenty of good moves and none of the goals since Cheonan. The run-in changed that. Against Gimhae he scored the club's 600th goal, a cross that skidded through untouched, and set up Son Hyuk-chan's first career goal. Against Chungnam Asan he came on for the last half hour and hit the long diagonal that Euller turned into the opening goal, his fourth assist of the season. At Gyeongnam he was the most direct player on the pitch in the second half. He started the semi-final, shot just wide after Euller sent him through early in the second half, and made way when the shape changed. Most of his minutes still come from the bench. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: B.** Up from B minus at Round 27. A goal and two assists in a month in the run-in is the end product the review was asking for.
+
 ## The season in one paragraph
 
 Carius came from Saudi Arabia in June 2025 as the top scorer of the second division there, 20 goals and 8 assists in 33 matches for Al-Adalah, and was handed the number 10 to play off Euller. On his debut at Cheongju on July 5, 2025, he came off the bench, tried to go past a defender in stoppage time, and went down without contact: a ruptured right Achilles tendon. He spent seven months rehabbing in Brazil, rejoined the squad for pre-season, and the club held him back on purpose. He was first named on the bench in Round 10, first played in Round 11, and scored his first K League goal as a substitute at Jeonnam in Round 14, the late winner that put Seoul second. In July he produced the best individual match anyone in the squad has played this year, a goal and two assists against Cheonan and the Round 19 MVP award. Since the summer he has been a fixture in the strong eleven, the left-sided midfielder in Kim Do-gyun's 4-3-3. He has also gone eight matches without a goal or an assist, and he has said himself that the tendon still hurts.
@@ -65,14 +73,8 @@ Seoul have played 26 league matches. Carius missed the first nine with the Achil
 
 Carius has been what Seoul hoped for in flashes and what they feared in between. The Jeonnam winner and the Cheonan performance are two of the most important individual contributions of Seoul's season, and he has become a regular in the best eleven for a side that has lost one league match since the summer break. But a number 10 with two goals and two assists, none of them since July, has not yet carried the attack the way the club signed him to. Kim Do-gyun said in August that Carius has always had that level in him and that the club's expectations "are much higher than that." The last six are where he gets to show it.
 
-**Grade so far: B minus.** The grade is for two decisive matches and the fact that he is playing at all after an Achilles rupture. It is not higher because in the eight matches since Cheonan he has been involved in plenty of good moves and none of the goals.
+**Grade at Round 27: B minus.** The grade is for two decisive matches and the fact that he is playing at all after an Achilles rupture. It is not higher because in the eight matches since Cheonan he has been involved in plenty of good moves and none of the goals.
 
-
-## Update after the playoff semi-final
-
-The Round 27 review held the grade down because he had been involved in plenty of good moves and none of the goals since Cheonan. The run-in changed that. Against Gimhae he scored the club's 600th goal, a cross that skidded through untouched, and set up Son Hyuk-chan's first career goal. Against Chungnam Asan he came on for the last half hour and hit the long diagonal that Euller turned into the opening goal, his fourth assist of the season. At Gyeongnam he was the most direct player on the pitch in the second half. He started the semi-final, shot just wide after Euller sent him through early in the second half, and made way when the shape changed. Most of his minutes still come from the bench. The match log below still runs to Round 27.
-
-**Grade so far: B.** Up from B minus at Round 27. A goal and two assists in a month in the run-in is the end product the review was asking for.
 
 ## Match log
 
@@ -95,5 +97,12 @@ The Round 27 review held the grade down because he had been involved in plenty o
 | 25 | Chungbuk Cheongju (A) | W 2-0 | Start, off 87' | | | Early goal ruled offside |
 | 26 | Suwon Samsung (H) | L 0-1 | Start, off 69' | | | Cross for Park's header off the post |
 | 27 | Daegu (H) | W 2-1 | Sub, 61' | | | Booked |
+| 28 | Gimpo (A) | W 1-0 | Sub, HT | | | |
+| 29 | Gimhae (H) | W 6-2 | Start, off 75 | 1 | 1 | The club's 600th goal; assist for Son Hyuk-chan |
+| 31 | Yongin (A) | L 2-4 | Start, off 62 | | | |
+| 32 | Jeonnam (H) | W 3-2 | Sub, HT | | | |
+| 33 | Chungnam Asan (H) | D 1-1 | Sub, 62 | | 1 | Long diagonal for Euller's goal |
+| 34 | Gyeongnam (A) | W 2-0 | Sub | | | Most direct player of the second half |
+| PO semi | Busan (H) | D 1-1, through | Start, off in 2nd half | | | Shot wide after Euller's pass |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. Correction to earlier digests: his winner at Jeonnam came from a loose ball after Park Chang-hwan's blocked backheel, not from an Euller through ball, he was not booked at Cheongju in Round 25, and he came off at halftime at Chungnam Asan. Part 15 follows.

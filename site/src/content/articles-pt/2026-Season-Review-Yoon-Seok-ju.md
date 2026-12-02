@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, yoon-seok-ju, player-profile]
 
 A Parte 20 tratou de [Seo Jin-seok](/pt/articles/2026-season-review-seo-jin-seok), o meio-campista que ocupou a função na primavera. A Parte 21 é quem a assumiu em julho e não a devolveu mais. Yoon Seok-ju perdeu a primeira metade da temporada inteira, e o Seoul perdeu uma vez nas onze partidas de liga que ele jogou.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Presença constante de novo na reta final da liga: titular em Gimpo, onde obrigou o goleiro a uma defesa no início, contra o Gimhae, em Yongin, contra o Jeonnam e contra o Chungnam Asan, antes de ficar fora do time alternativo contra o Gyeongnam. A semifinal é a mudança. Nossa prévia o esperava como titular contra o Busan, e quem jogou foi Osmar. Foi substituído no intervalo contra o Jeonnam e não participou de nenhum gol desde a 27ª rodada. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: B menos.** Igual à da 27ª rodada. Cinco jogos como titular na liga a sustentam. Perder a vaga na semifinal impede que suba.
+
 ## A temporada em um parágrafo
 
 Yoon Seok-ju chegou do Pohang em janeiro de 2025 com um currículo que impressionava no papel: titular na Copa do Mundo Sub-17 de 2019, um título da K League 2 com o Gimcheon Sangmu durante o serviço militar, e um relatório de observação que falava do alcance do seu passe e da capacidade de cortar ataques. Disse na época que sua meta era "o acesso, de qualquer jeito", e que queria ser um jogador que desse energia ao time. O primeiro ano em Mokdong rendeu oito jogos e 454 minutos. Em dezembro, o Sports Chosun informou que ele tinha passado por uma cirurgia, numa matéria sobre como o meio-campo estava curto. Ele não entrou em nenhuma relação de jogo de fevereiro a junho. Então, antes da primeira partida depois da pausa para a Copa do Mundo, Kim Do-gyun anunciou a linha de quatro e disse que Yoon tinha treinado bem com os titulares enquanto o novo desenho era ensaiado. Ele começou jogando em Gimhae e esteve em todas as partidas desde então: 11 jogos, nove como titular, 894 minutos, uma assistência, dois cartões amarelos. A campanha do Seoul nessas onze partidas é de seis vitórias, quatro empates e uma derrota.
@@ -68,14 +76,8 @@ Os números de passe, defesa e nota são do FotMob. O FotMob o apontou como melh
 
 Yoon Seok-ju fez o que lhe pediram num sistema que não existia antes de julho. Voltou de cirurgia para um desenho novo, foi titular em nove de onze partidas, acertou 89 por cento dos passes, criou um gol que salvou um ponto, e esteve em campo numa sequência de nove jogos sem derrota. O que mantém a nota na faixa do B é a outra metade: nenhum gol, poucas finalizações no alvo, e um corpo que precisou encontrar a forma física no meio de uma briga pelo acesso.
 
-**Nota até aqui: B menos.** Meia temporada, mas a metade em que o Seoul subiu para o segundo lugar e se manteve na briga pelo acesso, e ele esteve presente em todos os jogos dela.
+**Nota na 27ª rodada: B menos.** Meia temporada, mas a metade em que o Seoul subiu para o segundo lugar e se manteve na briga pelo acesso, e ele esteve presente em todos os jogos dela.
 
-
-## Atualização após a semifinal dos playoffs
-
-Presença constante de novo na reta final da liga: titular em Gimpo, onde obrigou o goleiro a uma defesa no início, contra o Gimhae, em Yongin, contra o Jeonnam e contra o Chungnam Asan, antes de ficar fora do time alternativo contra o Gyeongnam. A semifinal é a mudança. Nossa prévia o esperava como titular contra o Busan, e quem jogou foi Osmar. Foi substituído no intervalo contra o Jeonnam e não participou de nenhum gol desde a 27ª rodada. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: B menos.** Igual à da 27ª rodada. Cinco jogos como titular na liga a sustentam. Perder a vaga na semifinal impede que suba.
 
 ## Registro jogo a jogo
 
@@ -92,5 +94,10 @@ Presença constante de novo na reta final da liga: titular em Gimpo, onde obrigo
 | 25 | Chungbuk Cheongju (F) | V 2-0 | Titular, 90 | | | Amarelo aos 87 |
 | 26 | Suwon Samsung (C) | D 0-1 | Titular, 59 | | | Carrinho em Kang Sung-jin, substituído por Kim Oh-kyu |
 | 27 | Daegu (C) | V 2-1 | Titular, 90 | | | Por dentro num 3-4-3 com Cho Jun-hyun |
+| 28 | Gimpo (F) | V 1-0 | Titular | | | Obrigou o goleiro a defender no início |
+| 29 | Gimhae (C) | V 6-2 | Titular, saiu aos 88 | | | |
+| 31 | Yongin (F) | D 2-4 | Titular, saiu aos 80 | | | |
+| 32 | Jeonnam (C) | V 3-2 | Titular, saiu no intervalo | | | |
+| 33 | Chungnam Asan (C) | E 1-1 | Titular | | | |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e de relatos da imprensa coreana. A Parte 22 vem em seguida.

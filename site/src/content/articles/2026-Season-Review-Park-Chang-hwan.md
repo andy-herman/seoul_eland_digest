@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, park-chang-hwan, player-profile]
 
 Part 5 covered [Kim Oh-kyu](/articles/2026-season-review-kim-oh-kyu), the captain at the back. Part 6 is the vice-captain in the middle, the player Kim Do-gyun says never runs out of energy and the one Seoul have twice had to play without because of how he spends it.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+Back from his ban at Gimpo with the armband, where his first-half shot drew the save of the afternoon, and the pass for Kim Hyun's goal against Gimhae. Then a torn ankle ligament at Yongin after 21 minutes, which cost him the Jeonnam match and most of the Chungnam Asan one, and which may also have cost Seoul the Yongin result. He came back at half-time against Asan, started at Gyeongnam, and is on the K League 2 Best XI shortlist. The semi-final was his worst match at the worst moment: Kim Do-gyun said he and Cho Jun-hyun were not in good condition and pressed a beat late, which is why the shape changed to a back three. Eight yellow cards, the figure the Round 27 review called the one thing he fully controls. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: B plus.** Unchanged from Round 27. The Best XI shortlist and the injury he could not help argue for holding it. The semi-final argues against raising it.
+
 ## The season in one paragraph
 
 Park Chang-hwan came into 2026 on a new contract. With a year still left on his old deal, the club gave him a new three-year contract to 2028 on New Year's Day, after a 2025 in which a midfielder who had never scored as a professional scored six. He has started 23 of the 24 league matches he was available for, scored twice, set up three, and led the squad in distance covered. He scored the opener against Gimpo and the clincher against Seongnam, played the pass for Ahn Joo-wan's record-breaking goal against Cheonan on the night he made his 100th appearance for the club, and has worn the armband when Kim Oh-kyu has not started. He has also been booked eight times. The fifth yellow cost him the 0-0 at Hwaseong in August. The eighth, for pulling Luis down after losing the ball himself against Suwon Samsung, cost him the Daegu match. By FotMob's count nobody in his comparison group has won the ball back more often, and nobody has committed more fouls. Both numbers describe the same player.
@@ -74,14 +82,8 @@ The interception and recovery totals are the highest among K League 2 midfielder
 
 A midfielder who does the running for the whole side, has added goals and assists to it, and whose two absences both forced his manager to rebuild the midfield. Both of those absences were his own doing. At 24, with a contract to 2028 and the armband on his arm when the captain does not start, he is already the player the midfield is built around. The next step is being there every week.
 
-**Grade so far: B plus.** The B plus is for the engine, the recoveries and the goals and assists at the right moments. It would be an A minus without the eight yellow cards and two lost matches, which are the one thing in his game he fully controls.
+**Grade at Round 27: B plus.** The B plus is for the engine, the recoveries and the goals and assists at the right moments. It would be an A minus without the eight yellow cards and two lost matches, which are the one thing in his game he fully controls.
 
-
-## Update after the playoff semi-final
-
-Back from his ban at Gimpo with the armband, where his first-half shot drew the save of the afternoon, and the pass for Kim Hyun's goal against Gimhae. Then a torn ankle ligament at Yongin after 21 minutes, which cost him the Jeonnam match and most of the Chungnam Asan one, and which may also have cost Seoul the Yongin result. He came back at half-time against Asan, started at Gyeongnam, and is on the K League 2 Best XI shortlist. The semi-final was his worst match at the worst moment: Kim Do-gyun said he and Cho Jun-hyun were not in good condition and pressed a beat late, which is why the shape changed to a back three. Eight yellow cards, the figure the Round 27 review called the one thing he fully controls. The match log below still runs to Round 27.
-
-**Grade so far: B plus.** Unchanged from Round 27. The Best XI shortlist and the injury he could not help argue for holding it. The semi-final argues against raising it.
 
 ## Match log
 
@@ -113,5 +115,12 @@ Back from his ban at Gimpo with the armband, where his first-half shot drew the 
 | 25 | Chungbuk Cheongju (A) | W 2-0 | 90 | | | Yellow |
 | 26 | Suwon Samsung (H) | L 0-1 | 90 | | | Captain; eighth yellow |
 | 27 | Daegu (H) | W 2-1 | Suspended | | | |
+| 28 | Gimpo (A) | W 1-0 | Start | | | Captain after his ban; best chance of the first half |
+| 29 | Gimhae (H) | W 6-2 | Start | | 1 | Pass for Kim Hyun's goal |
+| 31 | Yongin (A) | L 2-4 | Start, off 21 | | | Torn ankle ligament |
+| 32 | Jeonnam (H) | W 3-2 | Injured | | | |
+| 33 | Chungnam Asan (H) | D 1-1 | Sub, HT | | | Back from injury, two shots |
+| 34 | Gyeongnam (A) | W 2-0 | Start, replaced | | | |
+| PO semi | Busan (H) | D 1-1, through | Start | | | Manager: not in good condition |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. One correction to earlier digests: his goal against Gimpo was a left-footed finish in the 14th minute, not a right-footed one in the 13th. Part 7 follows.

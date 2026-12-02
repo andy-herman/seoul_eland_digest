@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, kim-oh-kyu, player-profile]
 
 A Parte 4 tratou de [Baek Ji-woong](/pt/articles/2026-season-review-baek-ji-woong), o defensor que cresceu até ocupar o meio da linha de trás. A Parte 5 é o capitão ao lado de quem ele aprendeu o ofício, e cujo lugar no time titular ele vem ocupando cada vez mais desde o meio do ano.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Perdeu a maior parte da reta final por uma lesão no ligamento do joelho. Renovou o contrato na véspera do jogo em Gimpo e depois ficou fora contra Gimpo, Gimhae, Yongin e Jeonnam; num momento a lesão chegou a ser tratada como o fim da temporada. Ficou no banco sem entrar contra o Chungnam Asan, jogou 45 minutos contra o Gyeongnam na volta ao time titular e, contra o Busan, entrou antes dos 60 minutos para formar a linha de três, e o Busan não marcou mais nenhum gol válido. Atravessou esses dois jogos com quatro amarelos, a um da suspensão, sem ser advertido. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: B menos.** Igual à da 27ª rodada. Poucos minutos para mudar a nota em qualquer direção. A entrada na semifinal foi o uso certo dele.
+
 ## A temporada em um parágrafo
 
 Kim Oh-kyu nasceu em Gangneung em junho de 1989, foi a primeira escolha geral do draft da K League de 2011 pelo clube de sua cidade, o Gangwon, tornou-se o capitão mais jovem da história do Gangwon aos 25 anos, saiu como o recordista de jogos do clube, conquistou títulos da segunda divisão com o Sangju Sangmu em 2015 e com o Jeju em 2020, foi capitão do Jeju em 2022 e chegou ao Seoul E-Land em janeiro de 2024. Fez seu 400º jogo na K League em março de 2025, terminou aquele ano com 38 jogos e o maior tempo em campo do elenco, foi indicado à seleção do campeonato e renovou ao lado de Osmar em dezembro. Em janeiro foi nomeado capitão pelo segundo ano seguido e disse que encararia 2026 "com a determinação de que este é o último ano da minha carreira". Até a 27ª rodada disputou 25 dos 26 jogos de liga do Seoul, 19 como titular, 1.991 minutos, sem gols e com uma assistência, e seu total na K League chega agora a 459 jogos, contando os playoffs. O formato desses 25 importa mais do que o número. Ele foi titular nos 12 primeiros jogos de liga e em 16 dos 17 primeiros. Desde a 19ª rodada foi titular em três de nove, saiu sem explicação pouco antes da hora de jogo em Seongnam, ficou no banco sem entrar em Cheongju, e ajudou a fechar vitórias saindo do banco em Busan e contra o Daegu. Continua sendo o capitão. Já não é titular garantido.
@@ -74,14 +82,8 @@ Os números avançados são do FotMob. Entre os zagueiros da divisão, seus lan�
 
 Esta é a temporada em que um capitão veterano se torna outro tipo de jogador. Kim Oh-kyu foi a base da defesa durante a primavera e um zagueiro de seleção da rodada em abril. Desde o meio do ano tem sido um fechador, uma cobertura e uma voz, e aceitou isso mais abertamente do que a maioria dos jogadores na sua posição. Os números dizem que seu passe e seus cortes ainda estão entre os melhores da divisão e seus duelos não. As escalações dizem que Kim Do-gyun fez o mesmo julgamento. Nada disso muda o fato de que a campanha de acesso do Seoul tem as digitais dele.
 
-**Nota até aqui: B menos.** O B é pelos 16 jogos como titular em 17 quando o clube precisou dele, pela seleção da rodada contra o Suwon FC, pela assistência em Daegu e pela liderança. O menos é pelo desempenho no jogo aéreo, pela perda da vaga no segundo turno e pela chance contra o Suwon Samsung que teria salvado um ponto.
+**Nota na 27ª rodada: B menos.** O B é pelos 16 jogos como titular em 17 quando o clube precisou dele, pela seleção da rodada contra o Suwon FC, pela assistência em Daegu e pela liderança. O menos é pelo desempenho no jogo aéreo, pela perda da vaga no segundo turno e pela chance contra o Suwon Samsung que teria salvado um ponto.
 
-
-## Atualização após a semifinal dos playoffs
-
-Perdeu a maior parte da reta final por uma lesão no ligamento do joelho. Renovou o contrato na véspera do jogo em Gimpo e depois ficou fora contra Gimpo, Gimhae, Yongin e Jeonnam; num momento a lesão chegou a ser tratada como o fim da temporada. Ficou no banco sem entrar contra o Chungnam Asan, jogou 45 minutos contra o Gyeongnam na volta ao time titular e, contra o Busan, entrou antes dos 60 minutos para formar a linha de três, e o Busan não marcou mais nenhum gol válido. Atravessou esses dois jogos com quatro amarelos, a um da suspensão, sem ser advertido. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: B menos.** Igual à da 27ª rodada. Poucos minutos para mudar a nota em qualquer direção. A entrada na semifinal foi o uso certo dele.
 
 ## Registro jogo a jogo
 
@@ -113,5 +115,12 @@ Perdeu a maior parte da reta final por uma lesão no ligamento do joelho. Renovo
 | 25 | Chungbuk Cheongju (F) | V 2-0 | Reserva, não entrou | | | |
 | 26 | Suwon Samsung (C) | D 0-1 | Reserva, 59 | | | Cabeçada livre para fora aos 84; amarelo |
 | 27 | Daegu (C) | V 2-1 | Reserva, 81 | | | Entrou no lugar de Euller para segurar a vitória |
+| 28 | Gimpo (F) | V 1-0 | Lesionado | | | Ligamento do joelho; renovou na véspera |
+| 29 | Gimhae (C) | V 6-2 | Lesionado | | | |
+| 31 | Yongin (F) | D 2-4 | Lesionado | | | |
+| 32 | Jeonnam (C) | V 3-2 | Lesionado | | | |
+| 33 | Chungnam Asan (C) | E 1-1 | Reserva não utilizado | | | De volta à lista |
+| 34 | Gyeongnam (F) | V 2-0 | Titular, saiu no intervalo | | | Primeira partida como titular desde a lesão |
+| Semi PO | Busan (C) | E 1-1, classificado | Reserva, 2º tempo | | | Entrou para formar a linha de três |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Uma correção a digests anteriores: ele não estava indisponível contra o Seongnam em maio, mas entrou no intervalo depois da lesão de Osmar, e por isso sua linha oficial registra 25 jogos, com apenas o jogo de setembro em Cheongju de fora. A Parte 6 vem em seguida.

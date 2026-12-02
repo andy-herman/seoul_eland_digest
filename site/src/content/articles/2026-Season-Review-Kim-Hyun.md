@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, kim-hyun, player-profile]
 
 Part 7 covered [Oh In-pyo](/articles/2026-season-review-oh-in-pyo), the wing-back who keeps turning up in the box. Part 8 is the striker Kim Do-gyun sends on when he wants the ball in the box by the most direct route available. Kim Hyun has been Park Jae-yong's alternative all season, and his year is best read through the matches he started and the ones he changed from the bench.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+The Round 27 review said the return in front of goal kept him out of the B range. The run-in supplied it. On at Gimpo with the match goalless, he set up Euller's winner seven minutes later, his first assist of the season, and the broadcaster made him its player of the match. Against Gimhae he scored the sixth goal and had a seventh ruled out for offside. Against Chungnam Asan he had three shots in half an hour, two on target, and a booking. Given a rare start at Gyeongnam, he scored both goals, his third and fourth of the league season. In the semi-final he came on late for Park Jae-yong and forced a save from 20 meters. He has said he has never been promoted with any club in his career. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: B.** Up from C plus at Round 27. Three goals and the assist that won at Gimpo, from a single start, is what a B looks like for a substitute striker.
+
 ## The season in one paragraph
 
 Kim Hyun joined on a free transfer in January, his ninth K League club, after two seasons at Suwon Samsung that ended with a promotion playoff defeat to Jeju. He said plainly why he came: "It was almost entirely because of Kim Do-gyun," the manager he played for at Suwon FC in 2022, when he scored a career-high eight league goals. He was named vice-captain before a ball was kicked, told reporters he did not assume he was a starter, and then had his nose broken by an elbow on the opening day at his old club. Through Round 27 he has 21 appearances, six starts and 814 minutes, one goal and no assists. He started six times with Park Jae-yong on the bench, and Seoul won four of those. In three of the four wins, the man who came on for him made the difference.
@@ -63,14 +71,8 @@ Career line entering October: 296 K League appearances, 47 goals, 22 assists. Ad
 
 Kim Hyun has done the job of a backup striker without doing the one thing that would have made him more than that. The minutes have been honest and the aerial work real: Park's equalizer at Paju started with his header, and Osmar's best chance at Seongnam came off his knockdown. One goal in 21 appearances is still one goal. He has six matches to turn a useful season into a decisive one, and the plan for those matches suits him.
 
-**Grade so far: C plus.** A dependable substitute, a vice-captain and a genuine aerial threat. The return in front of goal keeps it out of the B range.
+**Grade at Round 27: C plus.** A dependable substitute, a vice-captain and a genuine aerial threat. The return in front of goal keeps it out of the B range.
 
-
-## Update after the playoff semi-final
-
-The Round 27 review said the return in front of goal kept him out of the B range. The run-in supplied it. On at Gimpo with the match goalless, he set up Euller's winner seven minutes later, his first assist of the season, and the broadcaster made him its player of the match. Against Gimhae he scored the sixth goal and had a seventh ruled out for offside. Against Chungnam Asan he had three shots in half an hour, two on target, and a booking. Given a rare start at Gyeongnam, he scored both goals, his third and fourth of the league season. In the semi-final he came on late for Park Jae-yong and forced a save from 20 meters. He has said he has never been promoted with any club in his career. The match log below still runs to Round 27.
-
-**Grade so far: B.** Up from C plus at Round 27. Three goals and the assist that won at Gimpo, from a single start, is what a B looks like for a substitute striker.
 
 ## Match log
 
@@ -98,5 +100,12 @@ The Round 27 review said the return in front of goal kept him out of the B range
 | 25 | Chungbuk Cheongju (A) | W 2-0 | Sub, 79 | | | |
 | 26 | Suwon Samsung (H) | L 0-1 | Sub, halftime | | | Header saved on 84 |
 | 27 | Daegu (H) | W 2-1 | Unused substitute | | | |
+| 28 | Gimpo (A) | W 1-0 | Sub, 59 | | 1 | Assist for the winner; broadcaster's player of the match |
+| 29 | Gimhae (H) | W 6-2 | Sub, 75 | 1 | | Sixth goal; a seventh ruled out |
+| 31 | Yongin (A) | L 2-4 | Sub, HT | | | |
+| 32 | Jeonnam (H) | W 3-2 | Sub, 77 | | | |
+| 33 | Chungnam Asan (H) | D 1-1 | Sub, 62 | | | Three shots; booked |
+| 34 | Gyeongnam (A) | W 2-0 | Start | 2 | | Both goals |
+| PO semi | Busan (H) | D 1-1, through | Sub, 84 | | | Low shot saved |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. One correction to earlier digests: his goal against Chungbuk Cheongju was a scissor volley from a rebound and his first for the club rather than his first league goal, and the triple change that brought him on against Gyeongnam came at halftime. Part 9 follows.

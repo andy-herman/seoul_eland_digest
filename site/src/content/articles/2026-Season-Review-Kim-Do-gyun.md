@@ -10,6 +10,14 @@ tags: [seoul-eland, season-review, kim-do-gyun, manager]
 
 Part 22 finished the squad with [Park Jae-hwan](/articles/2026-season-review-park-jae-hwan), a center back who fell out of the side in July and has watched since. Somebody made that call, and every other one. This is the review of the man who picks the team, on the same terms as his players: what he has done well, where the same mistakes keep showing up, and what he brings to the last six matches.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+The Round 27 review said the grade could move in either direction over six matches. It moved up, with a reservation. The substitutions won at Gimpo. The 6-2 against Gimhae was his 50th win as Seoul manager and equalled the club's record score. The eight changes at Gyeongnam rested the starters and still won, and the 18 league wins are the most in a single season in the club's history. In the semi-final he saw that the midfield was late, changed to a back three and got the draw Seoul needed. The reservation is the two results that decided second place: the 4-2 at Yongin, which he said Seoul lost "with nothing to complain about," and the late equalizer against Chungnam Asan that handed automatic promotion to Suwon FC. He was also candid after the semi-final that his team looked heavy, which is honest and is also a problem with the final three days away. The rest of this review is the original Round 27 assessment, left as written. The record table at the end now runs through the semi-final.
+
+**Grade so far: B plus.** Up from B at Round 27. Third place, a club-record win total and a final at Mokdong. Yongin and Chungnam Asan are why it is not an A minus.
+
 ## The season in one paragraph
 
 Kim Do-gyun is in his third season at Seoul E-Land and his seventh as a manager, and he has spent all of them chasing the thing this club has never done. He took Suwon FC up in his first season in charge in 2020 and finished fourth in the top flight with them in 2021. He arrived at Mokdong in December 2023, took a club that had never been promoted to third and the promotion playoff in 2024, then to fourth and a league record for goals in 2025, and lost a home semifinal to Seongnam in November. In January, with Ulsan HD wanting him as their first choice and the club refusing to release him, he said there was work he still had to do here. At the league's media day in February he made the target explicit: this year the club must go up, no conditions. On September 4 at Cheongju he became the 23rd manager in K League history to reach 100 wins, in his 247th match, and he spent the press conference talking about the three points. Seoul sit third with six matches to play, one place and one tiebreaker outside the automatic promotion places, on course, by this site's model, for about 60 points, which would be the best return of his three years and still not enough unless Suwon FC slip.
@@ -77,14 +85,8 @@ Career record at his 100th win, on September 4: 100 wins, 59 draws, 88 losses in
 
 The best three-year run in the club's history belongs to him, and so does the fact that it has produced nothing yet. His squad is the youngest in the division and plays the most attacking football in it. He found the shape that fixed his defense halfway through a promotion race, which is harder than finding it in preseason. He gave a 16-year-old a debut and then the ball in a promotion race, and got three league records back. He also threw away eleven points from winning positions, has no answer yet to a packed penalty area, and concedes from corners in a season where the second tiebreaker may decide who goes up. Nothing about the first 26 matches disqualifies him from being the manager who finally takes Seoul E-Land up. Nothing about them guarantees it either.
 
-**Grade so far: B.** The B is for the mid-season fix, the bench, the teenagers and the 100th win. The grade moves in either direction over six matches, and he would be the first to say that is the only part that counts.
+**Grade at Round 27: B.** The B is for the mid-season fix, the bench, the teenagers and the 100th win. The grade moves in either direction over six matches, and he would be the first to say that is the only part that counts.
 
-
-## Update after the playoff semi-final
-
-The Round 27 review said the grade could move in either direction over six matches. It moved up, with a reservation. The substitutions won at Gimpo. The 6-2 against Gimhae was his 50th win as Seoul manager and equalled the club's record score. The eight changes at Gyeongnam rested the starters and still won, and the 18 league wins are the most in a single season in the club's history. In the semi-final he saw that the midfield was late, changed to a back three and got the draw Seoul needed. The reservation is the two results that decided second place: the 4-2 at Yongin, which he said Seoul lost "with nothing to complain about," and the late equalizer against Chungnam Asan that handed automatic promotion to Suwon FC. He was also candid after the semi-final that his team looked heavy, which is honest and is also a problem with the final three days away. The match log below still runs to Round 27.
-
-**Grade so far: B plus.** Up from B at Round 27. Third place, a club-record win total and a final at Mokdong. Yongin and Chungnam Asan are why it is not an A minus.
 
 ## The record
 
@@ -96,7 +98,7 @@ The Round 27 review said the grade could move in either direction over six match
 | 2023 | Suwon FC | K League 1 | | Survival through the relegation playoff, then resigned |
 | 2024 | Seoul E-Land | 3rd, K League 2 | 58 | Lost the promotion playoff to Jeonbuk |
 | 2025 | Seoul E-Land | 4th, K League 2 | 65 | Lost the semifinal 0-1 to Seongnam at Mokdong |
-| 2026 | Seoul E-Land | 3rd, 6 to play | 48 | To be decided |
+| 2026 | Seoul E-Land | 3rd, K League 2 | 61 | Club-record 18 wins; through the semi-final 1-1 with Busan; final v Daegu on December 5 |
 
 | Milestone | Date | Match | Result |
 |---|---|---|---|
@@ -104,5 +106,6 @@ The Round 27 review said the grade could move in either direction over six match
 | 100th match in charge | 2026-07-18 | Round 18, at Suwon FC | D 2-2 |
 | 100th career K League win | 2026-09-04 | Round 25, at Chungbuk Cheongju | W 2-0 |
 | Ceremony at Mokdong | 2026-09-19 | Round 27, v Daegu | W 2-1 |
+| 50th win as Seoul E-Land manager | 2026-10-18 | Round 29, v Gimhae | W 6-2 |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. Two corrections to earlier notes: his Suwon FC promotion came in 2020, his first season there, and the 2025 season ended with a home defeat at Mokdong rather than away at Seongnam. The series continues with the rest of the squad after the season.

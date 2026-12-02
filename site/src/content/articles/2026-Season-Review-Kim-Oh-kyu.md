@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, kim-oh-kyu, player-profile]
 
 Part 4 covered [Baek Ji-woong](/articles/2026-season-review-baek-ji-woong), the defender who has grown into the middle of the back line. Part 5 is the captain beside whom he learned the job, and whose place in the eleven he has increasingly taken since the summer.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+Most of the run-in was lost to a knee ligament injury. He signed a new contract the day before Gimpo and then missed Gimpo, Gimhae, Yongin and Jeonnam; at one point the injury was reported as season-ending. He was an unused substitute against Chungnam Asan, played 45 minutes at Gyeongnam on his return to the starting eleven, and against Busan came on before the hour to make the back three, after which Busan did not score a legal goal. He carried four yellow cards, one from a ban, through both of those matches without a booking. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: B minus.** Unchanged from Round 27. Too few minutes to move it in either direction. The semi-final substitution was the right use of him.
+
 ## The season in one paragraph
 
 Kim Oh-kyu was born in Gangneung in June 1989, was the first overall pick in the 2011 K League draft by his hometown club Gangwon, became Gangwon's youngest ever captain at 25, left as their record appearance holder, won K League 2 titles with Sangju Sangmu in 2015 and Jeju in 2020, captained Jeju in 2022, and joined Seoul E-Land in January 2024. He played his 400th K League match in March 2025, finished that year with 38 appearances and the most minutes in the squad, was a Best XI nominee, and re-signed alongside Osmar in December. In January he was named captain for the second year running and said he would approach 2026 "with the resolve that this is the last year of my career." Through Round 27 he has played 25 of Seoul's 26 league matches, 19 as a starter, for 1,991 minutes, with no goals and one assist, and his K League total now stands at 459 appearances, playoffs included. The shape of those 25 matters more than the number. He started the first 12 league matches and 16 of the first 17. Since Round 19 he has started three of nine, come off unexplained just before the hour at Seongnam, sat unused at Cheongju, and closed out wins from the bench at Busan and against Daegu. He is still the captain. He is no longer a certain starter.
@@ -74,14 +82,8 @@ Advanced numbers are FotMob's. Among the division's center backs, his long passi
 
 This is the season a veteran captain becomes a different kind of player. Kim Oh-kyu was the base of the defense through the spring and a Best XI center back in April. Since the summer he has been a closer, a cover and a voice, and he has accepted that more openly than most players in his position do. The numbers say his passing and his clearances are still among the best in the division and his duels are not. The team sheets say Kim Do-gyun has made the same judgment. Neither changes the fact that Seoul's promotion push has his fingerprints on it.
 
-**Grade so far: B minus.** The B is for 16 starts out of 17 when the club needed him, the Suwon FC Best XI, the Daegu assist and the leadership. The minus is for the aerial record, the second-half loss of his place and the chance against Suwon Samsung that would have saved a point.
+**Grade at Round 27: B minus.** The B is for 16 starts out of 17 when the club needed him, the Suwon FC Best XI, the Daegu assist and the leadership. The minus is for the aerial record, the second-half loss of his place and the chance against Suwon Samsung that would have saved a point.
 
-
-## Update after the playoff semi-final
-
-Most of the run-in was lost to a knee ligament injury. He signed a new contract the day before Gimpo and then missed Gimpo, Gimhae, Yongin and Jeonnam; at one point the injury was reported as season-ending. He was an unused substitute against Chungnam Asan, played 45 minutes at Gyeongnam on his return to the starting eleven, and against Busan came on before the hour to make the back three, after which Busan did not score a legal goal. He carried four yellow cards, one from a ban, through both of those matches without a booking. The match log below still runs to Round 27.
-
-**Grade so far: B minus.** Unchanged from Round 27. Too few minutes to move it in either direction. The semi-final substitution was the right use of him.
 
 ## Match log
 
@@ -113,5 +115,12 @@ Most of the run-in was lost to a knee ligament injury. He signed a new contract 
 | 25 | Chungbuk Cheongju (A) | W 2-0 | Unused sub | | | |
 | 26 | Suwon Samsung (H) | L 0-1 | Sub, 59 | | | Free header wide on 84; booked |
 | 27 | Daegu (H) | W 2-1 | Sub, 81 | | | On for Euller to see out the win |
+| 28 | Gimpo (A) | W 1-0 | Injured | | | Knee ligament; renewed the day before |
+| 29 | Gimhae (H) | W 6-2 | Injured | | | |
+| 31 | Yongin (A) | L 2-4 | Injured | | | |
+| 32 | Jeonnam (H) | W 3-2 | Injured | | | |
+| 33 | Chungnam Asan (H) | D 1-1 | Unused sub | | | Back in the squad |
+| 34 | Gyeongnam (A) | W 2-0 | Start, off at HT | | | First start since the injury |
+| PO semi | Busan (H) | D 1-1, through | Sub, 2nd half | | | Came on to make the back three |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. One correction to earlier digests: he was not unavailable against Seongnam in May but came on at halftime after Osmar's injury, which is why his official line reads 25 appearances with only the Cheongju match in September missed. Part 6 follows.

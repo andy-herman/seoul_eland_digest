@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, kim-joo-hwan, player-profile]
 
 Part 18 covered [Gabriel](/articles/2026-season-review-gabriel), a forward whose season has been one cross and one header. Part 19 is a defender whose season has been something similar in a quieter key: a squad full-back who starts when the plan calls for him, does the job he is given, and is almost always the first man taken off.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+Three more starts at left back, at Gimpo, against Jeonnam and against Chungnam Asan, and a half at Yongin after Bae Seo-jun came off. He was replaced on the hour at Gimpo when Seoul went to two strikers. Our semi-final preview expected him to start against Busan; Son Hyuk-chan did instead. Still no goal involvement and still a fill-in, which is what the original grade described. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: C plus.** Unchanged from Round 27.
+
 ## The season in one paragraph
 
 Kim Joo-hwan came to Seoul E-Land in January 2025 in a trade with Ulsan HD that sent goalkeeper Moon Jung-in the other way. The club called him an attacking right-back with pace to overlap and a big engine, and he said he had chosen Seoul after watching the 2024 playoffs because it was "not a team that should stay in K League 2." He played 20 league matches last year, made two assists and started the playoff defeat to Seongnam. In 2026 he has been a rotation piece: 11 appearances in Seoul's 26 league matches, seven starts, 614 minutes, no goals, no assists and one yellow card. He has played right-back, left-back and wing-back on both sides. He has not finished a single match. And on September 19, in the match Seoul most needed to win, Kim Do-gyun started him at left wing-back against Daegu, took him off on the hour as planned, and Seoul won 2-1.
@@ -71,14 +79,8 @@ Across all 11 appearances Seoul are W6 D2 L3. He has been in 19 of the 26 matchd
 
 Kim Joo-hwan is a squad full-back who has done most of what he was asked and not much beyond it. He has been available when needed, played on both sides, and started seven matches in which Seoul lost only twice. He has also contributed nothing going forward, never lasted 90 minutes, and spent six weeks of the summer out of the rotation entirely. The Daegu match was his best, and it was a reminder that in the right shape, for the right hour, he is useful.
 
-**Grade so far: C plus.** A reliable fill-in who has not hurt the team and whose best performance came in its most important win. The plus is for Daegu. Without an end product or a full match, it cannot be higher.
+**Grade at Round 27: C plus.** A reliable fill-in who has not hurt the team and whose best performance came in its most important win. The plus is for Daegu. Without an end product or a full match, it cannot be higher.
 
-
-## Update after the playoff semi-final
-
-Three more starts at left back, at Gimpo, against Jeonnam and against Chungnam Asan, and a half at Yongin after Bae Seo-jun came off. He was replaced on the hour at Gimpo when Seoul went to two strikers. Our semi-final preview expected him to start against Busan; Son Hyuk-chan did instead. Still no goal involvement and still a fill-in, which is what the original grade described. The match log below still runs to Round 27.
-
-**Grade so far: C plus.** Unchanged from Round 27.
 
 ## Match log
 
@@ -101,5 +103,9 @@ Three more starts at left back, at Gimpo, against Jeonnam and against Chungnam A
 | 24 | Seongnam (A) | D 1-1 | Unused sub | | | |
 | 26 | Suwon Samsung (H) | L 0-1 | Unused sub | | | |
 | 27 | Daegu (H) | W 2-1 | Start, 61 | | | Left wing-back, season-best 6.8 rating, planned change |
+| 28 | Gimpo (A) | W 1-0 | Start, off 59 | | | |
+| 31 | Yongin (A) | L 2-4 | Sub, HT | | | |
+| 32 | Jeonnam (H) | W 3-2 | Start | | | Left back |
+| 33 | Chungnam Asan (H) | D 1-1 | Start | | | |
 
 Not in the squad for Rounds 7, 8, 13, 15, 19, 23 and 25. Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. One correction to earlier digests: Kim Do-gyun's pre-match plan to change the left side against Daegu referred to the left full-back, and it was carried out when Son Hyuk-chan replaced Kim Joo-hwan on 61, not with Lee Ju-hyeok's halftime withdrawal. Part 20 follows.

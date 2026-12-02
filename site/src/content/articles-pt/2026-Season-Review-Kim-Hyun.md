@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, kim-hyun, player-profile]
 
 A Parte 7 tratou de [Oh In-pyo](/pt/articles/2026-season-review-oh-in-pyo), o ala que vive aparecendo na área. A Parte 8 é o centroavante que Kim Do-gyun manda a campo quando quer a bola na área pelo caminho mais direto possível. Kim Hyun foi a alternativa a Park Jae-yong a temporada inteira, e o seu ano se lê melhor pelos jogos em que foi titular e pelos que mudou saindo do banco.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+A avaliação da 27ª rodada dizia que a produção diante do gol o mantinha fora da faixa do B. A reta final trouxe essa produção. Entrou em Gimpo com o jogo empatado sem gols e, sete minutos depois, deu o passe para o gol da vitória de Euller, sua primeira assistência na temporada, e a emissora o escolheu como melhor em campo. Contra o Gimhae marcou o sexto gol e teve um sétimo anulado por impedimento. Contra o Chungnam Asan chutou três vezes em meia hora, duas no alvo, e levou um amarelo. Numa rara titularidade contra o Gyeongnam, marcou os dois gols, o terceiro e o quarto dele na liga. Na semifinal entrou no fim no lugar de Park Jae-yong e obrigou o goleiro a defender um chute de 20 metros. Ele já disse que nunca conquistou um acesso em nenhum clube da carreira. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: B.** Antes, C mais na 27ª rodada. Três gols e a assistência da vitória em Gimpo, com uma única titularidade, são o que um B parece para um atacante reserva.
+
 ## A temporada em um parágrafo
 
 Kim Hyun chegou sem custos em janeiro, seu nono clube na K League, depois de duas temporadas no Suwon Samsung que terminaram com a derrota no playoff de acesso para o Jeju. Disse sem rodeios por que veio: "Foi quase inteiramente por causa do Kim Do-gyun", o treinador com quem jogou no Suwon FC em 2022, quando fez oito gols de liga, o recorde da sua carreira. Foi nomeado vice-capitão antes de a bola rolar, disse aos repórteres que não se considerava titular, e então teve o nariz quebrado por uma cotovelada na estreia, contra o seu ex-clube. Até a 27ª rodada tem 21 jogos, seis como titular e 814 minutos, um gol e nenhuma assistência. Foi titular seis vezes com Park Jae-yong no banco, e o Seoul venceu quatro desses jogos. Em três das quatro vitórias, quem entrou no lugar dele fez a diferença.
@@ -63,14 +71,8 @@ Números de carreira ao entrar em outubro: 296 jogos na K League, 47 gols, 22 as
 
 Kim Hyun fez o trabalho de um centroavante reserva sem fazer a única coisa que o tornaria mais do que isso. Os minutos foram honestos e o trabalho aéreo, real: o empate de Park contra o Paju começou na sua cabeçada, e a melhor chance de Osmar contra o Seongnam saiu do seu toque de cabeça. Um gol em 21 jogos continua sendo um gol. Ele tem seis partidas para transformar uma temporada útil numa decisiva, e o plano para esses jogos combina com ele.
 
-**Nota até aqui: C mais.** Um reserva confiável, um vice-capitão e uma ameaça aérea de verdade. O retorno diante do gol o mantém fora da faixa B.
+**Nota na 27ª rodada: C mais.** Um reserva confiável, um vice-capitão e uma ameaça aérea de verdade. O retorno diante do gol o mantém fora da faixa B.
 
-
-## Atualização após a semifinal dos playoffs
-
-A avaliação da 27ª rodada dizia que a produção diante do gol o mantinha fora da faixa do B. A reta final trouxe essa produção. Entrou em Gimpo com o jogo empatado sem gols e, sete minutos depois, deu o passe para o gol da vitória de Euller, sua primeira assistência na temporada, e a emissora o escolheu como melhor em campo. Contra o Gimhae marcou o sexto gol e teve um sétimo anulado por impedimento. Contra o Chungnam Asan chutou três vezes em meia hora, duas no alvo, e levou um amarelo. Numa rara titularidade contra o Gyeongnam, marcou os dois gols, o terceiro e o quarto dele na liga. Na semifinal entrou no fim no lugar de Park Jae-yong e obrigou o goleiro a defender um chute de 20 metros. Ele já disse que nunca conquistou um acesso em nenhum clube da carreira. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: B.** Antes, C mais na 27ª rodada. Três gols e a assistência da vitória em Gimpo, com uma única titularidade, são o que um B parece para um atacante reserva.
 
 ## Registro jogo a jogo
 
@@ -98,5 +100,12 @@ A avaliação da 27ª rodada dizia que a produção diante do gol o mantinha for
 | 25 | Chungbuk Cheongju (F) | V 2-0 | Reserva, 79 | | | |
 | 26 | Suwon Samsung (C) | D 0-1 | Reserva, intervalo | | | Cabeçada defendida aos 84 |
 | 27 | Daegu (C) | V 2-1 | Reserva não utilizado | | | |
+| 28 | Gimpo (F) | V 1-0 | Reserva, entrou aos 59 | | 1 | Assistência do gol da vitória; melhor em campo na TV |
+| 29 | Gimhae (C) | V 6-2 | Reserva, entrou aos 75 | 1 | | Sexto gol; um sétimo anulado |
+| 31 | Yongin (F) | D 2-4 | Reserva, no intervalo | | | |
+| 32 | Jeonnam (C) | V 3-2 | Reserva, entrou aos 77 | | | |
+| 33 | Chungnam Asan (C) | E 1-1 | Reserva, entrou aos 62 | | | Três chutes; amarelo |
+| 34 | Gyeongnam (F) | V 2-0 | Titular | 2 | | Os dois gols |
+| Semi PO | Busan (C) | E 1-1, classificado | Reserva, entrou aos 84 | | | Chute rasteiro defendido |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Uma correção a digests anteriores: seu gol contra o Chungbuk Cheongju foi um voleio de tesoura num rebote e o primeiro pelo clube, não o primeiro gol de liga da carreira, e a tripla substituição que o colocou em campo contra o Gyeongnam aconteceu no intervalo. A Parte 9 vem em seguida.

@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, bae-seo-jun, player-profile]
 
 Part 15 covered [Kang Hyeon-je](/articles/2026-season-review-kang-hyeon-je). Part 16 is the left-back who has spent the season half in the team. Bae Seo-jun has started eight league matches, finished one, and is the name in our predicted back four for Gimpo on October 9.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+Two starts since Round 27, and he was replaced at half-time in both: at left wing-back against Gimhae, and at left back at Yongin, where Kim Do-gyun reorganized the defense at the interval with Seoul 2-1 down. He was not in the matchday squad against Jeonnam and has not started since. The Round 27 review graded him as a player who does his job for about half of each match he starts. The run-in kept the half and lost the job. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: C.** Down from C plus at Round 27. The plus was for Cheonan and Cheongju; two half-time substitutions and a lost place take it away.
+
 ## The season in one paragraph
 
 Bae arrived from Daejeon in June 2025, a left-footed full-back who had started every match of Korea's run to the 2023 U-20 World Cup semifinals and had not played a league minute for Daejeon that spring. He said when he signed that Seoul had struck him as organized and intimidating when he faced them with Suwon Samsung, and that he would give everything to get the team promoted. He played 16 times in the second half of 2025. In 2026 he has 13 appearances, 657 minutes, no goals and one assist, the through ball for Carius's equalizer against Cheonan in July. He came off the bench five times in the spring, was out of the matchday squad from mid-May to late July, won the left-back place when the back four returned, and then kept losing it at halftime. He turned 22 in December, so he no longer counts toward the U-22 rule.
@@ -66,14 +74,8 @@ Appearances, minutes, goals, assists and cards are the club's official figures. 
 
 A tidy, forward-thinking full-back who has not yet shown he can hold a starting place through a whole match, let alone a whole season. The assist at Cheonan, the passing numbers and the Cheongju clean sheet are real. So are the duel numbers, the five halftime exits and the two months out of the squad.
 
-**Grade so far: C plus.** A useful squad player who has done his job in about half of each match he has started. The plus is for Cheonan and Cheongju.
+**Grade at Round 27: C plus.** A useful squad player who has done his job in about half of each match he has started. The plus is for Cheonan and Cheongju.
 
-
-## Update after the playoff semi-final
-
-Two starts since Round 27, and he was replaced at half-time in both: at left wing-back against Gimhae, and at left back at Yongin, where Kim Do-gyun reorganized the defense at the interval with Seoul 2-1 down. He was not in the matchday squad against Jeonnam and has not started since. The Round 27 review graded him as a player who does his job for about half of each match he starts. The run-in kept the half and lost the job. The match log below still runs to Round 27.
-
-**Grade so far: C.** Down from C plus at Round 27. The plus was for Cheonan and Cheongju; two half-time substitutions and a lost place take it away.
 
 ## Match log
 
@@ -97,5 +99,8 @@ Two starts since Round 27, and he was replaced at half-time in both: at left win
 | 25 | Chungbuk Cheongju (A) | W 2-0 | 89 | | | Clean sheet |
 | 26 | Suwon Samsung (H) | L 0-1 | 45 | | | Off in a prepared halftime change |
 | 27 | Daegu (H) | W 2-1 | Unused sub | | | Three at the back |
+| 29 | Gimhae (H) | W 6-2 | Start, off at HT | | | Left wing-back |
+| 31 | Yongin (A) | L 2-4 | Start, off at HT | | | Left back |
+| 32 | Jeonnam (H) | W 3-2 | Not in squad | | | |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. One correction to earlier digests: he did not play against Gyeongnam in Round 2, and the Carius equalizer against Cheonan in Round 19 was officially his assist. Part 17 follows.

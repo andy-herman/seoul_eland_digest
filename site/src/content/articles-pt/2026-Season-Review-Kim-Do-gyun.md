@@ -10,6 +10,14 @@ tags: [seoul-eland, season-review, kim-do-gyun, manager]
 
 A Parte 22 fechou o elenco com [Park Jae-hwan](/pt/articles/2026-season-review-park-jae-hwan), um zagueiro que perdeu espaço em julho e assiste desde então. Alguém tomou essa decisão, e todas as outras. Esta é a avaliação do homem que escala o time, nos mesmos termos dos seus jogadores: o que ele fez bem, onde os mesmos erros continuam aparecendo, e o que ele leva para os últimos seis jogos.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+A avaliação da 27ª rodada dizia que a nota podia andar em qualquer direção em seis jogos. Andou para cima, com uma ressalva. As substituições ganharam o jogo em Gimpo. O 6 a 2 contra o Gimhae foi a 50ª vitória dele como técnico do Seoul e igualou a maior goleada da história do clube. As oito mudanças contra o Gyeongnam pouparam os titulares e ainda assim venceram, e as 18 vitórias na liga são o recorde do clube numa temporada. Na semifinal ele percebeu que o meio-campo chegava atrasado, mudou para três zagueiros e conseguiu o empate de que o Seoul precisava. A ressalva são os dois resultados que decidiram o segundo lugar: o 4 a 2 em Yongin, derrota que ele disse ter sido "sem nada a reclamar", e o empate no fim contra o Chungnam Asan que entregou o acesso direto ao Suwon FC. Ele também admitiu depois da semifinal que o time parecia pesado, o que é honesto e também é um problema a três dias da final. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. A tabela do histórico no fim agora vai até a semifinal.
+
+**Nota até aqui: B mais.** Antes, B na 27ª rodada. Terceiro lugar, recorde de vitórias do clube e uma final em Mokdong. Yongin e Chungnam Asan são o motivo de não ser A menos.
+
 ## A temporada em um parágrafo
 
 Kim Do-gyun está na sua terceira temporada no Seoul E-Land e na sétima como treinador, e passou todas elas atrás daquilo que este clube nunca fez. Subiu com o Suwon FC na sua primeira temporada no comando, em 2020, e terminou em quarto na primeira divisão com eles em 2021. Chegou a Mokdong em dezembro de 2023, levou um clube que nunca subira ao terceiro lugar e ao playoff de acesso em 2024, depois ao quarto lugar e a um recorde de gols da liga em 2025, e perdeu uma semifinal em casa para o Seongnam em novembro. Em janeiro, com o Ulsan HD o querendo como primeira opção e o clube se recusando a liberá-lo, ele disse que ainda tinha trabalho a fazer aqui. No media day da liga em fevereiro deixou a meta explícita: neste ano o clube tem de subir, sem condições. Em 4 de setembro, em Cheongju, tornou-se o 23º treinador da história da K League a chegar a 100 vitórias, no seu 247º jogo, e passou a entrevista coletiva falando dos três pontos. O Seoul está em terceiro com seis jogos por disputar, uma posição e um critério de desempate fora da zona de acesso direto, a caminho de cerca de 60 pontos pelo modelo deste site, que seriam o melhor retorno dos seus três anos e ainda assim não bastariam a menos que o Suwon FC tropece.
@@ -77,14 +85,8 @@ Campanha na carreira na centésima vitória, em 4 de setembro: 100 vitórias, 59
 
 O melhor ciclo de três anos da história do clube é dele, e também o fato de que ele ainda não produziu nada. Seu elenco é o mais jovem da divisão e joga o futebol mais ofensivo dela. Ele achou o sistema que consertou sua defesa no meio de uma disputa por acesso, o que é mais difícil do que achá-lo na pré-temporada. Deu a estreia a um garoto de 16 anos e depois a bola a ele numa disputa por acesso, e recebeu de volta três recordes da liga. Também jogou fora onze pontos em situação de vitória, ainda não tem resposta para uma área lotada, e sofre gols de escanteio numa temporada em que o segundo critério de desempate pode decidir quem sobe. Nada nas primeiras 26 partidas o desqualifica de ser o treinador que finalmente leva o Seoul E-Land ao acesso. Nada nelas garante isso tampouco.
 
-**Nota até aqui: B.** O B é pelo ajuste no meio da temporada, pelo banco, pelos adolescentes e pela centésima vitória. A nota se move nas duas direções ao longo de seis jogos, e ele seria o primeiro a dizer que essa é a única parte que conta.
+**Nota na 27ª rodada: B.** O B é pelo ajuste no meio da temporada, pelo banco, pelos adolescentes e pela centésima vitória. A nota se move nas duas direções ao longo de seis jogos, e ele seria o primeiro a dizer que essa é a única parte que conta.
 
-
-## Atualização após a semifinal dos playoffs
-
-A avaliação da 27ª rodada dizia que a nota podia andar em qualquer direção em seis jogos. Andou para cima, com uma ressalva. As substituições ganharam o jogo em Gimpo. O 6 a 2 contra o Gimhae foi a 50ª vitória dele como técnico do Seoul e igualou a maior goleada da história do clube. As oito mudanças contra o Gyeongnam pouparam os titulares e ainda assim venceram, e as 18 vitórias na liga são o recorde do clube numa temporada. Na semifinal ele percebeu que o meio-campo chegava atrasado, mudou para três zagueiros e conseguiu o empate de que o Seoul precisava. A ressalva são os dois resultados que decidiram o segundo lugar: o 4 a 2 em Yongin, derrota que ele disse ter sido "sem nada a reclamar", e o empate no fim contra o Chungnam Asan que entregou o acesso direto ao Suwon FC. Ele também admitiu depois da semifinal que o time parecia pesado, o que é honesto e também é um problema a três dias da final. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: B mais.** Antes, B na 27ª rodada. Terceiro lugar, recorde de vitórias do clube e uma final em Mokdong. Yongin e Chungnam Asan são o motivo de não ser A menos.
 
 ## O histórico
 
@@ -96,7 +98,7 @@ A avaliação da 27ª rodada dizia que a nota podia andar em qualquer direção 
 | 2023 | Suwon FC | K League 1 | | Permanência pelo playoff de rebaixamento, depois pediu demissão |
 | 2024 | Seoul E-Land | 3º, K League 2 | 58 | Perdeu o playoff de acesso para o Jeonbuk |
 | 2025 | Seoul E-Land | 4º, K League 2 | 65 | Perdeu a semifinal por 0-1 para o Seongnam em Mokdong |
-| 2026 | Seoul E-Land | 3º, faltando 6 | 48 | A definir |
+| 2026 | Seoul E-Land | 3º, K League 2 | 61 | Recorde do clube com 18 vitórias; passou da semifinal com 1 a 1 contra o Busan; final contra o Daegu em 5 de dezembro |
 
 | Marco | Data | Jogo | Resultado |
 |---|---|---|---|
@@ -104,5 +106,6 @@ A avaliação da 27ª rodada dizia que a nota podia andar em qualquer direção 
 | Centésimo jogo no comando | 2026-07-18 | 18ª rodada, no Suwon FC | E 2-2 |
 | Centésima vitória na carreira na K League | 2026-09-04 | 25ª rodada, no Chungbuk Cheongju | V 2-0 |
 | Cerimônia em Mokdong | 2026-09-19 | 27ª rodada, contra o Daegu | V 2-1 |
+| 50ª vitória no comando do Seoul E-Land | 2026-10-18 | 29ª rodada, contra o Gimhae | V 6-2 |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Duas correções a notas anteriores: o acesso dele com o Suwon FC veio em 2020, sua primeira temporada lá, e a temporada 2025 terminou com uma derrota em casa em Mokdong, e não fora contra o Seongnam. A série continua com o resto do elenco depois da temporada.

@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, seo-jin-seok, player-profile]
 
 Part 19 covered [Kim Joo-hwan](/articles/2026-season-review-kim-joo-hwan). Part 20 is the young midfielder who held the middle of the park for most of the spring, when Seoul went from a losing start to the top three, and then disappeared from the team sheet when the shape changed in July.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+Back in the squad after the summer outside it. Short appearances off the bench against Gimhae and at Yongin, then the half against Jeonnam that Kim Do-gyun singled out: sent on at half-time to add passing and switches of play, he made three key passes and three interceptions, and his manager said he did exactly what was asked. He was booked in stoppage time there and started in midfield at Gyeongnam. He did not appear in the semi-final. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: C plus.** Unchanged from Round 27. One good half and a start are a step back toward the spring, not yet enough to move the grade.
+
 ## The season in one paragraph
 
 Seo Jin-seok came to Mokdong from Yongin University before the 2025 season, a left-footed midfielder the club sold on his passing and his dead balls, and he said at the time that he wanted to copy Osmar's calm on the ball. His rookie year brought 18 appearances and one goal, a left-footed free kick at Bucheon in September. This season began with three matches on the bench. Seo Jae-min's move to Incheon had left a gap in midfield, Euller got hurt at Cheonan in Round 4, and Kim Do-gyun turned to his young players. Seo started nine of the twelve league matches from Round 4 to Round 15, and Seoul won six of them. He never finished one. After the 3-4-3 was retired at Gimhae in July, Yoon Seok-ju took the job beside Park Chang-hwan, and Seo was out of the matchday squad for nine straight matches before a three-minute cameo against Daegu. His line through Seoul's 26 league matches: 11 appearances, 596 minutes, no goals, no assists, no cards.
@@ -63,14 +71,8 @@ Passing, defensive and chance numbers are FotMob's. His longest stint of the sea
 
 Seo Jin-seok was a useful part of the team that climbed the table in April and May, a young midfielder who ran hard, passed safely and was on the pitch for most of the wins. He was also a player the manager took off early every time, who added nothing in either box, and who fell out of the squad completely once the system changed and a better-suited midfielder came back from surgery. That is a real contribution with a hard ceiling.
 
-**Grade so far: C plus.** The plus is for the spring, six wins in nine starts at 22. The C is for the empty stat line and for the summer he spent outside the squad.
+**Grade at Round 27: C plus.** The plus is for the spring, six wins in nine starts at 22. The C is for the empty stat line and for the summer he spent outside the squad.
 
-
-## Update after the playoff semi-final
-
-Back in the squad after the summer outside it. Short appearances off the bench against Gimhae and at Yongin, then the half against Jeonnam that Kim Do-gyun singled out: sent on at half-time to add passing and switches of play, he made three key passes and three interceptions, and his manager said he did exactly what was asked. He was booked in stoppage time there and started in midfield at Gyeongnam. He did not appear in the semi-final. The match log below still runs to Round 27.
-
-**Grade so far: C plus.** Unchanged from Round 27. One good half and a start are a step back toward the spring, not yet enough to move the grade.
 
 ## Match log
 
@@ -90,5 +92,9 @@ Back in the squad after the summer outside it. Short appearances off the bench a
 | 16 | Gimhae (A) | W 3-1 | Sub, 8 | | | Back four debuts |
 | 18 to 26 | | | Not in the squad | | | Nine straight matches |
 | 27 | Daegu (H) | W 2-1 | Sub, 86 | | | On for Baek Ji-woong, one carry and cross |
+| 29 | Gimhae (H) | W 6-2 | Sub, 88 | | | |
+| 31 | Yongin (A) | L 2-4 | Sub, 80 | | | |
+| 32 | Jeonnam (H) | W 3-2 | Sub, HT | | | Three key passes, three interceptions; booked |
+| 34 | Gyeongnam (A) | W 2-0 | Start | | | |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. Part 21 follows.

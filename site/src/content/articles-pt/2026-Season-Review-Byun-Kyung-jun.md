@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, byeon-gyeong-jun, player-profile]
 
 A Parte 16 tratou de [Bae Seo-jun](/pt/articles/2026-season-review-bae-seo-jun). A Parte 17 é o único jogador da série cuja temporada já terminou. Byun Kyung-jun fez seu último jogo pelo Seoul E-Land em Busan, em 2 de agosto, deu a assistência para o gol da vitória, e se apresentou ao exército na manhã seguinte. Pela conta mais simples, seus gols em Paju e seu passe para trás em Busan transformaram dois empates em vitórias: quatro dos 48 pontos que o Seoul leva para a reta final.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+Sem nova nota. A temporada dele terminou em Busan em 2 de agosto, na véspera da apresentação ao serviço militar, e nada desde a 27ª rodada a afeta. A nota abaixo é a final de 2026. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito.
+
+**Nota até aqui: B.** Final. Igual à da 27ª rodada.
+
 ## A temporada em um parágrafo
 
 Byun entrou em 2026 com uma camisa nova, a 11 que queria desde menino, depois de três anos com a 16 e de uma temporada 2024 de 10 gols e 6 assistências que levou o Seoul ao seu primeiro playoff de acesso. Sofreu uma lesão séria pouco antes da estreia e perdeu as seis primeiras rodadas. Em 2 de abril a Administração de Recrutamento Militar confirmou que ele era um dos 14 jogadores aceitos pelo Gimcheon Sangmu, com alistamento em 3 de agosto por 18 meses, então desde o primeiro jogo de volta o relógio estava correndo. Entrou em Paju em 11 de abril e marcou duas vezes em cinco minutos, marcou de novo em Ansan oito dias depois, e deu de cabeça a assistência para Park Jae-yong contra o Hwaseong na semana seguinte: quatro participações em gol nas três primeiras partidas. Depois, oito jogos sem nenhuma, a maioria saindo do banco. Depois, Busan, onde entrou com meia hora de jogo, passou pelo marcador pela esquerda e rolou para trás para o gol da vitória de Park Jae-yong. Doze jogos, dois como titular, 560 minutos, três gols, duas assistências. Ele não volta antes do fim da temporada: o serviço vai até fevereiro de 2028.
@@ -63,14 +71,8 @@ Ele não vai jogá-los. O que deixa é um buraco e um modelo.
 
 Meia temporada, 560 minutos, cinco participações em gol, quatro delas em vitórias, e uma despedida que ganhou um jogo contra um rival direto. Ao sair, disse que não tinha dúvida de que o Seoul subiria e que acompanharia cada jogo de Gimcheon. Se subir, os quatro pontos de Paju e Busan serão parte do motivo.
 
-**Nota até aqui: B.** Um jogador de função que cumpriu a função: decisivo saindo do banco em abril e de novo na última noite. A ausência de um mais é pelos oito jogos em branco entre uma coisa e outra.
+**Nota na 27ª rodada: B.** Um jogador de função que cumpriu a função: decisivo saindo do banco em abril e de novo na última noite. A ausência de um mais é pelos oito jogos em branco entre uma coisa e outra.
 
-
-## Atualização após a semifinal dos playoffs
-
-Sem nova nota. A temporada dele terminou em Busan em 2 de agosto, na véspera da apresentação ao serviço militar, e nada desde a 27ª rodada a afeta. A nota abaixo é a final de 2026. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: B.** Final. Igual à da 27ª rodada.
 
 ## Registro jogo a jogo
 

@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, baek-ji-woong, player-profile]
 
 A Parte 3 tratou de [Min Sung-jun](/pt/articles/2026-season-review-min-sung-jun), a última linha da defesa. A Parte 4 é o jogador que se postou à frente dele em mais lugares do que qualquer outro do elenco, e que terminou a 27ª rodada como o melhor em campo contra o Daegu.
 
+## Atualização após a semifinal dos playoffs
+
+*Atualizado em 2 de dezembro de 2026, após a semifinal dos playoffs.*
+
+A contagem de cartões que preocupava a avaliação da 27ª rodada nunca lhe custou um jogo. Ele passou por seis rodadas e pela semifinal com quatro amarelos, a um da suspensão, e não foi advertido nenhuma vez, pelo que as transmissões mostraram, inclusive contra o Gyeongnam, quando um cartão o tiraria da semifinal. Em campo, foi para onde o técnico precisou: a inversão de jogo para o gol de Euller contra o Gimhae, zagueiro contra o Jeonnam (67 de 70 passes) e o Chungnam Asan (100 de 102), e zagueiro e depois volante contra o Busan, quando foi o jogador derrubado no lance de pênalti revisado e negado. Kim Do-gyun o escolheu para essa função no meio pela intensidade, pelos duelos aéreos e pela marcação. A única marca contra ele é Yongin, onde cometeu o pênalti sete minutos depois de recuar para a defesa. O restante desta avaliação é o texto original da 27ª rodada, mantido como foi escrito. O registro no fim agora vai até a semifinal.
+
+**Nota até aqui: B mais.** Igual à da 27ª rodada. A disciplina responde a um dos motivos para não dar A. O pênalti em Yongin é outro motivo do mesmo tipo.
+
 ## A temporada em um parágrafo
 
 Baek Ji-woong tem 22 anos, chegou ao Seoul E-Land vindo da Universidade Internacional de Jeju no meio de 2024, marcou o gol de empate nos playoffs contra o Jeonnam que levou o clube ao playoff de acesso de 2024, e foi um dos três finalistas ao prêmio de Jogador Revelação da K League 2 em 2025, depois de 34 jogos, 1 gol e 4 assistências espalhados entre o meio-campo, as pontas e a função de segundo atacante. Em janeiro, na pré-temporada em Bangkok, disse que não queria mais ouvir que ainda parecia um novato, fixou para si a meta de 5 gols e 5 assistências, e disse que a posição em que melhor mostrava seu valor era a de volante. Kim Do-gyun o apontou como o jogador que mais precisava crescer neste ano e disse que o fixaria ali. Não durou. Em maio Baek já dizia aos repórteres que sua "identidade nesta temporada é de defensor, de zagueiro", e até a 27ª rodada disputou 25 dos 26 jogos de liga do Seoul, 22 deles como titular, 2.179 minutos, com 4 gols, sua primeira assistência da temporada contra o Daegu, e duas seleções da rodada. Também marcou um gol contra no Suwon FC, cometeu contra o Paju, em casa, o erro que seu treinador chamou de "absurdo" na sala de imprensa, e entra na reta final a um cartão amarelo de uma suspensão. É o jogador que mais evoluiu no elenco, e aquele cujos erros custaram mais pontos.
@@ -73,14 +81,8 @@ Os números avançados são do FotMob. Os quatro gols: uma conclusão nos acrés
 
 Ele chegou ao ano como um meio-campista que precisava de uma posição. Agora tem uma. É o jogador que mais evoluiu no Seoul, um zagueiro com quatro gols e passe de meio-campista, e o jogador em quem seu treinador confiou para substituir um vice-capitão suspenso no jogo de seis pontos contra o Daegu. Também cometeu os dois erros individuais mais caros do segundo turno do Seoul. As duas coisas continuarão verdadeiras em dezembro, e qual delas as pessoas vão lembrar depende dos próximos seis jogos.
 
-**Nota até aqui: B mais.** O mais é pelos quatro gols, pela mudança para a zaga e pela atuação contra o Daegu. A ausência de um A é pelo Suwon FC e pelo Paju, pelos quatro pontos que custaram, e pela contagem de cartões que ele leva para outubro.
+**Nota na 27ª rodada: B mais.** O mais é pelos quatro gols, pela mudança para a zaga e pela atuação contra o Daegu. A ausência de um A é pelo Suwon FC e pelo Paju, pelos quatro pontos que custaram, e pela contagem de cartões que ele leva para outubro.
 
-
-## Atualização após a semifinal dos playoffs
-
-A contagem de cartões que preocupava a avaliação da 27ª rodada nunca lhe custou um jogo. Ele passou por seis rodadas e pela semifinal com quatro amarelos, a um da suspensão, e não foi advertido nenhuma vez, pelo que as transmissões mostraram, inclusive contra o Gyeongnam, quando um cartão o tiraria da semifinal. Em campo, foi para onde o técnico precisou: a inversão de jogo para o gol de Euller contra o Gimhae, zagueiro contra o Jeonnam (67 de 70 passes) e o Chungnam Asan (100 de 102), e zagueiro e depois volante contra o Busan, quando foi o jogador derrubado no lance de pênalti revisado e negado. Kim Do-gyun o escolheu para essa função no meio pela intensidade, pelos duelos aéreos e pela marcação. A única marca contra ele é Yongin, onde cometeu o pênalti sete minutos depois de recuar para a defesa. O registro abaixo continua indo até a 27ª rodada.
-
-**Nota até aqui: B mais.** Igual à da 27ª rodada. A disciplina responde a um dos motivos para não dar A. O pênalti em Yongin é outro motivo do mesmo tipo.
 
 ## Registro jogo a jogo
 
@@ -112,5 +114,12 @@ A contagem de cartões que preocupava a avaliação da 27ª rodada nunca lhe cus
 | 25 | Chungbuk Cheongju (F) | V 2-0 | Titular, 90 | | | De volta à zaga; sem sofrer gols |
 | 26 | Suwon Samsung (C) | D 0-1 | Titular, saiu aos 78 | | | Saiu lesionado |
 | 27 | Daegu (C) | V 2-1 | Titular, saiu aos 86 | | 1 | Cruzamento no gol de Cho Jun-hyun, passe para o gol da vitória de Park Jae-yong; melhor em campo pelo FotMob |
+| 28 | Gimpo (F) | V 1-0 | Titular | | | |
+| 29 | Gimhae (C) | V 6-2 | Titular | | | Inversão de jogo antes do 1º gol de Euller |
+| 31 | Yongin (F) | D 2-4 | Titular | | | Volante, depois zagueiro; cometeu o pênalti |
+| 32 | Jeonnam (C) | V 3-2 | Titular | | | Zagueiro, 67 de 70 passes |
+| 33 | Chungnam Asan (C) | E 1-1 | Titular | | | 100 de 102 passes |
+| 34 | Gyeongnam (F) | V 2-0 | Reserva, no intervalo | | | Ainda com quatro amarelos |
+| Semi PO | Busan (C) | E 1-1, classificado | Titular | | | Zagueiro, depois volante; pênalti negado |
 
 Estatísticas do registro da K League e do site do clube, com detalhes de jogo dos digests da temporada e dos relatos coreanos. Duas correções a digests anteriores: o gol de empate em Busan foi um voleio de pé direito depois que o goleiro espalmou o escanteio de Carius, não uma cabeçada, e ele não jogou todos os minutos em março e abril, tendo saído aos 62 minutos contra o Busan e com uma lesão na cabeça contra o Suwon FC. A Parte 5 vem em seguida.

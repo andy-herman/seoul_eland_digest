@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, gabriel-santos, player-profile]
 
 Part 17 covered [Byun Kyung-jun](/articles/2026-season-review-byun-kyung-jun), a winger whose season ended in August with a call-up to Gimcheon. Part 18 is the other kind of wide forward in this squad: the foreign signing who arrived as a solution to the left flank and has spent most of 2026 waiting to be one.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+One start since Round 27, against Jeonnam, where he was replaced at half-time by Alan Carius, and twenty minutes off the bench against Chungnam Asan. No goal involvement. (The Gabriel who scored twice against Seoul at Yongin is Yongin's own Brazilian forward, not this one.) The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: C.** Unchanged from Round 27.
+
 ## The season in one paragraph
 
 Gabriel came to Seoul E-Land in July 2025 from Chungbuk Cheongju, where he had 8 goals and 3 assists in 21 league matches and had captained Cheongju to a 2-1 win over Seoul three weeks earlier, setting up both goals. He said on signing that he had come to Korea to win the scoring title, scored on his Seoul debut at Suwon Samsung, and then did not score in the league again for thirteen months. His 2026 began well and went wrong inside an hour: a cross from the left for Park Jae-yong's header on opening day, then a cart off the pitch at the Big Bird with an injury in the second half. Through Round 27 he has 12 appearances, only four of them starts, 1 goal, 1 assist and 555 minutes, and he has been missing from the matchday squad for 14 of Seoul's 26 matches. The one goal was worth something: an 83rd-minute header at Seongnam that turned a defeat into a draw.
@@ -67,14 +75,8 @@ In 2025 he also played 21 league matches for Chungbuk Cheongju (8 goals, 3 assis
 
 Gabriel's 2026 is a season of one cross and one header, separated by six months in which he was mostly not there. The header was important and the cross started the season. Neither changes the fact that a foreign forward who scored nine times in 2025 has been in the matchday squad for fewer than half of Seoul's matches and has not been on the winning side in any match he started. If he is fit, he is a useful last-20-minutes player for a team that will spend the final six weeks breaking down low blocks. If he is not, the club will have a decision to make about the slot in the winter.
 
-**Grade so far: C.** The Seongnam point and the opening-day assist keep it out of the D range. Fourteen missed squads and four winless starts keep it well short of B.
+**Grade at Round 27: C.** The Seongnam point and the opening-day assist keep it out of the D range. Fourteen missed squads and four winless starts keep it well short of B.
 
-
-## Update after the playoff semi-final
-
-One start since Round 27, against Jeonnam, where he was replaced at half-time by Alan Carius, and twenty minutes off the bench against Chungnam Asan. No goal involvement. (The Gabriel who scored twice against Seoul at Yongin is Yongin's own Brazilian forward, not this one.) The match log below still runs to Round 27.
-
-**Grade so far: C.** Unchanged from Round 27.
 
 ## Match log
 
@@ -97,5 +99,7 @@ One start since Round 27, against Jeonnam, where he was replaced at half-time by
 | 25 | Chungbuk Cheongju (A) | W 2-0 | Not in squad | | | |
 | 26 | Suwon Samsung (H) | L 0-1 | Sub, 21 | | | Late header saved |
 | 27 | Daegu (H) | W 2-1 | Not in squad | | | |
+| 32 | Jeonnam (H) | W 3-2 | Start, off at HT | | | |
+| 33 | Chungnam Asan (H) | D 1-1 | Sub, 70 | | | |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. One correction to earlier digests: the official match sheet has Gabriel coming on at Seongnam in the 79th minute, not the 77th, and at halftime against Gyeongnam in Round 2, not after an hour. Part 19 follows.

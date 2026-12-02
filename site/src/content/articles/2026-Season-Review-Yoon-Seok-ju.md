@@ -11,6 +11,14 @@ tags: [seoul-eland, season-review, yoon-seok-ju, player-profile]
 
 Part 20 covered [Seo Jin-seok](/articles/2026-season-review-seo-jin-seok), the midfielder who held the job in the spring. Part 21 is the one who took it in July and has not given it back. Yoon Seok-ju missed the first half of the season entirely, and Seoul have lost once in the eleven league matches he has played.
 
+## Update after the playoff semi-final
+
+*Updated December 2, 2026, after the playoff semi-final.*
+
+An ever-present again through the league run-in: starts at Gimpo, where he forced an early save, against Gimhae, at Yongin, against Jeonnam and against Chungnam Asan, before he dropped out of the rotated side at Gyeongnam. The semi-final is the change. Our preview expected him to start against Busan, and Osmar did. He was replaced at half-time against Jeonnam and has not been involved in a goal since Round 27. The rest of this review is the original Round 27 assessment, left as written. The match log at the end now runs through the semi-final.
+
+**Grade so far: B minus.** Unchanged from Round 27. Five league starts hold it. Losing his place for the semi-final keeps it from rising.
+
 ## The season in one paragraph
 
 Yoon Seok-ju arrived from Pohang in January 2025 with a résumé that read well on paper: a starter at the 2019 U-17 World Cup, a K League 2 title with Gimcheon Sangmu during his military service, and a scouting line about his kicking range and his ability to cut out attacks. He said then that his goal was "promotion, no matter what," and that he wanted to be a player who put energy into the team. His first year at Mokdong brought eight appearances and 454 minutes. In December, Sports Chosun reported that he had undergone surgery, part of a piece on how thin the midfield was. He did not make a matchday squad from February to June. Then, before the first match after the World Cup break, Kim Do-gyun announced a back four and said Yoon had trained well with the first-choice players while the new shape was being drilled. He started at Gimhae and has played in every match since: 11 appearances, nine starts, 894 minutes, one assist, two yellow cards. Seoul's record in those eleven matches is six wins, four draws and one defeat.
@@ -68,14 +76,8 @@ Passing, defensive and rating figures are FotMob's. FotMob named him player of t
 
 Yoon Seok-ju has done what was asked of him in a system that did not exist before July. He came back from surgery into a new system, started nine of eleven matches, passed at 89 percent, created a goal that saved a point, and has been on the pitch for a nine-match unbeaten run. What keeps the grade in the B range is the other half: no goal, few shots on target, and a body that had to find its fitness in the middle of a promotion race.
 
-**Grade so far: B minus.** Half a season, but the half in which Seoul climbed to second and stayed in the promotion race, and he has been an ever-present in it.
+**Grade at Round 27: B minus.** Half a season, but the half in which Seoul climbed to second and stayed in the promotion race, and he has been an ever-present in it.
 
-
-## Update after the playoff semi-final
-
-An ever-present again through the league run-in: starts at Gimpo, where he forced an early save, against Gimhae, at Yongin, against Jeonnam and against Chungnam Asan, before he dropped out of the rotated side at Gyeongnam. The semi-final is the change. Our preview expected him to start against Busan, and Osmar did. He was replaced at half-time against Jeonnam and has not been involved in a goal since Round 27. The match log below still runs to Round 27.
-
-**Grade so far: B minus.** Unchanged from Round 27. Five league starts hold it. Losing his place for the semi-final keeps it from rising.
 
 ## Match log
 
@@ -92,5 +94,10 @@ An ever-present again through the league run-in: starts at Gimpo, where he force
 | 25 | Chungbuk Cheongju (A) | W 2-0 | Start, 90 | | | Booked on 87 |
 | 26 | Suwon Samsung (H) | L 0-1 | Start, 59 | | | Diving tackle on Kang Sung-jin, replaced by Kim Oh-kyu |
 | 27 | Daegu (H) | W 2-1 | Start, 90 | | | Inside in a 3-4-3 with Cho Jun-hyun |
+| 28 | Gimpo (A) | W 1-0 | Start | | | Forced an early save |
+| 29 | Gimhae (H) | W 6-2 | Start, off 88 | | | |
+| 31 | Yongin (A) | L 2-4 | Start, off 80 | | | |
+| 32 | Jeonnam (H) | W 3-2 | Start, off at HT | | | |
+| 33 | Chungnam Asan (H) | D 1-1 | Start | | | |
 
 Statistics from the K League record and the club site, with match detail from the season's digests and Korean match reports. Part 22 follows.
