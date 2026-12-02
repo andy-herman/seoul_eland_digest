@@ -4,10 +4,10 @@ import ResultBadge from "../../components/ResultBadge.astro";
 import TranslateButton from "../../components/TranslateButton.astro";
 import KoreanButton from "../../components/KoreanButton.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { byeRounds, fixtures, scheduleSections, season, sourceUrl, team, type MatchFixture } from "../../data/matches";
+import { allFixtures, byeRounds, fixtures, scheduleSections, season, sourceUrl, team, type MatchFixture } from "../../data/matches";
 import { getTeamInitials, getTeamLogo } from "../../lib/teamLogos";
 import { withBase } from "../../lib/paths";
-import { clip, fixtureLine } from "../../lib/matchMeta";
+import { clip, fixtureLine, roundText } from "../../lib/matchMeta";
 import { getPreMatchPreviewForRound } from "../../lib/prematchPreviews";
 
 const digests = await getCollection("digestsPt");
@@ -20,7 +20,8 @@ const reportByRound = new Map(
 
 const schedule = [...fixtures].sort((a, b) => a.round - b.round);
 const playedMatches = schedule.filter((match) => match.result !== "TBD");
-const upcomingMatches = schedule.filter((match) => match.result === "TBD");
+const fullSchedule = [...allFixtures].sort((a, b) => a.round - b.round);
+const upcomingMatches = fullSchedule.filter((match) => match.result === "TBD");
 const nextMatch = upcomingMatches[0];
 const nextMatchPreview = nextMatch ? getPreMatchPreviewForRound(nextMatch.round, "pt") : undefined;
 const wins = playedMatches.filter((match) => match.result.startsWith("W")).length;
@@ -30,7 +31,7 @@ const nextLine = nextMatch ? `Próximo jogo: ${fixtureLine(nextMatch.opponent, n
 const pageDescription = clip(`${nextLine ? `${nextLine} ` : ""}Todos os jogos do Seoul E-Land FC na K League 2 de ${season}: ${wins} vitórias, ${draws} empates e ${losses} derrotas, com análises e prévias.`, 160);
 const publishedSections = scheduleSections.map((section) => ({
   ...section,
-  matches: schedule.filter(
+  matches: fullSchedule.filter(
     (match) => match.round >= section.rounds[0] && match.round <= section.rounds[1],
   ),
 }));
@@ -60,7 +61,7 @@ function getSectionByeRounds(rounds: readonly [number, number]) {
 }
 
 function sectionLabel(label: string) {
-  return label === "Round robin 1" ? "Turno 1" : label === "Round robin 2" ? "Turno 2" : label;
+  return label === "Round robin 1" ? "Turno 1" : label === "Round robin 2" ? "Turno 2" : label === "Playoffs" ? "Playoffs" : label;
 }
 
 function getMatchTeams(match: MatchFixture) {
@@ -200,7 +201,7 @@ function getScore(score?: number) {
             <div>
               <p class="eyebrow">{sectionLabel(section.label)}</p>
               <h3 id={`pt-${section.id}-heading`} class="mt-2 text-2xl font-black tracking-tight">
-                Rodadas {section.rounds[0]}-{section.rounds[1]}
+                {section.id === "playoffs" ? "Playoffs de acesso" : <>Rodadas {section.rounds[0]}-{section.rounds[1]}</>}
               </h3>
             </div>
             <p class="text-sm font-bold uppercase tracking-[0.14em]" style="color: var(--color-muted);">
@@ -225,7 +226,7 @@ function getScore(score?: number) {
                   <div class="grid gap-4 p-4 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto] sm:items-center">
                     <div>
                       <p class="text-xs font-black uppercase tracking-[0.16em]" style="color: var(--color-gold-light);">
-                        Rodada {match.round}
+                        {roundText(match.round, match.stage, "pt")}
                       </p>
                       <p class="mt-1 text-sm font-bold leading-5" style="color: var(--color-link);">
                         {formatDate(match.date)} · {formatKickoff(match.time)}
