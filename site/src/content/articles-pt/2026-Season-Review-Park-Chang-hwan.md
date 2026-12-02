@@ -76,6 +76,13 @@ Um meio-campista que corre pelo time inteiro, acrescentou gols e assistências a
 
 **Nota até aqui: B mais.** O B mais é pelo motor, pelas recuperações e pelos gols e assistências nos momentos certos. Seria um A menos sem os oito amarelos e os dois jogos perdidos, que são a única coisa do seu jogo que depende inteiramente dele.
 
+
+## Atualização após a semifinal dos playoffs
+
+Voltou da suspensão em Gimpo com a braçadeira, finalizou no primeiro tempo para a defesa da tarde e deu o passe para o gol de Kim Hyun contra o Gimhae. Depois, um ligamento rompido no tornozelo em Yongin aos 21 minutos, que o tirou do jogo contra o Jeonnam e de boa parte do jogo contra o Chungnam Asan, e que talvez também tenha custado o resultado em Yongin. Voltou no intervalo contra o Asan, foi titular contra o Gyeongnam e está na lista de indicados à seleção da K League 2. A semifinal foi seu pior jogo no pior momento: Kim Do-gyun disse que ele e Cho Jun-hyun não estavam em boa condição e pressionaram um tempo atrasados, e por isso o desenho mudou para três zagueiros. Oito cartões amarelos, o número que a avaliação da 27ª rodada chamou de única coisa que ele controla totalmente. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: B mais.** Igual à da 27ª rodada. A indicação à seleção e a lesão que ele não podia evitar pedem que a nota se mantenha. A semifinal pede que não suba.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Minutos | Gols | Assist. | Nota |

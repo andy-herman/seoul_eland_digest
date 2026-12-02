@@ -67,6 +67,13 @@ Park Jae-hwan did a reasonable job in the system he was signed for. He won his h
 
 **Grade so far: C.** Nine starts and some real value in the air, but a fringe player since July, and not through injury.
 
+
+## Update after the playoff semi-final
+
+One appearance since Round 27: a start in the back four at Gyeongnam, where Seoul's rotated side kept a clean sheet and he sent one effort high over the bar. Still a fringe player. The match log below still runs to Round 27.
+
+**Grade so far: C.** Unchanged from Round 27.
+
 ## Match log
 
 | Round | Opponent | Result | Role or Minutes | Goals | Assists | Note |

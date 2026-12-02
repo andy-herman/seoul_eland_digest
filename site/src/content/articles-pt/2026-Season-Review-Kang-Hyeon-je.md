@@ -65,6 +65,13 @@ A temporada de Kang são dois tempos que não parecem do mesmo jogador. De març
 
 **Nota até aqui: C mais.** O mais é pelo prêmio de melhor da 5ª rodada e pelas dez partidas como titular na sequência que colocou o Seoul na briga. O C é pelas oito aparições sem participação em gol e por um verão passado quase todo fora da relação.
 
+
+## Atualização após a semifinal dos playoffs
+
+De volta ao time nas três últimas rodadas da liga. Foi titular no meio-campo contra o Jeonnam, quando cabeceou para fora um cruzamento de Euller, e contra o Chungnam Asan, quando saiu no intervalo para a volta de Park Chang-hwan, e jogou no ataque contra o Gyeongnam depois de subir do meio-campo. Na semifinal entrou nos acréscimos. Nenhuma participação em gol desde a 27ª rodada. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: C mais.** Igual à da 27ª rodada.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função ou minutos | Gols | Assist. | Nota |

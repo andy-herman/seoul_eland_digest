@@ -66,6 +66,13 @@ Lee Ju-hyeok tem sido um jovem útil no elenco de um time que precisa deles, e a
 
 **Nota até aqui: C mais.** Um ponta de rodízio confiável e incansável, cujos jogos como titular tornam possíveis as substituições do Seoul. O último passe e a finalização precisam chegar antes que a nota suba.
 
+
+## Atualização após a semifinal dos playoffs
+
+Uma titularidade desde a 27ª rodada, em Gimpo, quando foi substituído no intervalo por Alan Carius, e uma entrada nos acréscimos da semifinal, quando saíram Oh In-pyo e Euller. Pouco demais para mexer na nota, e o último passe que a avaliação pedia não teve chance de aparecer. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: C mais.** Igual à da 27ª rodada.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função | Gols | Assist. | Nota |

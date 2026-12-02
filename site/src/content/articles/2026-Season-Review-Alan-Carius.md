@@ -67,6 +67,13 @@ Carius has been what Seoul hoped for in flashes and what they feared in between.
 
 **Grade so far: B minus.** The grade is for two decisive matches and the fact that he is playing at all after an Achilles rupture. It is not higher because in the eight matches since Cheonan he has been involved in plenty of good moves and none of the goals.
 
+
+## Update after the playoff semi-final
+
+The Round 27 review held the grade down because he had been involved in plenty of good moves and none of the goals since Cheonan. The run-in changed that. Against Gimhae he scored the club's 600th goal, a cross that skidded through untouched, and set up Son Hyuk-chan's first career goal. Against Chungnam Asan he came on for the last half hour and hit the long diagonal that Euller turned into the opening goal, his fourth assist of the season. At Gyeongnam he was the most direct player on the pitch in the second half. He started the semi-final, shot just wide after Euller sent him through early in the second half, and made way when the shape changed. Most of his minutes still come from the bench. The match log below still runs to Round 27.
+
+**Grade so far: B.** Up from B minus at Round 27. A goal and two assists in a month in the run-in is the end product the review was asking for.
+
 ## Match log
 
 | Round | Opponent | Result | Role or Minutes | Goals | Assists | Note |

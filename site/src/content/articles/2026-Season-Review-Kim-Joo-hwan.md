@@ -73,6 +73,13 @@ Kim Joo-hwan is a squad full-back who has done most of what he was asked and not
 
 **Grade so far: C plus.** A reliable fill-in who has not hurt the team and whose best performance came in its most important win. The plus is for Daegu. Without an end product or a full match, it cannot be higher.
 
+
+## Update after the playoff semi-final
+
+Three more starts at left back, at Gimpo, against Jeonnam and against Chungnam Asan, and a half at Yongin after Bae Seo-jun came off. He was replaced on the hour at Gimpo when Seoul went to two strikers. Our semi-final preview expected him to start against Busan; Son Hyuk-chan did instead. Still no goal involvement and still a fill-in, which is what the original grade described. The match log below still runs to Round 27.
+
+**Grade so far: C plus.** Unchanged from Round 27.
+
 ## Match log
 
 | Round | Opponent | Result | Role or Minutes | Goals | Assists | Note |

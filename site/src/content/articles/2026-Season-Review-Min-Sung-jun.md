@@ -72,6 +72,13 @@ A goalkeeper who has played every minute, kept seven clean sheets, won points at
 
 **Grade so far: B.** The grade rests on the availability, the Hwaseong save and a second half of the season that has been clearly better than the first. The Seongnam corner, the penalties and a save rate twelve points below last year keep it out of the B plus range.
 
+
+## Update after the playoff semi-final
+
+Every minute of the run-in and the semi-final, and two clean sheets in it: Gimpo, where he helped see out the last fifteen minutes, and Gyeongnam, where he made two late saves from the same substitute. Against Jeonnam he made four saves, the best of them from Mirandinha at 3-1. Against Busan he saved from Kim Jin-hyuk early, from a shot inside the box before half-time and from Kim Min-hyuk after the hour, and the result that sent Seoul to the final depended on him for the second time in four days. The other side of the ledger is Yongin, where his mix-up with Caio over a back pass gave away the second of four goals, and a misjudged ball on the wet surface against Gimhae that he recovered at the second attempt. The match log below still runs to Round 27.
+
+**Grade so far: B plus.** Up from B at Round 27. The plus is for Gyeongnam and Busan. Yongin keeps it out of the A range.
+
 ## Match log
 
 | Round | Opponent | Result | Minutes | Goals | Assists | Note |

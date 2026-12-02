@@ -74,6 +74,13 @@ A full-back who came back from the army last October, walked into the side and h
 
 **Grade so far: B plus.** The plus is for the goals at Gimhae and Suwon FC, the four assists and the minutes. The absence of an A is for the aerial numbers, the quiet stretch since the middle of August, and the two nights against Suwon Samsung.
 
+
+## Update after the playoff semi-final
+
+A starter in six of the seven matches since Round 27 and a substitute at Gyeongnam. The volley against Gimhae that the league counted as an assist was his fifth of the season, joint most in the squad, and his pass started the move for Cho Jun-hyun's goal at Yongin. Against Busan he made the cutback for Seoul's first chance and was active on the right until he went down holding his right hamstring in stoppage time. Kim Do-gyun said it would not be easy for him to play in the final. The quiet stretch the Round 27 review described is partly answered. The aerial numbers and the hamstring are not. The match log below still runs to Round 27.
+
+**Grade so far: B plus.** Unchanged from Round 27. A useful run-in that neither lifts nor lowers the grade, and an injury that may cost him the biggest match of the season.
+
 ## Match log
 
 | Round | Opponent | Result | Minutes | Goals | Assists | Note |

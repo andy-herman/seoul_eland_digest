@@ -76,6 +76,13 @@ A midfielder who does the running for the whole side, has added goals and assist
 
 **Grade so far: B plus.** The B plus is for the engine, the recoveries and the goals and assists at the right moments. It would be an A minus without the eight yellow cards and two lost matches, which are the one thing in his game he fully controls.
 
+
+## Update after the playoff semi-final
+
+Back from his ban at Gimpo with the armband, where his first-half shot drew the save of the afternoon, and the pass for Kim Hyun's goal against Gimhae. Then a torn ankle ligament at Yongin after 21 minutes, which cost him the Jeonnam match and most of the Chungnam Asan one, and which may also have cost Seoul the Yongin result. He came back at half-time against Asan, started at Gyeongnam, and is on the K League 2 Best XI shortlist. The semi-final was his worst match at the worst moment: Kim Do-gyun said he and Cho Jun-hyun were not in good condition and pressed a beat late, which is why the shape changed to a back three. Eight yellow cards, the figure the Round 27 review called the one thing he fully controls. The match log below still runs to Round 27.
+
+**Grade so far: B plus.** Unchanged from Round 27. The Best XI shortlist and the injury he could not help argue for holding it. The semi-final argues against raising it.
+
 ## Match log
 
 | Round | Opponent | Result | Minutes | Goals | Assists | Note |

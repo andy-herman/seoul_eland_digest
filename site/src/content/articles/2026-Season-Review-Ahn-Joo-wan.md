@@ -66,6 +66,13 @@ Ahn Joo-wan has given Seoul something the squad did not have after Byun Kyung-ju
 
 **Grade so far: B.** Three goals in 585 minutes, a Round MVP and a new outlet for the attack earn a strong B. The Suwon afternoon, the offsides and the lack of starts keep it from higher.
 
+
+## Update after the playoff semi-final
+
+More minutes, one more goal involvement. He came on against Gimhae and had a shot on target within two minutes, came on at Yongin, started on the left of the front three against Chungnam Asan, and started again at Gyeongnam, where he held the ball up under pressure and laid it back for Kim Hyun's opener, his first league assist of the season. In the semi-final he came on when Kim Do-gyun changed to a back three. No goal since Round 27. The match log below still runs to Round 27.
+
+**Grade so far: B.** Unchanged from Round 27. Two starts and an assist confirm the grade without moving it.
+
 ## Match log
 
 | Round | Opponent | Result | Role or Minutes | Goals | Assists | Note |

@@ -74,6 +74,13 @@ Pelos minutos que jogou, Osmar foi o defensor mais importante do Seoul e um dos 
 
 **Nota até aqui: B mais.** Jogo a jogo, esta é uma temporada de A. Os onze jogos que ele perdeu, e os gols de bola parada sofridos sob sua guarda em agosto e setembro, a mantêm em B mais.
 
+
+## Atualização após a semifinal dos playoffs
+
+Contrato renovado na véspera do jogo em Gimpo, e depois a reta final que a avaliação da 27ª rodada previa jogo a jogo. Sem sofrer gols em Gimpo, com um chute bloqueado e os últimos quinze minutos afastando de cabeça os cruzamentos do adversário. Quarenta e dois de 51 passes contra o Gimhae debaixo de chuva. Um gol de cabeça após escanteio de Euller em Yongin, o terceiro da temporada, com 100 de 105 passes certos. A braçadeira contra o Jeonnam, jogo em que sofreu a falta do primeiro pênalti. Perdeu o jogo contra o Chungnam Asan por lesão, voltou no meio-campo contra o Gyeongnam e foi titular na defesa na semifinal, depois da qual o Busan não marcou nenhum gol válido. O motivo de a nota ainda não ser A era a disponibilidade, e ele perdeu mais uma partida. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: A menos.** Antes, B mais na 27ª rodada. O A é pela reta final. O menos é por mais um jogo perdido e pelos quatro gols sofridos em Yongin com ele em campo.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função ou minutos | Gols | Assist. | Nota |

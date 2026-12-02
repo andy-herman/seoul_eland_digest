@@ -67,6 +67,13 @@ Park Jae-hwan fez um trabalho razoável no sistema para o qual foi contratado. G
 
 **Nota até aqui: C.** Nove jogos como titular e algum valor real no jogo aéreo, mas um jogador de fim de elenco desde julho, e não por lesão.
 
+
+## Atualização após a semifinal dos playoffs
+
+Uma partida desde a 27ª rodada: titular na linha de quatro contra o Gyeongnam, quando o time alternativo do Seoul não sofreu gols e ele mandou uma finalização por cima do travessão. Continua sendo um jogador de rotação. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: C.** Igual à da 27ª rodada.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função ou minutos | Gols | Assist. | Nota |

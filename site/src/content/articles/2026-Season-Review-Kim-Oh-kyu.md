@@ -76,6 +76,13 @@ This is the season a veteran captain becomes a different kind of player. Kim Oh-
 
 **Grade so far: B minus.** The B is for 16 starts out of 17 when the club needed him, the Suwon FC Best XI, the Daegu assist and the leadership. The minus is for the aerial record, the second-half loss of his place and the chance against Suwon Samsung that would have saved a point.
 
+
+## Update after the playoff semi-final
+
+Most of the run-in was lost to a knee ligament injury. He signed a new contract the day before Gimpo and then missed Gimpo, Gimhae, Yongin and Jeonnam; at one point the injury was reported as season-ending. He was an unused substitute against Chungnam Asan, played 45 minutes at Gyeongnam on his return to the starting eleven, and against Busan came on before the hour to make the back three, after which Busan did not score a legal goal. He carried four yellow cards, one from a ban, through both of those matches without a booking. The match log below still runs to Round 27.
+
+**Grade so far: B minus.** Unchanged from Round 27. Too few minutes to move it in either direction. The semi-final substitution was the right use of him.
+
 ## Match log
 
 | Round | Opponent | Result | Role | Goals | Assists | Note |

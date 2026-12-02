@@ -71,6 +71,13 @@ Um defensor de elenco útil que teve uma boa primavera, uma noite ruim em junho 
 
 **Nota até aqui: B menos.** A nota é pelas partidas como titular na primavera, pelas cobranças que levaram a três gols e por uma versatilidade que o treinador continua usando. Fica abaixo de um B por causa da bola longa contra o Cheongju, da expulsão na Copa da Coreia e de quatro cartões amarelos numa função de reserva.
 
+
+## Atualização após a semifinal dos playoffs
+
+O melhor mês da carreira, com um custo. Em Gimpo entrou na lateral esquerda e fez o desarme em Paulinho que garantiu o jogo sem sofrer gols. Contra o Gimhae entrou no intervalo e marcou o primeiro gol da carreira, um jogador da base finalizando rasteiro no canto oposto. O amarelo dez minutos antes foi o quinto da temporada, algo que a avaliação da 27ª rodada já tinha apontado, e a suspensão o tirou da derrota em Yongin. Foi titular na lateral contra o Gyeongnam, deu o passe para o segundo gol de Kim Hyun numa arrancada pela direita, sua primeira assistência na liga na temporada, e começou jogando a semifinal. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: B.** Antes, B menos na 27ª rodada. Um gol, uma assistência, um desarme que salvou o resultado e a titularidade na semifinal pesam mais que a suspensão, mas por pouco.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função ou minutos | Gols | Assist. | Nota |

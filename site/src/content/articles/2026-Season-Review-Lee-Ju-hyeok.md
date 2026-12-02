@@ -66,6 +66,13 @@ Lee Ju-hyeok has been a useful young squad player in a side that needs them, and
 
 **Grade so far: C plus.** A dependable, hard-running rotation winger whose starts make Seoul's substitutions possible. The final ball and the finishing need to arrive before the grade moves.
 
+
+## Update after the playoff semi-final
+
+One start since Round 27, at Gimpo, where he was replaced at half-time by Alan Carius, and a stoppage-time appearance in the semi-final when Oh In-pyo and Euller came off. Too little to move the grade, and the final ball the review asked for has not had a chance to arrive. The match log below still runs to Round 27.
+
+**Grade so far: C plus.** Unchanged from Round 27.
+
 ## Match log
 
 | Round | Opponent | Result | Role | Goals | Assists | Note |

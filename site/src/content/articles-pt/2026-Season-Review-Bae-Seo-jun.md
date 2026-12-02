@@ -68,6 +68,13 @@ Um lateral limpo e de pensamento ofensivo que ainda não mostrou que consegue ma
 
 **Nota até aqui: C mais.** Um jogador de elenco útil que cumpriu o seu papel em mais ou menos metade de cada jogo que começou. O mais é por Cheonan e Cheongju.
 
+
+## Atualização após a semifinal dos playoffs
+
+Duas titularidades desde a 27ª rodada, e foi substituído no intervalo nas duas: como ala esquerdo contra o Gimhae e como lateral esquerdo em Yongin, quando Kim Do-gyun reorganizou a defesa no intervalo com o Seoul perdendo por 2 a 1. Não foi relacionado contra o Jeonnam e não voltou a ser titular. A avaliação da 27ª rodada o descrevia como um jogador que cumpre seu papel em cerca de metade de cada jogo que começa. A reta final manteve a metade e perdeu o papel. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: C.** Antes, C mais na 27ª rodada. O mais era por Cheonan e Cheongju; duas substituições no intervalo e a vaga perdida o retiram.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Minutos | Gols | Assist. | Nota |

@@ -76,6 +76,13 @@ Esta é a temporada em que um capitão veterano se torna outro tipo de jogador. 
 
 **Nota até aqui: B menos.** O B é pelos 16 jogos como titular em 17 quando o clube precisou dele, pela seleção da rodada contra o Suwon FC, pela assistência em Daegu e pela liderança. O menos é pelo desempenho no jogo aéreo, pela perda da vaga no segundo turno e pela chance contra o Suwon Samsung que teria salvado um ponto.
 
+
+## Atualização após a semifinal dos playoffs
+
+Perdeu a maior parte da reta final por uma lesão no ligamento do joelho. Renovou o contrato na véspera do jogo em Gimpo e depois ficou fora contra Gimpo, Gimhae, Yongin e Jeonnam; num momento a lesão chegou a ser tratada como o fim da temporada. Ficou no banco sem entrar contra o Chungnam Asan, jogou 45 minutos contra o Gyeongnam na volta ao time titular e, contra o Busan, entrou antes dos 60 minutos para formar a linha de três, e o Busan não marcou mais nenhum gol válido. Atravessou esses dois jogos com quatro amarelos, a um da suspensão, sem ser advertido. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: B menos.** Igual à da 27ª rodada. Poucos minutos para mudar a nota em qualquer direção. A entrada na semifinal foi o uso certo dele.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função | Gols | Assist. | Nota |

@@ -72,6 +72,13 @@ The best Korean striker in the division by output, on a side that is not built t
 
 **Grade so far: B plus.** The plus is for the ten goals, the aerial numbers and the Daegu winner. The absence of an A is for September, and for the chances that would have made the tiebreaker irrelevant.
 
+
+## Update after the playoff semi-final
+
+Three goals in six starts since Round 27, all from open play or a set piece, none from the spot: the equalizer against Gimhae, along with the lay-off for Carius's goal four minutes later; the rebound against Jeonnam; and the header from Euller's free kick that put Seoul level with Busan in the semi-final, his third goal against Busan this season. He also made the back-heel in the move for Cho Jun-hyun's goal at Yongin. Twelve league goals and none of them penalties. The old criticism has not gone away. He drew blanks at Gimpo and against Chungnam Asan, was quiet for long spells against Jeonnam before the rebound, and the chances that would have closed the tiebreaker gap to Suwon FC were still not all taken. The match log below still runs to Round 27.
+
+**Grade so far: A minus.** Up from B plus at Round 27. The step up is for the goal that sent Seoul to the final. It stops at A minus because the quiet halves are still there.
+
 ## Match log
 
 | Round | Opponent | Result | Role | Goals | Assists | Note |

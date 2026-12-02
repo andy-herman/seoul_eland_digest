@@ -65,6 +65,13 @@ Kang's season is two halves that do not look like the same player. From March to
 
 **Grade so far: C plus.** The plus is for the Round 5 MVP and ten starts in the run that put Seoul in the race. The C is for eight appearances without a goal involvement and a summer spent mostly out of the squad.
 
+
+## Update after the playoff semi-final
+
+Back in the team for the last three league rounds. He started in midfield against Jeonnam, where he headed an Euller cross just wide, and against Chungnam Asan, where he made way at half-time for the returning Park Chang-hwan, and he led the line at Gyeongnam after moving up from midfield. In the semi-final he came on in stoppage time. No goal involvement since Round 27. The match log below still runs to Round 27.
+
+**Grade so far: C plus.** Unchanged from Round 27.
+
 ## Match log
 
 | Round | Opponent | Result | Role or Minutes | Goals | Assists | Note |

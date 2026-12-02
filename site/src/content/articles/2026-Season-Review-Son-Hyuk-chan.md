@@ -71,6 +71,13 @@ A useful squad defender who had a good spring, a bad June night against Cheongju
 
 **Grade so far: B minus.** The grade is for the spring starts, the deliveries that led to three goals and a versatility the manager keeps using. It stops short of a B because of the long ball at Cheongju, the Korea Cup dismissal and four yellow cards in a bench role.
 
+
+## Update after the playoff semi-final
+
+The best month of his career, with one cost attached. At Gimpo he came on at left back and made the tackle on Paulinho that kept the clean sheet. Against Gimhae he came on at half-time and scored the first goal of his career, an academy product finishing low into the far corner. The booking ten minutes before it was his fifth of the season, which the Round 27 review had warned about, and the ban kept him out of the defeat at Yongin. He started at full back at Gyeongnam and made Kim Hyun's second goal with a run up the right, his first league assist of the season, and he started the semi-final. The match log below still runs to Round 27.
+
+**Grade so far: B.** Up from B minus at Round 27. A goal, an assist, a match-saving tackle and a semi-final start outweigh the suspension, but only just.
+
 ## Match log
 
 | Round | Opponent | Result | Role or Minutes | Goals | Assists | Note |

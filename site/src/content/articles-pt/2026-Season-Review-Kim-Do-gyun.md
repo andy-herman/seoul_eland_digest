@@ -79,6 +79,13 @@ O melhor ciclo de três anos da história do clube é dele, e também o fato de 
 
 **Nota até aqui: B.** O B é pelo ajuste no meio da temporada, pelo banco, pelos adolescentes e pela centésima vitória. A nota se move nas duas direções ao longo de seis jogos, e ele seria o primeiro a dizer que essa é a única parte que conta.
 
+
+## Atualização após a semifinal dos playoffs
+
+A avaliação da 27ª rodada dizia que a nota podia andar em qualquer direção em seis jogos. Andou para cima, com uma ressalva. As substituições ganharam o jogo em Gimpo. O 6 a 2 contra o Gimhae foi a 50ª vitória dele como técnico do Seoul e igualou a maior goleada da história do clube. As oito mudanças contra o Gyeongnam pouparam os titulares e ainda assim venceram, e as 18 vitórias na liga são o recorde do clube numa temporada. Na semifinal ele percebeu que o meio-campo chegava atrasado, mudou para três zagueiros e conseguiu o empate de que o Seoul precisava. A ressalva são os dois resultados que decidiram o segundo lugar: o 4 a 2 em Yongin, derrota que ele disse ter sido "sem nada a reclamar", e o empate no fim contra o Chungnam Asan que entregou o acesso direto ao Suwon FC. Ele também admitiu depois da semifinal que o time parecia pesado, o que é honesto e também é um problema a três dias da final. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: B mais.** Antes, B na 27ª rodada. Terceiro lugar, recorde de vitórias do clube e uma final em Mokdong. Yongin e Chungnam Asan são o motivo de não ser A menos.
+
 ## O histórico
 
 | Temporada | Clube | Posição | Pontos | Como terminou |

@@ -72,6 +72,13 @@ Um goleiro que jogou todos os minutos, ficou sete jogos sem sofrer gol, ganhou p
 
 **Nota até aqui: B.** A nota se apoia na disponibilidade, na defesa em Hwaseong e num segundo turno claramente melhor que o primeiro. O escanteio de Seongnam, os pênaltis e um aproveitamento doze pontos abaixo do ano passado a mantêm fora da faixa do B mais.
 
+
+## Atualização após a semifinal dos playoffs
+
+Todos os minutos da reta final e da semifinal, com dois jogos sem sofrer gols: Gimpo, onde ajudou a segurar os últimos quinze minutos, e Gyeongnam, onde fez duas defesas no fim contra o mesmo reserva. Contra o Jeonnam fez quatro defesas, a melhor delas em chute de Mirandinha com o placar em 3 a 1. Contra o Busan defendeu Kim Jin-hyuk no início, um chute de dentro da área antes do intervalo e Kim Min-hyuk depois dos 60 minutos, e pela segunda vez em quatro dias o resultado dependeu dele. Do outro lado da balança está Yongin, onde a confusão com Caio num recuo entregou o segundo de quatro gols, e uma bola mal calculada no gramado molhado contra o Gimhae, que ele recuperou na segunda tentativa. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: B mais.** Antes, B na 27ª rodada. O mais é por Gyeongnam e Busan. Yongin o mantém fora da faixa do A.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Minutos | Gols | Assist. | Nota |

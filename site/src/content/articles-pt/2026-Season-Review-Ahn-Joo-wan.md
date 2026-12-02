@@ -66,6 +66,13 @@ Ahn Joo-wan deu ao Seoul algo que o elenco não tinha depois da saída de Byun K
 
 **Nota até aqui: B.** Três gols em 585 minutos, um prêmio de melhor da rodada e uma nova saída para o ataque valem um B sólido. A tarde contra o Suwon, os impedimentos e a falta de partidas como titular o impedem de subir.
 
+
+## Atualização após a semifinal dos playoffs
+
+Mais minutos e mais uma participação em gol. Entrou contra o Gimhae e chutou no alvo em dois minutos, entrou em Yongin, foi titular pela esquerda do ataque contra o Chungnam Asan e de novo contra o Gyeongnam, quando segurou a bola sob pressão e a rolou para o primeiro gol de Kim Hyun, sua primeira assistência na liga na temporada. Na semifinal entrou quando Kim Do-gyun mudou para três zagueiros. Nenhum gol desde a 27ª rodada. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: B.** Igual à da 27ª rodada. Duas titularidades e uma assistência confirmam a nota sem movê-la.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função ou minutos | Gols | Assist. | Nota |

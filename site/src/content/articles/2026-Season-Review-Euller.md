@@ -70,6 +70,13 @@ By raw output, a step down from 2025: eight and five against eleven and eleven a
 
 **Grade so far: A minus.** The minus is for the nine goalless matches to open the season and the minutes he cannot yet play. The A is for everything since July.
 
+
+## Update after the playoff semi-final
+
+Seven matches since Round 27, counting the semi-final, and he was at the center of most of them. The winner at Gimpo, two against Gimhae (one of them with his right foot), the corner for Osmar's goal at Yongin and a header against the bar there, both penalties against Jeonnam, the finish from Carius's diagonal against Chungnam Asan, and the free kick that Park Jae-yong headed in against Busan. That is six goals and two assists in the six matches he started. He began the Gyeongnam match on the bench. Fourteen league goals is the best season of his career, and he is on the K League 2 Best XI shortlist. Two cautions: four of the fourteen are penalties, and he left the Jeonnam match with what the interpreter called Achilles pain, which the club has not addressed since. The match log below still runs to Round 27.
+
+**Grade so far: A.** Up from A minus at Round 27. The minus was for the goalless spring and the minutes; the run-in removed both reasons.
+
 ## Match log
 
 | Round | Opponent | Result | Minutes | Goals | Assists | Note |

@@ -69,6 +69,13 @@ Gabriel's 2026 is a season of one cross and one header, separated by six months 
 
 **Grade so far: C.** The Seongnam point and the opening-day assist keep it out of the D range. Fourteen missed squads and four winless starts keep it well short of B.
 
+
+## Update after the playoff semi-final
+
+One start since Round 27, against Jeonnam, where he was replaced at half-time by Alan Carius, and twenty minutes off the bench against Chungnam Asan. No goal involvement. (The Gabriel who scored twice against Seoul at Yongin is Yongin's own Brazilian forward, not this one.) The match log below still runs to Round 27.
+
+**Grade so far: C.** Unchanged from Round 27.
+
 ## Match log
 
 | Round | Opponent | Result | Role or Minutes | Goals | Assists | Note |

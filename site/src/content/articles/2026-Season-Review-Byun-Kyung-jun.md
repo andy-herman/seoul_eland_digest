@@ -65,6 +65,13 @@ Half a season, 560 minutes, five goal involvements, four of them in wins, and a 
 
 **Grade so far: B.** A role player who did his role: decisive off the bench in April and again on his last night. The absence of a plus is for the eight blank matches between them.
 
+
+## Update after the playoff semi-final
+
+Not regraded. His season ended at Busan on August 2, the night before he began military service, so nothing since Round 27 bears on it. The grade below is his final one for 2026. The match log below still runs to Round 27.
+
+**Grade so far: B.** Final. Unchanged from Round 27.
+
 ## Match log
 
 | Round | Opponent | Result | Role | Goals | Assists | Note |
