@@ -4,10 +4,12 @@ import { getTeamInitials, getTeamLogo } from "../lib/teamLogos";
 import { withBase } from "../lib/paths";
 import { dateLocale, type Locale } from "../lib/i18n";
 import { koTeam } from "../lib/teamNamesKo";
+import { roundText } from "../lib/matchMeta";
 
 interface Props {
   href: string;
   round: number;
+  stage?: string;
   date: Date;
   opponent: string;
   venue: "home" | "away" | "neutral";
@@ -16,7 +18,7 @@ interface Props {
   locale?: Locale;
 }
 
-const { href, round, date, opponent, venue, result, description, locale = "en" } = Astro.props;
+const { href, round, stage, date, opponent, venue, result, description, locale = "en" } = Astro.props;
 const isPortuguese = locale === "pt";
 const isKorean = locale === "ko";
 const opponentLogo = getTeamLogo(opponent);
@@ -87,7 +89,6 @@ const venueLabel = isKorean
     : venue === "away"
       ? "Away"
       : "Neutral";
-const roundLabel = isKorean ? "라운드" : isPortuguese ? "Rodada" : "Round";
 const reportLabel = isKorean ? "경기 리뷰" : isPortuguese ? "Relato da partida" : "Full-time report";
 const scoreLabel = isKorean ? "서울 이랜드 스코어" : isPortuguese ? "Placar do Seoul E-Land" : "Seoul E-Land score";
 const readLabel = isKorean ? "더 보기" : isPortuguese ? "Ler" : "Read";
@@ -100,7 +101,7 @@ const readLabel = isKorean ? "더 보기" : isPortuguese ? "Ler" : "Read";
 >
   <div class="flex items-start justify-between gap-3">
     <div>
-      <p class="eyebrow">{isKorean ? `${round}${roundLabel}` : `${roundLabel} ${round}`}</p>
+      <p class="eyebrow">{roundText(round, stage, locale)}</p>
       <p class="mt-1 text-xs font-bold uppercase tracking-[0.16em]" style="color: var(--color-muted);">
         <time datetime={date.toISOString()}>{dateStr}</time> · {venueLabel}
       </p>

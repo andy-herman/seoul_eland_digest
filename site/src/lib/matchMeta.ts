@@ -59,8 +59,14 @@ export function fixtureLine(opponent: string, venue: string | undefined, locale:
   return scoreLine(opponent, venue, undefined, locale);
 }
 
-export function reviewTitle(round: number, opponent: string, venue: string | undefined, result: string | undefined, locale: MatchLocale) {
+export function reviewTitle(round: number, opponent: string, venue: string | undefined, result: string | undefined, locale: MatchLocale, stage?: string) {
   const line = scoreLine(opponent, venue, result, locale);
+  const label = stageLabel(stage, locale);
+  if (label) {
+    if (locale === "ko") return `${line} | K리그2 ${label} 리뷰`;
+    if (locale === "pt") return `${line}: ${label} da K League 2`;
+    return `${line}: K League 2 ${label} Report`;
+  }
   if (locale === "ko") return `${line} | K리그2 ${round}라운드 리뷰`;
   if (locale === "pt") return `${line}: rodada ${round} da K League 2`;
   return `${line}: K League 2 Round ${round} Report`;
@@ -138,19 +144,20 @@ export function clip(text: string, max = 155) {
 }
 
 export function reviewDescription(
-  data: { round: number; opponent: string; venue?: string; result?: string; date: Date },
+  data: { round: number; opponent: string; venue?: string; result?: string; date: Date; stage?: string },
   body: string | undefined,
   locale: MatchLocale,
 ) {
   const line = scoreLine(data.opponent, data.venue, data.result, locale);
   const when = matchDate(data.date, locale);
   const lede = digestLede(body) ?? "";
+  const stage = stageLabel(data.stage, locale);
   const lead =
     locale === "ko"
-      ? `${when} K리그2 ${data.round}라운드, ${line}.`
+      ? `${when} K리그2 ${stage ?? `${data.round}라운드`}, ${line}.`
       : locale === "pt"
-        ? `${line}, rodada ${data.round} da K League 2, ${when}.`
-        : `${line}, K League 2 Round ${data.round}, ${when}.`;
+        ? `${line}, ${stage ?? `rodada ${data.round}`} da K League 2, ${when}.`
+        : `${line}, K League 2 ${stage ?? `Round ${data.round}`}, ${when}.`;
   return clip(lede ? `${lead} ${lede}` : lead, locale === "ko" ? 150 : 160);
 }
 

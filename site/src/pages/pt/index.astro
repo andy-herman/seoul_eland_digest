@@ -60,6 +60,7 @@ const deckFallback = "Relatos de jogo, notas dos jogadores e uma leitura direta 
         <LatestMatchCard
           href={latestHref}
           round={latestDigest.data.round}
+          stage={latestDigest.data.stage}
           date={latestDigest.data.date}
           opponent={latestDigest.data.opponent}
           venue={latestDigest.data.venue}
@@ -91,6 +92,7 @@ const deckFallback = "Relatos de jogo, notas dos jogadores e uma leitura direta 
             <DigestCard
               href={`/pt/rounds/${d.id.replace(/\.md$/, "")}`}
               round={d.data.round}
+              stage={d.data.stage}
               date={d.data.date}
               opponent={d.data.opponent}
               venue={d.data.venue}
