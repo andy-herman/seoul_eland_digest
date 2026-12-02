@@ -67,6 +67,13 @@ Um titular da primavera que virou espectador no verão e depois marcou um dos go
 
 **Nota até aqui: C mais.** O mais é pelo Daegu e pelos números de condução. O resto da nota é pelo trecho da 14ª à 26ª rodada, em que ele jogou cerca de duas horas de futebol.
 
+
+## Atualização após a semifinal dos playoffs
+
+A nota da 27ª rodada se devia sobretudo ao período em que ele quase não jogou. Desde então virou figura constante: titular em Gimpo, contra o Jeonnam, contra o Chungnam Asan e na semifinal, e reserva utilizado em todas as outras partidas. Sua melhor tarde veio numa derrota. Entrou no lugar de Park Chang-hwan, lesionado, aos 21 minutos em Yongin, chutou quatro vezes, duas no alvo, e marcou o gol do 3 a 2. Contra o Jeonnam, seu chute bateu no braço de Kim Ju-yeop e gerou o segundo pênalti. A semifinal foi para o outro lado. Levou amarelo no primeiro tempo, foi substituído no início do segundo, e Kim Do-gyun o citou junto com Park Chang-hwan como os meio-campistas que não estavam em boa condição e pressionaram atrasados. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: B menos.** Antes, C mais na 27ª rodada. Os minutos e o gol em Yongin sobem a nota. A semifinal a segura no B menos.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função ou minutos | Gols | Assist. | Nota |

@@ -75,6 +75,13 @@ Ele chegou ao ano como um meio-campista que precisava de uma posição. Agora te
 
 **Nota até aqui: B mais.** O mais é pelos quatro gols, pela mudança para a zaga e pela atuação contra o Daegu. A ausência de um A é pelo Suwon FC e pelo Paju, pelos quatro pontos que custaram, e pela contagem de cartões que ele leva para outubro.
 
+
+## Atualização após a semifinal dos playoffs
+
+A contagem de cartões que preocupava a avaliação da 27ª rodada nunca lhe custou um jogo. Ele passou por seis rodadas e pela semifinal com quatro amarelos, a um da suspensão, e não foi advertido nenhuma vez, pelo que as transmissões mostraram, inclusive contra o Gyeongnam, quando um cartão o tiraria da semifinal. Em campo, foi para onde o técnico precisou: a inversão de jogo para o gol de Euller contra o Gimhae, zagueiro contra o Jeonnam (67 de 70 passes) e o Chungnam Asan (100 de 102), e zagueiro e depois volante contra o Busan, quando foi o jogador derrubado no lance de pênalti revisado e negado. Kim Do-gyun o escolheu para essa função no meio pela intensidade, pelos duelos aéreos e pela marcação. A única marca contra ele é Yongin, onde cometeu o pênalti sete minutos depois de recuar para a defesa. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: B mais.** Igual à da 27ª rodada. A disciplina responde a um dos motivos para não dar A. O pênalti em Yongin é outro motivo do mesmo tipo.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função | Gols | Assist. | Nota |

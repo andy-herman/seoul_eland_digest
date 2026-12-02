@@ -65,6 +65,13 @@ Kim Hyun fez o trabalho de um centroavante reserva sem fazer a única coisa que 
 
 **Nota até aqui: C mais.** Um reserva confiável, um vice-capitão e uma ameaça aérea de verdade. O retorno diante do gol o mantém fora da faixa B.
 
+
+## Atualização após a semifinal dos playoffs
+
+A avaliação da 27ª rodada dizia que a produção diante do gol o mantinha fora da faixa do B. A reta final trouxe essa produção. Entrou em Gimpo com o jogo empatado sem gols e, sete minutos depois, deu o passe para o gol da vitória de Euller, sua primeira assistência na temporada, e a emissora o escolheu como melhor em campo. Contra o Gimhae marcou o sexto gol e teve um sétimo anulado por impedimento. Contra o Chungnam Asan chutou três vezes em meia hora, duas no alvo, e levou um amarelo. Numa rara titularidade contra o Gyeongnam, marcou os dois gols, o terceiro e o quarto dele na liga. Na semifinal entrou no fim no lugar de Park Jae-yong e obrigou o goleiro a defender um chute de 20 metros. Ele já disse que nunca conquistou um acesso em nenhum clube da carreira. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: B.** Antes, C mais na 27ª rodada. Três gols e a assistência da vitória em Gimpo, com uma única titularidade, são o que um B parece para um atacante reserva.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função | Gols | Assist. | Nota |

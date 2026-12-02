@@ -65,6 +65,13 @@ Meia temporada, 560 minutos, cinco participações em gol, quatro delas em vitó
 
 **Nota até aqui: B.** Um jogador de função que cumpriu a função: decisivo saindo do banco em abril e de novo na última noite. A ausência de um mais é pelos oito jogos em branco entre uma coisa e outra.
 
+
+## Atualização após a semifinal dos playoffs
+
+Sem nova nota. A temporada dele terminou em Busan em 2 de agosto, na véspera da apresentação ao serviço militar, e nada desde a 27ª rodada a afeta. A nota abaixo é a final de 2026. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: B.** Final. Igual à da 27ª rodada.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função | Gols | Assist. | Nota |

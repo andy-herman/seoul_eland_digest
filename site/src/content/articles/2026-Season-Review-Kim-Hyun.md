@@ -65,6 +65,13 @@ Kim Hyun has done the job of a backup striker without doing the one thing that w
 
 **Grade so far: C plus.** A dependable substitute, a vice-captain and a genuine aerial threat. The return in front of goal keeps it out of the B range.
 
+
+## Update after the playoff semi-final
+
+The Round 27 review said the return in front of goal kept him out of the B range. The run-in supplied it. On at Gimpo with the match goalless, he set up Euller's winner seven minutes later, his first assist of the season, and the broadcaster made him its player of the match. Against Gimhae he scored the sixth goal and had a seventh ruled out for offside. Against Chungnam Asan he had three shots in half an hour, two on target, and a booking. Given a rare start at Gyeongnam, he scored both goals, his third and fourth of the league season. In the semi-final he came on late for Park Jae-yong and forced a save from 20 meters. He has said he has never been promoted with any club in his career. The match log below still runs to Round 27.
+
+**Grade so far: B.** Up from C plus at Round 27. Three goals and the assist that won at Gimpo, from a single start, is what a B looks like for a substitute striker.
+
 ## Match log
 
 | Round | Opponent | Result | Role | Goals | Assists | Note |

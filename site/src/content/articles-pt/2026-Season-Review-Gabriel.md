@@ -69,6 +69,13 @@ O 2026 de Gabriel é uma temporada de um cruzamento e uma cabeçada, separados p
 
 **Nota até aqui: C.** O ponto em Seongnam e a assistência na estreia a mantêm fora da faixa D. Catorze relações perdidas e quatro jogos como titular sem vitória a mantêm bem longe do B.
 
+
+## Atualização após a semifinal dos playoffs
+
+Uma titularidade desde a 27ª rodada, contra o Jeonnam, quando foi substituído no intervalo por Alan Carius, e vinte minutos saindo do banco contra o Chungnam Asan. Nenhuma participação em gol. (O Gabriel que marcou duas vezes contra o Seoul em Yongin é o atacante brasileiro do próprio Yongin, não este.) O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: C.** Igual à da 27ª rodada.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função ou minutos | Gols | Assist. | Nota |

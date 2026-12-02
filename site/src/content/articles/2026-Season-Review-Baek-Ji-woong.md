@@ -75,6 +75,13 @@ He came into the year as a midfielder who needed a position. He has one now. He 
 
 **Grade so far: B plus.** The plus is for four goals, the move to center back and the Daegu performance. The absence of an A is for Suwon FC and Paju, the four points they cost, and the card count he carries into October.
 
+
+## Update after the playoff semi-final
+
+The card count the Round 27 review worried about never cost him a match. He went through six league rounds and the semi-final on four yellow cards, one from a ban, and was not booked once, as far as the broadcasts showed, including the night at Gyeongnam when a caution would have ruled him out of the semi-final. On the pitch he moved wherever the manager needed him: the switch of play for Euller's goal against Gimhae, center back against Jeonnam (67 of 70 passes) and Chungnam Asan (100 of 102), and center back then midfield against Busan, where he was the player brought down in the penalty appeal that was reviewed and turned down. Kim Do-gyun chose him for that midfield role for his work rate, his aerial duels and his defending. The one mark against him is Yongin, where he gave away the penalty seven minutes after dropping into the back line. The match log below still runs to Round 27.
+
+**Grade so far: B plus.** Unchanged from Round 27. The discipline answers one of the reasons for withholding an A. The Yongin penalty is another reason of the same kind.
+
 ## Match log
 
 | Round | Opponent | Result | Role | Goals | Assists | Note |

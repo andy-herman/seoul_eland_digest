@@ -67,6 +67,13 @@ Carius tem sido o que o Seoul esperava em lampejos e o que temia no intervalo en
 
 **Nota até aqui: B menos.** A nota é por dois jogos decisivos e pelo fato de ele estar jogando depois de um rompimento do Aquiles. Não é maior porque, nos oito jogos desde o Cheonan, ele participou de muitas boas jogadas e de nenhum dos gols.
 
+
+## Atualização após a semifinal dos playoffs
+
+A avaliação da 27ª rodada segurou a nota porque, desde Cheonan, ele tinha participado de muitas boas jogadas e de nenhum gol. A reta final mudou isso. Contra o Gimhae marcou o 600º gol da história do clube, um cruzamento que passou por todo mundo, e deu o passe para o primeiro gol da carreira de Son Hyuk-chan. Contra o Chungnam Asan entrou para a última meia hora e fez o lançamento diagonal que Euller transformou no primeiro gol, sua quarta assistência na temporada. Contra o Gyeongnam foi o jogador mais agudo em campo no segundo tempo. Foi titular na semifinal, chutou perto do gol depois de receber de Euller no início do segundo tempo e saiu quando o desenho mudou. A maior parte de seus minutos ainda vem do banco. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: B.** Antes, B menos na 27ª rodada. Um gol e duas assistências na reta final são a produção final que a avaliação pedia.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função ou minutos | Gols | Assist. | Nota |

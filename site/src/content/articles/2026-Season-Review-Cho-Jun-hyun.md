@@ -67,6 +67,13 @@ A spring starter who became a summer spectator and then scored one of the season
 
 **Grade so far: C plus.** The plus is for Daegu and the ball-carrying numbers. The rest of the grade is for the stretch from Round 14 to Round 26, in which he played about two hours of football.
 
+
+## Update after the playoff semi-final
+
+The Round 27 grade was mostly about the stretch in which he barely played. Since then he has been a regular: starts at Gimpo, against Jeonnam and Chungnam Asan and in the semi-final, and substitute appearances in every other match. His best afternoon came in a defeat. On for the injured Park Chang-hwan after 21 minutes at Yongin, he had four shots, two on target, and scored the goal that made it 3-2. Against Jeonnam his shot struck Kim Ju-yeop's arm for the second penalty. The semi-final went the other way. He was booked in the first half, was replaced early in the second, and Kim Do-gyun named him with Park Chang-hwan as the midfielders who were not in good condition and pressed late. The match log below still runs to Round 27.
+
+**Grade so far: B minus.** Up from C plus at Round 27. The minutes and the Yongin goal lift it. The semi-final stops it at B minus.
+
 ## Match log
 
 | Round | Opponent | Result | Role or Minutes | Goals | Assists | Note |

@@ -72,6 +72,13 @@ O melhor centroavante coreano da divisão em produção, num time que não foi m
 
 **Nota até aqui: B mais.** O mais é pelos dez gols, pelos números aéreos e pelo gol contra o Daegu. A ausência de um A é por setembro, e pelas chances que teriam tornado o desempate irrelevante.
 
+
+## Atualização após a semifinal dos playoffs
+
+Três gols em seis jogos como titular desde a 27ª rodada, nenhum de pênalti: o empate contra o Gimhae, junto com o passe para o gol de Carius quatro minutos depois; o rebote contra o Jeonnam; e a cabeçada após a falta de Euller que empatou contra o Busan na semifinal, seu terceiro gol contra o Busan na temporada. Ele também deu o toque de calcanhar na jogada do gol de Cho Jun-hyun em Yongin. Doze gols na liga, nenhum de pênalti. A crítica antiga continua de pé. Passou em branco em Gimpo e contra o Chungnam Asan, sumiu por longos períodos contra o Jeonnam antes do rebote, e as chances que teriam fechado a diferença de gols para o Suwon FC continuaram não sendo todas aproveitadas. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: A menos.** Antes, B mais na 27ª rodada. A subida é pelo gol que levou o Seoul à final. Para no A menos porque os tempos apagados continuam lá.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função | Gols | Assist. | Nota |

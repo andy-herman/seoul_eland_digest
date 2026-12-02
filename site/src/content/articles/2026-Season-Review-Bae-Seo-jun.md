@@ -68,6 +68,13 @@ A tidy, forward-thinking full-back who has not yet shown he can hold a starting 
 
 **Grade so far: C plus.** A useful squad player who has done his job in about half of each match he has started. The plus is for Cheonan and Cheongju.
 
+
+## Update after the playoff semi-final
+
+Two starts since Round 27, and he was replaced at half-time in both: at left wing-back against Gimhae, and at left back at Yongin, where Kim Do-gyun reorganized the defense at the interval with Seoul 2-1 down. He was not in the matchday squad against Jeonnam and has not started since. The Round 27 review graded him as a player who does his job for about half of each match he starts. The run-in kept the half and lost the job. The match log below still runs to Round 27.
+
+**Grade so far: C.** Down from C plus at Round 27. The plus was for Cheonan and Cheongju; two half-time substitutions and a lost place take it away.
+
 ## Match log
 
 | Round | Opponent | Result | Minutes | Goals | Assists | Note |

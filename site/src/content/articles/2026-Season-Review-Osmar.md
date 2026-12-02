@@ -74,6 +74,13 @@ On the evidence of the minutes he has played, Osmar has been Seoul's most import
 
 **Grade so far: B plus.** On a per-match basis this is an A season. The eleven matches he missed, and the set-piece goals conceded on his watch in August and September, keep it at B plus.
 
+
+## Update after the playoff semi-final
+
+A new contract the day before Gimpo, and then the run-in the Round 27 review predicted on a per-match basis. A clean sheet at Gimpo with a blocked shot and the last fifteen minutes spent heading Gimpo's crosses away. Forty-two of 51 passes against Gimhae in the rain. A headed goal from Euller's corner at Yongin, his third of the season, with 100 of 105 passes completed. The armband against Jeonnam, where he was fouled for the first penalty. He missed Chungnam Asan injured, returned in midfield at Gyeongnam, and started in the back line in the semi-final, after which Busan scored no legal goal. The reason the grade was not already an A was availability, and he missed one more match. The match log below still runs to Round 27.
+
+**Grade so far: A minus.** Up from B plus at Round 27. The A is for the run-in. The minus is for a twelfth missed match and the four conceded at Yongin with him on the pitch.
+
 ## Match log
 
 | Round | Opponent | Result | Role or Minutes | Goals | Assists | Note |

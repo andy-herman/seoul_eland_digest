@@ -79,6 +79,13 @@ The best three-year run in the club's history belongs to him, and so does the fa
 
 **Grade so far: B.** The B is for the mid-season fix, the bench, the teenagers and the 100th win. The grade moves in either direction over six matches, and he would be the first to say that is the only part that counts.
 
+
+## Update after the playoff semi-final
+
+The Round 27 review said the grade could move in either direction over six matches. It moved up, with a reservation. The substitutions won at Gimpo. The 6-2 against Gimhae was his 50th win as Seoul manager and equalled the club's record score. The eight changes at Gyeongnam rested the starters and still won, and the 18 league wins are the most in a single season in the club's history. In the semi-final he saw that the midfield was late, changed to a back three and got the draw Seoul needed. The reservation is the two results that decided second place: the 4-2 at Yongin, which he said Seoul lost "with nothing to complain about," and the late equalizer against Chungnam Asan that handed automatic promotion to Suwon FC. He was also candid after the semi-final that his team looked heavy, which is honest and is also a problem with the final three days away. The match log below still runs to Round 27.
+
+**Grade so far: B plus.** Up from B at Round 27. Third place, a club-record win total and a final at Mokdong. Yongin and Chungnam Asan are why it is not an A minus.
+
 ## The record
 
 | Season | Club | Finish | Points | How it ended |

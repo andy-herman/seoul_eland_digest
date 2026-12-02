@@ -65,6 +65,13 @@ Seo Jin-seok foi uma peça útil do time que subiu na tabela em abril e maio, um
 
 **Nota até aqui: C mais.** O mais é pela primavera, seis vitórias em nove jogos como titular aos 22 anos. O C é pela linha estatística vazia e pelo verão que passou fora da relação.
 
+
+## Atualização após a semifinal dos playoffs
+
+De volta ao elenco depois do verão fora dele. Entradas curtas contra o Gimhae e em Yongin, e depois o tempo contra o Jeonnam que Kim Do-gyun destacou: entrou no intervalo para dar passe e inversões de jogo, fez três passes decisivos e três interceptações, e o técnico disse que ele fez exatamente o que foi pedido. Levou amarelo nos acréscimos desse jogo e foi titular no meio-campo contra o Gyeongnam. Não entrou em campo na semifinal. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: C mais.** Igual à da 27ª rodada. Um bom tempo e uma titularidade são um passo de volta à primavera, ainda não o bastante para mudar a nota.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função ou minutos | Gols | Assist. | Nota |

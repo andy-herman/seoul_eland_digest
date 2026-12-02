@@ -70,6 +70,13 @@ Yoon Seok-ju has done what was asked of him in a system that did not exist befor
 
 **Grade so far: B minus.** Half a season, but the half in which Seoul climbed to second and stayed in the promotion race, and he has been an ever-present in it.
 
+
+## Update after the playoff semi-final
+
+An ever-present again through the league run-in: starts at Gimpo, where he forced an early save, against Gimhae, at Yongin, against Jeonnam and against Chungnam Asan, before he dropped out of the rotated side at Gyeongnam. The semi-final is the change. Our preview expected him to start against Busan, and Osmar did. He was replaced at half-time against Jeonnam and has not been involved in a goal since Round 27. The match log below still runs to Round 27.
+
+**Grade so far: B minus.** Unchanged from Round 27. Five league starts hold it. Losing his place for the semi-final keeps it from rising.
+
 ## Match log
 
 | Round | Opponent | Result | Role or Minutes | Goals | Assists | Note |

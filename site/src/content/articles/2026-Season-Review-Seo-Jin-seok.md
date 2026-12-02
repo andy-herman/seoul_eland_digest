@@ -65,6 +65,13 @@ Seo Jin-seok was a useful part of the team that climbed the table in April and M
 
 **Grade so far: C plus.** The plus is for the spring, six wins in nine starts at 22. The C is for the empty stat line and for the summer he spent outside the squad.
 
+
+## Update after the playoff semi-final
+
+Back in the squad after the summer outside it. Short appearances off the bench against Gimhae and at Yongin, then the half against Jeonnam that Kim Do-gyun singled out: sent on at half-time to add passing and switches of play, he made three key passes and three interceptions, and his manager said he did exactly what was asked. He was booked in stoppage time there and started in midfield at Gyeongnam. He did not appear in the semi-final. The match log below still runs to Round 27.
+
+**Grade so far: C plus.** Unchanged from Round 27. One good half and a start are a step back toward the spring, not yet enough to move the grade.
+
 ## Match log
 
 | Round | Opponent | Result | Role or Minutes | Goals | Assists | Note |

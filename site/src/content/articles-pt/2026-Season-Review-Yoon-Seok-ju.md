@@ -70,6 +70,13 @@ Yoon Seok-ju fez o que lhe pediram num sistema que não existia antes de julho. 
 
 **Nota até aqui: B menos.** Meia temporada, mas a metade em que o Seoul subiu para o segundo lugar e se manteve na briga pelo acesso, e ele esteve presente em todos os jogos dela.
 
+
+## Atualização após a semifinal dos playoffs
+
+Presença constante de novo na reta final da liga: titular em Gimpo, onde obrigou o goleiro a uma defesa no início, contra o Gimhae, em Yongin, contra o Jeonnam e contra o Chungnam Asan, antes de ficar fora do time alternativo contra o Gyeongnam. A semifinal é a mudança. Nossa prévia o esperava como titular contra o Busan, e quem jogou foi Osmar. Foi substituído no intervalo contra o Jeonnam e não participou de nenhum gol desde a 27ª rodada. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: B menos.** Igual à da 27ª rodada. Cinco jogos como titular na liga a sustentam. Perder a vaga na semifinal impede que suba.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função ou minutos | Gols | Assist. | Nota |

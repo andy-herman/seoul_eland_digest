@@ -70,6 +70,13 @@ Pela produção bruta, um passo abaixo de 2025: oito e cinco contra onze e onze 
 
 **Nota até aqui: A menos.** O menos é pelos nove jogos sem gol na abertura da temporada e pelos minutos que ele ainda não consegue jogar. O A é por tudo desde julho.
 
+
+## Atualização após a semifinal dos playoffs
+
+Sete partidas desde a 27ª rodada, contando a semifinal, e ele esteve no centro da maioria delas. O gol da vitória em Gimpo, dois contra o Gimhae (um deles de pé direito), o escanteio do gol de Osmar em Yongin e uma cabeçada no travessão no mesmo jogo, os dois pênaltis contra o Jeonnam, a finalização após o lançamento de Carius contra o Chungnam Asan e a falta que Park Jae-yong cabeceou para o gol contra o Busan. São seis gols e duas assistências nos seis jogos em que foi titular. Contra o Gyeongnam começou no banco. Catorze gols na liga são a melhor temporada da carreira, e ele está na lista de indicados à seleção da K League 2. Duas ressalvas: quatro dos catorze foram de pênalti, e ele saiu do jogo contra o Jeonnam com o que o intérprete chamou de dor no tendão de Aquiles, assunto sobre o qual o clube não se pronunciou. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: A.** Antes, A menos na 27ª rodada. O menos era pelo início de temporada sem gols e pelos minutos, e a reta final eliminou os dois motivos.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Minutos | Gols | Assist. | Nota |

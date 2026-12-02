@@ -74,6 +74,13 @@ Um lateral que voltou do exército em outubro passado, entrou no time e não sai
 
 **Nota até aqui: B mais.** O mais é pelos gols em Gimhae e contra o Suwon FC, pelas quatro assistências e pelos minutos. A ausência de um A é pelos números no alto, pela fase apagada desde meados de agosto e pelas duas noites contra o Suwon Samsung.
 
+
+## Atualização após a semifinal dos playoffs
+
+Titular em seis das sete partidas desde a 27ª rodada e reserva contra o Gyeongnam. O voleio contra o Gimhae que a liga contou como assistência foi o quinto passe para gol da temporada, a marca mais alta do elenco ao lado de outro jogador, e foi dele o passe que iniciou a jogada do gol de Cho Jun-hyun em Yongin. Contra o Busan fez o passe para trás da primeira chance do Seoul e foi ativo pela direita até cair com a mão no posterior da coxa direita nos acréscimos. Kim Do-gyun disse que não será fácil ele jogar a final. O período apagado descrito na avaliação da 27ª rodada foi em parte respondido. Os números no jogo aéreo e a lesão, não. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: B mais.** Igual à da 27ª rodada. Uma reta final útil, que não sobe nem baixa a nota, e uma lesão que pode tirá-lo do jogo mais importante do ano.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Minutos | Gols | Assist. | Nota |

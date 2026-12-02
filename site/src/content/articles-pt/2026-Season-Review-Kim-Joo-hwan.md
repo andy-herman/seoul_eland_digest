@@ -73,6 +73,13 @@ Kim Joo-hwan é um lateral de elenco que fez quase tudo o que lhe pediram e pouc
 
 **Nota até aqui: C mais.** Um substituto confiável que não prejudicou o time e cuja melhor atuação veio na vitória mais importante. O mais é pelo Daegu. Sem produção ofensiva ou um jogo completo, não pode ser mais alta.
 
+
+## Atualização após a semifinal dos playoffs
+
+Mais três jogos como titular na lateral esquerda, em Gimpo, contra o Jeonnam e contra o Chungnam Asan, e um tempo em Yongin depois da saída de Bae Seo-jun. Foi substituído aos 59 minutos em Gimpo, quando o Seoul passou a jogar com dois atacantes. Nossa prévia da semifinal o esperava como titular contra o Busan, mas quem jogou foi Son Hyuk-chan. Continua sem participação em gol e continua sendo uma opção de reposição, que é o que a nota original descrevia. O registro abaixo continua indo até a 27ª rodada.
+
+**Nota até aqui: C mais.** Igual à da 27ª rodada.
+
 ## Registro jogo a jogo
 
 | Rodada | Adversário | Resultado | Função ou minutos | Gols | Assist. | Nota |

@@ -58,11 +58,14 @@ const [articles, roster] = await Promise.all([
   getOfficialRosterWithPhotos(),
 ]);
 
+// A review can carry several grade lines: the original verdict and later
+// dated updates appended below it. The hub shows the last one. The Korean
+// files write the modifier as a sign ("B+"), so accept that form too.
 const GRADE_RE = ko
-  ? /\*\*평점(?:은|):\s*([A-D])(?:\s+(플러스|마이너스))?\.?\*\*/
+  ? /\*\*(?:현재 )?평점(?:은|):\s*([A-D])(?:\s+(플러스|마이너스)|([+-]))?\.?\*\*/g
   : pt
-    ? /\*\*Nota até aqui:\s*([A-D])(?:\s+(mais|menos))?\.?\*\*/
-    : /\*\*Grade so far:\s*([A-D])(?:\s+(plus|minus))?\.?\*\*/;
+    ? /\*\*Nota até aqui:\s*([A-D])(?:\s+(mais|menos))?\.?\*\*/g
+    : /\*\*Grade so far:\s*([A-D])(?:\s+(plus|minus))?\.?\*\*/g;
 
 function groupOf(position: string): keyof typeof t.groups {
   if (/goal/i.test(position)) return "GK";
@@ -75,8 +78,8 @@ const reviews = articles
   .filter((a) => a.data.series === (pt ? "Avaliação da Temporada" : "Season Review"))
   .map((a) => {
     const player = roster.find((p) => p.slug === a.data.player);
-    const m = a.body?.match(GRADE_RE);
-    const mod = m?.[2];
+    const m = [...(a.body ?? "").matchAll(GRADE_RE)].at(-1);
+    const mod = m?.[2] ?? (m?.[3] === "+" ? "plus" : m?.[3] === "-" ? "minus" : undefined);
     const grade = m ? `${m[1]}${mod === "plus" || mod === "mais" || mod === "플러스" ? "+" : mod === "minus" || mod === "menos" || mod === "마이너스" ? "-" : ""}` : undefined;
     const name = a.data.title.replace(/^[^:]*:\s*/, "").split(/,\s*/)[0];
     const subtitle = a.data.title.replace(/^[^:]*:\s*/, "").split(/,\s*/).slice(1).join(", ");
