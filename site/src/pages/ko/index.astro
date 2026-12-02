@@ -59,6 +59,7 @@ const deckFallback = "경기 리뷰, 선수 이야기, 승격 레이스의 흐�
         <LatestMatchCard
           href={latestHref}
           round={latestDigest.data.round}
+          stage={latestDigest.data.stage}
           date={latestDigest.data.date}
           opponent={latestDigest.data.opponent}
           venue={latestDigest.data.venue}
@@ -90,6 +91,7 @@ const deckFallback = "경기 리뷰, 선수 이야기, 승격 레이스의 흐�
             <DigestCard
               href={`/ko/rounds/${d.id.replace(/\.md$/, "")}`}
               round={d.data.round}
+              stage={d.data.stage}
               date={d.data.date}
               opponent={d.data.opponent}
               venue={d.data.venue}

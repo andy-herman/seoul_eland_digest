@@ -68,6 +68,7 @@ const deckFallback = "Match report, player notes, and a plain-spoken read on wha
         <LatestMatchCard
           href={latestHref}
           round={latestDigest.data.round}
+          stage={latestDigest.data.stage}
           date={latestDigest.data.date}
           opponent={latestDigest.data.opponent}
           venue={latestDigest.data.venue}
@@ -98,6 +99,7 @@ const deckFallback = "Match report, player notes, and a plain-spoken read on wha
             <DigestCard
               href={`/rounds/${d.id.replace(/\.md$/, "")}`}
               round={d.data.round}
+              stage={d.data.stage}
               date={d.data.date}
               opponent={d.data.opponent}
               venue={d.data.venue}

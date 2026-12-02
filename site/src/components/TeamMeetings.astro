@@ -17,7 +17,7 @@ const reviews = (await safeGetCollection("digests"))
     round: Number(entry.data.round),
     order: 1,
     href: withBase(`/rounds/${entry.id.replace(/\.md$/, "").toLowerCase()}`),
-    label: `Round ${entry.data.round} report: ${scoreLine(entry.data.opponent, entry.data.venue, entry.data.result, "en")}`,
+    label: `${roundText(entry.data.round, entry.data.stage, "en")} report: ${scoreLine(entry.data.opponent, entry.data.venue, entry.data.result, "en")}`,
   }));
 const previews = getPreMatchPreviews("en")
   .filter((preview) => preview.data.kind !== "season" && preview.data.opponent && teamKey(preview.data.opponent) === key)

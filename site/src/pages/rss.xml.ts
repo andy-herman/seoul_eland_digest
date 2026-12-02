@@ -1,6 +1,7 @@
 import type { APIContext } from "astro";
 import { getCollection } from "astro:content";
 import { getPreMatchPreviews } from "../lib/prematchPreviews";
+import { roundText } from "../lib/matchMeta";
 
 // Hand-rolled RSS 2.0 feed (no @astrojs/rss: the package registry is not
 // reachable from every machine this repo builds on, and the format is simple).
@@ -29,10 +30,10 @@ export async function GET(context: APIContext) {
   const digestItems: FeedItem[] = digests.map((digest) => {
     const slug = digest.id.replace(/\.md$/, "");
     return {
-      title: `Round ${digest.data.round} Digest: Seoul E-Land ${digest.data.result} ${digest.data.opponent}`,
+      title: `${roundText(digest.data.round, digest.data.stage, "en")} Digest: Seoul E-Land ${digest.data.result} ${digest.data.opponent}`,
       link: `${site}/rounds/${slug}`,
       pubDate: digest.data.date,
-      description: `Match report and analysis: Seoul E-Land FC ${digest.data.result} ${digest.data.opponent} (${digest.data.venue}), 2026 K League 2 Round ${digest.data.round}.`,
+      description: `Match report and analysis: Seoul E-Land FC ${digest.data.result} ${digest.data.opponent} (${digest.data.venue}), 2026 K League 2 ${roundText(digest.data.round, digest.data.stage, "en")}.`,
       category: "match-report",
     };
   });

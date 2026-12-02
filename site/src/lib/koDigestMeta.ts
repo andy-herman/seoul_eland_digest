@@ -5,13 +5,13 @@ import { reviewDescription, reviewTitle } from "./matchMeta";
 
 type DigestLike = {
   body?: string;
-  data: { round: number; opponent: string; venue?: string; result?: string; date: Date };
+  data: { round: number; opponent: string; venue?: string; result?: string; date: Date; stage?: string };
 };
 
 export function koDigestMeta(entry: DigestLike) {
   // "용인FC 4-2 서울 이랜드 | K리그2 31라운드 리뷰": both clubs, home first, the
   // way Korean searchers type a fixture.
-  const title = reviewTitle(entry.data.round, entry.data.opponent, entry.data.venue, entry.data.result, "ko");
+  const title = reviewTitle(entry.data.round, entry.data.opponent, entry.data.venue, entry.data.result, "ko", entry.data.stage);
   const description = reviewDescription(entry.data, entry.body, "ko");
   return { title, feedTitle: title, description };
 }

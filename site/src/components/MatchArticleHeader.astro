@@ -6,11 +6,13 @@ import { getTeamInitials, getTeamLogo } from "../lib/teamLogos";
 import { withBase } from "../lib/paths";
 import { dateLocale, type Locale } from "../lib/i18n";
 import { koTeam } from "../lib/teamNamesKo";
+import { roundText } from "../lib/matchMeta";
 
 interface Props {
   slug: string;
   season: number;
   round: number;
+  stage?: string;
   date: Date;
   opponent: string;
   venue: "home" | "away" | "neutral";
@@ -18,7 +20,9 @@ interface Props {
   locale?: Locale;
 }
 
-const { slug, season, round, date, opponent, venue, result, locale = "en" } = Astro.props;
+const { slug, season, round, stage, date, opponent, venue, result, locale = "en" } = Astro.props;
+// "Round 34", or "Playoff Semi-Final" / "준플레이오프" for a playoff review.
+const roundLabel = roundText(round, stage, locale);
 const isPortuguese = locale === "pt";
 const isKorean = locale === "ko";
 const opponentLogo = getTeamLogo(opponent);
@@ -96,7 +100,7 @@ const labels = isKorean
 <header class="supporter-panel not-prose mb-3 rounded-[1.5rem] sm:mb-4 sm:rounded-[2rem]">
   <div class="relative min-w-0 p-5 sm:p-8 lg:p-10">
     <div class="article-meta-stack">
-      <p class="article-meta-primary">{isKorean ? `K리그2 · ${season}시즌 · ${round}라운드` : `K League 2 · ${labels.season} ${season} · ${labels.round} ${round}`}</p>
+      <p class="article-meta-primary">{isKorean ? `K리그2 · ${season}시즌 · ${roundLabel}` : `K League 2 · ${labels.season} ${season} · ${roundLabel}`}</p>
       <p class="article-meta-secondary">
         <span>{labels.venue}</span>
         <span aria-hidden="true">·</span>
@@ -157,7 +161,7 @@ const labels = isKorean
     <div class="mt-6 min-w-0 max-w-3xl sm:mt-8">
       <p class="eyebrow">{labels.eyebrow}</p>
       <h1 class="mt-3 text-[1.85rem] font-black tracking-tight min-[380px]:text-[2.05rem] sm:text-5xl">
-        {isKorean ? `${round}라운드` : `${labels.round} ${round}`}: {labels.matchup}
+        {roundLabel}: {labels.matchup}
       </h1>
       <p class="mt-4 hidden text-base leading-7 sm:block sm:text-lg sm:leading-8" style="color: var(--color-link);">
         {labels.deck}
@@ -179,11 +183,11 @@ const labels = isKorean
 <div
   class="match-sticky-strip not-prose sticky top-14 z-30 mb-6 rounded-2xl border px-4 py-2.5 backdrop-blur sm:top-[4.75rem] sm:mb-8 sm:px-6 sm:py-3"
   style="background-color: color-mix(in srgb, var(--color-navy-deep) 92%, transparent); border-color: color-mix(in srgb, var(--color-gold) 24%, var(--color-rule));"
-  aria-label={`${isKorean ? `${round}라운드` : `${labels.round} ${round}`}, ${labels.matchup}, ${labels.resultText} ${elandScore}-${opponentScore}`}
+  aria-label={`${roundLabel}, ${labels.matchup}, ${labels.resultText} ${elandScore}-${opponentScore}`}
 >
   <div class="flex min-w-0 items-center gap-3">
     <span class="shrink-0 text-xs font-black uppercase tracking-[0.16em]" style="color: var(--color-gold-light);">
-      {isKorean ? `${round}라운드` : `${labels.round} ${round}`}
+      {roundLabel}
     </span>
     <ResultBadge result={result} size="sm" locale={locale} />
     <span class="min-w-0 flex-1 truncate text-sm font-black" style="color: var(--color-ink);">

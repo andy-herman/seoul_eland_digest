@@ -21,7 +21,7 @@ const slug = entry.id.replace(/\.md$/, "");
 ---
 
 <BaseLayout
-  title={reviewTitle(entry.data.round, entry.data.opponent, entry.data.venue, entry.data.result, "pt")}
+  title={reviewTitle(entry.data.round, entry.data.opponent, entry.data.venue, entry.data.result, "pt", entry.data.stage)}
   description={reviewDescription(entry.data, entry.body, "pt")}
   lang="pt"
   ogType="article"
@@ -32,6 +32,7 @@ const slug = entry.id.replace(/\.md$/, "");
       slug={slug}
       season={entry.data.season}
       round={entry.data.round}
+      stage={entry.data.stage}
       date={entry.data.date}
       opponent={entry.data.opponent}
       venue={entry.data.venue}

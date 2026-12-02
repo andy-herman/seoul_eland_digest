@@ -9,6 +9,9 @@ const digestSchema = z.object({
   opponent: z.string(),
   venue: z.enum(["home", "away", "neutral"]).default("home"),
   result: z.string(), // e.g. "W 2-1"
+  // Playoff reviews keep a numeric `round` (35 semi-final, 36 final) for sorting
+  // and set `stage`, which the pages show in place of "Round N".
+  stage: z.string().optional(),
   tags: z.array(z.string()).default([]),
 });
 

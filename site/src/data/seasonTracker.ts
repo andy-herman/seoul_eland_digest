@@ -361,8 +361,8 @@ export interface PlayoffCall {
  * stay as published and are graded on whichever clubs actually meet.
  */
 export const PLAYOFF_CALLS: PlayoffCall[] = [
-  { stage: "semi", date: "2026-12-02", home: "Seoul E-Land", away: "Busan IPark", score: "2-1", through: "Seoul E-Land", confidence: 0.77 },
-  { stage: "semi", date: "2026-12-02", home: "Daegu FC", away: "Hwaseong FC", score: "2-1", through: "Daegu FC", confidence: 0.73 },
+  { stage: "semi", date: "2026-12-02", home: "Seoul E-Land", away: "Busan IPark", score: "2-1", through: "Seoul E-Land", confidence: 0.77, actualScore: "1-1", actualThrough: "Seoul E-Land" },
+  { stage: "semi", date: "2026-12-02", home: "Daegu FC", away: "Hwaseong FC", score: "2-1", through: "Daegu FC", confidence: 0.73, actualScore: "1-1", actualThrough: "Daegu FC" },
   { stage: "final", date: "2026-12-05", home: "Daegu FC", away: "Seoul E-Land", score: "2-1", through: "Daegu FC", confidence: 0.68 },
 ];
 
