@@ -59,7 +59,12 @@ export const FINAL_KICKOFF = "16:30";
  * Real results, entered by hand as the matches are played. Keys: "semi1" (third v
  * sixth), "semi2" (fourth v fifth), "final".
  */
-export const PLAYOFF_RESULTS: Partial<Record<"semi1" | "semi2" | "final", PlayoffResult>> = {};
+export const PLAYOFF_RESULTS: Partial<Record<"semi1" | "semi2" | "final", PlayoffResult>> = {
+  // 2026-12-02: Seoul E-Land 1-1 Busan IPark (Kim Jin-hyuk 11', Park Jae-yong 23');
+  // Daegu FC 1-1 Hwaseong FC (Plana 46', Cesinha). Draws, so both higher seeds go through.
+  semi1: { score: "1-1" },
+  semi2: { score: "1-1" },
+};
 
 /**
  * The promotion-relegation tie for the final's loser. Gwangju FC are 12th in K League 1
