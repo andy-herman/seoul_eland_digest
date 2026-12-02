@@ -654,7 +654,7 @@ function buildClubLoreQuestions(): QuizQuestion[] {
       },
       answerIndex: 0,
       hint: {
-        en: "Seoul E-Land plus the 16 rival mascots you face in Dribble Dash, Mascot Kart and K League Clash!",
+        en: "Seoul E-Land plus the 16 rival mascots you face in Dribble Dash, Leoul Racing and K League Clash!",
         pt: "O Seoul E-Land mais os 16 mascotes rivais que você enfrenta nos jogos do site!",
       },
       fact: {

@@ -98,7 +98,7 @@ The card game is wired straight into the rest of Seoul E-Land Digest. You never 
 
 - **Read Articles & Match Digests:** Reading any round digest, match preview, or feature article awards **+15 Coins**, and every **3 unique articles read** drops a **free Mystery Matchday Pack** directly into your K League Clash account.
 - **Leave Supporter Comments:** Scroll to the bottom of any article or match report (including this one!) and share your matchday take. Your first comment on a page awards **+25 Coins**, and every **2 pages you comment on** unlocks another **free Mystery Matchday Pack**.
-- **Play Other Mokdong Arcade Games:** We also cleaned up the [Mokdong Arcade](/play) so K League Clash TCG headlines six hand-picked companion games (**Head-to-Head League**, **Defend Mokdong**, **Mascot Kart**, **E-Land Quiz Night**, **Seoul Song Rhythm**, and **Leoul Keepy-Uppy**). Trying sibling arcade games unlocks one-time bonus packs inside K League Clash too.
+- **Play Other Mokdong Arcade Games:** We also cleaned up the [Mokdong Arcade](/play) so K League Clash TCG headlines six hand-picked companion games (**Head-to-Head League**, **Defend Mokdong**, **Leoul Racing**, **E-Land Quiz Night**, **Seoul Song Rhythm**, and **Leoul Keepy-Uppy**). Trying sibling arcade games unlocks one-time bonus packs inside K League Clash too.
 
 This 112-card release is **Base Set: Mokdong Edition** (playable in English, Korean, and Portuguese), and we are already planning **Expansion Set 2: K League 2 Rival Stars** with marquee players from across the division down the road. Until then, open your two starter packs, drop a comment below to grab your first bonus coins, and see if you can pull a Secret Rare 2015 Joo Min-kyu or Supporters Drums.
 

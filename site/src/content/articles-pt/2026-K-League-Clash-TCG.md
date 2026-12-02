@@ -90,7 +90,7 @@ O jogo está integrado ao site inteiro:
 
 - **Leia Resumos e Artigos:** Cada artigo ou resumo de rodada lido dá **+15 Moedas**, e a cada **3 leituras únicas** você ganha **1 Pacote Misterioso grátis** direto no K League Clash.
 - **Deixe Comentários de Torcedor:** Role até o fim de qualquer matéria (inclusive esta!) e deixe sua opinião. Comentar em uma página rende **+25 Moedas**, e a cada **2 páginas comentadas** você recebe mais **1 Pacote Misterioso grátis**.
-- **Explore o Fliperama de Mokdong:** Reorganizamos o [Fliperama](/pt/play) com o K League Clash TCG em destaque ao lado dos 6 melhores jogos da casa (**Liga Cabeça a Cabeça**, **Defend Mokdong**, **Mascot Kart**, **Noite de Quiz E-Land**, **Seoul Song Rhythm** e **Embaixadinha do Leoul**).
+- **Explore o Fliperama de Mokdong:** Reorganizamos o [Fliperama](/pt/play) com o K League Clash TCG em destaque ao lado dos 6 melhores jogos da casa (**Liga Cabeça a Cabeça**, **Defend Mokdong**, **Leoul Racing**, **Noite de Quiz E-Land**, **Seoul Song Rhythm** e **Embaixadinha do Leoul**).
 
 Esta é a **Coleção Base: Edição Mokdong (112 cartas)**, disponível em português, inglês e coreano, com uma futura **Expansão 2: Estrelas Rivais da K League 2** já no radar. Abra seus dois pacotes iniciais, deixe um comentário aqui embaixo para ganhar suas primeiras moedas extras e tente tirar o Joo Min-kyu 2015 Secret Rare ou a Caixa da Torcida.
 

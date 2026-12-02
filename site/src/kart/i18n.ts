@@ -91,10 +91,10 @@ const ord = (n: number) => {
 
 export const KART_STRINGS: Record<Locale, KartStrings> = {
   en: {
-    pageTitle: "Mascot Kart | Seoul E-Land Digest",
-    pageDescription: "A KartRider-style kart race: drive Leoul or Lenyang against the 16 other K League 2 mascots on eight tracks from Mokdong to Busan, with drifts, boosters and water balloons.",
+    pageTitle: "Leoul Racing | Seoul E-Land Digest",
+    pageDescription: "A drifting kart race: drive Leoul or Lenyang against the 16 other K League 2 mascots on eight tracks from Mokdong to Busan, with drifts, boosters and water balloons.",
     eyebrow: "New browser game",
-    heading: "Mascot Kart",
+    heading: "Leoul Racing",
     intro: "Drift, boost and throw water balloons as Leoul or Lenyang against the mascots of the other 16 K League 2 clubs. Two cups and eight tracks, from Mokdong Stadium to the Gwangan Bridge.",
     translateLabel: "Português",
     translateAria: "Play in Portuguese",
@@ -201,10 +201,10 @@ export const KART_STRINGS: Record<Locale, KartStrings> = {
       "Leoul and Lenyang belong to Seoul E-Land FC. The other mascots belong to Ansan Greeners FC, Busan IPark, Cheonan City FC, Chungbuk Cheongju FC, Chungnam Asan FC, Daegu FC, Gimhae FC 2008, Gimpo FC, Gyeongnam FC, Hwaseong FC, Jeonnam Dragons, Paju Frontier FC, Seongnam FC, Suwon FC, Suwon Samsung Bluewings and Yongin FC, and are used with permission. Songs 서울의 노래 (2024 ver) and 사랑하는 나의 서울 이랜드 (2022 ver) used with Seoul E-Land FC's permission. Inspired by Nexon's KartRider. Tracks, karts and landmarks modelled in Blender for this game. Fan-made game, not an official club or Nexon product.",
   },
   pt: {
-    pageTitle: "Mascot Kart: a corrida dos mascotes | Seoul E-Land Digest",
-    pageDescription: "Uma corrida de kart no estilo KartRider: pilote o Leoul ou o Lenyang contra os 16 outros mascotes da K League 2 em oito pistas, de Mokdong a Busan, com drifts, turbos e balões d'água.",
+    pageTitle: "Leoul Racing: a corrida dos mascotes | Seoul E-Land Digest",
+    pageDescription: "Uma corrida de kart com drift: pilote o Leoul ou o Lenyang contra os 16 outros mascotes da K League 2 em oito pistas, de Mokdong a Busan, com drifts, turbos e balões d'água.",
     eyebrow: "Novo jogo no navegador",
-    heading: "Mascot Kart",
+    heading: "Leoul Racing",
     intro: "Faça drift, use turbos e jogue balões d'água com o Leoul ou o Lenyang contra os mascotes dos outros 16 clubes da K League 2. Duas copas e oito pistas, do Estádio de Mokdong à Ponte Gwangan.",
     translateLabel: "English",
     translateAria: "Jogar em inglês",
