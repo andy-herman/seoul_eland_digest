@@ -1,7 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import HeaderFeature from "./HeaderFeature.astro";
-import { fixtures, season } from "../data/matches";
+import { allFixtures, season } from "../data/matches";
+import { roundText } from "../lib/matchMeta";
 import { getPreMatchPreviewForRound } from "../lib/prematchPreviews";
 import { getTeamLogo } from "../lib/teamLogos";
 import { stripBase, withBase } from "../lib/paths";
@@ -196,7 +197,7 @@ function isActive(href: string) {
 // Featured slots. Same sources the matches page uses: fixtures for the
 // latest result and the next match, the digest collection for the report
 // link, the preview files for the next match's preview.
-const schedule = [...fixtures].sort((a, b) => a.round - b.round);
+const schedule = [...allFixtures].sort((a, b) => a.round - b.round);
 const lastResult = schedule.filter((match) => match.result !== "TBD").at(-1);
 const nextMatch = schedule.find((match) => match.result === "TBD");
 
@@ -242,7 +243,7 @@ if (lastResult) {
     href: lastDigest ? `${prefix}/rounds/${lastDigest.id.replace(/\.md$/, "")}` : `${prefix}/matches`,
     opponent: displayTeam(lastResult.opponent),
     logo: getTeamLogo(lastResult.opponent),
-    meta: `${lang === "ko" ? `${lastResult.round}라운드` : `${t.round} ${lastResult.round}`} · ${t.venue[lastResult.venue]} · ${formatDate(lastResult.date)}`,
+    meta: `${roundText(lastResult.round, lastResult.stage, lang)} · ${t.venue[lastResult.venue]} · ${formatDate(lastResult.date)}`,
     result: lastResult.result,
   });
 }
@@ -254,7 +255,7 @@ if (nextMatch) {
     href: nextPreview ? `${prefix}/previews/${nextPreview.slug}` : `${prefix}/matches`,
     opponent: displayTeam(nextMatch.opponent),
     logo: getTeamLogo(nextMatch.opponent),
-    meta: `${lang === "ko" ? `${nextMatch.round}라운드` : `${t.round} ${nextMatch.round}`} · ${t.venue[nextMatch.venue]}`,
+    meta: `${roundText(nextMatch.round, nextMatch.stage, lang)} · ${t.venue[nextMatch.venue]}`,
     chipDate: formatDate(nextMatch.date),
     chipTime: formatKickoff(nextMatch.time),
   });

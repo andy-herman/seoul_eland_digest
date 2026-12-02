@@ -10,6 +10,8 @@ export type MatchFixture = {
   stadium: string;
   homeScore?: number;
   awayScore?: number;
+  /** Playoff matches only: "playoff-semi-final" or "playoff-final" (see lib/matchMeta stageLabel). */
+  stage?: string;
 };
 
 export type ScheduleSection = {
@@ -35,6 +37,12 @@ export const scheduleSections: ScheduleSection[] = [
     id: "round-robin-2",
     label: "Round robin 2",
     rounds: [18, 34],
+    status: "published",
+  },
+  {
+    id: "playoffs",
+    label: "Playoffs",
+    rounds: [35, 36],
     status: "published",
   },
 ];
@@ -194,3 +202,14 @@ export const fixtures: MatchFixture[] = [
   { round: 33, date: "2026-11-22", time: "16:30", venue: "home", opponent: "Chungnam Asan", stadium: "Mokdong Stadium", homeScore: 1, awayScore: 1, result: "D 1-1" },
   { round: 34, date: "2026-11-29", time: "14:00", venue: "away", opponent: "Gyeongnam", stadium: "Changwon Football Center", homeScore: 0, awayScore: 2, result: "W 2-0" },
 ];
+
+// The K League 2 promotion playoffs. Kept apart from `fixtures` so league-only
+// consumers (season record, quiz, Take Five levels, player match counts) are
+// unchanged; the header and the Matches page read `allFixtures`. `round` is
+// 35 for the semi-final and 36 for the final, matching the digests and previews.
+export const playoffFixtures: MatchFixture[] = [
+  { round: 35, stage: "playoff-semi-final", date: "2026-12-02", time: "19:00", venue: "home", opponent: "Busan IPark", stadium: "Mokdong Stadium", homeScore: 1, awayScore: 1, result: "D 1-1" },
+  { round: 36, stage: "playoff-final", date: "2026-12-05", time: "16:30", venue: "home", opponent: "Daegu FC", stadium: "Mokdong Stadium", result: "TBD" },
+];
+
+export const allFixtures: MatchFixture[] = [...fixtures, ...playoffFixtures];
