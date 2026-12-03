@@ -85,7 +85,7 @@ const labels = isKorean
     <div class="min-w-0">
       <p class="eyebrow">{labels.eyebrow}</p>
       <p class="latest-match-meta mt-1 text-sm font-bold uppercase tracking-[0.14em]" style="color: var(--color-muted);">
-        {roundLabel} · {dateLabel}
+        <span class="whitespace-nowrap">{roundLabel}</span> · <span class="whitespace-nowrap">{dateLabel}</span>
       </p>
     </div>
     <ResultBadge result={result} size="sm" locale={locale} />
