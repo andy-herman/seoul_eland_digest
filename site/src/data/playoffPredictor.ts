@@ -64,12 +64,15 @@ export const PLAYOFF_RESULTS: Partial<Record<"semi1" | "semi2" | "final", Playof
   // Daegu FC 1-1 Hwaseong FC (Plana 46', Cesinha). Draws, so both higher seeds go through.
   semi1: { score: "1-1" },
   semi2: { score: "1-1" },
+  // 2026-12-05: Seoul E-Land 0-2 Daegu FC (Seraphim 18', Ko Jae-hyun 66'). Daegu promoted;
+  // Seoul E-Land play Gwangju FC in the promotion-relegation tie.
+  final: { score: "0-2" },
 };
 
 /**
  * The promotion-relegation tie for the final's loser. Gwangju FC are 12th in K League 1
  * and cannot leave it; Gimcheon Sangmu cannot finish 12th, so the tie is played: leg 1 on
- * December 9 at the K League 2 club's ground, leg 2 on December 13 at Gwangju World Cup
+ * December 9 at the K League 2 club's ground, leg 2 on December 12 (corrected from December 13 on 2026-12-05, per the league schedule announced December 4) at Gwangju World Cup
  * Stadium, aggregate score, then extra time and penalties, no away goals.
  *
  * The engine rates K League 2 clubs only. Until November 29 the default was the plain
@@ -81,6 +84,9 @@ export const PLAYOFF_RESULTS: Partial<Record<"semi1" | "semi2" | "final", Playof
  * after: -0.38, the same as the average K League 1 club in past ties). Seoul E-Land (+0.66
  * goal difference per game) are a little stronger than the average K League 2 side in those
  * ties (+0.47). Plausible range 44 to 52 percent. The reader can still move it.
+ *
+ * 2026-12-05 refit (research/data/step5.py): Gwangju's final K1 match (Anyang 1-0 Gwangju)
+ * added; post-July rating -0.41; Seoul 48.6 percent, range 46 to 51.
  */
 export const K1_TIE = {
   opponent: "Gwangju FC",
@@ -89,17 +95,17 @@ export const K1_TIE = {
   recentK2Wins: 2,
   recentTies: 8,
   /** Seoul E-Land's chance in the tie from the fitted cross-league model (research/data/step3.py). */
-  defaultK2Chance: 0.47,
-  rangeLow: 0.44,
-  rangeHigh: 0.52,
+  defaultK2Chance: 0.486,
+  rangeLow: 0.46,
+  rangeHigh: 0.51,
   /** The default before the model was fitted, kept so the page can say what changed. */
   previousDefault: 7 / 16,
-  revisedOn: "2026-11-29",
+  revisedOn: "2026-12-05",
   gwangjuBefore: -0.91,
-  gwangjuAfter: -0.38,
+  gwangjuAfter: -0.41,
   pastK1Average: -0.38,
   leg1Date: "2026-12-09",
-  leg2Date: "2026-12-13",
+  leg2Date: "2026-12-12",
 };
 
 /** Who goes through a playoff match given its result, home side first. A draw sends the home (higher-placed) club through. */

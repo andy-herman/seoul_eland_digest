@@ -25,7 +25,7 @@ The arithmetic is worth doing once, because it explains everything else. Twelve 
 | 1st in K League 2 | Suwon Samsung | Finish top | Promoted as champions |
 | 2nd in K League 2 | Suwon FC | Finish second | Promoted |
 | Playoff winner | Seoul E-Land or Daegu | Win the final, or draw it as the higher seed | Decided Saturday |
-| Playoff loser | Seoul E-Land or Daegu | Beat Gwangju FC, K League 1's 12th-placed club, over two legs | December 9 and 13 |
+| Playoff loser | Seoul E-Land or Daegu | Beat Gwangju FC, K League 1's 12th-placed club, over two legs | December 9 and 12 |
 
 Compare 2025, when only the champion went up automatically, the runner-up had to beat K League 1's 11th-placed club over two legs, and the playoff winner had to beat the 10th-placed club. This year only one K League 2 club has to play a top-flight side at all, and only after it has lost.
 
@@ -41,7 +41,7 @@ Compare 2025, when only the champion went up automatically, the runner-up had to
 | Draw | **Promoted to K League 1** | To the tie with Gwangju |
 | Daegu win | To the tie with Gwangju | Promoted to K League 1 |
 
-**Promotion-relegation tie, December 9 and 13.** The final's loser plays Gwangju FC, who finished bottom of K League 1. The first leg is at the K League 2 club's ground on Wednesday December 9 and the second at Gwangju World Cup Stadium on Sunday December 13. This one is decided on aggregate, and here the knockout rules change: if the aggregate is level, there is extra time and then penalties, and away goals do not count. The higher seed has no draw in hand in this tie. The winner plays in K League 1 in 2027.
+**Promotion-relegation tie, December 9 and 12.** The final's loser plays Gwangju FC, who finished bottom of K League 1. The first leg is at the K League 2 club's ground on Wednesday December 9 and the second at Gwangju World Cup Stadium on Saturday December 12 (corrected on December 5: we first gave Sunday December 13). This one is decided on aggregate, and here the knockout rules change: if the aggregate is level, there is extra time and then penalties, and away goals do not count. The higher seed has no draw in hand in this tie. The winner plays in K League 1 in 2027.
 
 One clause never came into play. Had Gimcheon finished 12th in K League 1, there would have been no relegation tie, and the K League 2 final would have become a two-legged match with only its winner going up ([Sports Kyunghyang](https://sports.khan.co.kr/article/202610281645003)). Gimcheon could no longer finish 12th after their 1-1 draw at Gwangju on October 31, so Saturday stays a single match and the loser keeps a second chance.
 
