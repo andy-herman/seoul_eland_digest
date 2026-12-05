@@ -29,7 +29,7 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs]
 | Jogo | Final dos playoffs, sábado 05/12/2026, 16:30 (horário da Coreia), Estádio de Mokdong |
 | Formato | Jogo único, 90 minutos, sem prorrogação nem pênaltis. O empate dá o acesso ao Seoul, o clube mais bem colocado |
 | Mando | Seoul em casa |
-| O que está em jogo | O vencedor sobe para a K League 1. O perdedor enfrenta o Gwangju FC (12º da K1) em dois jogos, em 9 e 13 de dezembro |
+| O que está em jogo | O vencedor sobe para a K League 1. O perdedor enfrenta o Gwangju FC (12º da K1) em dois jogos, em 9 e 12 de dezembro (corrigido em 5 de dezembro; antes dizia 13) |
 | Posição final do Seoul | 3º, 61 pontos, 18-7-7, 60-39 (+21) |
 | Posição final do Daegu | 4º, 60 pontos, 17-9-6, 62-41 (+21) |
 | Confrontos em 2026 | 5ª rodada (29/03/2026): Daegu 1-3 Seoul E-Land no Daegu iM Bank Park. 27ª rodada (19/09/2026): Seoul E-Land 2-1 Daegu em Mokdong |

@@ -100,7 +100,7 @@ The playoff semi-finals do not change the league table. The bracket after Wednes
 
 ## Looking Ahead
 
-**Playoff final: Seoul E-Land v Daegu FC, Saturday December 5, Mokdong Stadium.** One match, under the same format as Wednesday, with Seoul the higher-placed club (61 points to Daegu's 60). Seoul won both league meetings this season, which Kim Do-gyun says means nothing now. Since Round 16 Daegu have scored 21 goals from the 76th minute on, and 18 goals by substitutes, the most dangerous late profile of any side in the playoffs by our club dossier's count, and Cesinha has just rescued them again. Seoul have three days to recover, and Oh In-pyo is a doubt. Win, and Seoul E-Land are in K League 1 for the first time. Lose, and they play Gwangju FC on December 9 and 13.
+**Playoff final: Seoul E-Land v Daegu FC, Saturday December 5, Mokdong Stadium.** One match, under the same format as Wednesday, with Seoul the higher-placed club (61 points to Daegu's 60). Seoul won both league meetings this season, which Kim Do-gyun says means nothing now. Since Round 16 Daegu have scored 21 goals from the 76th minute on, and 18 goals by substitutes, the most dangerous late profile of any side in the playoffs by our club dossier's count, and Cesinha has just rescued them again. Seoul have three days to recover, and Oh In-pyo is a doubt. Win, and Seoul E-Land are in K League 1 for the first time. Lose, and they play Gwangju FC on December 9 and 12. *(Corrected on December 5: we first gave December 13 for leg 2; the league schedule puts it on Saturday, December 12.)*
 
 ## My Honest Read
 

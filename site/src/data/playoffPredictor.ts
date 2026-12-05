@@ -84,6 +84,9 @@ export const PLAYOFF_RESULTS: Partial<Record<"semi1" | "semi2" | "final", Playof
  * after: -0.38, the same as the average K League 1 club in past ties). Seoul E-Land (+0.66
  * goal difference per game) are a little stronger than the average K League 2 side in those
  * ties (+0.47). Plausible range 44 to 52 percent. The reader can still move it.
+ *
+ * 2026-12-05 refit (research/data/step5.py): Gwangju's final K1 match (Anyang 1-0 Gwangju)
+ * added; post-July rating -0.41; Seoul 48.6 percent, range 46 to 51.
  */
 export const K1_TIE = {
   opponent: "Gwangju FC",
@@ -92,14 +95,14 @@ export const K1_TIE = {
   recentK2Wins: 2,
   recentTies: 8,
   /** Seoul E-Land's chance in the tie from the fitted cross-league model (research/data/step3.py). */
-  defaultK2Chance: 0.47,
-  rangeLow: 0.44,
-  rangeHigh: 0.52,
+  defaultK2Chance: 0.486,
+  rangeLow: 0.46,
+  rangeHigh: 0.51,
   /** The default before the model was fitted, kept so the page can say what changed. */
   previousDefault: 7 / 16,
-  revisedOn: "2026-11-29",
+  revisedOn: "2026-12-05",
   gwangjuBefore: -0.91,
-  gwangjuAfter: -0.38,
+  gwangjuAfter: -0.41,
   pastK1Average: -0.38,
   leg1Date: "2026-12-09",
   leg2Date: "2026-12-12",

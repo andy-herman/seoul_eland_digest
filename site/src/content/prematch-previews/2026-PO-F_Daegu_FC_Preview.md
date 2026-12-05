@@ -29,7 +29,7 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs]
 | Fixture | Playoff final, Saturday 2026-12-05, 16:30 KST, Mokdong Stadium |
 | Format | One match, 90 minutes, no extra time or penalties. A draw promotes Seoul, the higher-placed club |
 | Venue for Seoul | Home |
-| Prize | The winner is promoted to K League 1. The loser plays Gwangju FC (K1 12th) over two legs on December 9 and 13 |
+| Prize | The winner is promoted to K League 1. The loser plays Gwangju FC (K1 12th) over two legs on December 9 and 12 (corrected on December 5 from December 13) |
 | Seoul final position | 3rd, 61 points, 18-7-7, 60-39 (+21) |
 | Daegu final position | 4th, 60 points, 17-9-6, 62-41 (+21) |
 | 2026 meetings | R5 (2026-03-29): Daegu 1-3 Seoul E-Land at Daegu iM Bank Park. R27 (2026-09-19): Seoul E-Land 2-1 Daegu at Mokdong |
