@@ -64,12 +64,15 @@ export const PLAYOFF_RESULTS: Partial<Record<"semi1" | "semi2" | "final", Playof
   // Daegu FC 1-1 Hwaseong FC (Plana 46', Cesinha). Draws, so both higher seeds go through.
   semi1: { score: "1-1" },
   semi2: { score: "1-1" },
+  // 2026-12-05: Seoul E-Land 0-2 Daegu FC (Seraphim 18', Ko Jae-hyun 66'). Daegu promoted;
+  // Seoul E-Land play Gwangju FC in the promotion-relegation tie.
+  final: { score: "0-2" },
 };
 
 /**
  * The promotion-relegation tie for the final's loser. Gwangju FC are 12th in K League 1
  * and cannot leave it; Gimcheon Sangmu cannot finish 12th, so the tie is played: leg 1 on
- * December 9 at the K League 2 club's ground, leg 2 on December 13 at Gwangju World Cup
+ * December 9 at the K League 2 club's ground, leg 2 on December 12 (corrected from December 13 on 2026-12-05, per the league schedule announced December 4) at Gwangju World Cup
  * Stadium, aggregate score, then extra time and penalties, no away goals.
  *
  * The engine rates K League 2 clubs only. Until November 29 the default was the plain
@@ -99,7 +102,7 @@ export const K1_TIE = {
   gwangjuAfter: -0.38,
   pastK1Average: -0.38,
   leg1Date: "2026-12-09",
-  leg2Date: "2026-12-13",
+  leg2Date: "2026-12-12",
 };
 
 /** Who goes through a playoff match given its result, home side first. A draw sends the home (higher-placed) club through. */

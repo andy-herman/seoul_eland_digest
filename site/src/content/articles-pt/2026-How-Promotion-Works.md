@@ -25,7 +25,7 @@ Vale fazer a conta uma vez, porque ela explica todo o resto. Doze clubes da K Le
 | 1º na K League 2 | Suwon Samsung | Terminar em primeiro | Promovido como campeão |
 | 2º na K League 2 | Suwon FC | Terminar em segundo | Promovido |
 | Vencedor do playoff | Seoul E-Land ou Daegu | Vencer a final, ou empatá-la como mais bem colocado | Decidido no sábado |
-| Perdedor do playoff | Seoul E-Land ou Daegu | Vencer o Gwangju FC, 12º da K League 1, em dois jogos | 9 e 13 de dezembro |
+| Perdedor do playoff | Seoul E-Land ou Daegu | Vencer o Gwangju FC, 12º da K League 1, em dois jogos | 9 e 12 de dezembro |
 
 Compare com 2025, quando só o campeão subia direto, o vice tinha de vencer o 11º da K League 1 em dois jogos e o vencedor do playoff tinha de vencer o 10º. Neste ano, só um clube da K League 2 precisa enfrentar um time da elite, e apenas depois de ter perdido.
 
@@ -41,7 +41,7 @@ Compare com 2025, quando só o campeão subia direto, o vice tinha de vencer o 1
 | Empate | **Sobe para a K League 1** | Vai ao confronto com o Gwangju |
 | Vitória do Daegu | Vai ao confronto com o Gwangju | Sobe para a K League 1 |
 
-**Playoff de acesso e rebaixamento, 9 e 13 de dezembro.** O perdedor da final enfrenta o Gwangju FC, lanterna da K League 1. O jogo de ida é no estádio do clube da K League 2, na quarta-feira, 9 de dezembro, e o de volta no Estádio Gwangju World Cup, no domingo, 13 de dezembro. Este é decidido no agregado, e aqui as regras mudam: se o agregado terminar empatado, há prorrogação e depois pênaltis, e o gol fora de casa não vale. Ninguém tem a vantagem do empate neste confronto. O vencedor joga a K League 1 em 2027.
+**Playoff de acesso e rebaixamento, 9 e 12 de dezembro.** O perdedor da final enfrenta o Gwangju FC, lanterna da K League 1. O jogo de ida é no estádio do clube da K League 2, na quarta-feira, 9 de dezembro, e o de volta no Estádio Gwangju World Cup, no sábado, 12 de dezembro (corrigido em 5 de dezembro: antes informamos domingo, 13 de dezembro). Este é decidido no agregado, e aqui as regras mudam: se o agregado terminar empatado, há prorrogação e depois pênaltis, e o gol fora de casa não vale. Ninguém tem a vantagem do empate neste confronto. O vencedor joga a K League 1 em 2027.
 
 Uma cláusula nunca entrou em jogo. Se o Gimcheon tivesse terminado em 12º na K League 1, não haveria confronto de rebaixamento, e a final da K League 2 seria disputada em ida e volta, com apenas o vencedor subindo ([Sports Kyunghyang](https://sports.khan.co.kr/article/202610281645003)). O Gimcheon deixou de poder terminar em 12º após o empate por 1 a 1 em Gwangju em 31 de outubro, então o sábado segue como jogo único e o perdedor mantém uma segunda chance.
 

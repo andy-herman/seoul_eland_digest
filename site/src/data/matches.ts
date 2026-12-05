@@ -10,7 +10,7 @@ export type MatchFixture = {
   stadium: string;
   homeScore?: number;
   awayScore?: number;
-  /** Playoff matches only: "playoff-semi-final" or "playoff-final" (see lib/matchMeta stageLabel). */
+  /** Playoff matches only: "playoff-semi-final", "playoff-final", "promotion-playoff-leg-1" or "promotion-playoff-leg-2" (see lib/matchMeta stageLabel). */
   stage?: string;
 };
 
@@ -42,7 +42,7 @@ export const scheduleSections: ScheduleSection[] = [
   {
     id: "playoffs",
     label: "Playoffs",
-    rounds: [35, 36],
+    rounds: [35, 38],
     status: "published",
   },
 ];
@@ -206,10 +206,13 @@ export const fixtures: MatchFixture[] = [
 // The K League 2 promotion playoffs. Kept apart from `fixtures` so league-only
 // consumers (season record, quiz, Take Five levels, player match counts) are
 // unchanged; the header and the Matches page read `allFixtures`. `round` is
-// 35 for the semi-final and 36 for the final, matching the digests and previews.
+// 35 for the semi-final, 36 for the final and 37-38 for the two legs of the
+// promotion-relegation tie against Gwangju FC, matching the digests and previews.
 export const playoffFixtures: MatchFixture[] = [
   { round: 35, stage: "playoff-semi-final", date: "2026-12-02", time: "19:00", venue: "home", opponent: "Busan IPark", stadium: "Mokdong Stadium", homeScore: 1, awayScore: 1, result: "D 1-1" },
-  { round: 36, stage: "playoff-final", date: "2026-12-05", time: "16:30", venue: "home", opponent: "Daegu FC", stadium: "Mokdong Stadium", result: "TBD" },
+  { round: 36, stage: "playoff-final", date: "2026-12-05", time: "16:30", venue: "home", opponent: "Daegu FC", stadium: "Mokdong Stadium", homeScore: 0, awayScore: 2, result: "L 0-2" },
+  { round: 37, stage: "promotion-playoff-leg-1", date: "2026-12-09", time: "19:00", venue: "home", opponent: "Gwangju FC", stadium: "Mokdong Stadium", result: "TBD" },
+  { round: 38, stage: "promotion-playoff-leg-2", date: "2026-12-12", time: "14:00", venue: "away", opponent: "Gwangju FC", stadium: "Gwangju World Cup Stadium", result: "TBD" },
 ];
 
 export const allFixtures: MatchFixture[] = [...fixtures, ...playoffFixtures];

@@ -63,9 +63,9 @@ export function reviewTitle(round: number, opponent: string, venue: string | und
   const line = scoreLine(opponent, venue, result, locale);
   const label = stageLabel(stage, locale);
   if (label) {
-    if (locale === "ko") return `${line} | K리그2 ${label} 리뷰`;
-    if (locale === "pt") return `${line}: ${label} da K League 2`;
-    return `${line}: K League 2 ${label} Report`;
+    if (locale === "ko") return `${line} | ${leagueOf(stage, "ko")} ${label} 리뷰`;
+    if (locale === "pt") return `${line}: ${label} da ${leagueOf(stage, "en")}`;
+    return `${line}: ${leagueOf(stage, "en")} ${label} Report`;
   }
   if (locale === "ko") return `${line} | K리그2 ${round}라운드 리뷰`;
   if (locale === "pt") return `${line}: rodada ${round} da K League 2`;
@@ -78,7 +78,16 @@ export function reviewTitle(round: number, opponent: string, venue: string | und
 const STAGE_LABEL: Record<string, Record<MatchLocale, string>> = {
   "playoff-semi-final": { en: "Playoff Semi-Final", pt: "semifinal dos playoffs", ko: "준플레이오프" },
   "playoff-final": { en: "Playoff Final", pt: "final dos playoffs", ko: "플레이오프" },
+  "promotion-playoff-leg-1": { en: "Promotion-Relegation Playoff, Leg 1", pt: "partida de ida do playoff de acesso", ko: "승강 플레이오프 1차전" },
+  "promotion-playoff-leg-2": { en: "Promotion-Relegation Playoff, Leg 2", pt: "partida de volta do playoff de acesso", ko: "승강 플레이오프 2차전" },
 };
+
+/** The tie against K League 1's bottom club is a K League match, not a K League 2 one. */
+export function leagueOf(stage: string | undefined, locale: MatchLocale) {
+  const k1k2 = stage?.startsWith("promotion-playoff");
+  if (locale === "ko") return k1k2 ? "K리그" : "K리그2";
+  return k1k2 ? "K League" : "K League 2";
+}
 
 export function stageLabel(stage: string | undefined, locale: MatchLocale) {
   return stage ? STAGE_LABEL[stage]?.[locale] : undefined;
@@ -97,9 +106,9 @@ export function previewTitle(round: number | string, opponent: string, venue: st
   const line = fixtureLine(opponent, venue, locale);
   const label = stageLabel(stage, locale);
   if (label) {
-    if (locale === "ko") return `${line} 프리뷰 | K리그2 ${label}`;
-    if (locale === "pt") return `${line}: prévia da ${label} da K League 2`;
-    return `${line}: K League 2 ${label} Preview`;
+    if (locale === "ko") return `${line} 프리뷰 | ${leagueOf(stage, "ko")} ${label}`;
+    if (locale === "pt") return `${line}: prévia da ${label} da ${leagueOf(stage, "en")}`;
+    return `${line}: ${leagueOf(stage, "en")} ${label} Preview`;
   }
   if (locale === "ko") return `${line} 프리뷰 | K리그2 ${round}라운드`;
   if (locale === "pt") return `${line}: prévia da rodada ${round} da K League 2`;
@@ -154,10 +163,10 @@ export function reviewDescription(
   const stage = stageLabel(data.stage, locale);
   const lead =
     locale === "ko"
-      ? `${when} K리그2 ${stage ?? `${data.round}라운드`}, ${line}.`
+      ? `${when} ${leagueOf(data.stage, "ko")} ${stage ?? `${data.round}라운드`}, ${line}.`
       : locale === "pt"
-        ? `${line}, ${stage ?? `rodada ${data.round}`} da K League 2, ${when}.`
-        : `${line}, K League 2 ${stage ?? `Round ${data.round}`}, ${when}.`;
+        ? `${line}, ${stage ?? `rodada ${data.round}`} da ${leagueOf(data.stage, "en")}, ${when}.`
+        : `${line}, ${leagueOf(data.stage, "en")} ${stage ?? `Round ${data.round}`}, ${when}.`;
   return clip(lede ? `${lead} ${lede}` : lead, locale === "ko" ? 150 : 160);
 }
 
@@ -172,9 +181,9 @@ export function previewDescription(
   const stage = stageLabel(data.stage, locale);
   const lead =
     locale === "ko"
-      ? `${when ? `${when} ` : ""}K리그2 ${stage ?? `${data.round}라운드`} ${line}.`
+      ? `${when ? `${when} ` : ""}${leagueOf(data.stage, "ko")} ${stage ?? `${data.round}라운드`} ${line}.`
       : locale === "pt"
-        ? `${line}, ${stage ?? `rodada ${data.round}`} da K League 2${when ? `, ${when}` : ""}.`
-        : `${line}, K League 2 ${stage ?? `Round ${data.round}`}${when ? `, ${when}` : ""}.`;
+        ? `${line}, ${stage ?? `rodada ${data.round}`} da ${leagueOf(data.stage, "en")}${when ? `, ${when}` : ""}.`
+        : `${line}, ${leagueOf(data.stage, "en")} ${stage ?? `Round ${data.round}`}${when ? `, ${when}` : ""}.`;
   return clip(`${lead} ${summary}`, locale === "ko" ? 150 : 160);
 }
