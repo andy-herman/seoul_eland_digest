@@ -1,5 +1,5 @@
 ---
-title: "The Left Foot and the Lighthouse: Euller, Park Jae-yong and the 26 Goals That Carried Seoul E-Land"
+title: "Mokdong's Twin Cannons: Euller, Park Jae-yong and the 26 Goals That Carried Seoul E-Land"
 description: "Both were named to the K League 2 Best XI, and Euller was named MVP. Between them they scored 26 of Seoul E-Land's 60 league goals and were worth about 24 of their 61 points. They are not the partnership the word 'duo' suggests, and one of them almost never scored against the league's best sides. What the season's data says about the pair, and what it means for Gwangju."
 date: 2026-12-07
 series: "Feature"
@@ -94,8 +94,8 @@ Gwangju are a different problem. They conceded 76 goals in 38 K League 1 matches
 2. **Park should start.** Our [leg 1 preview](/previews/2026-pr-l1-gwangju-fc-preview) raised the case for Kim Hyun "alongside or instead of" Park. Alongside, yes: the two tall forwards gave Seoul their best spell against Daegu. Instead of, no. Park's record against good sides is the best evidence anyone in the squad has of scoring against a better defense, which is what a K1 back five is.
 3. **Euller is the bigger question.** His season says he decides matches against teams that cannot stop his left foot, and struggles to against teams that can. Gwangju's numbers say their defense can be beaten, but it is a K1 defense, and the step up cuts against him. If he scores on Wednesday, the top-six split will look like noise. If he does not, it will look like a ceiling.
 
-None of this changes our published forecast for the tie, which stays as it was on [the Playoff Predictor](/playoffs): 48.6 percent from the model, about 44 percent on our own read. It does sharpen what to watch. Seoul do not need the two of them to become a partnership in two matches. They need the one thing the pair did together all season, the left foot finding the lighthouse, to happen once or twice more.
+None of this changes our published forecast for the tie, which stays as it was on [the Playoff Predictor](/playoffs): 48.6 percent from the model, about 44 percent on our own read. It does sharpen what to watch. Seoul do not need the two of them to become a partnership in two matches. They need the one thing the pair did together all season, Euller's left foot finding Park's head, to happen once or twice more.
 
-## Why "the Left Foot and the Lighthouse"
+## Why "Mokdong's Twin Cannons"
 
-"Dynamic duo" was the first name that came to mind, and the data argues against it: these two rarely played off each other. The name we chose describes what each actually is. Euller is the left foot that every opponent plans for, from the right wing, the corner flag and the penalty spot. Park, 191 centimeters, is the fixed point in the box that the long ball, the cross and the scramble all look for. Their best moments together, like the equalizer against Busan, were exactly that: one delivering, the other standing tall.
+"Dynamic duo" was the first name that came to mind, and the data argues against it: these two rarely played off each other. Korean football already has the right word. A club's two main scorers are its 쌍포 (ssangpo), its twin cannons, and the image fits this pair better than any partnership label. Two cannons do not need each other to fire. Euller fires from the right wing, the corner flag and the penalty spot; Park, 191 centimeters, fires from wherever the long ball, the cross or the scramble drops in the box. When they did line up together, as with the equalizer against Busan, it was one loading and the other firing. Mokdong is where they did most of it, and where they will try again on Wednesday.
