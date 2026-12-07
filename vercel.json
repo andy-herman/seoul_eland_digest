@@ -52,6 +52,21 @@
       "permanent": true
     },
     {
+      "source": "/articles/2026-the-left-foot-and-the-lighthouse",
+      "destination": "/articles/2026-mokdongs-twin-cannons",
+      "permanent": true
+    },
+    {
+      "source": "/pt/articles/2026-the-left-foot-and-the-lighthouse",
+      "destination": "/pt/articles/2026-mokdongs-twin-cannons",
+      "permanent": true
+    },
+    {
+      "source": "/ko/articles/2026-the-left-foot-and-the-lighthouse",
+      "destination": "/ko/articles/2026-mokdongs-twin-cannons",
+      "permanent": true
+    },
+    {
       "source": "/:path(.*)",
       "has": [
         {
