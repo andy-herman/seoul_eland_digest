@@ -50,6 +50,24 @@ Euller is the first Seoul E-Land player to win the K League 2 MVP. Our nominees 
 
 The other K League 2 awards went to Suwon Samsung: Lee Jung-hyo was named Manager of the Year, his second K League 2 award after 2022, and Go Jong-hyun Young Player of the Year. Lee managed Gwangju until the end of 2025.
 
+## Euller's Year
+
+The numbers behind the award, from Footballist: 30 league appearances, 14 goals and 6 assists, the team lead in both goals and goal involvements, two Round MVP awards, nine Round Best XI selections and eight man-of-the-match awards. That follows a 2025 debut season of 12 goals and 11 assists in 37 league matches. In his acceptance speech, close to tears, he said this season had brought many injuries and setbacks, and that he had worked to keep his level through them.
+
+It did not start well. He went his first nine matches without a goal, and by the end of Round 27 he had eight. What won him the award was what came after the summer.
+
+| Date | Match | Result | Euller |
+|---|---|---|---|
+| Aug 16 | Seoul E-Land v Ansan | W 3-1 | Hat trick, the first of his career; Round MVP |
+| Oct 9 | Gimpo v Seoul E-Land | W 1-0 | The winner |
+| Oct 18 | Seoul E-Land v Gimhae | W 6-2 | Two goals |
+| Oct 31 | Yongin v Seoul E-Land | L 2-4 | An assist |
+| Nov 7 | Seoul E-Land v Jeonnam | W 3-2 | Two goals; Round MVP |
+| Nov 22 | Seoul E-Land v Chungnam Asan | D 1-1 | The opener |
+| Dec 2 | Seoul E-Land v Busan (semi-final) | D 1-1 | The free kick for Park Jae-yong's equalizer |
+
+The Ansan hat trick is the single best match, but the more telling stretch is October and November. With the playoff place still at stake, he scored in four of his last five regular-season appearances, six goals in all, and Seoul took 10 points from those five matches. Those are the matches managers and captains had just played against when they voted. The quieter part of his game counts too: he takes nearly every corner and free kick, and the left-footed delivery that Footballist singled out is the reason Seoul's set pieces were a threat all year.
+
 ## Grading Our Calls
 
 On December 2 we published six probabilities and an expected number of Seoul Best XI places. These are the results.

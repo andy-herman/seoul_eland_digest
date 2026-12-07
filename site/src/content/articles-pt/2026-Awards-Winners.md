@@ -50,6 +50,24 @@ Euller é o primeiro jogador do Seoul E-Land a ganhar o MVP da K League 2. Nosso
 
 Os outros prêmios da K League 2 foram para o Suwon Samsung: Lee Jung-hyo foi eleito o Técnico do Ano, seu segundo prêmio na K League 2 depois de 2022, e Go Jong-hyun, o Jogador Revelação. Lee comandou o Gwangju até o fim de 2025.
 
+## O Ano de Euller
+
+Os números por trás do prêmio, segundo o Footballist: 30 jogos no campeonato, 14 gols e 6 assistências, artilheiro do time e líder em participações em gols, dois prêmios de Craque da Rodada, nove convocações para a Seleção da Rodada e oito prêmios de melhor em campo. Isso depois de uma temporada de estreia, em 2025, com 12 gols e 11 assistências em 37 jogos. No discurso, segurando o choro, ele contou que o ano teve muitas lesões e percalços e que se esforçou para manter o nível mesmo assim.
+
+O começo não foi bom. Ele passou os nove primeiros jogos sem marcar e chegou ao fim da 27ª rodada com oito gols. O que lhe deu o prêmio foi o que veio depois do meio do ano.
+
+| Data | Jogo | Resultado | Euller |
+|---|---|---|---|
+| 16/8 | Seoul E-Land x Ansan | V 3 a 1 | Hat-trick, o primeiro da carreira; Craque da Rodada |
+| 9/10 | Gimpo x Seoul E-Land | V 1 a 0 | Gol da vitória |
+| 18/10 | Seoul E-Land x Gimhae | V 6 a 2 | Dois gols |
+| 31/10 | Yongin x Seoul E-Land | D 2 a 4 | Uma assistência |
+| 7/11 | Seoul E-Land x Jeonnam | V 3 a 2 | Dois gols; Craque da Rodada |
+| 22/11 | Seoul E-Land x Chungnam Asan | E 1 a 1 | Abriu o placar |
+| 2/12 | Seoul E-Land x Busan (semifinal) | E 1 a 1 | Cobrou a falta do gol de empate de Park Jae-yong |
+
+O hat-trick contra o Ansan foi a melhor atuação isolada, mas o trecho que mais diz sobre a temporada é outubro e novembro. Com a vaga nos playoffs ainda em jogo, ele marcou em quatro das últimas cinco partidas da fase regular, seis gols no total, e o Seoul somou 10 pontos nesses cinco jogos. Foram justamente esses os jogos que técnicos e capitães tinham acabado de disputar contra ele quando votaram. A parte menos vistosa do jogo dele também pesa: ele bate quase todos os escanteios e faltas, e a canhota precisa que o Footballist destacou é o motivo de as bolas paradas do Seoul terem sido perigosas o ano inteiro.
+
 ## Avaliando Nossas Apostas
 
 Em 2 de dezembro publicamos seis probabilidades e um número esperado de vagas do Seoul na Seleção. Estes são os resultados.
@@ -73,7 +91,7 @@ A pontuação de Brier é o quadrado da distância entre a probabilidade e o que
 
 A prévia do jogo de ida, publicada em 5 de dezembro, deu ao Seoul 48,6 por cento de chance de vencer o confronto pelo modelo e cerca de 44 por cento pela nossa própria leitura. Nenhum dos dois números muda por causa de hoje. Os motivos são concretos.
 
-**Os prêmios não mudam nada em disponibilidade nem em descanso.** O que de fato pesa na quarta-feira já está na prévia: a lesão na coxa de Oh In-pyo, a ausência de Yoon Seok-ju e um terceiro jogo em oito dias contra um Gwangju que poupou John Iredale e Bah Loua no sábado. Uma cerimônia em Seul dois dias antes de um jogo em casa custa aos premiados parte de uma tarde, nada mais.
+**Os prêmios não mudam nada em disponibilidade nem em descanso.** O que de fato pesa na quarta-feira já está na prévia: a lesão na posterior da coxa de Oh In-pyo, a ausência de Yoon Seok-ju e um terceiro jogo em oito dias contra um Gwangju que poupou John Iredale e Bah Loua no sábado. Uma cerimônia em Seul dois dias antes de um jogo em casa custa aos premiados parte de uma tarde, nada mais.
 
 **Os prêmios medem a fase regular, que o modelo já usa.** A avaliação do Seoul no modelo do confronto vem das 34 rodadas da fase regular, o mesmo conjunto de jogos que os eleitores julgaram. Um MVP e duas vagas na Seleção confirmam que o modelo acerta ao considerar bom o ataque do Seoul. Não são informação nova sobre ele.
 
