@@ -1,12 +1,12 @@
 ---
 title: "The Left Foot and the Lighthouse: Euller, Park Jae-yong and the 26 Goals That Carried Seoul E-Land"
-description: "Both were named to the K League 2 Best XI this morning. Between them they scored 26 of Seoul E-Land's 60 league goals and were worth about 24 of their 61 points. They are not the partnership the word 'duo' suggests, and one of them almost never scored against the league's best sides. What the season's data says about the pair, and what it means for Gwangju."
+description: "Both were named to the K League 2 Best XI, and Euller was named MVP. Between them they scored 26 of Seoul E-Land's 60 league goals and were worth about 24 of their 61 points. They are not the partnership the word 'duo' suggests, and one of them almost never scored against the league's best sides. What the season's data says about the pair, and what it means for Gwangju."
 date: 2026-12-07
 series: "Feature"
 order: 13
 tags: [seoul-eland, feature, euller, park-jae-yong, attack, promotion-playoff, gwangju-fc]
 ---
-The K League named its 2026 K League 2 Best XI this morning, and Seoul E-Land have two players in it: [[Euller]] on the right of midfield and [[Park Jae-yong]] up front. For Euller it is a second Best XI in two seasons. For Park, whose 12 goals were the most by a Korean player in the division, it is the first. The MVP and the other individual awards are decided at this afternoon's ceremony, and we cover them, and grade our calls, in [a separate piece](/articles/2026-awards-nominees).
+The K League named its 2026 K League 2 Best XI this morning, and Seoul E-Land have two players in it: [[Euller]] on the right of midfield and [[Park Jae-yong]] up front. For Euller it is a second Best XI in two seasons. For Park, whose 12 goals were the most by a Korean player in the division, it is the first. At the ceremony this afternoon Euller was also named the K League 2 MVP, edging Suwon Samsung goalkeeper Kim Jun-hong 43.91 to 40.72 on the weighted vote: the managers and captains carried him, while the media preferred Kim (MAXPORTS News). We cover the awards, and grade our calls, in [a separate piece](/articles/2026-awards-nominees).
 
 This one is about the two of them together. Seoul's season is not over: Gwangju FC come to Mokdong on Wednesday for the first leg of the promotion-relegation tie. Before that tie, it is worth being precise about what these two players are, because the obvious description, a "dynamic duo," gets the most interesting thing about them wrong.
 
@@ -71,6 +71,8 @@ Against the other five teams in the top six (Suwon Samsung, Suwon FC, Daegu, Hwa
 | Playoffs | 2 | 0 | | 1 | |
 
 Euller was not absent from those matches. He got 15 shots on target against top-six opponents, almost as many per match as he managed against the rest of the league. He converted one, and that one, at Suwon FC in July, came from Park's pass. Against everyone else, 13 of 32 went in.
+
+The MVP vote does not change this split, and the split does not undo the MVP. Fourteen goals, six assists and every set piece for a third-placed side is an MVP season in a league where most of the opposition is not top six. It does make the split worth taking seriously, because the next opponent is better than any of them.
 
 Two cautions before reading too much into it. The samples are small, and a finishing rate of 7 percent on 15 attempts is the kind of number that regresses hard. And the four penalties all came against weaker sides, which inflates the "rest of the league" column. Even so, the pattern fits what Euller himself said in August, that every opponent now knows what he does and plans for it. The better teams planned better. Park, the less elegant player, scored more often against the top six than against everyone else, from his head, his knee and anything else that arrived. Over the season, his were the more portable goals.
 

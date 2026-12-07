@@ -1,12 +1,12 @@
 ---
 title: "A Canhota e o Farol: Euller, Park Jae-yong e os 26 Gols que Carregaram o Seoul E-Land"
-description: "Os dois foram escolhidos para a Seleção da K League 2 nesta manhã. Juntos marcaram 26 dos 60 gols do Seoul E-Land na liga e valeram cerca de 24 dos 61 pontos do time. Não são a parceria que a palavra 'dupla' sugere, e um deles quase nunca marcou contra os melhores times da liga. O que os dados da temporada dizem sobre a dupla, e o que isso significa contra o Gwangju."
+description: "Os dois foram escolhidos para a Seleção da K League 2, e Euller foi eleito o MVP. Juntos marcaram 26 dos 60 gols do Seoul E-Land na liga e valeram cerca de 24 dos 61 pontos do time. Não são a parceria que a palavra 'dupla' sugere, e um deles quase nunca marcou contra os melhores times da liga. O que os dados da temporada dizem sobre a dupla, e o que isso significa contra o Gwangju."
 date: 2026-12-07
 series: "Especial"
 order: 13
 tags: [seoul-eland, feature, euller, park-jae-yong, attack, promotion-playoff, gwangju-fc]
 ---
-A K League anunciou nesta manhã a Seleção do Campeonato (Best XI) da K League 2 de 2026, e o Seoul E-Land tem dois nomes nela: [[Euller]] pela direita do meio-campo e [[Park Jae-yong]] no ataque. Para Euller é a segunda Seleção em duas temporadas. Para Park, cujos 12 gols foram o maior número de um jogador coreano na divisão, é a primeira. O MVP e os demais prêmios individuais saem na cerimônia desta tarde, e tratamos deles, com a nota das nossas apostas, em [outro texto](/pt/articles/2026-awards-nominees).
+A K League anunciou nesta manhã a Seleção do Campeonato (Best XI) da K League 2 de 2026, e o Seoul E-Land tem dois nomes nela: [[Euller]] pela direita do meio-campo e [[Park Jae-yong]] no ataque. Para Euller é a segunda Seleção em duas temporadas. Para Park, cujos 12 gols foram o maior número de um jogador coreano na divisão, é a primeira. Na cerimônia desta tarde, Euller também foi eleito o MVP da K League 2, superando o goleiro Kim Jun-hong, do Suwon Samsung, por 43,91 a 40,72 na votação ponderada: técnicos e capitães garantiram a vitória dele, enquanto a imprensa preferiu Kim (MAXPORTS News). Tratamos dos prêmios, com a nota das nossas apostas, em [outro texto](/pt/articles/2026-awards-nominees).
 
 Este aqui é sobre os dois juntos. A temporada do Seoul ainda não acabou: o Gwangju FC vem a Mokdong na quarta-feira para o jogo de ida do playoff de acesso e rebaixamento. Antes disso, vale ser preciso sobre o que esses dois jogadores são, porque a descrição óbvia, "dupla dinâmica", erra justamente no que eles têm de mais interessante.
 
@@ -71,6 +71,8 @@ Contra os outros cinco times do G6 (Suwon Samsung, Suwon FC, Daegu, Hwaseong e B
 | Playoffs | 2 | 0 | | 1 | |
 
 Euller não sumiu nesses jogos. Ele acertou 15 finalizações no alvo contra adversários do G6, praticamente a mesma média por jogo que teve contra o resto da liga. Converteu uma, e essa única, no Suwon FC em julho, saiu de um passe de Park. Contra todos os outros, 13 de 32 entraram.
+
+O prêmio de MVP não muda essa divisão, e a divisão não desfaz o prêmio. Catorze gols, seis assistências e todas as bolas paradas de um time que terminou em terceiro formam uma temporada de MVP numa liga em que a maioria dos adversários não está no G6. Mas a divisão merece ser levada a sério, porque o próximo adversário é melhor do que qualquer um deles.
 
 Duas ressalvas antes de tirar conclusões demais. As amostras são pequenas, e um aproveitamento de 7 por cento em 15 tentativas é o tipo de número que regride com força. E os quatro pênaltis vieram todos contra times mais fracos, o que infla a coluna do "resto da liga". Mesmo assim, o padrão bate com o que o próprio Euller disse em agosto, que todo adversário agora sabe o que ele faz e se prepara para isso. Os melhores times se prepararam melhor. Park, o jogador menos elegante, marcou com mais frequência contra o G6 do que contra todos os outros, de cabeça, de joelho e com o que mais chegasse. Ao longo da temporada, os gols dele foram os que viajavam melhor.
 
