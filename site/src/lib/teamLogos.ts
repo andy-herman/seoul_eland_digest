@@ -33,6 +33,11 @@ const RAW_TEAM_LOGOS: Record<string, string> = {
   Cheongju: "/assets/teams/chungbuk-cheongju.png",
   "Gimhae FC": "/assets/teams/gimhae-fc.png",
   Gimhae: "/assets/teams/gimhae-fc.png",
+  // K League 1 opponent in the 2026 promotion-relegation tie. Served from the official
+  // K League emblem CDN (already allowed in vercel.json's img-src and used by
+  // KoreanCupBracket.astro) rather than a local copy.
+  "Gwangju FC": "https://www.kleague.com/assets/images/emblem/emblem_K22.png",
+  Gwangju: "https://www.kleague.com/assets/images/emblem/emblem_K22.png",
   Yongin: "/assets/teams/yongin-fc.svg",
   "Yongin FC": "/assets/teams/yongin-fc.svg",
 };
