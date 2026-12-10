@@ -1,0 +1,135 @@
+---
+// Inline email sign-up: one field, no pop-up, no subscriber count. Writes to
+// Supabase through the subscribe_newsletter() function in
+// docs/supabase_newsletter.sql; the table itself is never readable from the site.
+import { withBase } from "../lib/paths";
+import type { Locale } from "../lib/i18n";
+
+interface Props {
+  locale?: Locale;
+  /** Where the form sits, stored with the sign-up ("home", "digest", "preview"). */
+  source?: string;
+  compact?: boolean;
+}
+const { locale = "en", source = "site", compact = false } = Astro.props;
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
+const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
+const privacyHref = withBase(locale === "en" ? "/privacy" : `/${locale}/privacy`);
+
+const T = {
+  en: {
+    kicker: "Email",
+    head: "Get the match reports by email",
+    promise: "Each new match report and preview, a few emails a month at most. Unsubscribe in one click.",
+    label: "Email address",
+    button: "Subscribe",
+    sending: "Signing you up...",
+    ok: "You're on the list. The next match report will reach your inbox.",
+    err: "Could not sign you up just now. Try again later, or email hello@seoulelanddigest.com.",
+    invalid: "Please enter a valid email address.",
+    privacy: "How we handle your email",
+  },
+  pt: {
+    kicker: "E-mail",
+    head: "Receba os relatórios por e-mail",
+    promise: "Cada novo relatório e prévia, no máximo alguns e-mails por mês. Cancele com um clique.",
+    label: "Endereço de e-mail",
+    button: "Inscrever",
+    sending: "Inscrevendo...",
+    ok: "Inscrição feita. O próximo relatório chega na sua caixa de entrada.",
+    err: "Não foi possível fazer a inscrição agora. Tente mais tarde ou escreva para hello@seoulelanddigest.com.",
+    invalid: "Digite um endereço de e-mail válido.",
+    privacy: "Como tratamos seu e-mail",
+  },
+  ko: {
+    kicker: "이메일 구독",
+    head: "경기 리뷰를 이메일로 받기",
+    promise: "새 경기 리뷰와 프리뷰가 나올 때마다 보낸다. 많아야 한 달에 몇 통이고, 클릭 한 번으로 해지할 수 있다.",
+    label: "이메일 주소",
+    button: "구독하기",
+    sending: "신청하는 중...",
+    ok: "구독 신청이 끝났다. 다음 경기 리뷰부터 메일로 받는다.",
+    err: "지금은 신청하지 못했다. 잠시 뒤 다시 시도하거나 hello@seoulelanddigest.com으로 메일을 보내 달라.",
+    invalid: "올바른 이메일 주소를 입력해 달라.",
+    privacy: "이메일 처리 방침",
+  },
+}[locale];
+---
+
+<section class:list={["subscribe-box", { compact }]} aria-label={T.head}>
+  <p class="sb-kicker">{T.kicker}</p>
+  <h2 class="sb-head">{T.head}</h2>
+  <p class="sb-promise">{T.promise}</p>
+  <form
+    class="sb-form"
+    data-sb-url={supabaseUrl}
+    data-sb-key={supabaseAnonKey}
+    data-locale={locale}
+    data-source={source}
+    data-msg-sending={T.sending}
+    data-msg-ok={T.ok}
+    data-msg-err={T.err}
+    data-msg-invalid={T.invalid}
+    novalidate
+  >
+    <label class="sr-only" for={`sb-email-${source}`}>{T.label}</label>
+    <input id={`sb-email-${source}`} name="email" type="email" inputmode="email" autocomplete="email" required placeholder={T.label} />
+    <input class="sb-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <button type="submit">{T.button}</button>
+  </form>
+  <p class="sb-status" role="status" aria-live="polite"></p>
+  <p class="sb-privacy"><a href={privacyHref}>{T.privacy}</a></p>
+</section>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>(".sb-form")) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const box = form.closest(".subscribe-box");
+      const status = box?.querySelector<HTMLElement>(".sb-status");
+      const button = form.querySelector<HTMLButtonElement>("button");
+      const email = (form.elements.namedItem("email") as HTMLInputElement | null)?.value.trim() ?? "";
+      const trap = (form.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
+      const say = (text: string) => { if (status) status.textContent = text; };
+      if (trap) return;
+      if (!/^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/.test(email)) { say(form.dataset.msgInvalid || ""); return; }
+      const url = form.dataset.sbUrl;
+      const key = form.dataset.sbKey;
+      if (!url || !key) { say(form.dataset.msgErr || ""); return; }
+      if (button) button.disabled = true;
+      say(form.dataset.msgSending || "");
+      try {
+        const res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/rpc/subscribe_newsletter`, {
+          method: "POST",
+          headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ p_email: email, p_locale: form.dataset.locale, p_source: form.dataset.source }),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        say(form.dataset.msgOk || "");
+      } catch {
+        say(form.dataset.msgErr || "");
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+  }
+</script>
+
+<style>
+  .subscribe-box { min-width: 0; border: 1px solid color-mix(in srgb, var(--color-gold) 35%, var(--color-rule)); border-radius: 1.25rem; padding: 1.25rem; background: color-mix(in srgb, var(--color-navy) 70%, black); color: var(--color-ink); }
+  .sb-kicker { color: var(--color-gold-light); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  :global(:lang(ko)) .sb-kicker { letter-spacing: normal; }
+  .sb-head { margin-top: 0.5rem; font-size: 1.35rem; font-weight: 900; line-height: 1.2; color: #fff; }
+  .sb-promise { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.55; color: var(--color-link); }
+  .sb-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+  .sb-form input[type="email"] { flex: 1 1 14rem; min-width: 0; min-height: 44px; border-radius: 0.6rem; border: 1px solid var(--color-rule); background: var(--color-navy-deep); color: #fff; padding: 0 0.8rem; font: inherit; font-size: 16px; }
+  .sb-form input[type="email"]:focus-visible, .sb-form button:focus-visible { outline: 2px solid var(--color-gold-light); outline-offset: 2px; }
+  .sb-form button { min-height: 44px; border-radius: 0.6rem; border: 0; background: var(--color-gold); color: #1a1208; font-weight: 800; padding: 0 1.1rem; cursor: pointer; }
+  .sb-form button:disabled { opacity: 0.6; cursor: progress; }
+  .sb-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .sb-status { min-height: 1.2em; margin-top: 0.5rem; font-size: 0.88rem; font-weight: 700; color: var(--color-gold-light); }
+  .sb-privacy { font-size: 0.78rem; }
+  .sb-privacy a { color: var(--color-muted); }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+</style>

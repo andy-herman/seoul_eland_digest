@@ -2,11 +2,11 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import DigestCard from "../components/DigestCard.astro";
-import LatestMatchCard from "../components/LatestMatchCard.astro";
-import PlayTeaser from "../components/PlayTeaser.astro";
+import MatchdayCard from "../components/MatchdayCard.astro";
+import ForecastSlot from "../components/ForecastSlot.astro";
+import SubscribeBox from "../components/SubscribeBox.astro";
 import TranslateButton from "../components/TranslateButton.astro";
 import KoreanButton from "../components/KoreanButton.astro";
-import { getDigestDeck } from "../lib/digestDeck";
 import { withBase } from "../lib/paths";
 
 const digests = await getCollection("digests");
@@ -18,7 +18,6 @@ digests.sort(
 const seasons = [...new Set(digests.map((d) => d.data.season))].sort(
   (a, b) => b - a,
 );
-const latestDigest = digests[0];
 const currentSeason = seasons[0];
 const currentSeasonDigests = currentSeason
   ? digests.filter((d) => d.data.season === currentSeason)
@@ -26,11 +25,9 @@ const currentSeasonDigests = currentSeason
 const wins = currentSeasonDigests.filter((d) => d.data.result.trim().startsWith("W")).length;
 const draws = currentSeasonDigests.filter((d) => d.data.result.trim().startsWith("D")).length;
 const losses = currentSeasonDigests.filter((d) => d.data.result.trim().startsWith("L")).length;
-const latestHref = latestDigest ? `/rounds/${latestDigest.id.replace(/\.md$/, "")}` : "#";
 const heroStatsLabel = currentSeason
   ? `${currentSeason} season · ${digests.length} reports · ${wins}-${draws}-${losses}`
   : `${digests.length} reports`;
-const deckFallback = "Match report, player notes, and a plain-spoken read on what the result means for Seoul E-Land.";
 ---
 
 <BaseLayout
@@ -64,22 +61,14 @@ const deckFallback = "Match report, player notes, and a plain-spoken read on wha
         </div>
       </div>
 
-      {latestDigest && (
-        <LatestMatchCard
-          href={latestHref}
-          round={latestDigest.data.round}
-          stage={latestDigest.data.stage}
-          date={latestDigest.data.date}
-          opponent={latestDigest.data.opponent}
-          venue={latestDigest.data.venue}
-          result={latestDigest.data.result}
-          deck={getDigestDeck(latestDigest.body, deckFallback)}
-        />
-      )}
+      <MatchdayCard locale="en" />
     </div>
   </section>
 
-  <PlayTeaser />
+  <div class="home-engage mb-10 grid gap-4 lg:grid-cols-2">
+    <ForecastSlot locale="en" />
+    <SubscribeBox locale="en" source="home" />
+  </div>
 
   {seasons.map((season) => {
     const seasonDigests = digests.filter((d) => d.data.season === season);
@@ -119,4 +108,7 @@ const deckFallback = "Match report, player notes, and a plain-spoken read on wha
       </p>
     </div>
   )}
+  <p class="home-arcade-line mt-2 text-sm font-bold" style="color: var(--color-muted);">
+    <a href={withBase("/play")} class="no-underline hover:underline">More from the site: the Seoul E-Land arcade, a card game and quizzes →</a>
+  </p>
 </BaseLayout>

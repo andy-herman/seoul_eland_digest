@@ -5,6 +5,8 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import MatchArticleHeader from "../../../components/MatchArticleHeader.astro";
 import { withBase } from "../../../lib/paths";
 import MatchLinks from "../../../components/MatchLinks.astro";
+import AtAGlance from "../../../components/AtAGlance.astro";
+import ArticleEnd from "../../../components/ArticleEnd.astro";
 import { koDigestMeta } from "../../../lib/koDigestMeta";
 
 export async function getStaticPaths() {
@@ -16,7 +18,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const slug = entry.id.replace(/\.md$/, "");
 
 const { title: pageTitle, description: pageDescription } = koDigestMeta(entry);
@@ -42,12 +44,26 @@ const { title: pageTitle, description: pageDescription } = koDigestMeta(entry);
       locale="ko"
     />
 
+    <AtAGlance
+      locale="ko"
+      round={entry.data.round}
+      stage={entry.data.stage}
+      date={entry.data.date}
+      opponent={entry.data.opponent}
+      venue={entry.data.venue}
+      result={entry.data.result}
+      headings={headings}
+      summary={entry.data.summary}
+    />
+
     <div class="editorial-shell mx-auto">
       <div class="prose-eland digest-body mx-auto">
         <Content />
       </div>
     </div>
   </article>
+
+  <ArticleEnd locale="ko" source="digest" round={entry.data.round} />
 
   <MatchLinks locale="ko" round={entry.data.round} opponent={entry.data.opponent} current="review" />
 

@@ -61,6 +61,7 @@ const TEAM_NAMES_KO: Record<string, TeamKo> = {
 };
 
 const STADIUM_NAMES_KO: Record<string, string> = {
+  "Gwangju World Cup Stadium": "광주월드컵경기장",
   "Mokdong Stadium": "목동종합운동장",
   "Mokdong Sports Complex": "목동종합운동장",
   "Suwon World Cup Stadium": "수원월드컵경기장",

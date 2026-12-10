@@ -1,0 +1,54 @@
+---
+// Homepage forecast slot: the forecast record in one line, linked to the ledger.
+import { withBase } from "../lib/paths";
+import type { Locale } from "../lib/i18n";
+import { summarizeLedger } from "../lib/forecastLedger";
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = "en" } = Astro.props;
+const prefix = locale === "en" ? "" : `/${locale}`;
+const s = summarizeLedger();
+const fmt = (n?: number) => (n === undefined ? "" : locale === "pt" ? n.toFixed(2).replace(".", ",") : n.toFixed(2));
+const better = s.meanBrier !== undefined && s.meanBrier < s.baseline;
+
+const T = {
+  en: {
+    kicker: "Forecast record",
+    head: `${s.graded} match forecasts graded`,
+    body: `Average Brier score ${fmt(s.meanBrier)}, against ${fmt(s.baseline)} for guessing a third each way. Lower is better. ${better ? "So far the model beats the guess." : "So far the model does not beat the guess."} The outcome we rated most likely happened ${s.favouriteHits} times out of ${s.graded}.`,
+    link: "See every forecast and its score",
+  },
+  pt: {
+    kicker: "Histórico de previsões",
+    head: `${s.graded} previsões de jogos avaliadas`,
+    body: `Pontuação de Brier média de ${fmt(s.meanBrier)}, contra ${fmt(s.baseline)} de quem chuta um terço para cada resultado. Quanto menor, melhor. ${better ? "Até aqui, o modelo supera o chute." : "Até aqui, o modelo não supera o chute."} O resultado que apontamos como mais provável aconteceu ${s.favouriteHits} vezes em ${s.graded}.`,
+    link: "Ver todas as previsões e as notas",
+  },
+  ko: {
+    kicker: "예측 기록",
+    head: `경기 예측 ${s.graded}건 채점`,
+    body: `평균 브라이어 점수 ${fmt(s.meanBrier)}. 세 결과에 3분의 1씩 거는 기준선은 ${fmt(s.baseline)}이고 낮을수록 정확하다. ${better ? "지금까지 모델이 기준선보다 낫다." : "지금까지 모델이 기준선을 넘지 못했다."} 가장 유력하다고 본 결과가 ${s.graded}경기 중 ${s.favouriteHits}경기에서 나왔다.`,
+    link: "모든 예측과 점수 보기",
+  },
+}[locale];
+---
+
+{s.graded > 0 && (
+  <section class="forecast-slot" aria-label={T.kicker}>
+    <p class="fs-kicker">{T.kicker}</p>
+    <h2 class="fs-head">{T.head}</h2>
+    <p class="fs-body">{T.body}</p>
+    <a class="fs-link" href={withBase(`${prefix}/forecasts`)}>{T.link} →</a>
+  </section>
+)}
+
+<style>
+  .forecast-slot { min-width: 0; border: 1px solid var(--color-rule); border-radius: 1.25rem; padding: 1.25rem; background: color-mix(in srgb, white 5%, transparent); }
+  .fs-kicker { color: var(--color-gold-light); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  :global(:lang(ko)) .fs-kicker { letter-spacing: normal; }
+  .fs-head { margin-top: 0.5rem; font-size: 1.35rem; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; }
+  .fs-body { margin-top: 0.5rem; font-size: 0.92rem; line-height: 1.6; color: var(--color-link); }
+  .fs-link { display: inline-block; margin-top: 0.75rem; color: var(--color-gold-light); font-weight: 700; font-size: 0.9rem; }
+</style>

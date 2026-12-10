@@ -13,6 +13,8 @@ const digestSchema = z.object({
   // and set `stage`, which the pages show in place of "Round N".
   stage: z.string().optional(),
   tags: z.array(z.string()).default([]),
+  // Optional hand-written "At a glance" bullets, shown above the report.
+  summary: z.array(z.string()).optional(),
 });
 
 const digests = defineCollection({

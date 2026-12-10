@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import ForecastLedger from "../../../components/ForecastLedger.astro";
+import { withBase } from "../../../lib/paths";
+---
+
+<BaseLayout
+  title="예측 기록: 서울 이랜드 경기 예측 전부와 채점 결과"
+  description="서울 이랜드 다이제스트가 경기 전에 공개한 승무패 예측 전부와 실제 결과, 경기별 브라이어 점수를 기준선과 함께 정리했다."
+  lang="ko"
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">예측 기록</p>
+      <h1 class="mt-3 text-[2.2rem] font-black leading-none tracking-tight sm:text-6xl">모든 예측, 모든 채점</h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        경기 프리뷰마다 킥오프 전에 승무패 예측을 공개한다. 이 페이지는 그 예측 전부와 실제 결과, 예측이 얼마나 맞았는지를 모아 둔다.
+      </p>
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/forecasts" code="EN" label="영어" ariaLabel="예측 기록 영어판 보기" />
+        <TranslateButton href="/pt/forecasts" code="PT" label="포르투갈어" ariaLabel="예측 기록 포르투갈어판 보기" />
+      </div>
+    </div>
+  </section>
+
+  <article class="editorial-shell preview-article mx-auto">
+    <ForecastLedger locale="ko" />
+    <div class="ledger-method">
+      <h2>채점 방식</h2>
+      <p>예측은 브라이어 점수로 채점한다. 승, 무, 패 각각의 예측 확률에서 실제로 나온 결과는 1을, 나머지 두 결과는 0을 뺀 뒤 그 차이를 제곱해 더한다. 완벽한 예측은 0점, 가장 나쁜 예측은 2점이다. 세 결과에 3분의 1씩 걸면 어떤 결과가 나와도 0.67점이므로 이 선을 넘어야 의미가 있다. 각 줄에서 굵게 밑줄 친 숫자가 예측이 가장 유력하다고 본 결과다.</p>
+      <p>예측은 90분 기준이다. 연장전과 승부차기는 채점하지 않는다. 숫자는 프리뷰에 공개한 그대로 가져오며 나중에 고치지 않는다. 결과는 사이트 전체가 쓰는 경기 일정 파일에서 읽는다.</p>
+      <p>시즌 전체를 내다본 예측은 <a href={withBase("/ko/tracker")}>승격 레이스</a> 페이지에서 따로 채점한다.</p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .ledger-method { margin-top: 2rem; }
+  .ledger-method h2 { font-size: 1.25rem; font-weight: 800; color: var(--color-navy); margin-bottom: 0.5rem; }
+  .ledger-method p { margin: 0 0 0.85rem; font-size: 0.92rem; line-height: 1.65; color: var(--color-editorial-muted); }
+  .ledger-method a { color: var(--color-blue); font-weight: 650; }
+</style>

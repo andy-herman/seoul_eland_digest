@@ -1,0 +1,134 @@
+---
+// "At a glance" box for match reports. Everything in it is read from data the
+// site already holds (fixtures, the forecast ledger, the report's own section
+// headings) plus an optional hand-written `summary` list in the frontmatter.
+// Nothing here is machine-written prose, so it cannot drift from the report.
+import { withBase } from "../lib/paths";
+import type { Locale } from "../lib/i18n";
+import { allFixtures } from "../data/matches";
+import { ledgerRowForRound, wholePercents, BRIER_BASELINE } from "../lib/forecastLedger";
+import { matchDate, roundText, scoreLine } from "../lib/matchMeta";
+import { stadiumKo } from "../lib/teamNamesKo";
+
+interface Props {
+  locale?: Locale;
+  round: number;
+  stage?: string;
+  date: Date;
+  opponent: string;
+  venue?: string;
+  result: string;
+  headings?: { depth: number; slug: string; text: string }[];
+  summary?: string[];
+}
+
+const { locale = "en", round, stage, date, opponent, venue, result, headings = [], summary = [] } = Astro.props;
+const prefix = locale === "en" ? "" : `/${locale}`;
+const fixture = allFixtures.find((f) => f.round === round);
+const stadium = fixture?.stadium ? (locale === "ko" ? stadiumKo(fixture.stadium) : fixture.stadium) : undefined;
+const row = ledgerRowForRound(round);
+const pct = row ? wholePercents(row.probs) : undefined;
+const num = (n: number) => (locale === "pt" ? n.toFixed(2).replace(".", ",") : n.toFixed(2));
+const sections = headings.filter((h) => h.depth === 2);
+
+const T = {
+  en: {
+    title: "At a glance",
+    result: "Result",
+    when: "When and where",
+    forecast: "Our forecast",
+    fc: (w: number, d: number, l: number) => `Seoul win ${w}%, draw ${d}%, loss ${l}%`,
+    score: (b: string) => `scored ${b} (guessing scores ${num(BRIER_BASELINE)}; lower is better)`,
+    ledger: "Every forecast, scored",
+    contents: "In this report",
+  },
+  pt: {
+    title: "Em resumo",
+    result: "Resultado",
+    when: "Quando e onde",
+    forecast: "Nossa previsão",
+    fc: (w: number, d: number, l: number) => `Vitória do Seoul ${w}%, empate ${d}%, derrota ${l}%`,
+    score: (b: string) => `pontuação ${b} (o chute dá ${num(BRIER_BASELINE)}; quanto menor, melhor)`,
+    ledger: "Todas as previsões, pontuadas",
+    contents: "Neste relato",
+  },
+  ko: {
+    title: "한눈에 보기",
+    result: "결과",
+    when: "일시와 장소",
+    forecast: "경기 전 예측",
+    fc: (w: number, d: number, l: number) => `서울 이랜드 승 ${w}%, 무 ${d}%, 패 ${l}%`,
+    score: (b: string) => `예측 점수 ${b}(찍기는 ${num(BRIER_BASELINE)}, 낮을수록 정확하다)`,
+    ledger: "전체 예측 성적표",
+    contents: "이 글의 순서",
+  },
+}[locale];
+
+const dateText = matchDate(date, locale, true);
+const whenText = [roundText(round, stage, locale), dateText, stadium].filter(Boolean).join(" · ");
+---
+
+<aside class="glance" aria-labelledby="glance-title">
+  <h2 id="glance-title" class="glance-title">{T.title}</h2>
+  <dl class="glance-facts">
+    <div><dt>{T.result}</dt><dd class="glance-score">{scoreLine(opponent, venue, result, locale)}</dd></div>
+    <div><dt>{T.when}</dt><dd>{whenText}</dd></div>
+    {pct && (
+      <div>
+        <dt>{T.forecast}</dt>
+        <dd>
+          {T.fc(pct.W, pct.D, pct.L)}{row?.brier !== undefined && <>, {T.score(num(row.brier))}</>}.
+          {" "}<a href={withBase(`${prefix}/forecasts`)}>{T.ledger} →</a>
+        </dd>
+      </div>
+    )}
+  </dl>
+  {summary.length > 0 && (
+    <ul class="glance-summary">
+      {summary.map((line) => <li>{line}</li>)}
+    </ul>
+  )}
+  {sections.length > 2 && (
+    <nav class="glance-toc" aria-label={T.contents}>
+      <p class="glance-toc-label">{T.contents}</p>
+      <ol>
+        {sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ol>
+    </nav>
+  )}
+</aside>
+
+<style>
+  .glance {
+    margin: 0 auto 2rem;
+    max-width: 46rem;
+    border-top: 3px solid var(--color-gold-light);
+    border-bottom: 1px solid var(--color-rule);
+    padding: 1rem 0 1.1rem;
+  }
+  .glance-title {
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gold-light);
+  }
+  .glance-facts { margin-top: 0.6rem; display: grid; gap: 0.45rem; }
+  .glance-facts > div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 0.75rem; }
+  .glance-facts dt { font-size: 0.8rem; font-weight: 800; color: var(--color-muted); }
+  .glance-facts dd { font-size: 0.95rem; line-height: 1.45; min-width: 0; }
+  .glance-facts a { color: var(--color-gold-light); font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .glance-facts a:hover { text-decoration: underline; }
+  .glance-score { font-weight: 900; }
+  .glance-summary { margin-top: 0.8rem; padding-left: 1.1rem; list-style: disc; display: grid; gap: 0.3rem; font-size: 0.95rem; }
+  .glance-toc { margin-top: 0.9rem; }
+  .glance-toc-label { font-size: 0.78rem; font-weight: 800; color: var(--color-muted); }
+  .glance-toc ol { margin-top: 0.35rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.85rem; counter-reset: toc; }
+  .glance-toc li { counter-increment: toc; }
+  .glance-toc li::before { content: counter(toc) ". "; color: var(--color-muted); }
+  .glance-toc a { color: var(--color-link); text-decoration: none; }
+  .glance-toc a:hover { text-decoration: underline; }
+  @media (max-width: 520px) {
+    .glance-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+  }
+</style>

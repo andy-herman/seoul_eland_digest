@@ -2,11 +2,12 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import DigestCard from "../../components/DigestCard.astro";
-import LatestMatchCard from "../../components/LatestMatchCard.astro";
-import PlayTeaser from "../../components/PlayTeaser.astro";
+import MatchdayCard from "../../components/MatchdayCard.astro";
+import ForecastSlot from "../../components/ForecastSlot.astro";
+import SubscribeBox from "../../components/SubscribeBox.astro";
 import TranslateButton from "../../components/TranslateButton.astro";
 import KoreanButton from "../../components/KoreanButton.astro";
-import { getDigestDeck } from "../../lib/digestDeck";
+import { withBase } from "../../lib/paths";
 
 const digests = await getCollection("digestsPt");
 digests.sort(
@@ -17,7 +18,6 @@ digests.sort(
 const seasons = [...new Set(digests.map((d) => d.data.season))].sort(
   (a, b) => b - a,
 );
-const latestDigest = digests[0];
 const currentSeason = seasons[0];
 const currentSeasonDigests = currentSeason
   ? digests.filter((d) => d.data.season === currentSeason)
@@ -25,11 +25,9 @@ const currentSeasonDigests = currentSeason
 const wins = currentSeasonDigests.filter((d) => d.data.result.trim().startsWith("W")).length;
 const draws = currentSeasonDigests.filter((d) => d.data.result.trim().startsWith("D")).length;
 const losses = currentSeasonDigests.filter((d) => d.data.result.trim().startsWith("L")).length;
-const latestHref = latestDigest ? `/pt/rounds/${latestDigest.id.replace(/\.md$/, "")}` : "#";
 const heroStatsLabel = currentSeason
   ? `Temporada ${currentSeason} · ${digests.length} relatos · ${wins}-${draws}-${losses}`
   : `${digests.length} relatos`;
-const deckFallback = "Relatos de jogo, notas dos jogadores e uma leitura direta sobre o que cada resultado significa para o Seoul E-Land.";
 ---
 
 <BaseLayout
@@ -56,23 +54,14 @@ const deckFallback = "Relatos de jogo, notas dos jogadores e uma leitura direta 
         </div>
       </div>
 
-      {latestDigest && (
-        <LatestMatchCard
-          href={latestHref}
-          round={latestDigest.data.round}
-          stage={latestDigest.data.stage}
-          date={latestDigest.data.date}
-          opponent={latestDigest.data.opponent}
-          venue={latestDigest.data.venue}
-          result={latestDigest.data.result}
-          deck={getDigestDeck(latestDigest.body, deckFallback)}
-          locale="pt"
-        />
-      )}
+      <MatchdayCard locale="pt" />
     </div>
   </section>
 
-  <PlayTeaser locale="pt" />
+  <div class="home-engage mb-10 grid gap-4 lg:grid-cols-2">
+    <ForecastSlot locale="pt" />
+    <SubscribeBox locale="pt" source="home" />
+  </div>
 
   {seasons.map((season) => {
     const seasonDigests = digests.filter((d) => d.data.season === season);
@@ -113,4 +102,7 @@ const deckFallback = "Relatos de jogo, notas dos jogadores e uma leitura direta 
       </p>
     </div>
   )}
+  <p class="home-arcade-line mt-2 text-sm font-bold" style="color: var(--color-muted);">
+    <a href={withBase("/pt/play")} class="no-underline hover:underline">Mais no site: o fliperama do Seoul E-Land, com jogo de cartas e quizzes →</a>
+  </p>
 </BaseLayout>

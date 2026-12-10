@@ -1,0 +1,252 @@
+---
+// Two-state matchday card. Before kickoff it shows the next fixture, kickoff
+// time, where to watch and our forecast. After full time it shows the result,
+// the report and how the forecast scored. There is deliberately no live state:
+// nobody is updating the site during a match, and a stale "LIVE" badge looks
+// broken.
+//
+// Both states are rendered at build time. A small script picks one by the
+// reader's clock: the result card stays up for 48 hours after a match, unless
+// the next kickoff is within 48 hours, in which case the preview card takes
+// over. Without JavaScript the build-time choice stands.
+import { safeGetCollection } from "../lib/safeContent";
+import { allFixtures } from "../data/matches";
+import { BROADCASTS } from "../data/matchday";
+import { getTeamInitials, getTeamLogo } from "../lib/teamLogos";
+import { withBase } from "../lib/paths";
+import { type Locale } from "../lib/i18n";
+import { koTeam, stadiumKo } from "../lib/teamNamesKo";
+import { enTeam, matchDate, roundText, scoreLine, digestLede } from "../lib/matchMeta";
+import { getPreMatchPreviewForRound } from "../lib/prematchPreviews";
+import { ledgerRowForRound, wholePercents, BRIER_BASELINE } from "../lib/forecastLedger";
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = "en" } = Astro.props;
+const prefix = locale === "en" ? "" : `/${locale}`;
+
+const played = allFixtures.filter((f) => f.result !== "TBD").sort((a, b) => a.date.localeCompare(b.date));
+const upcoming = allFixtures.filter((f) => f.result === "TBD").sort((a, b) => a.date.localeCompare(b.date));
+const last = played.at(-1);
+const next = upcoming[0];
+const kickoff = (f?: { date: string; time: string }) => (f ? `${f.date}T${f.time || "00:00"}:00+09:00` : "");
+
+const T = {
+  en: {
+    next: "Next match",
+    result: "Full time",
+    kickoff: "Kickoff",
+    kst: "KST",
+    yourTime: "your time",
+    watch: "Where to watch",
+    watchGuide: "How to watch from abroad",
+    forecast: "Our forecast, 90 minutes",
+    win: "Seoul",
+    draw: "Draw",
+    preview: "Read the preview",
+    report: "Read the match report",
+    reportSoon: "Match report to follow",
+    started: "Kicked off. Result to follow after full time.",
+    graded: (b: string) => `Forecast scored ${b} (lower is better; guessing a third each way scores ${BRIER_BASELINE.toFixed(2)})`,
+    ledger: "Forecast record",
+    home: "Home",
+    away: "Away",
+  },
+  pt: {
+    next: "Próximo jogo",
+    result: "Fim de jogo",
+    kickoff: "Início",
+    kst: "horário da Coreia",
+    yourTime: "Brasília",
+    watch: "Onde assistir",
+    watchGuide: "Guia para assistir de fora da Coreia (em inglês)",
+    forecast: "Nossa previsão, 90 minutos",
+    win: "Seoul",
+    draw: "Empate",
+    preview: "Ler a prévia",
+    report: "Ler o relatório do jogo",
+    reportSoon: "Relatório em breve",
+    started: "Bola rolando. O resultado entra aqui depois do apito final.",
+    graded: (b: string) => `Pontuação da previsão: ${b} (quanto menor, melhor; chutar um terço para cada resultado dá ${BRIER_BASELINE.toFixed(2).replace(".", ",")})`,
+    ledger: "Histórico de previsões",
+    home: "Casa",
+    away: "Fora",
+  },
+  ko: {
+    next: "다음 경기",
+    result: "경기 종료",
+    kickoff: "킥오프",
+    kst: "",
+    yourTime: "",
+    watch: "중계",
+    watchGuide: "해외에서 보는 법",
+    forecast: "다이제스트 예측(90분 기준)",
+    win: "서울 이랜드",
+    draw: "무승부",
+    preview: "프리뷰 읽기",
+    report: "경기 리뷰 읽기",
+    reportSoon: "경기 리뷰는 곧 올라온다",
+    started: "경기가 시작됐다. 결과는 경기가 끝난 뒤 반영한다.",
+    graded: (b: string) => `예측 점수 ${b}(낮을수록 정확하다. 세 결과에 3분의 1씩 걸면 ${BRIER_BASELINE.toFixed(2)})`,
+    ledger: "예측 기록",
+    home: "홈",
+    away: "원정",
+  },
+}[locale];
+
+const teamLabel = (name: string) => (locale === "ko" ? koTeam(name, "short") : enTeam(name));
+const stadiumLabel = (name: string) => (locale === "ko" ? stadiumKo(name) : name);
+const koDate = (date: string, time: string) => {
+  const d = new Date(`${date}T12:00:00Z`);
+  const wd = d.toLocaleDateString("ko-KR", { weekday: "short", timeZone: "UTC" });
+  return `${date.replaceAll("-", ".")} (${wd}) ${time}`;
+};
+const dateLine = (date: string, time: string) =>
+  locale === "ko" ? koDate(date, time) : `${matchDate(date, locale, true)} · ${time} ${T.kst}`.trim();
+const watchHref = withBase(locale === "ko" ? "/ko/guides/how-to-watch-k-league-2-abroad" : "/guides/how-to-watch-k-league-2-abroad");
+
+// Pre-match state.
+const nextPreview = next ? getPreMatchPreviewForRound(next.round, locale) : undefined;
+const nextLedger = next ? ledgerRowForRound(next.round) : undefined;
+const nextPercents = nextLedger ? wholePercents(nextLedger.probs) : undefined;
+const nextBroadcast = next ? BROADCASTS[next.round]?.[locale] : undefined;
+
+// Post-match state.
+const digestCollection = locale === "en" ? "digests" : locale === "pt" ? "digestsPt" : "digestsKo";
+const digests = await safeGetCollection(digestCollection);
+const lastDigest = last ? digests.find((d) => d.data.round === last.round) : undefined;
+const lastHref = lastDigest ? withBase(`${prefix}/rounds/${lastDigest.id.replace(/\.md$/, "")}`) : undefined;
+const lastLede = lastDigest ? digestLede(lastDigest.body) : undefined;
+const lastLedger = last ? ledgerRowForRound(last.round) : undefined;
+const brierText = lastLedger?.brier !== undefined
+  ? T.graded(locale === "pt" ? lastLedger.brier.toFixed(2).replace(".", ",") : lastLedger.brier.toFixed(2))
+  : undefined;
+
+const nextKick = kickoff(next);
+const lastKick = kickoff(last);
+const H48 = 48 * 3600 * 1000;
+const now = Date.now();
+const buildShowsResult = Boolean(
+  last && (!next || (now - Date.parse(lastKick) < H48 && Date.parse(nextKick) - now > H48)),
+);
+const ledgerHref = withBase(`${prefix}/forecasts`);
+const crest = (name: string) => getTeamLogo(name);
+const homeAway = (venue: string, opponent: string) =>
+  venue === "away" ? [opponent, "Seoul E-Land FC"] : ["Seoul E-Land FC", opponent];
+---
+
+<section class="matchday-card" data-next-kickoff={nextKick} data-last-kickoff={lastKick} data-locale={locale} aria-live="polite">
+  {next && (
+    <div class="md-state" data-state="pre" hidden={buildShowsResult}>
+      <p class="md-kicker">{T.next} · {roundText(next.round, next.stage, locale)}</p>
+      <div class="md-teams">
+        {homeAway(next.venue, next.opponent).map((name) => (
+          <div class="md-team">
+            {crest(name) ? <img src={crest(name)} alt="" width="56" height="56" loading="eager" /> : <span class="md-initials">{getTeamInitials(name)}</span>}
+            <span>{teamLabel(name)}</span>
+          </div>
+        ))}
+      </div>
+      <dl class="md-facts">
+        <div><dt>{T.kickoff}</dt><dd>{dateLine(next.date, next.time)}<span class="md-local" data-local-time={nextKick} data-label={T.yourTime}></span></dd></div>
+        <div><dt>{locale === "ko" ? "경기장" : locale === "pt" ? "Estádio" : "Venue"}</dt><dd>{stadiumLabel(next.stadium)}</dd></div>
+        <div><dt>{T.watch}</dt><dd>{nextBroadcast && <span>{nextBroadcast}. </span>}<a href={watchHref}>{T.watchGuide}</a></dd></div>
+      </dl>
+      <p class="md-started" hidden>{T.started}</p>
+      {nextPercents && (
+        <div class="md-forecast">
+          <p class="md-label">{T.forecast}</p>
+          <div class="md-bar" role="img" aria-label={`${T.win} ${nextPercents.W}%, ${T.draw} ${nextPercents.D}%, ${teamLabel(next.opponent)} ${nextPercents.L}%`}>
+            <span class="md-w" style={`width:${nextPercents.W}%`}></span><span class="md-d" style={`width:${nextPercents.D}%`}></span><span class="md-l" style={`width:${nextPercents.L}%`}></span>
+          </div>
+          <p class="md-legend"><span>{T.win} {nextPercents.W}%</span><span>{T.draw} {nextPercents.D}%</span><span>{teamLabel(next.opponent)} {nextPercents.L}%</span></p>
+        </div>
+      )}
+      <p class="md-links">
+        {nextPreview && <a class="md-primary" href={withBase(`${prefix}/previews/${nextPreview.slug}`)}>{T.preview} →</a>}
+        <a href={ledgerHref}>{T.ledger} →</a>
+      </p>
+    </div>
+  )}
+
+  {last && (
+    <div class="md-state" data-state="post" hidden={!buildShowsResult}>
+      <p class="md-kicker">{T.result} · {roundText(last.round, last.stage, locale)} · {locale === "ko" ? last.date.replaceAll("-", ".") : matchDate(last.date, locale)}</p>
+      <p class="md-score">{scoreLine(last.opponent, last.venue, last.result, locale)}</p>
+      {lastLede && <p class="md-lede">{lastLede}</p>}
+      {brierText && <p class="md-grade">{brierText}</p>}
+      <p class="md-links">
+        {lastHref ? <a class="md-primary" href={lastHref}>{T.report} →</a> : <span>{T.reportSoon}</span>}
+        <a href={ledgerHref}>{T.ledger} →</a>
+      </p>
+    </div>
+  )}
+</section>
+
+<script>
+  const H48 = 48 * 3600 * 1000;
+  for (const card of document.querySelectorAll<HTMLElement>(".matchday-card")) {
+    const now = Date.now();
+    const nextKick = Date.parse(card.dataset.nextKickoff || "");
+    const lastKick = Date.parse(card.dataset.lastKickoff || "");
+    const pre = card.querySelector<HTMLElement>('[data-state="pre"]');
+    const post = card.querySelector<HTMLElement>('[data-state="post"]');
+    const showResult = Boolean(post && (!pre || (now - lastKick < H48 && nextKick - now > H48)));
+    if (pre) pre.hidden = showResult;
+    if (post) post.hidden = !showResult;
+    if (pre && !showResult && Number.isFinite(nextKick) && now >= nextKick) {
+      const started = pre.querySelector<HTMLElement>(".md-started");
+      if (started) started.hidden = false;
+    }
+    const locale = card.dataset.locale;
+    const local = card.querySelector<HTMLElement>("[data-local-time]");
+    if (local && Number.isFinite(nextKick) && locale !== "ko") {
+      const when = new Date(nextKick);
+      const opts: Intl.DateTimeFormatOptions =
+        locale === "pt"
+          ? { timeZone: "America/Sao_Paulo", weekday: "short", day: "numeric", month: "numeric", hour: "2-digit", minute: "2-digit" }
+          : { weekday: "short", hour: "numeric", minute: "2-digit", timeZoneName: "short" };
+      try {
+        const text = when.toLocaleString(locale === "pt" ? "pt-BR" : undefined, opts);
+        local.textContent = ` (${local.dataset.label}: ${text})`;
+      } catch {
+        /* leave the KST time on its own */
+      }
+    }
+  }
+</script>
+
+<style>
+  .matchday-card {
+    min-width: 0;
+    border: 1px solid color-mix(in srgb, var(--color-gold) 35%, var(--color-rule));
+    border-radius: 1.25rem;
+    background: color-mix(in srgb, var(--color-navy) 82%, black);
+    padding: 1.25rem;
+  }
+  @media (min-width: 640px) { .matchday-card { padding: 1.5rem; } }
+  .md-kicker { color: var(--color-gold-light); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+  :global(:lang(ko)) .md-kicker { letter-spacing: normal; }
+  .md-teams { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin: 1rem 0; }
+  .md-team { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; flex: 1; text-align: center; font-weight: 800; font-size: 0.95rem; }
+  .md-team img, .md-initials { width: 56px; height: 56px; border-radius: 999px; background: #fff; padding: 6px; object-fit: contain; }
+  .md-initials { display: grid; place-items: center; color: var(--color-navy); font-weight: 900; }
+  .md-facts { display: grid; gap: 0.45rem; font-size: 0.88rem; margin: 0; }
+  .md-facts div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.5rem; }
+  .md-facts dt { color: var(--color-muted); font-weight: 700; }
+  .md-facts dd { margin: 0; }
+  .md-facts a, .md-links a { color: var(--color-gold-light); font-weight: 700; }
+  .md-local { color: var(--color-muted); }
+  .md-started { margin-top: 0.75rem; font-size: 0.88rem; font-weight: 700; }
+  .md-forecast { margin-top: 1rem; }
+  .md-label { font-size: 0.8rem; font-weight: 700; color: var(--color-muted); margin-bottom: 0.35rem; }
+  .md-bar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; }
+  .md-w { background: #4f7dff; } .md-d { background: #8a8fa8; } .md-l { background: #1f9d6a; }
+  .md-legend { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.8rem; margin-top: 0.35rem; font-weight: 700; }
+  .md-score { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 900; line-height: 1.15; margin: 0.6rem 0; letter-spacing: -0.01em; }
+  .md-lede { font-size: 0.92rem; line-height: 1.6; color: var(--color-link); }
+  .md-grade { margin-top: 0.75rem; font-size: 0.82rem; color: var(--color-muted); }
+  .md-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1rem; font-size: 0.9rem; }
+  .md-links .md-primary { color: var(--color-gold-light); }
+</style>
