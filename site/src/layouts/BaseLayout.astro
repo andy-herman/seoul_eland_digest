@@ -19,14 +19,18 @@ interface Props {
   ogType?: "website" | "article";
   /** ISO date for article JSON-LD and og:article:published_time. */
   publishedDate?: string;
-  /** Site-relative 1200x630 share image; defaults to the site-wide card. */
+  /** Site-relative 1200x630 share image; article pages default to a generated card, others to the site-wide card. */
   ogImage?: string;
   /** Optional robots directive (e.g. "noindex, nofollow" for /admin and /unsubscribe). */
   robots?: string;
   alternates?: AlternateLink[];
 }
 
-const { title, description, lang = "en", ogType = "website", publishedDate, ogImage = "/assets/og-card.png", robots, alternates } = Astro.props;
+const { title, description, lang = "en", ogType = "website", publishedDate, ogImage: ogImageProp, robots, alternates } = Astro.props;
+// Article pages without an image of their own get a share card drawn for them
+// after the build (src/integrations/shareCards.mjs writes /og/<page path>.png).
+const articlePath = stripBase(Astro.url.pathname).replace(/\/+$/, "");
+const ogImage = ogImageProp ?? (ogType === "article" && articlePath ? `/og${articlePath}.png` : "/assets/og-card.png");
 const visitSbUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
 const visitSbKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 const visitSlug = stripBase(Astro.url.pathname).replace(/\/+$/, "") || "/";
