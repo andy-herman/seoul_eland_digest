@@ -2,10 +2,11 @@
 import { safeGetCollection } from "../../lib/safeContent";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import DigestCard from "../../components/DigestCard.astro";
-import LatestMatchCard from "../../components/LatestMatchCard.astro";
-import PlayTeaser from "../../components/PlayTeaser.astro";
+import MatchdayCard from "../../components/MatchdayCard.astro";
+import ForecastSlot from "../../components/ForecastSlot.astro";
+import SubscribeBox from "../../components/SubscribeBox.astro";
 import TranslateButton from "../../components/TranslateButton.astro";
-import { getDigestDeck } from "../../lib/digestDeck";
+import { withBase } from "../../lib/paths";
 
 const digests = await safeGetCollection("digestsKo");
 digests.sort(
@@ -16,7 +17,6 @@ digests.sort(
 const seasons = [...new Set(digests.map((d) => d.data.season))].sort(
   (a, b) => b - a,
 );
-const latestDigest = digests[0];
 const currentSeason = seasons[0];
 const currentSeasonDigests = currentSeason
   ? digests.filter((d) => d.data.season === currentSeason)
@@ -24,11 +24,9 @@ const currentSeasonDigests = currentSeason
 const wins = currentSeasonDigests.filter((d) => d.data.result.trim().startsWith("W")).length;
 const draws = currentSeasonDigests.filter((d) => d.data.result.trim().startsWith("D")).length;
 const losses = currentSeasonDigests.filter((d) => d.data.result.trim().startsWith("L")).length;
-const latestHref = latestDigest ? `/ko/rounds/${latestDigest.id.replace(/\.md$/, "")}` : "#";
 const heroStatsLabel = currentSeason
   ? `${currentSeason}시즌 · 리뷰 ${digests.length}편 · ${wins}승 ${draws}무 ${losses}패`
   : `리뷰 ${digests.length}편`;
-const deckFallback = "경기 리뷰, 선수 이야기, 승격 레이스의 흐름을 팬의 시선으로 정리합니다.";
 ---
 
 <BaseLayout
@@ -55,23 +53,14 @@ const deckFallback = "경기 리뷰, 선수 이야기, 승격 레이스의 흐�
         </div>
       </div>
 
-      {latestDigest && (
-        <LatestMatchCard
-          href={latestHref}
-          round={latestDigest.data.round}
-          stage={latestDigest.data.stage}
-          date={latestDigest.data.date}
-          opponent={latestDigest.data.opponent}
-          venue={latestDigest.data.venue}
-          result={latestDigest.data.result}
-          deck={getDigestDeck(latestDigest.body, deckFallback)}
-          locale="ko"
-        />
-      )}
+      <MatchdayCard locale="ko" />
     </div>
   </section>
 
-  <PlayTeaser locale="ko" />
+  <div class="home-engage mb-10 grid gap-4 lg:grid-cols-2">
+    <ForecastSlot locale="ko" />
+    <SubscribeBox locale="ko" source="home" />
+  </div>
 
   {seasons.map((season) => {
     const seasonDigests = digests.filter((d) => d.data.season === season);
@@ -112,4 +101,7 @@ const deckFallback = "경기 리뷰, 선수 이야기, 승격 레이스의 흐�
       </p>
     </div>
   )}
+  <p class="home-arcade-line mt-2 text-sm font-bold" style="color: var(--color-muted);">
+    <a href={withBase("/ko/play")} class="no-underline hover:underline">사이트의 다른 코너: 서울 이랜드 게임 센터(카드 게임과 퀴즈) →</a>
+  </p>
 </BaseLayout>

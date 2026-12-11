@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import KoreanButton from "../../../components/KoreanButton.astro";
+import ForecastLedger from "../../../components/ForecastLedger.astro";
+import { withBase } from "../../../lib/paths";
+---
+
+<BaseLayout
+  title="Histórico de Previsões: Todas as Previsões de Jogos do Seoul E-Land, com Nota"
+  description="Todas as previsões de vitória, empate e derrota que o Seoul E-Land Digest publicou antes dos jogos, o resultado e a pontuação de Brier de cada uma."
+  lang="pt"
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">Histórico de previsões</p>
+      <h1 class="mt-3 text-[2.2rem] font-black uppercase leading-none tracking-tight sm:text-6xl">Todas as previsões, com nota</h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        Cada prévia publica, antes do jogo, uma previsão de vitória, empate e derrota. Esta página guarda todas elas, o resultado e o desempenho de cada uma.
+      </p>
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/forecasts" code="EN" label="Inglês" ariaLabel="Ver as previsões em inglês" />
+        <KoreanButton />
+      </div>
+    </div>
+  </section>
+
+  <article class="editorial-shell preview-article mx-auto">
+    <ForecastLedger locale="pt" />
+    <div class="ledger-method">
+      <h2>Como funciona a nota</h2>
+      <p>Cada previsão recebe a pontuação de Brier: para vitória, empate e derrota, pegue a probabilidade prevista, subtraia 1 do resultado que aconteceu e 0 dos outros dois, eleve cada diferença ao quadrado e some. Uma previsão perfeita marca 0 e a pior possível marca 2. Dar um terço para cada resultado marca 0,67 aconteça o que acontecer, e essa é a linha que uma previsão precisa superar. O número em negrito e sublinhado em cada linha é o resultado que a previsão considerou mais provável.</p>
+      <p>As previsões valem para os 90 minutos. Prorrogação e pênaltis não entram na nota. Os números são lidos de cada prévia exatamente como foram publicados e nunca são revistos depois; os resultados vêm do mesmo arquivo de jogos que alimenta o resto do site.</p>
+      <p>A previsão da temporada inteira, no <a href={withBase("/pt/tracker")}>Rastreador</a>, é outra previsão e é avaliada lá.</p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .ledger-method { margin-top: 2rem; }
+  .ledger-method h2 { font-size: 1.25rem; font-weight: 800; color: var(--color-navy); margin-bottom: 0.5rem; }
+  .ledger-method p { margin: 0 0 0.85rem; font-size: 0.92rem; line-height: 1.65; color: var(--color-editorial-muted); }
+  .ledger-method a { color: var(--color-blue); font-weight: 650; }
+</style>

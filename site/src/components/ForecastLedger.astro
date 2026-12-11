@@ -1,0 +1,96 @@
+---
+// Public forecast ledger: every published match forecast, the result and its
+// Brier score. Data and method: src/lib/forecastLedger.ts.
+import { withBase } from "../lib/paths";
+import type { Locale } from "../lib/i18n";
+import { getForecastLedger, summarizeLedger, wholePercents, type Outcome } from "../lib/forecastLedger";
+import { koTeam } from "../lib/teamNamesKo";
+import { enTeam, roundText, scoreLine } from "../lib/matchMeta";
+import { getPreMatchPreviewForRound } from "../lib/prematchPreviews";
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = "en" } = Astro.props;
+const prefix = locale === "en" ? "" : `/${locale}`;
+const rows = [...getForecastLedger()].reverse();
+const s = summarizeLedger();
+const fmt = (n?: number) => (n === undefined ? "-" : locale === "pt" ? n.toFixed(2).replace(".", ",") : n.toFixed(2));
+const shortDate = (date: string) => {
+  const [y, m, d] = date.split("-");
+  return locale === "ko" ? `${y}.${m}.${d}` : locale === "pt" ? `${d}/${m}/${y}` : new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+};
+const team = (name: string) => (locale === "ko" ? koTeam(name, "short") : enTeam(name));
+
+const T = {
+  en: {
+    cols: ["Date", "Match", "Seoul / Draw / Opp.", "Result", "Score"],
+    outcome: { W: "Seoul win", D: "Draw", L: "Seoul loss" } as Record<Outcome, string>,
+    pending: "To be played",
+    summary: `${s.graded} forecasts graded. Average Brier score ${fmt(s.meanBrier)}; guessing a third each way scores ${fmt(s.baseline)}. The outcome we rated most likely happened ${s.favouriteHits} times out of ${s.graded}.`,
+    caveat: `${s.graded} matches is a small sample. One or two surprises move the average a lot, so read it as a rough guide, not proof that the model works.`,
+  },
+  pt: {
+    cols: ["Data", "Jogo", "Seoul / Empate / Adv.", "Resultado", "Nota"],
+    outcome: { W: "Vitória do Seoul", D: "Empate", L: "Derrota do Seoul" } as Record<Outcome, string>,
+    pending: "A disputar",
+    summary: `${s.graded} previsões avaliadas. Pontuação de Brier média de ${fmt(s.meanBrier)}; chutar um terço para cada resultado dá ${fmt(s.baseline)}. O resultado que apontamos como mais provável aconteceu ${s.favouriteHits} vezes em ${s.graded}.`,
+    caveat: `${s.graded} jogos é uma amostra pequena. Uma ou duas surpresas mexem muito na média, então leia como uma indicação, não como prova de que o modelo funciona.`,
+  },
+  ko: {
+    cols: ["날짜", "경기", "서울 승 / 무 / 상대 승", "결과", "점수"],
+    outcome: { W: "서울 이랜드 승", D: "무승부", L: "서울 이랜드 패" } as Record<Outcome, string>,
+    pending: "경기 전",
+    summary: `예측 ${s.graded}건 채점. 평균 브라이어 점수는 ${fmt(s.meanBrier)}이고, 세 결과에 3분의 1씩 거는 기준선은 ${fmt(s.baseline)}이다. 가장 유력하다고 본 결과가 ${s.graded}경기 중 ${s.favouriteHits}경기에서 나왔다.`,
+    caveat: `${s.graded}경기는 표본이 작다. 이변 한두 번에 평균이 크게 움직이니 모델이 맞는다는 증거가 아니라 대략의 참고로 읽어야 한다.`,
+  },
+}[locale];
+---
+
+<p class="ledger-summary">{T.summary}</p>
+<p class="ledger-caveat">{T.caveat}</p>
+
+<div class="ledger-scroll">
+  <table class="ledger-table">
+    <thead>
+      <tr>{T.cols.map((c) => <th scope="col">{c}</th>)}</tr>
+    </thead>
+    <tbody>
+      {rows.map((row) => {
+        const pct = wholePercents(row.probs);
+        const preview = getPreMatchPreviewForRound(row.round, locale);
+        const line = scoreLine(row.opponent, row.venue, row.result ? `${row.result} ${row.score}` : undefined, locale);
+        return (
+          <tr class={row.result ? "" : "is-pending"}>
+            <td class="nowrap">{shortDate(row.date)}</td>
+            <td>
+              {preview ? <a href={withBase(`${prefix}/previews/${preview.slug}`)}>{line}</a> : line}
+              <span class="ledger-round">{roundText(row.round, row.stage, locale)}</span>
+            </td>
+            <td class="nowrap num">
+              <span class={row.favourite === "W" ? "fav" : ""}>{pct.W}</span> / <span class={row.favourite === "D" ? "fav" : ""}>{pct.D}</span> / <span class={row.favourite === "L" ? "fav" : ""}>{pct.L}</span>
+              <span class="ledger-round">{team(row.opponent)}</span>
+            </td>
+            <td>{row.result ? T.outcome[row.result] : T.pending}</td>
+            <td class="num">{row.brier !== undefined ? fmt(row.brier) : "-"}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .ledger-summary { font-size: 1.05rem; line-height: 1.6; font-weight: 650; color: var(--color-editorial-ink); }
+  .ledger-caveat { margin-top: 0.5rem; font-size: 0.92rem; line-height: 1.6; color: var(--color-editorial-muted); }
+  .ledger-scroll { overflow-x: auto; margin-top: 1.25rem; }
+  .ledger-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; color: var(--color-editorial-ink); }
+  .ledger-table th { text-align: left; font-size: 0.78rem; color: var(--color-editorial-muted); border-bottom: 2px solid var(--color-editorial-ink); padding: 0.5rem 0.75rem 0.4rem 0; }
+  .ledger-table td { border-bottom: 1px solid #e3d9c6; padding: 0.6rem 0.75rem 0.6rem 0; vertical-align: top; }
+  .ledger-table a { color: var(--color-blue); font-weight: 650; }
+  .ledger-round { display: block; font-size: 0.78rem; color: var(--color-editorial-muted); }
+  .nowrap { white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; }
+  .fav { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+  .is-pending td { background: #f6efe1; }
+</style>

@@ -4,6 +4,7 @@ import TranslateButton from "../../../components/TranslateButton.astro";
 import KoreanButton from "../../../components/KoreanButton.astro";
 import { withBase } from "../../../lib/paths";
 import MatchLinks from "../../../components/MatchLinks.astro";
+import ArticleEnd from "../../../components/ArticleEnd.astro";
 import { previewDescription, previewTitle, roundText } from "../../../lib/matchMeta";
 import {
   getPreMatchPreviews,
@@ -76,6 +77,8 @@ const pageDescription = matchPreview ? previewDescription(preview.data, preview.
 
     <div class="prose-eland digest-body preview-body" set:html={previewHtml} />
   </article>
+
+  <ArticleEnd locale="pt" source="preview" />
 
   {!isSeason && preview.data.round && preview.data.opponent && (
     <MatchLinks locale="pt" round={preview.data.round} opponent={preview.data.opponent} current="preview" />

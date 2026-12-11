@@ -3,6 +3,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
 import { withBase } from "../../../lib/paths";
 import MatchLinks from "../../../components/MatchLinks.astro";
+import ArticleEnd from "../../../components/ArticleEnd.astro";
 import { previewDescription, previewTitle, roundText } from "../../../lib/matchMeta";
 import { koTeam } from "../../../lib/teamNamesKo";
 import { formatDate } from "../../../lib/i18n";
@@ -81,6 +82,8 @@ const pageDescription = matchPreview ? previewDescription(preview.data, preview.
 
     <div class="prose-eland digest-body preview-body" set:html={previewHtml} />
   </article>
+
+  <ArticleEnd locale="ko" source="preview" />
 
   {!isSeason && preview.data.round && preview.data.opponent && (
     <MatchLinks locale="ko" round={preview.data.round} opponent={preview.data.opponent} current="preview" />

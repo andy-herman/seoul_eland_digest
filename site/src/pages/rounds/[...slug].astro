@@ -5,6 +5,8 @@ import MatchArticleHeader from "../../components/MatchArticleHeader.astro";
 import { withBase } from "../../lib/paths";
 import { reviewDescription, reviewTitle } from "../../lib/matchMeta";
 import MatchLinks from "../../components/MatchLinks.astro";
+import AtAGlance from "../../components/AtAGlance.astro";
+import ArticleEnd from "../../components/ArticleEnd.astro";
 
 export async function getStaticPaths() {
   const digests = await getCollection("digests");
@@ -15,7 +17,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const slug = entry.id.replace(/\.md$/, "");
 
 ---
@@ -38,12 +40,26 @@ const slug = entry.id.replace(/\.md$/, "");
       result={entry.data.result}
     />
 
+    <AtAGlance
+      locale="en"
+      round={entry.data.round}
+      stage={entry.data.stage}
+      date={entry.data.date}
+      opponent={entry.data.opponent}
+      venue={entry.data.venue}
+      result={entry.data.result}
+      headings={headings}
+      summary={entry.data.summary}
+    />
+
     <div class="editorial-shell mx-auto">
       <div class="prose-eland digest-body mx-auto">
         <Content />
       </div>
     </div>
   </article>
+
+  <ArticleEnd locale="en" source="digest" round={entry.data.round} />
 
   <MatchLinks locale="en" round={entry.data.round} opponent={entry.data.opponent} current="review" />
 

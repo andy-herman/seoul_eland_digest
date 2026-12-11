@@ -1,0 +1,54 @@
+---
+// The fixed close of every match report and preview: what comes next, then
+// one sign-up form. Same order in all three languages.
+import SubscribeBox from "./SubscribeBox.astro";
+import { withBase } from "../lib/paths";
+import type { Locale } from "../lib/i18n";
+import { allFixtures } from "../data/matches";
+import { fixtureLine, matchDate, roundText } from "../lib/matchMeta";
+import { getPreMatchPreviewForRound } from "../lib/prematchPreviews";
+
+interface Props {
+  locale?: Locale;
+  source: "digest" | "preview";
+  /** Round of the article, so the "next" fixture is the one after it. */
+  round?: number;
+}
+
+const { locale = "en", source, round } = Astro.props;
+const prefix = locale === "en" ? "" : `/${locale}`;
+const next = source === "digest"
+  ? allFixtures.find((f) => f.result === "TBD" && (round === undefined || f.round > round))
+  : undefined;
+const nextPreview = next ? getPreMatchPreviewForRound(next.round, locale) : undefined;
+
+const T = {
+  en: { next: "Next match", preview: "Read the preview" },
+  pt: { next: "Próximo jogo", preview: "Ler a prévia" },
+  ko: { next: "다음 경기", preview: "프리뷰 읽기" },
+}[locale];
+---
+
+<section class="article-end mx-auto mt-10 max-w-3xl">
+  {next && (
+    <div class="article-end-next">
+      <p class="article-end-label">{T.next}</p>
+      <p class="article-end-fixture">
+        {fixtureLine(next.opponent, next.venue, locale)}
+        <span>{roundText(next.round, next.stage, locale)} · {matchDate(next.date, locale, true)}</span>
+      </p>
+      {nextPreview && <a href={withBase(`${prefix}/previews/${nextPreview.slug}`)}>{T.preview} →</a>}
+    </div>
+  )}
+  <SubscribeBox locale={locale} source={source} />
+</section>
+
+<style>
+  .article-end { display: grid; gap: 1rem; }
+  .article-end-next { border-top: 1px solid var(--color-rule); padding-top: 1rem; }
+  .article-end-label { font-size: 0.78rem; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-gold-light); }
+  .article-end-fixture { margin-top: 0.35rem; font-size: 1.1rem; font-weight: 900; }
+  .article-end-fixture span { display: block; font-size: 0.85rem; font-weight: 700; color: var(--color-muted); }
+  .article-end-next a { display: inline-block; margin-top: 0.5rem; font-size: 0.9rem; font-weight: 800; color: var(--color-gold-light); text-decoration: none; }
+  .article-end-next a:hover { text-decoration: underline; }
+</style>
