@@ -161,7 +161,14 @@ function descriptionFromBody(body: string, locale: PreviewLocale = "en") {
     const end = plain.lastIndexOf("다.", 178);
     return end > 40 ? plain.slice(0, end + 2) : `${plain.slice(0, 179)}…`;
   }
-  return plain?.slice(0, 180) || "Pre-match notes, matchup keys, and what to watch before kickoff.";
+  if (!plain) return "Pre-match notes, matchup keys, and what to watch before kickoff.";
+  if (plain.length <= 180) return plain;
+  // End on a whole sentence where one fits, otherwise on a whole word, so the
+  // deck never stops mid-sentence ("...treat Saturday as any").
+  const sentenceEnd = Math.max(plain.lastIndexOf(". ", 180), plain.lastIndexOf("? ", 180));
+  if (sentenceEnd > 60) return plain.slice(0, sentenceEnd + 1);
+  const wordEnd = plain.lastIndexOf(" ", 178);
+  return `${plain.slice(0, wordEnd > 40 ? wordEnd : 178).replace(/[,;:]$/, "")}…`;
 }
 
 function parseJsonField<T>(data: Record<string, string>, key: string): T | undefined {

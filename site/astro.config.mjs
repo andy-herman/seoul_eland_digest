@@ -3,6 +3,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import remarkWikiLink from "remark-wiki-link";
 import { visit } from "unist-util-visit";
+import shareCards from "./src/integrations/shareCards.mjs";
 
 // The production domain is the default so canonical URLs, OG tags, the sitemap
 // and the RSS feed come out right on Vercel builds, where SITE_URL is not set.
@@ -224,6 +225,7 @@ function rehypePortugueseEditionLinks({ sections = ["players"] } = {}) {
 export default defineConfig({
   site,
   base,
+  integrations: [shareCards({ base })],
   vite: {
     plugins: [tailwindcss()],
   },
