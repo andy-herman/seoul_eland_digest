@@ -52,7 +52,10 @@ export function scoreLine(opponent: string, venue: string | undefined, result: s
     return `${home} ${joiner} ${visitor}`;
   }
   const homeFirst = away ? `${otherGoals}-${seoulGoals}` : `${seoulGoals}-${otherGoals}`;
-  return `${home} ${homeFirst} ${visitor}`;
+  // "L 1-2 aet": a playoff match decided in extra time.
+  const aet = /\baet\b/i.test(String(result ?? "").split(" ").slice(2).join(" "));
+  const suffix = aet ? (locale === "ko" ? " (연장)" : locale === "pt" ? " (na prorrogação)" : " (a.e.t.)") : "";
+  return `${home} ${homeFirst} ${visitor}${suffix}`;
 }
 
 export function fixtureLine(opponent: string, venue: string | undefined, locale: MatchLocale) {
