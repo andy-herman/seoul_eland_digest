@@ -35,6 +35,8 @@ export interface LedgerRow {
   /** Seoul-first score, "1-1". */
   score?: string;
   brier?: number;
+  /** True when the match went to extra time and is graded on the 90-minute score. */
+  afterNinety?: boolean;
 }
 
 export interface LedgerSummary {
@@ -92,7 +94,9 @@ export function getForecastLedger(): LedgerRow[] {
     const fixture = allFixtures.find((f) => f.round === round);
     if (!fixture) continue;
     const favourite = (["W", "D", "L"] as Outcome[]).reduce((best, key) => (probs[key] > probs[best] ? key : best), "W" as Outcome);
-    const result = fixture.result === "TBD" ? undefined : outcomeOf(fixture.result);
+    // Forecasts are for 90 minutes, so a match decided in extra time is graded on its 90-minute result.
+    const graded = fixture.resultAfter90 ?? fixture.result;
+    const result = fixture.result === "TBD" ? undefined : outcomeOf(graded);
     rows.push({
       round,
       stage: fixture.stage,
@@ -104,7 +108,8 @@ export function getForecastLedger(): LedgerRow[] {
       probs,
       favourite,
       result,
-      score: result ? fixture.result.split(" ")[1] : undefined,
+      score: result ? graded.split(" ")[1] : undefined,
+      afterNinety: Boolean(fixture.resultAfter90),
       brier: result ? brierScore(probs, result) : undefined,
     });
   }

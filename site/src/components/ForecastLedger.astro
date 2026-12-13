@@ -27,6 +27,7 @@ const T = {
     cols: ["Date", "Match", "Seoul / Draw / Opp.", "Result", "Score"],
     outcome: { W: "Seoul win", D: "Draw", L: "Seoul loss" } as Record<Outcome, string>,
     pending: "To be played",
+    after90: "graded at 90 minutes",
     summary: `${s.graded} forecasts graded. Average Brier score ${fmt(s.meanBrier)}; guessing a third each way scores ${fmt(s.baseline)}. The outcome we rated most likely happened ${s.favouriteHits} times out of ${s.graded}.`,
     caveat: `${s.graded} matches is a small sample. One or two surprises move the average a lot, so read it as a rough guide, not proof that the model works.`,
   },
@@ -34,6 +35,7 @@ const T = {
     cols: ["Data", "Jogo", "Seoul / Empate / Adv.", "Resultado", "Nota"],
     outcome: { W: "Vitória do Seoul", D: "Empate", L: "Derrota do Seoul" } as Record<Outcome, string>,
     pending: "A disputar",
+    after90: "avaliado aos 90 minutos",
     summary: `${s.graded} previsões avaliadas. Pontuação de Brier média de ${fmt(s.meanBrier)}; chutar um terço para cada resultado dá ${fmt(s.baseline)}. O resultado que apontamos como mais provável aconteceu ${s.favouriteHits} vezes em ${s.graded}.`,
     caveat: `${s.graded} jogos é uma amostra pequena. Uma ou duas surpresas mexem muito na média, então leia como uma indicação, não como prova de que o modelo funciona.`,
   },
@@ -41,6 +43,7 @@ const T = {
     cols: ["날짜", "경기", "서울 승 / 무 / 상대 승", "결과", "점수"],
     outcome: { W: "서울 이랜드 승", D: "무승부", L: "서울 이랜드 패" } as Record<Outcome, string>,
     pending: "경기 전",
+    after90: "90분 기준 채점",
     summary: `예측 ${s.graded}건 채점. 평균 브라이어 점수는 ${fmt(s.meanBrier)}이고, 세 결과에 3분의 1씩 거는 기준선은 ${fmt(s.baseline)}이다. 가장 유력하다고 본 결과가 ${s.graded}경기 중 ${s.favouriteHits}경기에서 나왔다.`,
     caveat: `${s.graded}경기는 표본이 작다. 이변 한두 번에 평균이 크게 움직이니 모델이 맞는다는 증거가 아니라 대략의 참고로 읽어야 한다.`,
   },
@@ -71,7 +74,7 @@ const T = {
               <span class={row.favourite === "W" ? "fav" : ""}>{pct.W}</span> / <span class={row.favourite === "D" ? "fav" : ""}>{pct.D}</span> / <span class={row.favourite === "L" ? "fav" : ""}>{pct.L}</span>
               <span class="ledger-round">{team(row.opponent)}</span>
             </td>
-            <td>{row.result ? T.outcome[row.result] : T.pending}</td>
+            <td>{row.result ? T.outcome[row.result] : T.pending}{row.afterNinety && <span class="ledger-round">{T.after90}</span>}</td>
             <td class="num">{row.brier !== undefined ? fmt(row.brier) : "-"}</td>
           </tr>
         );
