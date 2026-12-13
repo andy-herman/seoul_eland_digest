@@ -1,0 +1,43 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import KoreanButton from "../../../components/KoreanButton.astro";
+import TransferTracker from "../../../components/TransferTracker.astro";
+import { withBase } from "../../../lib/paths";
+---
+
+<BaseLayout
+  title="Rastreador de Transferências: Todos os Rumores do Seoul E-Land, com Fonte e Nota"
+  description="Todos os jogadores do Seoul E-Land, todos os rumores de transferência que encontramos, do anúncio oficial ao post anônimo em fórum, o nível de cada fonte e a chance congelada de cada jogador sair antes de 2027."
+  lang="pt"
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">Rastreador de transferências · pré-temporada 2026-27</p>
+      <h1 class="mt-3 text-[2.2rem] font-black uppercase leading-none tracking-tight sm:text-6xl">Quem fica, quem sai</h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        Todos os rumores sobre o Seoul E-Land neste inverno, venham de onde vierem, registrados com a fonte e riscados quando se provarem falsos. Ao lado, a nossa chance de cada jogador já ter saído na primeira rodada de 2027.
+      </p>
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/transfers" code="EN" label="Inglês" ariaLabel="Ver o rastreador de transferências em inglês" />
+        <KoreanButton />
+      </div>
+    </div>
+  </section>
+
+  <article class="editorial-shell preview-article mx-auto">
+    <TransferTracker locale="pt" />
+    <div class="ledger-method">
+      <h2>Como funciona</h2>
+      <p>Registramos uma afirmação no dia em que a encontramos, seja quem for o autor. Um rumor anônimo num fórum de torcida entra ao lado de um anúncio oficial, com uma etiqueta de nível que diz qual é qual. Registrar não é endossar. Quando a verdade aparece, a entrada é marcada como confirmada ou desmentida, as desmentidas são riscadas e nada é apagado.</p>
+      <p>Os percentuais são estimativas nossas, feitas a partir de contratos, do limite de quatro estrangeiros, da idade, do tempo de jogo e do que o técnico disse, não de um rumor isolado. O raciocínio está no <a href={withBase("/pt/articles/2026-offseason-transfer-tracker")}>texto de lançamento</a>. Eles ficam congelados no dia da publicação e serão avaliados depois da primeira rodada de 2027, como o <a href={withBase("/pt/forecasts")}>histórico de previsões</a> faz com os jogos.</p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .ledger-method { margin-top: 2rem; }
+  .ledger-method h2 { font-size: 1.25rem; font-weight: 800; color: var(--color-navy); margin-bottom: 0.5rem; }
+  .ledger-method p { margin: 0 0 0.85rem; font-size: 0.92rem; line-height: 1.65; color: var(--color-editorial-muted); }
+  .ledger-method a { color: var(--color-blue); font-weight: 650; }
+</style>
