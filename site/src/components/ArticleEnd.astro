@@ -1,7 +1,11 @@
 ---
-// The fixed close of every match report and preview: what comes next, then
-// one sign-up form. Same order in all three languages.
+// The fixed close of every match report and preview: what comes next, one
+// sign-up form, a one-line support ask, then (only if ads are switched on) one
+// ad unit. Same order in all three languages.
 import SubscribeBox from "./SubscribeBox.astro";
+import SupportNote from "./SupportNote.astro";
+import AdSlot from "./AdSlot.astro";
+import { ADSENSE } from "../lib/monetization";
 import { withBase } from "../lib/paths";
 import type { Locale } from "../lib/i18n";
 import { allFixtures } from "../data/matches";
@@ -41,6 +45,8 @@ const T = {
     </div>
   )}
   <SubscribeBox locale={locale} source={source} />
+  <SupportNote locale={locale} />
+  <AdSlot slot={ADSENSE.articleEndSlot} locale={locale} />
 </section>
 
 <style>

@@ -1,0 +1,208 @@
+---
+// The Support page in all three languages (/support, /pt/support, /ko/support).
+// The tip jar link comes from src/lib/monetization.ts.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SubscribeBox from "./SubscribeBox.astro";
+import TranslateButton from "./TranslateButton.astro";
+import { withBase } from "../lib/paths";
+import type { Locale } from "../lib/i18n";
+import { TIP_JAR, adsOn } from "../lib/monetization";
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const prefix = locale === "en" ? "" : `/${locale}`;
+const aboutContact = withBase(`${prefix}/about#contact`);
+
+const T = {
+  en: {
+    title: "Support the Digest - Seoul E-Land Digest",
+    description: "Seoul E-Land Digest is a free, reader-funded fan publication covering Seoul E-Land FC in English, Portuguese and Korean. Here is how to support it, with money or without.",
+    eyebrow: "Support the Digest",
+    h1: "Help keep Seoul E-Land coverage going",
+    lead: "Seoul E-Land Digest is a one-person, reader-funded project that follows Seoul E-Land FC match by match in English, Portuguese and Korean.",
+    tip: "Buy me a coffee",
+    email: "Get the reports by email",
+    asideKicker: "Why it matters",
+    asideHead: "Almost everything written about the club is in Korean. The Digest makes it readable in three languages.",
+    asideBody: "Your support pays for the quiet work behind every article: reading the Korean press, checking facts and names, translating, keeping the forecasts honest, and maintaining the site and its archive.",
+    fundsH: "What a tip pays for",
+    funds: [
+      "Hosting, the domain, and the research and translation tools behind each match report.",
+      "Time: following every round, reading Korean reports, and turning them into notes a supporter abroad can use.",
+      "The parts that make the archive more useful over time: player pages, the forecast ledger, the transfer tracker.",
+    ],
+    freeH: "What stays free",
+    free: adsOn
+      ? "Everything. Every article, preview, page and game stays free to read and play, in all three languages. A tip is a voluntary thank you, not a paywall."
+      : "Everything. Every article, preview, page and game stays free to read and play, in all three languages, and the site carries no ads. A tip is a voluntary thank you, not a paywall.",
+    noMoneyH: "Ways to help that cost nothing",
+    noMoney: [
+      "Sign up for the email below. A growing list is what lets the Digest reach more supporters.",
+      "Share a match report with another fan, in a group chat, on Reddit, or on social media.",
+    ],
+    noMoneyCorrection: "Spot a mistake? Send a correction through the",
+    noMoneyCorrectionLink: "contact form",
+    independentH: "Independent and supporter-led",
+    independent: "This site is not affiliated with Seoul E-Land FC or the K League and is not paid by the club. It is written by a supporter who wants more people to understand the club and enjoy the Leopards from wherever they are.",
+    closing: "Support Seoul E-Land Digest on Buy Me a Coffee",
+    alt: [
+      { href: "/pt/support", code: "PT", label: "Português", aria: "Ler a página de apoio em português", lang: "pt-BR" },
+      { href: "/ko/support", code: "KO", label: "한국어", aria: "후원 안내를 한국어로 보기", lang: "ko" },
+    ],
+  },
+  pt: {
+    title: "Apoie o Digest - Seoul E-Land Digest",
+    description: "O Seoul E-Land Digest é uma publicação de torcedor, gratuita e mantida pelos leitores, que cobre o Seoul E-Land FC em inglês, português e coreano. Veja como apoiar, com ou sem dinheiro.",
+    eyebrow: "Apoie o Digest",
+    h1: "Ajude a manter a cobertura do Seoul E-Land",
+    lead: "O Seoul E-Land Digest é um projeto de uma pessoa só, mantido pelos leitores, que acompanha o Seoul E-Land FC partida a partida em inglês, português e coreano.",
+    tip: "Me pague um café",
+    email: "Receba os relatórios por e-mail",
+    asideKicker: "Por que importa",
+    asideHead: "Quase tudo o que se escreve sobre o clube está em coreano. O Digest torna isso legível em três idiomas.",
+    asideBody: "O seu apoio paga o trabalho silencioso por trás de cada texto: ler a imprensa coreana, conferir fatos e nomes, traduzir, manter as previsões honestas e cuidar do site e do arquivo.",
+    fundsH: "O que uma contribuição paga",
+    funds: [
+      "Hospedagem, domínio e as ferramentas de pesquisa e tradução por trás de cada relatório.",
+      "Tempo: acompanhar cada rodada, ler os relatórios coreanos e transformá-los em notas úteis para quem torce de longe.",
+      "O que torna o arquivo mais útil com o tempo: páginas de jogadores, o histórico de previsões e o rastreador de transferências.",
+    ],
+    freeH: "O que continua gratuito",
+    free: adsOn
+      ? "Tudo. Todos os textos, prévias, páginas e jogos continuam gratuitos nos três idiomas. A contribuição é um agradecimento voluntário, não um acesso pago."
+      : "Tudo. Todos os textos, prévias, páginas e jogos continuam gratuitos nos três idiomas, e o site não tem anúncios. A contribuição é um agradecimento voluntário, não um acesso pago.",
+    noMoneyH: "Formas de ajudar que não custam nada",
+    noMoney: [
+      "Inscreva-se no e-mail abaixo. Uma lista que cresce é o que leva o Digest a mais torcedores.",
+      "Compartilhe um relatório com outro torcedor, num grupo, no Reddit ou nas redes sociais.",
+    ],
+    noMoneyCorrection: "Viu um erro? Envie uma correção pelo",
+    noMoneyCorrectionLink: "formulário de contato",
+    independentH: "Independente e feito por torcedor",
+    independent: "Este site não tem vínculo com o Seoul E-Land FC nem com a K League e não recebe dinheiro do clube. É escrito por um torcedor que quer que mais gente entenda o clube e acompanhe os Leopards de onde estiver.",
+    closing: "Apoie o Seoul E-Land Digest no Buy Me a Coffee",
+    alt: [
+      { href: "/support", code: "EN", label: "English", aria: "Read the Support page in English", lang: "en" },
+      { href: "/ko/support", code: "KO", label: "한국어", aria: "후원 안내를 한국어로 보기", lang: "ko" },
+    ],
+  },
+  ko: {
+    title: "후원 안내 - 서울 이랜드 다이제스트",
+    description: "서울 이랜드 다이제스트는 서울 이랜드 FC를 영어, 포르투갈어, 한국어로 다루는 무료 팬 매체이며 독자의 후원으로 운영된다. 돈을 내거나 내지 않고 응원하는 방법을 안내한다.",
+    eyebrow: "후원 안내",
+    h1: "서울 이랜드 기록이 계속되도록 응원해 달라",
+    lead: "서울 이랜드 다이제스트는 한 사람이 만들고 독자의 후원으로 운영하는 사이트다. 서울 이랜드 FC를 경기마다 영어, 포르투갈어, 한국어로 따라간다.",
+    tip: "커피 한 잔 후원하기",
+    email: "경기 리뷰를 이메일로 받기",
+    asideKicker: "왜 필요한가",
+    asideHead: "구단에 관한 글은 대부분 한국어로만 나온다. 다이제스트는 이를 세 언어로 읽을 수 있게 만든다.",
+    asideBody: "후원은 글 뒤에 숨은 작업에 쓰인다. 국내 기사를 읽고, 사실과 이름을 확인하고, 번역하고, 예측을 정직하게 기록하고, 사이트와 아카이브를 관리하는 일이다.",
+    fundsH: "후원금은 어디에 쓰이나",
+    funds: [
+      "호스팅, 도메인, 경기 리뷰마다 쓰는 자료 조사와 번역 도구 비용.",
+      "시간. 매 라운드를 따라가고 국내 기사를 읽어 해외 팬도 쓸 수 있는 기록으로 정리하는 일.",
+      "아카이브를 더 쓸모 있게 만드는 작업. 선수 페이지, 예측 기록, 이적 트래커 같은 것들.",
+    ],
+    freeH: "계속 무료인 것",
+    free: adsOn
+      ? "전부다. 모든 글, 프리뷰, 페이지, 게임은 세 언어 모두 계속 무료다. 후원은 자발적인 감사 표시이며 유료 구독이 아니다."
+      : "전부다. 모든 글, 프리뷰, 페이지, 게임은 세 언어 모두 계속 무료이고 사이트에는 광고가 없다. 후원은 자발적인 감사 표시이며 유료 구독이 아니다.",
+    noMoneyH: "돈이 들지 않는 응원 방법",
+    noMoney: [
+      "아래에서 이메일 구독을 신청한다. 구독자가 늘어야 다이제스트가 더 많은 팬에게 닿는다.",
+      "경기 리뷰를 다른 팬과 단체 대화방, 커뮤니티, SNS에서 나눈다.",
+    ],
+    noMoneyCorrection: "틀린 내용을 발견했다면",
+    noMoneyCorrectionLink: "문의 양식으로 알려 달라",
+    independentH: "독립 팬 매체",
+    independent: "이 사이트는 서울 이랜드 FC나 K리그와 관련이 없고 구단에서 돈을 받지 않는다. 더 많은 사람이 구단을 이해하고 어디서든 레오파드를 응원하기를 바라는 팬이 쓴다.",
+    closing: "Buy Me a Coffee에서 서울 이랜드 다이제스트 후원하기",
+    alt: [
+      { href: "/support", code: "EN", label: "영어", aria: "Read the Support page in English", lang: "en" },
+      { href: "/pt/support", code: "PT", label: "포르투갈어", aria: "Ler a página de apoio em português", lang: "pt-BR" },
+    ],
+  },
+}[locale];
+---
+
+<BaseLayout title={T.title} description={T.description} lang={locale}>
+  <article class="mx-auto max-w-5xl">
+    <header class="supporter-panel rounded-[2rem]">
+      <div class="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:p-10">
+        <div>
+          <p class="eyebrow">{T.eyebrow}</p>
+          <h1 class:list={["mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl", { uppercase: locale !== "ko" }]}>
+            {T.h1}
+          </h1>
+          <p class="mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+            {T.lead}
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              href={TIP_JAR.url}
+              class="inline-flex min-h-11 items-center justify-center rounded-full px-5 py-3 text-sm font-black uppercase tracking-[0.12em] no-underline transition duration-200 hover:-translate-y-0.5"
+              style="background: var(--color-gold); color: var(--color-navy-deep); box-shadow: 0 14px 34px color-mix(in srgb, black 28%, transparent);"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-support-source="support-page"
+            >
+              {T.tip}
+            </a>
+            <a
+              href="#newsletter"
+              class="inline-flex min-h-11 items-center justify-center rounded-full border px-5 py-3 text-sm font-black uppercase tracking-[0.12em] no-underline transition-colors hover:bg-white"
+              style="border-color: color-mix(in srgb, var(--color-gold) 42%, var(--color-rule)); color: var(--color-gold-light);"
+            >
+              {T.email}
+            </a>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-2">
+            {T.alt.map((a) => (
+              <TranslateButton href={a.href} code={a.code} label={a.label} ariaLabel={a.aria} hreflang={a.lang} />
+            ))}
+          </div>
+        </div>
+
+        <aside class="rounded-[1.5rem] border p-5" style="background: color-mix(in srgb, white 9%, transparent); border-color: color-mix(in srgb, var(--color-gold) 30%, var(--color-rule));">
+          <p class="eyebrow">{T.asideKicker}</p>
+          <p class="mt-4 text-2xl font-black leading-tight">{T.asideHead}</p>
+          <p class="mt-4 text-sm leading-7" style="color: var(--color-link);">{T.asideBody}</p>
+        </aside>
+      </div>
+    </header>
+
+    <section class="editorial-shell mx-auto mt-8">
+      <div class="prose-eland digest-body mx-auto">
+        <h2 id="what-support-funds">{T.fundsH}</h2>
+        <ul>
+          {T.funds.map((item) => <li>{item}</li>)}
+        </ul>
+
+        <h2>{T.freeH}</h2>
+        <p>{T.free}</p>
+
+        <h2 id="free-ways">{T.noMoneyH}</h2>
+        <ul>
+          {T.noMoney.map((item) => <li>{item}</li>)}
+          <li>{T.noMoneyCorrection} <a href={aboutContact}>{T.noMoneyCorrectionLink}</a>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div id="newsletter" class="mx-auto mt-8 max-w-3xl scroll-mt-24">
+      <SubscribeBox locale={locale} source="support" />
+    </div>
+
+    <section class="editorial-shell mx-auto mt-8">
+      <div class="prose-eland digest-body mx-auto">
+        <h2>{T.independentH}</h2>
+        <p>{T.independent}</p>
+        <p>
+          <a href={TIP_JAR.url} target="_blank" rel="noopener noreferrer">{T.closing}</a>
+        </p>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

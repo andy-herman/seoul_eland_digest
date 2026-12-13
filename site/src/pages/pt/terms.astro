@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { TIP_JAR } from "../../lib/monetization";
 import TranslateButton from "../../components/TranslateButton.astro";
 import { withBase } from "../../lib/paths";
 
@@ -83,7 +84,7 @@ const year = new Date().getFullYear();
         <ul>
           <li>As contribuições pelo Buy Me a Coffee são totalmente voluntárias. São um agradecimento, não uma compra: não dão direito a produtos, serviços, benefícios, acesso nem influência sobre a cobertura.</li>
           <li>O Seoul E-Land Digest não é uma instituição de caridade, então as contribuições não são dedutíveis de impostos.</li>
-          <li>As contribuições são processadas pelo Buy Me a Coffee segundo os seus próprios <a href="https://buymeacoffee.com/terms" target="_blank" rel="noopener noreferrer">termos</a>. Se você contribuir por engano ou for cobrado em duplicidade, escreva para mim e o valor será devolvido. Fora isso, as contribuições não são reembolsáveis, salvo quando a lei exigir.</li>
+          <li>As contribuições são processadas pelo Buy Me a Coffee segundo os seus próprios <a href={TIP_JAR.termsUrl} target="_blank" rel="noopener noreferrer">termos</a>. Se você contribuir por engano ou for cobrado em duplicidade, escreva para mim e o valor será devolvido. Fora isso, as contribuições não são reembolsáveis, salvo quando a lei exigir.</li>
         </ul>
 
         <h2 id="links">Links para outros sites</h2>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import { TIP_JAR, adsOn } from "../../lib/monetization";
 import TranslateButton from "../../components/TranslateButton.astro";
 import InquiryForm from "../../components/InquiryForm.astro";
 import { withBase } from "../../lib/paths";
@@ -7,7 +8,7 @@ import { safeGetCollection } from "../../lib/safeContent";
 import { getPreMatchPreviews } from "../../lib/prematchPreviews";
 
 const CONTACT_EMAIL = "hello@seoulelanddigest.com";
-const coffeeUrl = "https://buymeacoffee.com/seoulelands";
+const coffeeUrl = TIP_JAR.url;
 
 const rounds = (await safeGetCollection("digestsKo")).length;
 const articles = (await safeGetCollection("articlesKo")).length;
@@ -171,7 +172,7 @@ const sections = [
 
         <h2 id="support">후원</h2>
         <p>
-          다이제스트에는 광고, 협찬 글, 유료 게재가 없고, 구단에서 돈을 받지도 않는다. 독자의 후원으로 운영된다. 이 사이트가 레오파드를 응원하는 데 도움이 된다면 <a href={coffeeUrl} target="_blank" rel="noopener noreferrer">커피 한 잔</a>으로 응원해 주면 고맙겠다. 후원은 자발적이며 호스팅, 도메인, 사이트 운영 도구 비용에 쓰인다. 자세한 내용은 <a href={withBase("/support")}>후원 페이지</a>(영문)에 있다. 사이트의 모든 글과 게임은 계속 무료다.
+          {adsOn ? "다이제스트에는 협찬 글이나 유료 게재가 없고, 구단에서 돈을 받지도 않는다. 경기 리뷰와 프리뷰 끝에 Google 광고가 한 개 붙는다." : "다이제스트에는 광고, 협찬 글, 유료 게재가 없고, 구단에서 돈을 받지도 않는다."} 독자의 후원으로 운영된다. 이 사이트가 레오파드를 응원하는 데 도움이 된다면 <a href={coffeeUrl} target="_blank" rel="noopener noreferrer">커피 한 잔</a>으로 응원해 주면 고맙겠다. 후원은 자발적이며 호스팅, 도메인, 사이트 운영 도구 비용에 쓰인다. 자세한 내용은 <a href={withBase("/ko/support")}>후원 페이지</a>에 있다. 사이트의 모든 글과 게임은 계속 무료다.
         </p>
 
         <h2 id="contact">연락처</h2>
