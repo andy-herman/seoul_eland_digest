@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import TransferTracker from "../../../components/TransferTracker.astro";
+import { withBase } from "../../../lib/paths";
+---
+
+<BaseLayout
+  title="이적 트래커: 서울 이랜드 이적설 전부, 출처와 판정까지"
+  description="서울 이랜드 선수 전원과 구단 공식 발표부터 팬 커뮤니티 익명 글까지 찾을 수 있는 이적설 전부, 출처 등급, 그리고 2027시즌 전 이탈 확률을 고정해 공개한다."
+  lang="ko"
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">이적 트래커 · 2026-27 겨울</p>
+      <h1 class="mt-3 text-[2.2rem] font-black leading-none tracking-tight sm:text-6xl">누가 남고 누가 떠나나</h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        이번 겨울 서울 이랜드를 둘러싼 이적설을 출처와 함께 모두 기록하고, 사실이 아닌 것으로 드러나면 줄을 긋는다. 옆에는 선수마다 2027시즌 1라운드까지 팀을 떠날 확률을 적었다.
+      </p>
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/transfers" code="EN" label="영어" ariaLabel="이적 트래커 영어판 보기" />
+        <TranslateButton href="/pt/transfers" code="PT" label="포르투갈어" ariaLabel="이적 트래커 포르투갈어판 보기" />
+      </div>
+    </div>
+  </section>
+
+  <article class="editorial-shell preview-article mx-auto">
+    <TransferTracker locale="ko" />
+    <div class="ledger-method">
+      <h2>운영 방식</h2>
+      <p>누가 한 말이든 발견한 날 기록한다. 팬 커뮤니티 익명 글도 구단 공식 발표와 나란히 올리되, 출처 등급을 붙여 구분한다. 기록했다고 믿는다는 뜻은 아니다. 사실 여부가 드러나면 사실 또는 사실 아님으로 판정하고, 사실이 아닌 주장에는 줄을 긋는다. 지우는 항목은 없다.</p>
+      <p>확률은 이적설 하나가 아니라 계약 상황, 외국인 4명 출전 제한, 나이, 출전 시간, 감독 발언을 근거로 낸 자체 추정치다. 근거는 <a href={withBase("/ko/articles/2026-offseason-transfer-tracker")}>트래커 소개 글</a>에 있다. 공개한 날 고정하고 2027시즌 1라운드 뒤에 채점한다. 경기 예측을 채점하는 <a href={withBase("/ko/forecasts")}>예측 기록</a>과 같은 방식이다.</p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .ledger-method { margin-top: 2rem; }
+  .ledger-method h2 { font-size: 1.25rem; font-weight: 800; color: var(--color-navy); margin-bottom: 0.5rem; }
+  .ledger-method p { margin: 0 0 0.85rem; font-size: 0.92rem; line-height: 1.65; color: var(--color-editorial-muted); }
+  .ledger-method a { color: var(--color-blue); font-weight: 650; }
+</style>

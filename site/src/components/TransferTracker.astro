@@ -1,0 +1,275 @@
+---
+// Offseason transfer tracker: the squad, every rumour with its source tier and
+// status, and the frozen departure forecast. Data: src/data/transferTracker.ts.
+import { withBase } from "../lib/paths";
+import type { Locale } from "../lib/i18n";
+import { PLAYER_PROFILES } from "../data/playerProfiles";
+import {
+  PEOPLE,
+  RUMOURS,
+  FROZEN_FORECAST,
+  FROZEN_ON,
+  FORECAST_QUESTION,
+  LAST_CHECKED,
+  currentEstimate,
+  expectedDepartures,
+  rumoursFor,
+  type Group,
+  type RumourStatus,
+  type Tier,
+} from "../data/transferTracker";
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = "en" } = Astro.props;
+const prefix = locale === "en" ? "" : `/${locale}`;
+const nameOf = (slug: string) => {
+  const p = PEOPLE.find((x) => x.slug === slug);
+  return p ? (locale === "ko" ? p.name.ko : p.name.en) : slug;
+};
+const playerHref = (slug: string) => (slug in PLAYER_PROFILES ? withBase(`${prefix}/players/${slug}`) : undefined);
+const shortDate = (date: string) => {
+  const [y, m, d] = date.split("-");
+  return locale === "ko" ? `${y}.${m}.${d}` : locale === "pt" ? `${d}/${m}/${y}` : new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+};
+const num = (n: number) => (locale === "pt" ? n.toFixed(1).replace(".", ",") : n.toFixed(1));
+
+const T = {
+  en: {
+    groups: { staff: "Manager", gk: "Goalkeepers", df: "Defenders", mf: "Midfielders", fw: "Forwards", away: "Away on military service" } as Record<Group, string>,
+    tiers: { official: "Official", press: "Press", insider: "Insider", database: "Data site", forum: "Fan forum", unknown: "Unknown" } as Record<Tier | "unknown", string>,
+    tierHelp: [
+      ["official", "club or league announcement, or press relaying one"],
+      ["press", "an established outlet's own reporting"],
+      ["insider", "a named journalist or agent on social media"],
+      ["database", "Transfermarkt, Flashscore and similar; often incomplete for Korea"],
+      ["forum", "anonymous posts on fan forums; logged so they can be checked, not because they are likely"],
+    ] as [Tier, string][],
+    status: { open: "Open", confirmed: "Confirmed", debunked: "Debunked" } as Record<RumourStatus, string>,
+    squadCols: ["Person", "Contract", "Chance of leaving", "Rumours"],
+    ledgerCols: ["Seen", "About", "Claim", "Source", "Status"],
+    frozen: "frozen",
+    now: "now",
+    none: "None found",
+    na: "n/a",
+    left: "Left",
+    stayed: "Stayed",
+    squadTitle: "The squad",
+    ledgerTitle: "Rumour ledger",
+    summary: (open: number, conf: number, deb: number) => `${RUMOURS.length} claims logged: ${open} open, ${conf} confirmed, ${deb} debunked. Last checked ${shortDate(LAST_CHECKED)}.`,
+    expected: `Summed across the squad, the frozen forecast expects ${num(expectedDepartures())} players to be gone by the first round of 2027.`,
+    frozenNote: `The percentages marked "frozen" were published on ${shortDate(FROZEN_ON)} and will not be changed. If our view moves, a second, dated figure appears beside them. The frozen numbers are graded after the first round of 2027.`,
+  },
+  pt: {
+    groups: { staff: "Técnico", gk: "Goleiros", df: "Defensores", mf: "Meio-campistas", fw: "Atacantes", away: "No serviço militar" } as Record<Group, string>,
+    tiers: { official: "Oficial", press: "Imprensa", insider: "Bastidores", database: "Site de dados", forum: "Fórum de torcida", unknown: "Desconhecido" } as Record<Tier | "unknown", string>,
+    tierHelp: [
+      ["official", "anúncio do clube ou da liga, ou imprensa repassando um"],
+      ["press", "apuração própria de um veículo estabelecido"],
+      ["insider", "jornalista ou empresário identificado, em rede social"],
+      ["database", "Transfermarkt, Flashscore e afins; muitas vezes incompletos para a Coreia"],
+      ["forum", "posts anônimos em fóruns de torcida; registrados para serem checados, não por serem prováveis"],
+    ] as [Tier, string][],
+    status: { open: "Em aberto", confirmed: "Confirmado", debunked: "Desmentido" } as Record<RumourStatus, string>,
+    squadCols: ["Nome", "Contrato", "Chance de sair", "Rumores"],
+    ledgerCols: ["Visto em", "Sobre", "Afirmação", "Fonte", "Situação"],
+    frozen: "congelado",
+    now: "agora",
+    none: "Nenhum",
+    na: "n/d",
+    left: "Saiu",
+    stayed: "Ficou",
+    squadTitle: "O elenco",
+    ledgerTitle: "Registro de rumores",
+    summary: (open: number, conf: number, deb: number) => `${RUMOURS.length} afirmações registradas: ${open} em aberto, ${conf} confirmadas, ${deb} desmentidas. Última checagem em ${shortDate(LAST_CHECKED)}.`,
+    expected: `Somando o elenco, a previsão congelada espera ${num(expectedDepartures())} saídas até a primeira rodada de 2027.`,
+    frozenNote: `Os percentuais marcados como "congelado" foram publicados em ${shortDate(FROZEN_ON)} e não serão alterados. Se nossa leitura mudar, um segundo número, com data, aparece ao lado. Os números congelados serão avaliados depois da primeira rodada de 2027.`,
+  },
+  ko: {
+    groups: { staff: "감독", gk: "골키퍼", df: "수비수", mf: "미드필더", fw: "공격수", away: "군 복무 중" } as Record<Group, string>,
+    tiers: { official: "공식", press: "언론", insider: "관계자", database: "데이터 사이트", forum: "팬 커뮤니티", unknown: "미확인" } as Record<Tier | "unknown", string>,
+    tierHelp: [
+      ["official", "구단이나 연맹 발표, 또는 이를 전한 기사"],
+      ["press", "주요 매체의 자체 취재"],
+      ["insider", "이름을 밝힌 기자나 에이전트의 SNS"],
+      ["database", "트랜스퍼마크트, 플래시스코어 등. 한국 선수 정보는 빠진 곳이 많다"],
+      ["forum", "팬 커뮤니티 익명 글. 가능성이 높아서가 아니라 검증하려고 기록한다"],
+    ] as [Tier, string][],
+    status: { open: "미확인", confirmed: "사실", debunked: "사실 아님" } as Record<RumourStatus, string>,
+    squadCols: ["이름", "계약", "이탈 확률", "이적설"],
+    ledgerCols: ["확인일", "대상", "내용", "출처", "판정"],
+    frozen: "고정",
+    now: "현재",
+    none: "없음",
+    na: "해당 없음",
+    left: "이탈",
+    stayed: "잔류",
+    squadTitle: "선수단",
+    ledgerTitle: "이적설 장부",
+    summary: (open: number, conf: number, deb: number) => `기록한 주장 ${RUMOURS.length}건 가운데 미확인 ${open}건, 사실 ${conf}건, 사실 아님 ${deb}건이다. 마지막 확인 ${shortDate(LAST_CHECKED)}.`,
+    expected: `고정 예측을 선수단 전체로 더하면 2027시즌 1라운드까지 ${num(expectedDepartures())}명이 떠난다는 계산이다.`,
+    frozenNote: `"고정"으로 표시한 확률은 ${shortDate(FROZEN_ON)}에 공개했고 바꾸지 않는다. 판단이 달라지면 날짜를 붙인 두 번째 숫자를 옆에 적는다. 고정 확률은 2027시즌 1라운드 뒤에 채점한다.`,
+  },
+}[locale];
+
+const count = (s: RumourStatus) => RUMOURS.filter((r) => r.status === s).length;
+const groups: Group[] = ["staff", "gk", "df", "mf", "fw", "away"];
+const ledger = [...RUMOURS].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+---
+
+<p class="tt-summary">{T.summary(count("open"), count("confirmed"), count("debunked"))}</p>
+<p class="tt-note">{FORECAST_QUESTION[locale]}</p>
+<p class="tt-note">{T.expected} {T.frozenNote}</p>
+
+<ul class="tt-legend">
+  {T.tierHelp.map(([tier, help]) => (
+    <li><span class={`tt-tier tier-${tier}`}>{T.tiers[tier]}</span> {help}</li>
+  ))}
+</ul>
+
+<h2 class="tt-h2" id="squad">{T.squadTitle}</h2>
+{groups.map((g) => {
+  const people = PEOPLE.filter((p) => p.group === g);
+  return (
+    <section class="tt-group">
+      <h3 class="tt-h3">{T.groups[g]}</h3>
+      <div class="tt-scroll">
+        <table class="tt-table tt-squad">
+          <colgroup><col class="c-name" /><col class="c-contract" /><col class="c-prob" /><col class="c-rumours" /></colgroup>
+          <thead>
+            <tr>{T.squadCols.map((c) => <th scope="col">{c}</th>)}</tr>
+          </thead>
+          <tbody>
+            {people.map((p) => {
+              const frozen = FROZEN_FORECAST[p.slug];
+              const now = currentEstimate(p);
+              const href = playerHref(p.slug);
+              const rs = rumoursFor(p.slug);
+              return (
+                <tr class={p.outcome ? `is-${p.outcome.result}` : ""} id={`p-${p.slug}`}>
+                  <td class="tt-name">
+                    {href ? <a href={href}>{nameOf(p.slug)}</a> : nameOf(p.slug)}
+                    {p.outcome && (
+                      <span class="tt-outcome">
+                        {p.outcome.result === "left" ? T.left : T.stayed}, {shortDate(p.outcome.date)}: {p.outcome.note[locale]}
+                      </span>
+                    )}
+                  </td>
+                  <td data-label={T.squadCols[1]}>
+                    <span class={`tt-tier tier-${p.contractTier}`}>{T.tiers[p.contractTier]}</span> {p.contract[locale]}
+                  </td>
+                  <td class="num nowrap" data-label={T.squadCols[2]}>
+                    {frozen === undefined ? (
+                      T.na
+                    ) : (
+                      <>
+                        <span class="tt-bar" style={`--p:${frozen}%`} aria-hidden="true"></span> <strong>{frozen}%</strong>
+                        <span class="tt-sub">{T.frozen}</span>
+                        {now !== undefined && now !== frozen && <span class="tt-sub">{T.now}: {now}%</span>}
+                      </>
+                    )}
+                  </td>
+                  <td data-label={T.squadCols[3]}>
+                    {rs.length === 0 ? (
+                      <span class="tt-sub">{T.none}</span>
+                    ) : (
+                      rs.map((r) => (
+                        <a class={`tt-chip status-${r.status}`} href={`#${r.id}`}>
+                          {T.tiers[r.tier]} · {T.status[r.status]}
+                        </a>
+                      ))
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+})}
+
+<h2 class="tt-h2" id="ledger">{T.ledgerTitle}</h2>
+<div class="tt-scroll">
+  <table class="tt-table tt-ledger">
+    <thead>
+      <tr>{T.ledgerCols.map((c) => <th scope="col">{c}</th>)}</tr>
+    </thead>
+    <tbody>
+      {ledger.map((r) => (
+        <tr id={r.id} class={`status-${r.status}`}>
+          <td class="nowrap" data-label={T.ledgerCols[0]}>{shortDate(r.date)}</td>
+          <td data-label={T.ledgerCols[1]}><a href={`#p-${r.subject}`}>{nameOf(r.subject)}</a></td>
+          <td data-label={T.ledgerCols[2]}>
+            {r.status === "debunked" ? <s>{r.claim[locale]}</s> : r.claim[locale]}
+            {r.resolution && (
+              <span class="tt-resolution">
+                {shortDate(r.resolution.date)}: {r.resolution.note[locale]}
+                {r.resolution.url && <> <a href={r.resolution.url} rel="noopener nofollow" target="_blank">↗</a></>}
+              </span>
+            )}
+          </td>
+          <td data-label={T.ledgerCols[3]}>
+            <span class={`tt-tier tier-${r.tier}`}>{T.tiers[r.tier]}</span>{" "}
+            <a href={r.url} rel="noopener nofollow" target="_blank">{r.source}</a>
+          </td>
+          <td class={`tt-status status-${r.status}`} data-label={T.ledgerCols[4]}>{T.status[r.status]}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .tt-summary { font-size: 1.05rem; line-height: 1.6; font-weight: 650; color: var(--color-editorial-ink); }
+  .tt-note { margin-top: 0.5rem; font-size: 0.92rem; line-height: 1.6; color: var(--color-editorial-muted); }
+  .tt-legend { margin: 1rem 0 0; padding: 0; list-style: none; font-size: 0.85rem; line-height: 1.7; color: var(--color-editorial-muted); }
+  .tt-h2 { margin-top: 2rem; font-size: 1.35rem; font-weight: 800; color: var(--color-navy); }
+  .tt-h3 { margin-top: 1.25rem; font-size: 1rem; font-weight: 800; color: var(--color-editorial-ink); }
+  .tt-scroll { overflow-x: auto; margin-top: 0.5rem; }
+  .tt-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; color: var(--color-editorial-ink); }
+  .tt-table th { text-align: left; font-size: 0.78rem; color: var(--color-editorial-muted); border-bottom: 2px solid var(--color-editorial-ink); padding: 0.5rem 0.75rem 0.4rem 0; }
+  .tt-table td { border-bottom: 1px solid #e3d9c6; padding: 0.6rem 0.75rem 0.6rem 0; vertical-align: top; line-height: 1.5; }
+  .tt-table a { color: var(--color-blue); font-weight: 650; }
+  .tt-name { min-width: 9rem; font-weight: 700; }
+  .tt-sub, .tt-outcome, .tt-resolution { display: block; font-size: 0.78rem; font-weight: 500; color: var(--color-editorial-muted); }
+  .tt-resolution { margin-top: 0.25rem; }
+  .nowrap { white-space: nowrap; }
+  .num { font-variant-numeric: tabular-nums; }
+  .tt-bar { display: inline-block; position: relative; width: 4.5rem; height: 0.6rem; border-radius: 999px; background: #efe6d4; overflow: hidden; vertical-align: middle; }
+  .tt-bar::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--p); background: var(--color-navy); opacity: 0.85; }
+  .tt-tier { display: inline-block; padding: 0 0.4rem; border-radius: 0.25rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.02em; white-space: nowrap; }
+  .tier-official { background: #caecc8; color: #1e4d1c; }
+  .tier-press { background: #cce3fd; color: #123e6b; }
+  .tier-insider { background: #e4deff; color: #3b2b80; }
+  .tier-database { background: #f9dca4; color: #6b4a07; }
+  .tier-forum { background: #f9bebe; color: #7a1d1d; }
+  .tier-unknown { background: #e0e0e0; color: #444; }
+  .tt-chip { display: inline-block; margin: 0 0.3rem 0.3rem 0; padding: 0 0.45rem; border: 1px solid currentColor; border-radius: 999px; font-size: 0.72rem; white-space: nowrap; text-decoration: none; }
+  .tt-chip.status-debunked { text-decoration: line-through; opacity: 0.7; }
+  .tt-status { font-weight: 800; white-space: nowrap; }
+  .tt-status.status-confirmed { color: #1e6b1c; }
+  .tt-status.status-debunked { color: #9a1d1d; }
+  tr.status-debunked td { background: #faf6ee; }
+  tr.status-debunked s { color: var(--color-editorial-muted); }
+  tr.is-left td { background: #fbeaea; }
+  tr.is-stayed td { background: #eef7ec; }
+  .tt-table { word-break: keep-all; overflow-wrap: anywhere; }
+  .tt-squad { table-layout: fixed; }
+  .tt-squad .c-name { width: 19%; }
+  .tt-squad .c-contract { width: 45%; }
+  .tt-squad .c-prob { width: 15%; }
+  .tt-squad .c-rumours { width: 21%; }
+  @media (max-width: 640px) {
+    .tt-scroll { overflow-x: visible; }
+    .tt-table, .tt-table tbody, .tt-table tr, .tt-table td { display: block; width: 100%; }
+    .tt-table colgroup, .tt-table thead { display: none; }
+    .tt-table tr { border-bottom: 1px solid #e3d9c6; padding: 0.6rem 0; }
+    .tt-table td { border: 0; padding: 0.15rem 0; }
+    .tt-table td[data-label]::before { content: attr(data-label); display: block; font-size: 0.7rem; font-weight: 700; color: var(--color-editorial-muted); }
+    .tt-squad td.num, .tt-squad td:last-child { display: inline-block; width: auto; margin-right: 1.25rem; vertical-align: top; }
+  }
+  tr:target td { outline: 2px solid var(--color-blue); outline-offset: -2px; }
+</style>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TranslateButton from "../../components/TranslateButton.astro";
+import KoreanButton from "../../components/KoreanButton.astro";
+import TransferTracker from "../../components/TransferTracker.astro";
+import { withBase } from "../../lib/paths";
+---
+
+<BaseLayout
+  title="Transfer Tracker: Every Seoul E-Land Rumour, Sourced and Graded"
+  description="Every Seoul E-Land player, every transfer rumour we can find from official announcements down to anonymous forum posts, the source tier of each, and a frozen chance that each player leaves before 2027."
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">Transfer tracker · 2026-27 offseason</p>
+      <h1 class="mt-3 text-[2.2rem] font-black uppercase leading-none tracking-tight sm:text-6xl">Who stays, who goes</h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        Every rumour about Seoul E-Land this winter, wherever it starts, logged with its source and struck out when it turns out to be false. Beside it, our chance that each player is gone by the first round of 2027.
+      </p>
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/pt/transfers" code="PT" label="Português" ariaLabel="Ver o rastreador de transferências em português" />
+        <KoreanButton />
+      </div>
+    </div>
+  </section>
+
+  <article class="editorial-shell preview-article mx-auto">
+    <TransferTracker locale="en" />
+    <div class="ledger-method">
+      <h2>How this works</h2>
+      <p>We log a claim the day we find it, whoever made it. A rumour on an anonymous fan forum goes in alongside an official announcement, with a tier label that says which is which. Logging a claim is not endorsing it. When the truth comes out, the entry is marked confirmed or debunked, debunked claims are struck through, and nothing is deleted.</p>
+      <p>The percentages are our own estimates, built from contracts, the four-foreigner limit, ages, playing time and what the manager has said, not from any single rumour. The reasoning is in <a href={withBase("/articles/2026-offseason-transfer-tracker")}>the launch article</a>. They are frozen on the day of publication and graded after the first round of 2027, the same way the <a href={withBase("/forecasts")}>forecast ledger</a> grades match forecasts.</p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .ledger-method { margin-top: 2rem; }
+  .ledger-method h2 { font-size: 1.25rem; font-weight: 800; color: var(--color-navy); margin-bottom: 0.5rem; }
+  .ledger-method p { margin: 0 0 0.85rem; font-size: 0.92rem; line-height: 1.65; color: var(--color-editorial-muted); }
+  .ledger-method a { color: var(--color-blue); font-weight: 650; }
+</style>
