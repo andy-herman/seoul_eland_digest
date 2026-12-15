@@ -373,6 +373,76 @@ export const RUMOURS: Rumour[] = [
     tier: "press",
     status: "open",
   },
+  {
+    id: "r17",
+    subject: "kim-do-gyun",
+    date: "2026-12-15",
+    claim: {
+      en: "Successor: the club will focus on appointing a new head coach, with a foreign coach discussed as the first priority.",
+      pt: "Sucessor: o clube vai se concentrar na escolha do novo técnico, e um estrangeiro é a prioridade em discussão.",
+      ko: "후임: 구단은 새 감독 선임에 집중하며 외국인 감독을 최우선으로 거론하고 있다.",
+    },
+    source: "Sports Chosun (via FM Korea)",
+    url: "https://www.fmkorea.com/10658669597",
+    tier: "press",
+    status: "open",
+  },
+  {
+    id: "r18",
+    subject: "kim-do-gyun",
+    date: "2026-12-15",
+    claim: {
+      en: "Successor: Seoul E-Land put foreign coaches first and are also considering a Japanese coach. Time before winter camp is the main constraint.",
+      pt: "Sucessor: o Seoul E-Land prioriza estrangeiros e também considera um técnico japonês. O pouco tempo até a pré-temporada é o principal obstáculo.",
+      ko: "후임: 서울 이랜드는 외국인 감독을 최우선으로 두고 일본인 감독도 고려 중이다. 동계 전지훈련까지 시간이 부족한 것이 변수다.",
+    },
+    source: "Sports Chosun (via FM Korea)",
+    url: "https://www.fmkorea.com/10659013152",
+    tier: "press",
+    status: "open",
+  },
+  {
+    id: "r19",
+    subject: "kim-do-gyun",
+    date: "2026-12-15",
+    claim: {
+      en: "Successor: Rui Quinta, Chungbuk Cheongju's Portuguese coach in 2026, as the likely foreign candidate because he already knows K League 2.",
+      pt: "Sucessor: Rui Quinta, técnico português do Chungbuk Cheongju em 2026, como provável candidato estrangeiro por já conhecer a K League 2.",
+      ko: "후임: 2026시즌 충북청주를 맡은 포르투갈 출신 루이 퀸타 감독이 K리그2를 잘 아는 만큼 유력한 외국인 후보라는 글.",
+    },
+    source: "FM Korea, domestic football board (fan post)",
+    url: "https://www.fmkorea.com/10658698206",
+    tier: "forum",
+    status: "open",
+  },
+  {
+    id: "r20",
+    subject: "kim-do-gyun",
+    date: "2026-12-15",
+    claim: {
+      en: "Successor: the Japanese candidate could be Watanabe Susumu, Ulsan HD's tactical coach (a one-word guess in reply to the Japanese-coach report).",
+      pt: "Sucessor: o candidato japonês poderia ser Susumu Watanabe, auxiliar tático do Ulsan HD (um palpite de uma palavra em resposta à notícia).",
+      ko: "후임: 일본인 후보는 울산 HD 와타나베 스스무 전술코치일 수 있다는 댓글(일본인 감독 보도에 달린 한 단어 추측).",
+    },
+    source: "FM Korea, domestic football board (fan comment)",
+    url: "https://www.fmkorea.com/10659030158",
+    tier: "forum",
+    status: "open",
+  },
+  {
+    id: "r21",
+    subject: "euller",
+    date: "2026-12-15",
+    claim: {
+      en: "Euller \"seems to be going to Daejeon\", according to something the poster saw on FM Korea.",
+      pt: "Euller \"parece estar indo para o Daejeon\", segundo algo que o autor viu no FM Korea.",
+      ko: "에울레르가 대전으로 가는 것 같다는 글. 근거는 에펨코리아에서 봤다는 것뿐이다.",
+    },
+    source: "DC Inside, Seoul E-Land gallery (anonymous post)",
+    url: "https://gall.dcinside.com/mgallery/board/view/?id=sefc&no=4178",
+    tier: "forum",
+    status: "open",
+  },
 ];
 
 /** Current estimate: the latest dated update, else the frozen number. */
@@ -390,4 +460,4 @@ export function expectedDepartures() {
   return PEOPLE.filter((p) => p.group !== "staff" && p.group !== "away").reduce((sum, p) => sum + (FROZEN_FORECAST[p.slug] ?? 0) / 100, 0);
 }
 
-export const LAST_CHECKED = "2026-12-13";
+export const LAST_CHECKED = "2026-12-15";
