@@ -27,6 +27,8 @@ export type Rumour = {
   id: string;
   /** Slug of the player (or "kim-do-gyun") the rumour is about. */
   subject: string;
+  /** Display name when the subject is not in PEOPLE (an incoming player). */
+  subjectName?: Text;
   /** Date the claim was first published or posted (YYYY-MM-DD). */
   date: string;
   claim: Text;
@@ -126,6 +128,16 @@ export const PEOPLE: TrackedPerson[] = [
       ko: "2025년 3월 재계약했지만 기간은 비공개다. 2026시즌 코칭스태프 전원 유임. 계약 만료 시점은 공개되지 않았다.",
     },
     contractTier: "official",
+    outcome: {
+      result: "left",
+      date: "2026-12-15",
+      note: {
+        en: "Contract, which ran to the end of 2026, not renewed by mutual agreement. The club is looking for a successor.",
+        pt: "Contrato, que ia até o fim de 2026, não renovado em comum acordo. O clube procura um sucessor.",
+        ko: "2026시즌 종료로 만료된 계약을 상호 합의로 연장하지 않았다. 구단은 후임 감독을 찾고 있다.",
+      },
+      url: "http://www.hansbiz.co.kr/news/articleView.html?idxno=894141",
+    },
   },
 
   // ---- Goalkeepers ----
@@ -189,6 +201,17 @@ export const PEOPLE: TrackedPerson[] = [
       ko: "마리티무에서 약 47만5000유로에 완전 영입했다. 2028년 말까지 3년 계약이다. 1월 4일 만 32세가 된다. K리그2 MVP.",
     },
     contractTier: "official",
+    updates: [
+      {
+        date: "2026-12-15",
+        probability: 30,
+        note: {
+          en: "Up from 20. The manager who built the attack around him has gone, and a forum summary of a YouTube rumour show has two K League 1 clubs, Daejeon and Jeonbuk, after him. Held down by his contract to 2028 and by the December 15 Valdivia report, which presents the signing as a partner for Euller, not a replacement.",
+          pt: "Sobe de 20. Saiu o técnico que montou o ataque em torno dele, e um resumo de fórum de um programa de rumores no YouTube coloca dois clubes da K League 1, Daejeon e Jeonbuk, atrás dele. O número não sobe mais por causa do contrato até 2028 e da notícia de 15 de dezembro sobre Valdivia, que apresenta a contratação como parceiro de Euller, não substituto.",
+          ko: "20%에서 올렸다. 에울레르를 중심으로 공격을 짠 감독이 떠났고, 유튜브 이적설 방송을 정리한 커뮤니티 글은 K리그1의 대전과 전북이 영입을 노린다고 적었다. 2028년까지인 계약, 그리고 발디비아 영입을 에울레르의 대체자가 아닌 파트너로 소개한 12월 15일 보도 때문에 더 올리지는 않았다.",
+        },
+      },
+    ],
   },
   { slug: "park-jae-yong", name: { en: "Park Jae-yong", ko: "박재용" }, group: "fw", contract: { en: "Permanent from Jeonbuk, January 2026. End of 2028 per a data site only. Best XI.", pt: "Contratado em definitivo ao Jeonbuk em janeiro de 2026. Fim de 2028 segundo um site de dados apenas. Seleção do campeonato.", ko: "2026년 1월 전북에서 완전 이적했다. 2028년 말 만료라는 정보는 데이터 사이트에만 있다. 베스트11." }, contractTier: "database" },
   { slug: "alan-carius", name: { en: "Alan Cariús", ko: "까리우스" }, group: "fw", contract: { en: "Unclear. One data site says his deal ended on December 31, 2026; an English blog said he re-signed last winter, citing only a data site.", pt: "Incerto. Um site de dados diz que o contrato termina em 31 de dezembro de 2026; um blog em inglês disse que ele renovou no último inverno, citando só um site de dados.", ko: "불확실하다. 한 데이터 사이트는 2026년 12월 31일 만료로, 영어 블로그는 지난겨울 재계약했다고 적었는데 근거는 데이터 사이트뿐이다." }, contractTier: "database" },
@@ -373,6 +396,102 @@ export const RUMOURS: Rumour[] = [
     tier: "press",
     status: "open",
   },
+  {
+    id: "r11",
+    subject: "euller",
+    date: "2026-12-14",
+    claim: {
+      en: "Daejeon Hana Citizen and Jeonbuk are both trying to sign him; the post says someone named only as Benito, who knew him in Brazil, asked for him personally.",
+      pt: "Daejeon Hana Citizen e Jeonbuk tentam contratá-lo; o post diz que alguém citado só como Benito, que o conheceu no Brasil, pediu por ele pessoalmente.",
+      ko: "대전 하나 시티즌과 전북이 영입 경쟁에 붙었다는 글. 브라질 시절부터 에울레르를 알던 베니토라는 인물이 직접 요청했다고 적었다.",
+    },
+    source: "Ruliweb K League board, user summary of the 뽈리TV YouTube rumour show",
+    url: "https://bbs.ruliweb.com/userboard/board/700155/read/55836",
+    tier: "forum",
+    status: "open",
+  },
+  {
+    id: "r12",
+    subject: "baek-ji-woong",
+    date: "2026-12-14",
+    claim: {
+      en: "Expected to leave this winter. Same post also says Kim Oh-kyu and Osmar are re-signing, which is already official.",
+      pt: "Deve sair neste inverno. O mesmo post diz que Kim Oh-kyu e Osmar renovam, o que já é oficial.",
+      ko: "이번 겨울 팀을 떠날 것이라는 글. 같은 글은 김오규와 오스마르가 재계약한다고 적었는데, 이는 이미 공식 발표된 사실이다.",
+    },
+    source: "Ruliweb K League board, user summary of the 뽈리TV YouTube rumour show",
+    url: "https://bbs.ruliweb.com/userboard/board/700155/read/55836",
+    tier: "forum",
+    status: "open",
+  },
+  {
+    id: "r13",
+    subject: "park-chang-hwan",
+    date: "2026-12-14",
+    claim: {
+      en: "Expected to leave this winter, despite a contract to 2028.",
+      pt: "Deve sair neste inverno, apesar do contrato até 2028.",
+      ko: "2028년까지 계약이 남았는데도 이번 겨울 팀을 떠날 것이라는 글.",
+    },
+    source: "Ruliweb K League board, user summary of the 뽈리TV YouTube rumour show",
+    url: "https://bbs.ruliweb.com/userboard/board/700155/read/55836",
+    tier: "forum",
+    status: "open",
+  },
+  {
+    id: "r14",
+    subject: "valdivia",
+    subjectName: { en: "Valdivia (incoming, from Jeonnam)", pt: "Valdivia (possível reforço, do Jeonnam)", ko: "발디비아 (영입 대상, 전남)" },
+    date: "2026-11-18",
+    claim: {
+      en: "Re-signing talks with Jeonnam Dragons have stalled, so their captain is likely to become a free agent when his contract ends with 2026.",
+      pt: "As negociações de renovação com o Jeonnam Dragons travaram, e o capitão deve ficar livre quando o contrato acabar, no fim de 2026.",
+      ko: "전남 드래곤즈와 재계약 협상이 난항을 겪어 2026시즌으로 계약이 끝나는 주장이 FA 시장에 나올 가능성이 크다는 보도.",
+    },
+    source: "MHN Sports",
+    url: "https://mhnse.com/news/articleView.html?idxno=1701371",
+    tier: "press",
+    status: "confirmed",
+    resolution: {
+      date: "2026-11-30",
+      note: {
+        en: "He said goodbye after Jeonnam's last match: \"this match is the last\".",
+        pt: "Ele se despediu após o último jogo do Jeonnam: \"este jogo é o último\".",
+        ko: "전남의 마지막 경기 뒤 \"이번 경기가 마지막\"이라며 작별 인사를 했다.",
+      },
+      url: "https://sports.news.nate.com/view/20261130n30197",
+    },
+  },
+  {
+    id: "r15",
+    subject: "valdivia",
+    subjectName: { en: "Valdivia (incoming, from Jeonnam)", pt: "Valdivia (possível reforço, do Jeonnam)", ko: "발디비아 (영입 대상, 전남)" },
+    date: "2026-12-14",
+    claim: {
+      en: "Three clubs went after him and two are still in the running. Seoul E-Land are not named.",
+      pt: "Três clubes foram atrás dele e dois seguem na disputa. O Seoul E-Land não é citado.",
+      ko: "세 팀이 영입에 나섰고 두 팀이 남았다는 글. 서울 이랜드는 거론되지 않았다.",
+    },
+    source: "Ruliweb K League board, user summary of the 뽈리TV YouTube rumour show",
+    url: "https://bbs.ruliweb.com/userboard/board/700155/read/55836",
+    tier: "forum",
+    status: "open",
+  },
+  {
+    id: "r16",
+    subject: "valdivia",
+    subjectName: { en: "Valdivia (incoming, from Jeonnam)", pt: "Valdivia (possível reforço, do Jeonnam)", ko: "발디비아 (영입 대상, 전남)" },
+    date: "2026-12-15",
+    claim: {
+      en: "Exclusive: Seoul E-Land, having missed promotion, sign Valdivia to play alongside Euller. Seen only as a headline reposted to a forum; the article itself could not be opened from here.",
+      pt: "Exclusivo: o Seoul E-Land, depois de não subir, contrata Valdivia para jogar ao lado de Euller. Visto só como manchete repostada num fórum; não foi possível abrir a matéria.",
+      ko: "단독: 승격에 실패한 서울 이랜드가 발디비아를 영입해 에울레르와 호흡을 맞추게 한다는 보도. 커뮤니티에 옮겨진 제목으로만 확인했고 기사 본문은 열리지 않았다.",
+    },
+    source: "Naver Sports (outlet 076, Sports Chosun), via a Ruliweb repost",
+    url: "https://m.sports.naver.com/kfootball/article/076/0004475250",
+    tier: "press",
+    status: "open",
+  },
 ];
 
 /** Current estimate: the latest dated update, else the frozen number. */
@@ -390,4 +509,4 @@ export function expectedDepartures() {
   return PEOPLE.filter((p) => p.group !== "staff" && p.group !== "away").reduce((sum, p) => sum + (FROZEN_FORECAST[p.slug] ?? 0) / 100, 0);
 }
 
-export const LAST_CHECKED = "2026-12-13";
+export const LAST_CHECKED = "2026-12-15";
