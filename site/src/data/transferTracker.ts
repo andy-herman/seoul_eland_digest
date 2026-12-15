@@ -34,7 +34,8 @@ export type Rumour = {
   claim: Text;
   /** Outlet, account or forum, as a reader would recognise it. */
   source: string;
-  url: string;
+  /** Omitted when there is nothing to link to (e.g. an observation, not a post). */
+  url?: string;
   tier: Tier;
   status: RumourStatus;
   resolution?: { date: string; note: Text; url?: string };
@@ -490,6 +491,19 @@ export const RUMOURS: Rumour[] = [
     source: "Naver Sports (outlet 076, Sports Chosun), via a Ruliweb repost",
     url: "https://m.sports.naver.com/kfootball/article/076/0004475250",
     tier: "press",
+    status: "open",
+  },
+  {
+    id: "r17",
+    subject: "euller",
+    date: "2026-12-15",
+    claim: {
+      en: "Euller has been liking many of Daejeon Hana Citizen's recent social media posts. A signal, not a claim: players like posts for all sorts of reasons, and likes can be removed. No Daejeon post about Euller, and no press report of the move, could be found.",
+      pt: "Euller tem curtido muitos posts recentes do Daejeon Hana Citizen nas redes sociais. Um sinal, não uma afirmação: jogadores curtem posts por vários motivos, e curtidas podem ser desfeitas. Não encontramos post do Daejeon sobre Euller nem notícia da transferência na imprensa.",
+      ko: "에울레르가 대전 하나 시티즌의 최근 SNS 게시물에 '좋아요'를 여러 번 눌렀다. 주장이 아니라 신호다. 선수는 여러 이유로 '좋아요'를 누르고, 취소할 수도 있다. 대전 구단이 에울레르를 언급한 게시물이나 이적 보도는 찾지 못했다.",
+    },
+    source: "Seen by this site's editor on social media (not independently checked)",
+    tier: "forum",
     status: "open",
   },
 ];

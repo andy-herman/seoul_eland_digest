@@ -32,7 +32,7 @@ A pergunta mais difícil é o limite de estrangeiros. A K League 2 permite quatr
 
 ## Rumor: Euller para o Daejeon
 
-A afirmação de que Euller foi para o Daejeon Hana Citizen é, até onde conseguimos apurar, um rumor e nada mais. O registro escrito mais antigo é um post de usuário de 14 de dezembro no fórum de K League do Ruliweb, resumindo um programa de rumores no YouTube. Ele diz que Daejeon e Jeonbuk tentam contratá-lo e que alguém citado só como Benito, que o conheceu no Brasil, pediu por ele pessoalmente. Nenhum veículo em coreano, inglês ou português noticiou. Procuramos em 15 de dezembro e não encontramos nada.
+A afirmação de que Euller foi para o Daejeon Hana Citizen é, até onde conseguimos apurar, um rumor e nada mais. O registro escrito mais antigo é um post de usuário de 14 de dezembro no fórum de K League do Ruliweb, resumindo um programa de rumores no YouTube. Ele diz que Daejeon e Jeonbuk tentam contratá-lo e que alguém citado só como Benito, que o conheceu no Brasil, pediu por ele pessoalmente. Nenhum veículo em coreano, inglês ou português noticiou. Procuramos em 15 de dezembro e não encontramos nada, nem nos canais oficiais do Daejeon. Mais tarde no mesmo dia notamos Euller curtindo uma série de posts recentes do Daejeon Hana Citizen nas redes sociais. Vale registrar, e está no registro, mas é um sinal fraco: jogadores curtem posts por vários motivos, e uma curtida não compromete ninguém.
 
 Há motivos para levar o rumor a sério. Ele é o MVP da K League 2, faz 32 anos em 4 de janeiro, e um clube na posição do Seoul raramente terá momento melhor para vendê-lo. O técnico cujo sistema girava em torno do pé esquerdo dele acabou de sair. E dois clubes da K League 1 interessados num goleador comprovado na liga não é nada absurdo.
 

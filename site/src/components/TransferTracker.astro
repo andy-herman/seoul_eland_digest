@@ -216,7 +216,7 @@ const ledger = [...RUMOURS].sort((a, b) => b.date.localeCompare(a.date) || a.id.
           </td>
           <td data-label={T.ledgerCols[3]}>
             <span class={`tt-tier tier-${r.tier}`}>{T.tiers[r.tier]}</span>{" "}
-            <a href={r.url} rel="noopener nofollow" target="_blank">{r.source}</a>
+            {r.url ? <a href={r.url} rel="noopener nofollow" target="_blank">{r.source}</a> : r.source}
           </td>
           <td class={`tt-status status-${r.status}`} data-label={T.ledgerCols[4]}>{T.status[r.status]}</td>
         </tr>

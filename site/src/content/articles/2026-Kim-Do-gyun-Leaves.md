@@ -32,7 +32,7 @@ The harder question is the foreign limit. K League 2 allows four foreigners on t
 
 ## Rumoured: Euller to Daejeon
 
-The claim that Euller has gone to Daejeon Hana Citizen is, as far as we can find, a rumour and nothing more. Its earliest written trace is a December 14 user post on the Ruliweb K League board summarising a YouTube rumour show. It says Daejeon and Jeonbuk are both trying to sign him, and that someone named only as Benito, who knew him in Brazil, asked for him personally. No outlet in Korean, English or Portuguese has reported it. We searched on December 15 and found nothing.
+The claim that Euller has gone to Daejeon Hana Citizen is, as far as we can find, a rumour and nothing more. Its earliest written trace is a December 14 user post on the Ruliweb K League board summarising a YouTube rumour show. It says Daejeon and Jeonbuk are both trying to sign him, and that someone named only as Benito, who knew him in Brazil, asked for him personally. No outlet in Korean, English or Portuguese has reported it. We searched on December 15 and found nothing, and we found no post about Euller on Daejeon's own channels either. Later the same day we noticed Euller liking a run of Daejeon Hana Citizen's recent social media posts. That is worth logging, and it is in the ledger, but it is a weak signal: players like posts for all sorts of reasons, and a like commits nobody to anything.
 
 There are reasons to take the rumour seriously. He is the K League 2 MVP, he turns 32 on January 4, and a club in his position rarely gets a better moment to sell him. The manager whose system was built around his left foot has just left. And two K League 1 clubs wanting a proven K League scorer is not far-fetched.
 
