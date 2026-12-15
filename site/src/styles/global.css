@@ -1208,3 +1208,78 @@ a {
     transparent 100%
   );
 }
+
+/* Coach candidate cards (2026 coach search article) */
+.digest-body .coach-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2rem;
+}
+.digest-body .coach-card {
+  margin: 0;
+  border: 1px solid #d9cbb6;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #fffdf8;
+  box-shadow: 0 10px 24px rgba(11, 23, 82, 0.08);
+}
+.digest-body .coach-card img,
+.digest-body .coach-card .coach-initials {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.digest-body .coach-card .coach-initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #0b1752, #1f3a8a);
+  color: #e9c46a;
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.digest-body .coach-card figcaption {
+  margin: 0;
+  padding: 0.6rem 0.7rem 0.75rem;
+  text-align: left;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+.digest-body .coach-card figcaption strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--color-blue);
+}
+.digest-body .coach-card .coach-pct {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0b1752;
+}
+.digest-body .coach-card .coach-bar {
+  display: block;
+  height: 6px;
+  margin-top: 0.25rem;
+  border-radius: 3px;
+  background: #efe5d6;
+  overflow: hidden;
+}
+.digest-body .coach-card .coach-bar > span {
+  display: block;
+  height: 100%;
+  background: #c8a24a;
+}
+.digest-body .coach-credit {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.68rem;
+  color: var(--color-editorial-muted);
+}
