@@ -10,6 +10,7 @@ import { safeGetCollection } from "../lib/safeContent";
 import { getPreMatchPreviews } from "../lib/prematchPreviews";
 import { SITE_VERIFICATION } from "../lib/siteVerification";
 import { alternatesFor } from "../lib/localizedRoutes";
+import LanguageRouting from "../components/LanguageRouting.astro";
 import { ADSENSE, adsOn } from "../lib/monetization";
 
 interface Props {
@@ -90,6 +91,7 @@ const jsonLd =
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonicalUrl} />
+    <LanguageRouting locale={locale} path={stripBase(Astro.url.pathname)} />
     {languageAlternates.map((alternate) => (
       <link
         rel="alternate"

@@ -1,0 +1,136 @@
+---
+// Sends first-time readers who land on the English homepage to the edition in
+// their language, decided by country (Vercel's IP geolocation, via /api/geo)
+// with the browser language as a check:
+//   - Korea -> /ko, Brazil or Portugal -> /pt; a browser whose first language
+//     is English keeps English (an expat in Seoul), and one whose first language
+//     is the other edition's goes there (a Brazilian fan in Seoul gets /pt);
+//   - anywhere else, a browser whose first language is Korean or Portuguese
+//     goes to that edition.
+// Guard rails, so search engines and returning readers are never bounced:
+//   - only on "/" and only when arriving from outside the site (direct, search,
+//     social); clicking the logo inside the site never redirects;
+//   - never for crawlers or automated browsers, so Googlebot (US IPs) and
+//     Naver's Yeti (Korean IPs) both index the English page at "/";
+//   - client-side only, so the HTML at "/" is identical for everyone and
+//     hreflang/x-default stay the source of truth for search engines;
+//   - the result is remembered in localStorage ("sed-lang"), so the lookup
+//     runs once; any language button (a[hreflang]) updates that choice;
+//   - after an automatic switch, /ko and /pt show a one-line notice with a
+//     "Read in English" link that sets the choice back to English.
+import { withBase } from "../lib/paths";
+import type { Locale } from "../lib/i18n";
+
+interface Props {
+  locale: Locale;
+  /** Path without the site base, e.g. "/" or "/ko". */
+  path: string;
+}
+
+const { locale, path } = Astro.props;
+const bare = path.replace(/\/+$/, "") || "/";
+const isHome = bare === "/" || bare === `/${locale}`;
+const config = {
+  locale,
+  isHome,
+  geoUrl: withBase("/api/geo"),
+  homes: { en: withBase("/"), pt: withBase("/pt"), ko: withBase("/ko") },
+};
+---
+
+<script is:inline define:vars={{ config }}>
+  (function () {
+    var KEY = "sed-lang";
+    var AUTO = "sed-lang-auto";
+    var store;
+    try { store = window.localStorage; store.getItem(KEY); } catch (e) { return; }
+
+    // Any language button records an explicit choice.
+    document.addEventListener("click", function (event) {
+      var link = event.target && event.target.closest ? event.target.closest("a[hreflang]") : null;
+      if (!link) return;
+      var lang = (link.getAttribute("hreflang") || "").slice(0, 2).toLowerCase();
+      if (lang === "en" || lang === "pt" || lang === "ko") {
+        try { store.setItem(KEY, lang); } catch (e) {}
+      }
+    });
+
+    if (!config.isHome) return;
+
+    if (config.locale !== "en") {
+      // Notice after an automatic switch, shown once per tab.
+      var from;
+      try { from = sessionStorage.getItem(AUTO); sessionStorage.removeItem(AUTO); } catch (e) {}
+      if (from !== config.locale) return;
+      var text = config.locale === "ko"
+        ? { msg: "접속 지역과 브라우저 언어에 맞춰 한국어판으로 연결했습니다.", close: "닫기" }
+        : { msg: "Abrimos a edição em português com base na sua região e no idioma do navegador.", close: "Fechar" };
+      var show = function () {
+        var bar = document.createElement("div");
+        bar.setAttribute("role", "status");
+        bar.className = "sed-lang-notice";
+        bar.style.cssText = "position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;max-width:calc(100% - 24px);padding:10px 14px;border-radius:14px;background:var(--color-ink,#111);color:#fff;font-size:14px;line-height:1.4;box-shadow:0 8px 28px rgba(0,0,0,.28)";
+        var msg = document.createElement("span");
+        msg.textContent = text.msg;
+        var en = document.createElement("a");
+        en.href = config.homes.en;
+        en.setAttribute("hreflang", "en");
+        en.setAttribute("lang", "en");
+        en.textContent = "Read in English";
+        en.style.cssText = "color:var(--color-gold-light,#e8c66a);font-weight:800;text-decoration:underline";
+        var close = document.createElement("button");
+        close.type = "button";
+        close.textContent = text.close;
+        close.style.cssText = "background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;cursor:pointer";
+        close.addEventListener("click", function () { bar.remove(); });
+        bar.appendChild(msg);
+        bar.appendChild(en);
+        bar.appendChild(close);
+        document.body.appendChild(bar);
+      };
+      if (document.body) show(); else document.addEventListener("DOMContentLoaded", show);
+      return;
+    }
+
+    // English homepage: only for readers arriving from outside the site.
+    try {
+      if (document.referrer && new URL(document.referrer).origin === location.origin) return;
+    } catch (e) {}
+    var ua = navigator.userAgent || "";
+    if (navigator.webdriver || /bot|crawl|spider|slurp|yeti|daumoa|scrap|bingpreview|facebookexternalhit|embedly|lighthouse|headless|google|yandex|baidu/i.test(ua)) return;
+    // A link to /?lang=en always keeps English.
+    if (/[?&]lang=en\b/.test(location.search)) { try { store.setItem(KEY, "en"); } catch (e) {} return; }
+
+    var go = function (lang, auto) {
+      if (lang !== "ko" && lang !== "pt") return;
+      try { store.setItem(KEY, lang); } catch (e) {}
+      if (auto) { try { sessionStorage.setItem(AUTO, lang); } catch (e) {} }
+      location.replace(config.homes[lang] + location.hash);
+    };
+
+    var saved = store.getItem(KEY);
+    if (saved) { go(saved, false); return; }
+
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""]);
+    var first = String(langs[0] || "").slice(0, 2).toLowerCase();
+    var decide = function (country) {
+      var pick = null;
+      if (country === "KR") pick = first === "en" ? null : first === "pt" ? "pt" : "ko";
+      else if (country === "BR" || country === "PT") pick = first === "en" ? null : first === "ko" ? "ko" : "pt";
+      else if (first === "ko" || first === "pt") pick = first;
+      if (pick) go(pick, true);
+      else { try { store.setItem(KEY, "en"); } catch (e) {} }
+    };
+
+    var done = false;
+    var finish = function (country) { if (done) return; done = true; decide(country); };
+    // If the lookup is slow or fails (e.g. the GitHub Pages mirror), fall back to the browser language.
+    var timer = setTimeout(function () { finish(null); }, 1500);
+    try {
+      fetch(config.geoUrl, { credentials: "omit", cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .then(function (data) { clearTimeout(timer); finish(data && data.country); })
+        .catch(function () { clearTimeout(timer); finish(null); });
+    } catch (e) { clearTimeout(timer); finish(null); }
+  })();
+</script>
