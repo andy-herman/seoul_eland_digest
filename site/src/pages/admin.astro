@@ -131,6 +131,10 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
     let dash: DashboardData | null = null;
     let activeTab = "visitors";
     let subLangFilter = "all";
+    // Newsletter-only sign-ups (subscribe boxes, no account). null = list could not be read.
+    type NewsletterRow = { email: string; locale: string; source: string; created_at: string; unsubscribe_token: string };
+    let newsletter: NewsletterRow[] | null = null;
+    let newsletterError = "";
 
     const esc = (s: unknown) =>
       String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] ?? c));
@@ -265,6 +269,19 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
             .join("")}</tbody></table>`
         : `<p class="adm-muted">No opted-in subscribers in this filter yet.</p>`;
 
+      const nlRows = (newsletter ?? []).filter((n) => subLangFilter === "all" || n.locale === subLangFilter);
+      const nlHtml =
+        newsletter === null
+          ? `<p class="adm-muted"><strong>Newsletter sign-ups are not being stored.</strong> Run <code>docs/supabase_newsletter.sql</code> in the Supabase SQL Editor, then refresh. (${esc(newsletterError)})</p>`
+          : nlRows.length
+            ? `<table class="adm-table"><thead><tr><th>Email</th><th>Language</th><th>Signed up from</th><th>Joined</th></tr></thead><tbody>${nlRows
+                .map(
+                  (n) =>
+                    `<tr><td>${esc(n.email)}</td><td><span class="adm-chip">${esc(n.locale.toUpperCase())}</span></td><td>${esc(n.source)}</td><td>${esc(n.created_at.slice(0, 10))}</td></tr>`,
+                )
+                .join("")}</tbody></table>`
+            : `<p class="adm-muted">No newsletter sign-ups in this filter yet.</p>`;
+
       root.querySelector<HTMLElement>('[data-adm-panel="subscribers"]')!.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h2 class="adm-h2">Opted-In Article Email Subscribers (${opted.length})</h2>
@@ -279,9 +296,11 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
           </div>
         </div>
         <div class="adm-scroll mt-3">${subRows}</div>
+        <h2 class="adm-h2 mt-6">Newsletter Sign-Ups, No Account (${newsletter === null ? "not set up" : nlRows.length})</h2>
+        <div class="adm-scroll mt-3">${nlHtml}</div>
         <div class="adm-broadcast mt-6">
           <h3 class="adm-h2">Send New Article Email Update (EN / KO / PT)</h3>
-          <p class="adm-muted mt-1">Run this locally whenever you publish a new article (uses your free Resend account to send each subscriber their exact preferred language with a one-click unsubscribe link):</p>
+          <p class="adm-muted mt-1">Run this locally whenever you publish a new article. It emails both lists above, once per address, each in its own language with a one-click unsubscribe link, through your free Resend account. Try <code>--test-to</code> with your own address first:</p>
           <pre class="adm-code">python3 scripts/send_article_update_email.py \\
   --slug 2026-k-league-clash-tcg \\
   --title-en "Introducing K League Clash TCG" \\
@@ -364,6 +383,9 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
         return;
       }
       dash = res.data;
+      const nl = await callRpc<NewsletterRow[]>("admin_list_newsletter");
+      newsletter = nl.ok ? nl.data ?? [] : null;
+      newsletterError = nl.ok ? "" : nl.error ?? "";
       loginCard.hidden = true;
       actionsEl.hidden = false;
       boardEl.hidden = false;
@@ -412,9 +434,14 @@ const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
       } else if (t.hasAttribute("data-export-subs") && dash) {
         const rows = dash.supporters.filter((u) => u.email_opt_in && (subLangFilter === "all" || u.preferred_lang === subLangFilter));
         const csv = [
-          "email,handle,country_code,preferred_lang,unsubscribe_token,created_at",
+          "email,handle,country_code,preferred_lang,list,source,unsubscribe_token,created_at",
           ...rows.map((u) =>
-            [u.email, u.handle, u.country_code, u.preferred_lang, u.unsubscribe_token, u.created_at]
+            [u.email, u.handle, u.country_code, u.preferred_lang, "account", "", u.unsubscribe_token, u.created_at]
+              .map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`)
+              .join(","),
+          ),
+          ...(newsletter ?? []).filter((n) => subLangFilter === "all" || n.locale === subLangFilter).map((n) =>
+            [n.email, "", "", n.locale, "newsletter", n.source, n.unsubscribe_token, n.created_at]
               .map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`)
               .join(","),
           ),
