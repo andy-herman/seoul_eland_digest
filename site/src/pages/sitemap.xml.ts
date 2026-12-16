@@ -15,6 +15,9 @@ import { games as crewGames } from "../crew/rounds";
 const STATIC_PATHS = [
   ...["", "/ko", "/pt"].flatMap(prefix => crewGames.map(game => `${prefix}/play/${game}`)),
   "/",
+  "/rounds",
+  "/pt/rounds",
+  "/ko/rounds",
   "/matches",
   "/previews",
   "/tracker",

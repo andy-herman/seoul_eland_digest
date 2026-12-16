@@ -1,0 +1,42 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import RoundArchive from "../../components/RoundArchive.astro";
+import TranslateButton from "../../components/TranslateButton.astro";
+import KoreanButton from "../../components/KoreanButton.astro";
+import { withBase } from "../../lib/paths";
+
+const digests = await getCollection("digests");
+const latest = [...digests].sort((a, b) => b.data.season - a.data.season || b.data.round - a.data.round)[0];
+const season = latest?.data.season;
+const seasonDigests = digests.filter((d) => d.data.season === season);
+const tally = (k: string) => seasonDigests.filter((d) => d.data.result.trim().startsWith(k)).length;
+const record = season ? `${season} season · ${seasonDigests.length} reports · ${tally("W")}-${tally("D")}-${tally("L")}` : "";
+---
+
+<BaseLayout
+  title="Seoul E-Land Match Reports: Every Round, Every Result"
+  description="Every Seoul E-Land FC match report by season: the score, the goals and what each result meant for the promotion race."
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">Match reports</p>
+      <h1 class="mt-3 text-[2.2rem] font-black uppercase leading-none tracking-tight sm:text-6xl">Every round</h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        A full report after every Seoul E-Land league and playoff match, newest first. Each one has the score, the goals, the key moments and what the result did to the promotion race.
+      </p>
+      {season && (
+        <p class="hero-meta-line mt-4 text-sm font-black uppercase tracking-[0.14em]" style="color: var(--color-gold-light);">
+          {record}
+        </p>
+      )}
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/pt/rounds" code="PT" label="Português" ariaLabel="Ver as rodadas em português" />
+        <KoreanButton />
+        <a href={withBase("/matches")} class="text-sm font-black no-underline transition-colors hover:text-white" style="color: var(--color-muted);">Fixtures and results →</a>
+      </div>
+    </div>
+  </section>
+
+  <RoundArchive locale="en" digests={digests} />
+</BaseLayout>
