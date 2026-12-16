@@ -12,6 +12,7 @@ import { allFixtures } from "../data/matches";
 import { ledgerRowForRound, wholePercents } from "../lib/forecastLedger";
 import { koTeam } from "../lib/teamNamesKo";
 import { fixtures as leagueFixtures } from "../data/matches";
+import { matchRatings, ratingNamesKo } from "../data/matchRatings";
 import { matchGoals, goalNamesKo, minuteValue, type GoalRow } from "../data/matchGoals";
 
 interface Props {
@@ -63,6 +64,12 @@ const T = {
     scorersFinal: "League scorers, final",
     et: "ET",
     timeAria: "When the goals came",
+    ratings: "Player ratings",
+    ratingsSrc: "K League ratings, out of 10",
+    mom: "Man of the match",
+    momShort: "MOM",
+    stats: "Match stats",
+    statNames: ["Possession", "Shots", "On target", "Corners"],
   },
   pt: {
     title: "Em resumo",
@@ -92,6 +99,12 @@ const T = {
     scorersFinal: "Artilheiros na liga, final",
     et: "Prorr.",
     timeAria: "Quando saíram os gols",
+    ratings: "Notas dos jogadores",
+    ratingsSrc: "Notas da K League, de 0 a 10",
+    mom: "Melhor em campo",
+    momShort: "MOM",
+    stats: "Estatísticas",
+    statNames: ["Posse de bola", "Finalizações", "No alvo", "Escanteios"],
   },
   ko: {
     title: "한눈에 보기",
@@ -121,6 +134,12 @@ const T = {
     scorersFinal: "팀 리그 득점, 최종",
     et: "연장",
     timeAria: "득점 시간",
+    ratings: "선수 평점",
+    ratingsSrc: "K리그 공식 평점, 10점 만점",
+    mom: "맨 오브 더 매치",
+    momShort: "MOM",
+    stats: "경기 기록",
+    statNames: ["점유율", "슈팅", "유효슈팅", "코너킥"],
   },
 }[locale];
 
@@ -192,6 +211,17 @@ const span = extraTime ? 120 : 90;
 const timed = goals.length > 0 && goals.every((g) => minuteValue(g[1]) !== undefined);
 const xOf = (min: string) => 2 + (Math.min(minuteValue(min) ?? 0, span + 1) / (span + 1)) * 96;
 const ticks = extraTime ? [0, 45, 90, 105, 120] : [0, 45, 90];
+// Official ratings, man of the match and team stats (data/matchRatings.ts).
+const rt = matchRatings[round];
+const rName = (n: string) => (locale === "ko" ? ratingNamesKo[n] ?? goalNamesKo[n] ?? n : n);
+const band = (v: number) => (v >= 8 ? "r-top" : v >= 7 ? "r-good" : v >= 6 ? "r-mid" : "r-low");
+const statRows = rt
+  ? [rt.stats.possession, rt.stats.shots, rt.stats.onTarget, rt.stats.corners].map((pair, i) => ({ name: T.statNames[i], s: pair[0], o: pair[1], pct: i === 0 }))
+  : [];
+
+// The man of the match's first goal carries the badge in the goal list too.
+const momGoal = rt?.mom ? goals.findIndex((g) => g[2] === rt.mom![1] && g[4] !== "og" && (g[0] === "S") === (rt.mom![0] === "S")) : -1;
+
 // Minute labels that would collide on the line step up (Seoul) or down (opponent).
 const labelLevel: number[] = [];
 for (const side of ["S", "O"] as const) {
@@ -244,7 +274,7 @@ const goalAria = goals.map((g) => `${g[1] ? `${g[1]}′ ` : ""}${goalWho(g)} (${
                 <li class={`goal ${g[0] === "S" ? "goal-s" : "goal-o"}`}>
                   {anyMinute && <span class="goal-min">{g[1] ? `${g[1]}′` : ""}</span>}
                   <span class="goal-body">
-                    <span class="goal-who">{goalWho(g)}</span>
+                    <span class="goal-who">{goalWho(g)}{momGoal === i && <span class="mom-badge" title={T.mom}>{T.momShort}</span>}</span>
                     {goalMeta(g, i).length > 0 && <span class="goal-meta">{goalMeta(g, i).join(" · ")}</span>}
                   </span>
                 </li>
@@ -252,6 +282,46 @@ const goalAria = goals.map((g) => `${g[1] ? `${g[1]}′ ` : ""}${goalWho(g)} (${
             </ol>
           </>
         )}
+      </section>
+    )}
+
+    {rt && rt.seoul.length > 0 && (
+      <section class="glance-ratings">
+        <p class="glance-head">{T.ratings}<span class="rt-src">{T.ratingsSrc}</span></p>
+        {rt.mom?.[0] === "O" && (
+          <p class="rt-mom-opp"><span class="mom-badge">{T.momShort}</span>{rName(rt.mom[1])}<span class="rt-opp-team">{teamShort(opponent)}</span></p>
+        )}
+        <ol class="rt-list" style={`--rows:${Math.ceil(rt.seoul.length / 3)}`}>
+          {rt.seoul.map(([n, v], i) => {
+            const isMom = rt.mom?.[0] === "S" && rt.mom[1] === n;
+            return (
+              <li class={`${i === 0 ? "is-top " : ""}${isMom ? "is-mom" : ""}`}>
+                <span class={`rt-val ${band(v)}`}>{v.toFixed(1)}</span>
+                <span class="rt-name">{rName(n)}</span>
+                {isMom && <span class="mom-badge" title={T.mom}>{T.momShort}</span>}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    )}
+
+    {statRows.length > 0 && (
+      <section class="glance-stats">
+        <p class="glance-head">{T.stats}</p>
+        <div class="st-teams" aria-hidden="true"><span>{T.seoul}</span><span>{teamShort(opponent)}</span></div>
+        <dl class="st-list">
+          {statRows.map((r) => (
+            <div class="st-row">
+              <dt>{r.name}</dt>
+              <dd>
+                <span class="st-n st-s">{r.s}{r.pct && "%"}</span>
+                <span class="st-bar" aria-hidden="true"><i class="st-bs" style={`width:${(r.s / Math.max(1, r.s + r.o)) * 100}%`}></i><i class="st-bo"></i></span>
+                <span class="st-n st-o">{r.o}{r.pct && "%"}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
     )}
 
@@ -362,15 +432,16 @@ const goalAria = goals.map((g) => `${g[1] ? `${g[1]}′ ` : ""}${goalWho(g)} (${
   @media (min-width: 620px) {
     .glance-panel {
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      grid-template-areas: "goals goals" "fc scorers" "form record";
+      grid-template-areas: "goals goals" "ratings ratings" "stats scorers" "fc record" "form form";
     }
     .glance-goals { grid-area: goals; }
     .glance-forecast { grid-area: fc; }
     .glance-scorers { grid-area: scorers; }
     .glance-record { grid-area: record; }
     .glance-form { grid-area: form; }
-    .glance-panel.no-fc { grid-template-areas: "goals goals" "scorers record" "form form"; }
-    .no-fc .glance-scorers { border-left: 0; }
+    .glance-ratings { grid-area: ratings; }
+    .glance-stats { grid-area: stats; }
+    .glance-panel.no-fc { grid-template-areas: "goals goals" "ratings ratings" "stats scorers" "form record"; }
     .glance-panel > section + section { border-top: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
     .glance-scorers, .glance-record { border-left: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
   }
@@ -396,10 +467,38 @@ const goalAria = goals.map((g) => `${g[1] ? `${g[1]}′ ` : ""}${goalWho(g)} (${
   .goal-min { font-family: var(--font-news); font-size: 1.15rem; font-weight: 600; color: #e9cfa6; font-variant-numeric: lining-nums tabular-nums; }
   .goal-o .goal-min { color: #f3a3ae; }
   .goal-body { display: flex; flex-direction: column; min-width: 0; }
+  .goal-who .mom-badge { margin-left: 0.45rem; vertical-align: 0.15em; }
   .goal-who { font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.25; }
   .goal-o .goal-who { font-weight: 600; color: #d9dcec; }
   .goal-meta { font-size: 0.74rem; color: #a8aec9; line-height: 1.35; }
 
+
+  /* Ratings: the league's 10-point scores, coloured by band; MOM gets the blue badge. */
+  .rt-src { margin-left: auto; font-size: 0.66rem; font-weight: 500; color: #8d94b3; }
+  .rt-list { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 1rem; }
+  @media (min-width: 620px) { .rt-list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 6), auto); } }
+  .rt-list li { display: flex; align-items: center; gap: 0.5rem; min-width: 0; font-size: 0.84rem; color: #d9dcec; }
+  .rt-val { flex: none; width: 2.3rem; padding: 0.12rem 0; text-align: center; font-size: 0.8rem; font-weight: 800; color: #0b1030; font-variant-numeric: tabular-nums; border-radius: 3px; }
+  .r-top { background: #4fa3f7; }
+  .r-good { background: #4cc38a; }
+  .r-mid { background: #f0a948; }
+  .r-low { background: #ef6f6f; }
+  .rt-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rt-list li.is-top .rt-name, .rt-list li.is-mom .rt-name { color: #fff; font-weight: 700; }
+  .mom-badge { flex: none; display: inline-grid; place-items: center; padding: 0.08rem 0.32rem; border-radius: 3px; background: var(--color-gold); color: var(--color-navy-deep); font-size: 0.6rem; font-weight: 900; letter-spacing: 0.04em; }
+  .rt-mom-opp { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.55rem; font-size: 0.84rem; color: #d9dcec; }
+  .rt-opp-team { color: #8d94b3; font-size: 0.76rem; }
+
+  /* Team stats: Seoul gold on the left, the opponent rose on the right. */
+  .st-teams { display: flex; justify-content: space-between; margin-top: 0.55rem; font-size: 0.7rem; font-weight: 700; color: #e9cfa6; }
+  .st-teams span + span { color: #f3a3ae; }
+  .st-list { margin: 0.3rem 0 0; display: grid; gap: 0.5rem; }
+  .st-row dt { font-size: 0.7rem; color: #a8aec9; text-align: center; }
+  .st-row dd { margin: 0.1rem 0 0; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) 2.6rem; align-items: center; gap: 0.5rem; }
+  .st-n { font-family: var(--font-news); font-size: 1.05rem; font-weight: 600; color: #fff; font-variant-numeric: lining-nums tabular-nums; }
+  .st-o { text-align: right; }
+  .st-bar { display: flex; height: 0.45rem; background: color-mix(in srgb, #ef7f8f 55%, transparent); }
+  .st-bs { display: block; height: 100%; background: #d4a872; border-right: 2px solid var(--color-navy-deep); }
   /* League scorers after this match: name, bar, count; anyone who scored here in gold. */
   .sc-list { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; gap: 0.42rem; }
   .sc-list li { display: grid; grid-template-columns: minmax(0, 7.2rem) minmax(0, 1fr) 1.8rem; align-items: center; gap: 0.6rem; font-size: 0.84rem; color: #c9cfe6; }
