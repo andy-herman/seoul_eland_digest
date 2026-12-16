@@ -1,0 +1,59 @@
+---
+// The "Advertising" section of the privacy pages. Renders only when AdSense is
+// switched on in src/lib/monetization.ts, so the policy never describes ads the
+// site does not show (and never omits ads it does show).
+import { adsOn } from "../lib/monetization";
+import type { Locale } from "../lib/i18n";
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = "en" } = Astro.props;
+const settings = "https://adssettings.google.com";
+const partner = "https://policies.google.com/technologies/partner-sites";
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+{adsOn && locale === "en" && (
+  <>
+    <h2 id="advertising">Advertising</h2>
+    <p>
+      Match reports and previews show one ad unit at the end, served by Google AdSense (Google LLC, USA). To choose and measure ads, Google and its partners may set cookies or use similar technologies and receive your IP address, browser details and the page you are reading, and may combine this with your visits to other sites. This processing is Google's, under its own policies: see <a href={partner} {...ext}>how Google uses information from sites that use its services</a>.
+    </p>
+    <ul>
+      <li><strong>Consent:</strong> readers in the EU, UK and Switzerland are asked through Google's consent message before any cookies are used for personalised ads, and can change that choice at any time from the "Privacy and cookie settings" link the message leaves on the page.</li>
+      <li><strong>Non-personalised ads:</strong> if your browser sends Global Privacy Control, or you turned off visitor statistics above, this site asks Google for non-personalised ads only.</li>
+      <li><strong>Your settings:</strong> you can turn off ad personalisation for your Google account at <a href={settings} {...ext}>adssettings.google.com</a>.</li>
+      <li><strong>What I never share:</strong> your email address, account details, comments and newsletter sign-up are never sent to Google or any ad network.</li>
+    </ul>
+  </>
+)}
+
+{adsOn && locale === "pt" && (
+  <>
+    <h2 id="advertising">Publicidade</h2>
+    <p>
+      Os relatórios e as prévias mostram um anúncio no final, servido pelo Google AdSense (Google LLC, EUA). Para escolher e medir os anúncios, o Google e seus parceiros podem usar cookies ou tecnologias semelhantes e receber o seu endereço IP, dados do navegador e a página que você está lendo, e podem combinar isso com suas visitas a outros sites. Esse tratamento é do Google, segundo as suas próprias políticas: veja <a href={partner} {...ext}>como o Google usa informações de sites que usam seus serviços</a>.
+    </p>
+    <ul>
+      <li><strong>Consentimento:</strong> leitores na União Europeia, no Reino Unido e na Suíça recebem a mensagem de consentimento do Google antes de qualquer cookie ser usado para anúncios personalizados, e podem mudar a escolha a qualquer momento pelo link de configurações que a mensagem deixa na página.</li>
+      <li><strong>Anúncios não personalizados:</strong> se o seu navegador envia o sinal Global Privacy Control, ou se você desativou as estatísticas acima, este site pede ao Google apenas anúncios não personalizados.</li>
+      <li><strong>Suas configurações:</strong> você pode desativar a personalização de anúncios da sua conta Google em <a href={settings} {...ext}>adssettings.google.com</a>.</li>
+      <li><strong>O que nunca compartilho:</strong> seu e-mail, dados de conta, comentários e inscrição na newsletter nunca são enviados ao Google nem a nenhuma rede de anúncios.</li>
+    </ul>
+  </>
+)}
+
+{adsOn && locale === "ko" && (
+  <>
+    <h2 id="advertising">광고</h2>
+    <p>
+      경기 리뷰와 프리뷰 끝에는 Google AdSense(Google LLC, 미국)가 제공하는 광고가 한 개 표시됩니다. Google과 그 파트너는 광고를 고르고 성과를 측정하기 위해 쿠키나 유사 기술을 사용하고, 이용자의 IP 주소, 브라우저 정보, 읽고 있는 페이지를 받으며, 이를 다른 사이트 방문 기록과 결합할 수 있습니다. 이 처리는 Google이 자체 정책에 따라 합니다. 자세한 내용은 <a href={partner} {...ext}>Google이 파트너 사이트의 정보를 사용하는 방식</a>을 참고하십시오.
+    </p>
+    <ul>
+      <li><strong>행태정보와 맞춤형 광고:</strong> 브라우저가 Global Privacy Control 신호를 보내거나 위에서 방문 통계를 껐다면, 이 사이트는 Google에 비맞춤형 광고만 요청합니다.</li>
+      <li><strong>설정 변경:</strong> Google 계정의 광고 맞춤설정은 <a href={settings} {...ext}>adssettings.google.com</a>에서 끌 수 있으며, 브라우저 설정에서 쿠키를 차단하거나 삭제할 수도 있습니다.</li>
+      <li><strong>제공하지 않는 정보:</strong> 이메일 주소, 계정 정보, 댓글, 뉴스레터 구독 정보는 Google이나 어떤 광고 네트워크에도 보내지 않습니다.</li>
+    </ul>
+  </>
+)}

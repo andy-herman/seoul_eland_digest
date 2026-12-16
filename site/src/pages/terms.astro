@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { TIP_JAR } from "../lib/monetization";
 import { withBase } from "../lib/paths";
 import TranslateButton from "../components/TranslateButton.astro";
 
@@ -81,7 +82,7 @@ const year = new Date().getFullYear();
         <ul>
           <li>Tips through Buy Me a Coffee are entirely voluntary. They are a thank-you, not a purchase: they do not buy goods, services, perks, access or influence over coverage.</li>
           <li>Seoul E-Land Digest is not a charity, so tips are not tax-deductible.</li>
-          <li>Tips are processed by Buy Me a Coffee under its own <a href="https://buymeacoffee.com/terms" target="_blank" rel="noopener noreferrer">terms</a>. If you tip by mistake or are charged twice, email me and the payment will be refunded. Otherwise tips are not refundable, except where the law requires.</li>
+          <li>Tips are processed by Buy Me a Coffee under its own <a href={TIP_JAR.termsUrl} target="_blank" rel="noopener noreferrer">terms</a>. If you tip by mistake or are charged twice, email me and the payment will be refunded. Otherwise tips are not refundable, except where the law requires.</li>
         </ul>
 
         <h2 id="links">Links to other sites</h2>

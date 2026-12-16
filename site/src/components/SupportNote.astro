@@ -1,0 +1,48 @@
+---
+// A single quiet line asking for support, placed after the sign-up form at the
+// end of match reports and previews: the moment a reader has just got value
+// from the site. No pop-up, no banner, no counter.
+import { withBase } from "../lib/paths";
+import type { Locale } from "../lib/i18n";
+import { TIP_JAR, adsOn } from "../lib/monetization";
+
+interface Props {
+  locale?: Locale;
+}
+const { locale = "en" } = Astro.props;
+const supportHref = withBase(locale === "en" ? "/support" : `/${locale}/support`);
+
+const T = {
+  en: {
+    lead: adsOn ? "The Digest is free to read and runs on reader support." : "The Digest is free to read and carries no ads. It runs on reader support.",
+    ask: "If this helped, you can",
+    tip: "buy me a coffee",
+    more: "Why support matters",
+  },
+  pt: {
+    lead: adsOn ? "O Digest é gratuito e se mantém com o apoio dos leitores." : "O Digest é gratuito e não tem anúncios. Ele se mantém com o apoio dos leitores.",
+    ask: "Se este texto ajudou, você pode",
+    tip: "me pagar um café",
+    more: "Por que o apoio importa",
+  },
+  ko: {
+    lead: adsOn ? "다이제스트는 무료이고 독자의 후원으로 운영된다." : "다이제스트는 무료이고 광고가 없다. 독자의 후원으로 운영된다.",
+    ask: "이 글이 도움이 됐다면",
+    tip: "커피 한 잔으로 응원해 달라",
+    more: "후원 안내",
+  },
+}[locale];
+---
+
+<p class="support-note">
+  {T.lead} {T.ask}
+  <a href={TIP_JAR.url} target="_blank" rel="noopener noreferrer" data-support-source="article-end">{T.tip}</a>.
+  <a class="support-note-more" href={supportHref}>{T.more} →</a>
+</p>
+
+<style>
+  .support-note { font-size: 0.92rem; line-height: 1.6; color: var(--color-link); }
+  .support-note a { color: var(--color-gold-light); font-weight: 800; }
+  .support-note-more { display: inline-block; margin-left: 0.35rem; font-size: 0.82rem; text-decoration: none; }
+  .support-note-more:hover { text-decoration: underline; }
+</style>

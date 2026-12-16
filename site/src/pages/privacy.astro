@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import AdsPrivacySection from "../components/AdsPrivacySection.astro";
+import { TIP_JAR, adsOn } from "../lib/monetization";
 import { withBase } from "../lib/paths";
 import PrivacyControls from "../components/PrivacyControls.astro";
 import TranslateButton from "../components/TranslateButton.astro";
@@ -31,13 +33,13 @@ const UPDATED = "November 29, 2026";
       <div class="prose-eland digest-body mx-auto">
         <h2 id="summary">The short version</h2>
         <ul>
-          <li>Reading every article and playing every game stays free and requires no account. There are no ads, no ad trackers, and no tracking cookies.</li>
+          <li>Reading every article and playing every game stays free and requires no account. {adsOn ? <>Match reports and previews show one Google ad; Google may use cookies for it, as explained under <a href="#advertising">Advertising</a>. The site itself sets no tracking cookies.</> : "There are no ads, no ad trackers, and no tracking cookies."}</li>
           <li><strong>Optional Supporter Accounts (14+ only):</strong> If you choose to create an account for K League Clash TCG cloud saves, the Mokdong Top Goalscorers leaderboard, Online PvP Rooms, public comments, or optional new-article email updates, we collect only your email address (kept strictly private, never shown publicly), a display nickname, your country of residence, and your preferred language (English, Korean, or Portuguese).</li>
           <li><strong>Opt-in article emails:</strong> New-article notifications are strictly opt-in and include a one-click <a href="/unsubscribe">unsubscribe</a> link in every email (you can also toggle them anytime in your account menu).</li>
           <li>You can <strong>download your data (JSON)</strong> or <strong>permanently delete your account, cloud saves, PvP rooms and comments</strong> anytime with one button inside K League Clash's account menu.</li>
           <li>The site counts visits with Vercel Web Analytics, which uses no cookies and cannot identify you. You can <a href="#analytics">turn it off</a>.</li>
           <li>Guest game saves and reading/comment pack progress stay in your own browser until you <a href="#browser-storage">clear them</a>.</li>
-          <li>Nothing about you is ever sold, rented, or shared for advertising.</li>
+          <li>{adsOn ? "Nothing you give the site (email, account, comments) is ever sold, rented, or shared with advertisers." : "Nothing about you is ever sold, rented, or shared for advertising."}</li>
         </ul>
 
         <h2 id="who">Who is responsible</h2>
@@ -101,7 +103,7 @@ const UPDATED = "November 29, 2026";
 
         <h3>If you leave a tip</h3>
         <p>
-          Tips go through <a href="https://buymeacoffee.com/seoulelands" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>, which processes your payment under its own <a href="https://buymeacoffee.com/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>. I never see your card details. Buy Me a Coffee shares some details with me, such as the name you give, your message and the amount, and sometimes your email address, which I use only to say thank you.
+          Tips go through <a href={TIP_JAR.url} target="_blank" rel="noopener noreferrer">{TIP_JAR.platform}</a>, which processes your payment under its own <a href={TIP_JAR.privacyUrl} target="_blank" rel="noopener noreferrer">privacy policy</a>. I never see your card details. Buy Me a Coffee shares some details with me, such as the name you give, your message and the amount, and sometimes your email address, which I use only to say thank you.
         </p>
 
         <h2 id="third-party">Content loaded from other sites</h2>
@@ -109,9 +111,11 @@ const UPDATED = "November 29, 2026";
           Player photos are shown directly from Seoul E-Land FC's website (cdn.seoulelandfc.com), and the crests in the Korean Cup bracket from the K League's website (kleague.com). When your browser loads those images, those sites receive your IP address and browser details, as they would if you visited them, and handle them under their own policies. Links to other sites, such as news articles, YouTube and Buy Me a Coffee, lead to services with their own privacy policies.
         </p>
 
+        <AdsPrivacySection locale="en" />
+
         <h2 id="not-done">What is not done</h2>
         <p>
-          No personal data is sold, rented or shared for advertising. There are no ads, no advertising or social-media trackers, no profiles and no cross-site tracking. The fonts are served from this site, not from a third-party font service.
+          {adsOn ? "No personal data you give the site is sold, rented or shared with advertisers. Apart from the Google ads described above, there are no advertising or social-media trackers, and the site builds no profiles of its own." : "No personal data is sold, rented or shared for advertising. There are no ads, no advertising or social-media trackers, no profiles and no cross-site tracking."} The fonts are served from this site, not from a third-party font service.
         </p>
 
         <h2 id="legal-bases">Legal bases (EU, UK and Brazil)</h2>
@@ -121,6 +125,7 @@ const UPDATED = "November 29, 2026";
           <li><strong>Visitor statistics:</strong> legitimate interests in understanding which pages are useful, using a cookieless, aggregated tool. You can object at any time with the switch above.</li>
           <li><strong>Browser storage for the games:</strong> strictly necessary to provide a feature you choose to use.</li>
           <li><strong>Emails and tips:</strong> to respond to you and handle your request.</li>
+          {adsOn && <li><strong>Personalised ads:</strong> your consent, collected by Google's consent message where the law requires it; non-personalised ads rely on legitimate interests in funding the site.</li>}
         </ul>
 
         <h2 id="providers">Service providers and international transfers</h2>

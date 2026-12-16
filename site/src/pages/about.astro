@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { TIP_JAR, adsOn } from "../lib/monetization";
 import { withBase } from "../lib/paths";
 import TranslateButton from "../components/TranslateButton.astro";
 import InquiryForm from "../components/InquiryForm.astro";
@@ -7,7 +8,7 @@ import { safeGetCollection } from "../lib/safeContent";
 import { getPreMatchPreviews } from "../lib/prematchPreviews";
 
 const CONTACT_EMAIL = "hello@seoulelanddigest.com";
-const coffeeUrl = "https://buymeacoffee.com/seoulelands";
+const coffeeUrl = TIP_JAR.url;
 
 const rounds = (await safeGetCollection("digests")).length;
 const articles = (await safeGetCollection("articles")).length;
@@ -169,7 +170,7 @@ const sections = [
 
         <h2 id="support">Support</h2>
         <p>
-          The Digest carries no advertising, no sponsored posts and no paid placements, and it is not paid by the club. It is kept going by readers: if it helps you follow the Leopards, you can <a href={coffeeUrl} target="_blank" rel="noopener noreferrer">buy me a coffee</a>. Tips are voluntary and pay for hosting, the domain and the tools behind the site; the <a href={withBase("/support")}>Support page</a> has the details. Everything on the site stays free to read and play.
+          {adsOn ? "The Digest carries no sponsored posts or paid placements, and it is not paid by the club. Match reports and previews show one Google ad at the end." : "The Digest carries no advertising, no sponsored posts and no paid placements, and it is not paid by the club."} It is kept going by readers: if it helps you follow the Leopards, you can <a href={coffeeUrl} target="_blank" rel="noopener noreferrer">buy me a coffee</a>. Tips are voluntary and pay for hosting, the domain and the tools behind the site; the <a href={withBase("/support")}>Support page</a> has the details. Everything on the site stays free to read and play.
         </p>
 
         <h2 id="contact">Contact</h2>

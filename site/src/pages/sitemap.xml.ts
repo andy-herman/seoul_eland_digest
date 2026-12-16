@@ -41,6 +41,8 @@ const STATIC_PATHS = [
   "/play/quiz-night",
   "/play/keepy-uppy",
   "/support",
+  "/pt/support",
+  "/ko/support",
   "/about",
   "/pt/about",
   "/ko/about",

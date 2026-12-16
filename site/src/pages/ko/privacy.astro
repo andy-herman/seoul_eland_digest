@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import AdsPrivacySection from "../../components/AdsPrivacySection.astro";
+import { TIP_JAR, adsOn } from "../../lib/monetization";
 import { withBase } from "../../lib/paths";
 import PrivacyControls from "../../components/PrivacyControls.astro";
 import TranslateButton from "../../components/TranslateButton.astro";
@@ -34,12 +36,12 @@ const UPDATED = "2026년 11월 29일";
 
         <h2 id="summary">요약</h2>
         <ul>
-          <li>모든 기사 열람과 게임 플레이는 계정 없이 무료로 이용할 수 있습니다. 광고, 광고 추적기, 추적 쿠키는 없습니다.</li>
+          <li>모든 기사 열람과 게임 플레이는 계정 없이 무료로 이용할 수 있습니다. {adsOn ? <>경기 리뷰와 프리뷰에는 Google 광고가 한 개 표시되며, Google은 이를 위해 쿠키를 사용할 수 있습니다(<a href="#advertising">광고</a> 참고). 사이트 자체는 추적 쿠키를 쓰지 않습니다.</> : "광고, 광고 추적기, 추적 쿠키는 없습니다."}</li>
           <li><strong>선택적 서포터 계정(만 14세 이상):</strong> K League Clash TCG 클라우드 저장, 리더보드, 온라인 PvP, 공개 댓글 또는 새 글 이메일 알림을 위해 직접 가입하는 경우에만 이메일 주소(비공개), 닉네임, 거주 국가, 선호 언어(한국어·영어·포르투갈어)를 수집합니다. 새 글 이메일 알림은 선택 동의이며 모든 메일에서 <a href="/unsubscribe">원클릭 수신 거부</a>가 가능합니다.</li>
           <li>K League Clash 계정 메뉴에서 언제든 버튼 한 번으로 <strong>내 데이터 다운로드(JSON)</strong> 또는 <strong>계정·클라우드 저장·PvP 룸·댓글 즉시 영구 삭제</strong>가 가능합니다.</li>
           <li>방문 수는 쿠키 없는 Vercel Web Analytics로 집계하며 원하면 <a href="#analytics">끌 수 있습니다</a>.</li>
           <li>비로그인 게임 진행 상황은 이용자 브라우저에만 남으며 <a href="#browser-storage">지울 수 있습니다</a>.</li>
-          <li>이용자의 개인정보는 절대 판매하거나 광고 목적으로 공유하지 않습니다.</li>
+          <li>{adsOn ? "이용자가 사이트에 제공한 정보(이메일, 계정, 댓글)는 판매하거나 광고주와 공유하지 않습니다." : "이용자의 개인정보는 절대 판매하거나 광고 목적으로 공유하지 않습니다."}</li>
         </ul>
 
         <h2 id="who">개인정보 처리 책임자</h2>
@@ -102,7 +104,7 @@ const UPDATED = "2026년 11월 29일";
 
         <h3>후원하는 경우</h3>
         <p>
-          후원은 <a href="https://buymeacoffee.com/seoulelands" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>를 통해 이루어지며, 결제는 Buy Me a Coffee의 <a href="https://buymeacoffee.com/privacy-policy" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a>에 따라 처리됩니다. 저는 카드 정보를 볼 수 없습니다. Buy Me a Coffee는 후원자가 입력한 이름, 메시지, 금액, 경우에 따라 이메일 주소 등 일부 정보를 저에게 공유하며, 감사 인사를 전하는 데에만 사용합니다.
+          후원은 <a href={TIP_JAR.url} target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>를 통해 이루어지며, 결제는 Buy Me a Coffee의 <a href={TIP_JAR.privacyUrl} target="_blank" rel="noopener noreferrer">개인정보 처리방침</a>에 따라 처리됩니다. 저는 카드 정보를 볼 수 없습니다. Buy Me a Coffee는 후원자가 입력한 이름, 메시지, 금액, 경우에 따라 이메일 주소 등 일부 정보를 저에게 공유하며, 감사 인사를 전하는 데에만 사용합니다.
         </p>
 
         <h2 id="third-party">다른 사이트에서 불러오는 콘텐츠</h2>
@@ -110,9 +112,11 @@ const UPDATED = "2026년 11월 29일";
           선수 사진은 서울 이랜드 FC 공식 웹사이트(cdn.seoulelandfc.com)에서, 코리아컵 대진표의 엠블럼은 K리그 웹사이트(kleague.com)에서 직접 불러와 표시합니다. 브라우저가 이 이미지를 불러올 때 해당 사이트는 그 사이트를 직접 방문할 때와 마찬가지로 IP 주소와 브라우저 정보를 받으며, 각자의 방침에 따라 처리합니다. 뉴스 기사, YouTube, Buy Me a Coffee 등 외부 링크는 각자의 개인정보 처리방침을 따르는 서비스로 연결됩니다.
         </p>
 
+        <AdsPrivacySection locale="ko" />
+
         <h2 id="not-done">하지 않는 것</h2>
         <p>
-          개인정보를 판매·대여하거나 광고 목적으로 공유하지 않습니다. 광고, 광고·소셜미디어 추적 도구, 프로필 생성, 사이트 간 추적이 없습니다. 글꼴도 외부 글꼴 서비스가 아니라 이 사이트에서 직접 제공합니다.
+          {adsOn ? "이용자가 사이트에 제공한 개인정보를 판매·대여하거나 광고주와 공유하지 않습니다. 위에서 설명한 Google 광고 외에는 광고·소셜미디어 추적 도구가 없고, 사이트가 자체적으로 프로필을 만들지 않습니다." : "개인정보를 판매·대여하거나 광고 목적으로 공유하지 않습니다. 광고, 광고·소셜미디어 추적 도구, 프로필 생성, 사이트 간 추적이 없습니다."} 글꼴도 외부 글꼴 서비스가 아니라 이 사이트에서 직접 제공합니다.
         </p>
 
         <h2 id="legal-bases">처리의 법적 근거 (EU·영국·브라질)</h2>
@@ -150,7 +154,7 @@ const UPDATED = "2026년 11월 29일";
           <li><strong>보유 기간과 파기:</strong> 위의 보유 기간에 따르며, 회원 탈퇴 또는 목적 달성 시 복구할 수 없는 전자적 방법으로 지체 없이 파기합니다.</li>
           <li><strong>제3자 제공:</strong> 없습니다.</li>
           <li><strong>처리 위탁 및 국외 이전:</strong> (1) 호스팅과 방문 통계는 <strong>Vercel Inc.(미국)</strong>에 위탁합니다. (2) 선택적 서포터 계정, 게임 저장, PvP, 공개 댓글은 <strong>Supabase Inc.(AWS us-east-1, 미국, <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">개인정보 처리방침</a>)</strong>에 위탁하며, 이용자가 가입·저장·댓글 작성 시 TLS 암호화 네트워크를 통해 전송되어 계정 삭제 시까지 보관됩니다. (3) 후원은 Buy Me a Coffee가 처리합니다. 계정을 만들지 않으면 Supabase 국외 이전은 발생하지 않으며, 모든 기사와 게임은 비로그인으로도 이용할 수 있습니다.</li>
-          <li><strong>개인정보 자동 수집 장치:</strong> 광고·추적 쿠키를 사용하지 않습니다. 브라우저 로컬 저장소는 게임 저장과 선택적 로그인 세션 유지에만 쓰이며, 위의 버튼이나 브라우저 설정으로 언제든 삭제할 수 있습니다.</li>
+          <li><strong>개인정보 자동 수집 장치:</strong> {adsOn ? "사이트 자체는 추적 쿠키를 사용하지 않습니다. 다만 Google AdSense 광고가 Google의 쿠키를 사용할 수 있으며, 위 광고 항목에서 거부 방법을 안내합니다." : "광고·추적 쿠키를 사용하지 않습니다."} 브라우저 로컬 저장소는 게임 저장과 선택적 로그인 세션 유지에만 쓰이며, 위의 버튼이나 브라우저 설정으로 언제든 삭제할 수 있습니다.</li>
           <li><strong>개인정보 보호책임자:</strong> Andy Herman, <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</li>
           <li><strong>권익침해 구제방법:</strong> 개인정보분쟁조정위원회(www.kopico.go.kr, 1833-6972), 개인정보침해신고센터(privacy.kisa.or.kr, 국번 없이 118), 대검찰청(국번 없이 1301), 경찰청(국번 없이 182).</li>
         </ul>

@@ -10,6 +10,7 @@ import { safeGetCollection } from "../lib/safeContent";
 import { getPreMatchPreviews } from "../lib/prematchPreviews";
 import { SITE_VERIFICATION } from "../lib/siteVerification";
 import { alternatesFor } from "../lib/localizedRoutes";
+import { ADSENSE, adsOn } from "../lib/monetization";
 
 interface Props {
   title: string;
@@ -155,6 +156,29 @@ const jsonLd =
         } catch (e) {}
       })();
     </script>
+    {/* AdSense, only when switched on in src/lib/monetization.ts (off by default).
+        Readers who turned analytics off or send Global Privacy Control get
+        non-personalised ads. Consent in the EEA, UK and Switzerland is handled
+        by Google's own certified consent message, set up in AdSense (docs/adsense.md). */}
+    {adsOn && (
+      <script
+        is:inline
+        set:html={`(function () {
+  var npa = false;
+  try { npa = navigator.globalPrivacyControl === true || localStorage.getItem("sed-analytics-off") === "1"; } catch (e) {}
+  window.adsbygoogle = window.adsbygoogle || [];
+  if (npa) window.adsbygoogle.requestNonPersonalizedAds = 1;
+})();`}
+      />
+    )}
+    {adsOn && (
+      <script
+        is:inline
+        async
+        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE.client}`}
+        crossorigin="anonymous"
+      ></script>
+    )}
   </head>
   <body class="min-h-screen flex flex-col">
     <Header locale={locale} />

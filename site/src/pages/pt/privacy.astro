@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import AdsPrivacySection from "../../components/AdsPrivacySection.astro";
+import { TIP_JAR, adsOn } from "../../lib/monetization";
 import { withBase } from "../../lib/paths";
 import PrivacyControls from "../../components/PrivacyControls.astro";
 import TranslateButton from "../../components/TranslateButton.astro";
@@ -34,12 +36,12 @@ const UPDATED = "29 de novembro de 2026";
 
         <h2 id="summary">Em resumo</h2>
         <ul>
-          <li>Ler qualquer artigo e jogar todos os jogos continua gratuito e sem precisar criar conta. Não há anúncios nem cookies de rastreamento.</li>
+          <li>Ler qualquer artigo e jogar todos os jogos continua gratuito e sem precisar criar conta. {adsOn ? <>Relatórios e prévias mostram um anúncio do Google, que pode usar cookies, como explicado em <a href="#advertising">Publicidade</a>. O próprio site não define cookies de rastreamento.</> : "Não há anúncios nem cookies de rastreamento."}</li>
           <li><strong>Contas de Torcedor opcionais (14+):</strong> se você criar uma conta gratuita no K League Clash TCG para salvar sua coleção, entrar no ranking, jogar PvP online, comentar ou receber alertas de novos artigos por e-mail, coletamos apenas seu e-mail (privado), apelido, país de residência e idioma preferido (português, coreano ou inglês). Os alertas por e-mail são 100% opcionais e têm cancelamento em 1 clique em <a href="/unsubscribe">/unsubscribe</a>.</li>
           <li>Você pode <strong>baixar seus dados (JSON)</strong> ou <strong>apagar permanentemente sua conta, coleção, salas PvP e comentários</strong> a qualquer momento com um clique no menu da conta no K League Clash.</li>
           <li>O site conta visitas com o Vercel Web Analytics, que não usa cookies e não consegue identificar você. Você pode <a href="#analytics">desativá-lo</a>.</li>
           <li>Jogos sem conta ficam salvos apenas no seu navegador até você <a href="#browser-storage">apagá-los</a>.</li>
-          <li>Nenhuma informação sobre você é vendida, alugada ou compartilhada para publicidade.</li>
+          <li>{adsOn ? "Nada do que você fornece ao site (e-mail, conta, comentários) é vendido, alugado ou compartilhado com anunciantes." : "Nenhuma informação sobre você é vendida, alugada ou compartilhada para publicidade."}</li>
         </ul>
 
         <h2 id="who">Quem é o responsável</h2>
@@ -102,7 +104,7 @@ const UPDATED = "29 de novembro de 2026";
 
         <h3>Se você deixar uma contribuição</h3>
         <p>
-          As contribuições passam pelo <a href="https://buymeacoffee.com/seoulelands" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>, que processa o seu pagamento segundo a sua própria <a href="https://buymeacoffee.com/privacy-policy" target="_blank" rel="noopener noreferrer">política de privacidade</a>. Eu nunca vejo os dados do seu cartão. O Buy Me a Coffee compartilha alguns dados comigo, como o nome que você informar, a sua mensagem e o valor, e às vezes o seu e-mail, que uso só para agradecer.
+          As contribuições passam pelo <a href={TIP_JAR.url} target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>, que processa o seu pagamento segundo a sua própria <a href={TIP_JAR.privacyUrl} target="_blank" rel="noopener noreferrer">política de privacidade</a>. Eu nunca vejo os dados do seu cartão. O Buy Me a Coffee compartilha alguns dados comigo, como o nome que você informar, a sua mensagem e o valor, e às vezes o seu e-mail, que uso só para agradecer.
         </p>
 
         <h2 id="third-party">Conteúdo carregado de outros sites</h2>
@@ -110,9 +112,11 @@ const UPDATED = "29 de novembro de 2026";
           As fotos dos jogadores são exibidas diretamente do site do Seoul E-Land FC (cdn.seoulelandfc.com), e os escudos da chave da Copa da Coreia, do site da K League (kleague.com). Quando o seu navegador carrega essas imagens, esses sites recebem o seu endereço IP e os dados do seu navegador, como receberiam se você os visitasse, e os tratam segundo as suas próprias políticas. Links para outros sites, como notícias, YouTube e Buy Me a Coffee, levam a serviços com políticas de privacidade próprias.
         </p>
 
+        <AdsPrivacySection locale="pt" />
+
         <h2 id="not-done">O que não é feito</h2>
         <p>
-          Nenhum dado pessoal é vendido, alugado ou compartilhado para publicidade. Não há anúncios, rastreadores de publicidade ou de redes sociais, perfis nem rastreamento entre sites. As fontes são servidas por este site, e não por um serviço de fontes de terceiros.
+          {adsOn ? "Nenhum dado pessoal que você fornece ao site é vendido, alugado ou compartilhado com anunciantes. Além dos anúncios do Google descritos acima, não há rastreadores de publicidade ou de redes sociais, e o site não cria perfis próprios." : "Nenhum dado pessoal é vendido, alugado ou compartilhado para publicidade. Não há anúncios, rastreadores de publicidade ou de redes sociais, perfis nem rastreamento entre sites."} As fontes são servidas por este site, e não por um serviço de fontes de terceiros.
         </p>
 
         <h2 id="legal-bases">Bases legais (LGPD, GDPR e UK GDPR)</h2>
