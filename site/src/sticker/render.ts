@@ -171,7 +171,7 @@ export function paintBank(c: Brush, sim: BankShot, sprites: Sprites, angle: numb
   c.save();
   c.translate(b.x, b.y);
   c.rotate(sim.flight ? sim.time * 11 : 0);
-  c.drawImage(sprites.get(0)!, 0, 0, 256, 256, -BALL - 1, -BALL - 1, 2 * BALL + 2, 2 * BALL + 2);
+  c.drawImage(sprites.get(0)!, -BALL - 1, -BALL - 1, 2 * BALL + 2, 2 * BALL + 2);
   c.restore();
 }
 

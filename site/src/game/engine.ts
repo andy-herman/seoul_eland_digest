@@ -302,6 +302,10 @@ export class PenaltyEngine {
 
   private frame = (now: number) => {
     if (!this.running) return;
+    if ((this.paused || this.phase === "attract" || this.phase === "over") && now - this.last < 40) {
+      this.raf = requestAnimationFrame(this.frame);
+      return;
+    }
     const dt = Math.min((now - this.last) / 1000, 0.05);
     this.last = now;
     if (!this.paused) this.update(dt);

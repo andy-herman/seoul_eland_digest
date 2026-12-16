@@ -1,8 +1,8 @@
-import { OPPONENT_SLUGS, OPPONENTS, type OpponentSlug } from "../h2h/data";
+import { OPPONENTS, type OpponentSlug } from "../h2h/data";
 import { DefendAudio } from "./audio";
 import { DEFEND_STRINGS, type Locale } from "./i18n";
 import { renderDefend, type DefendImages } from "./render";
-import { DefendSim, FIELD_H, FIELD_W, ROAR_MAX, UNITS, UNIT_ORDER, unitStatsAt, type MapId, type UnitId } from "./sim";
+import { buildWaveQueue, DefendSim, FIELD_H, FIELD_W, ROAR_MAX, UNITS, UNIT_ORDER, unitStatsAt, type MapId, type UnitId } from "./sim";
 
 const SAVE_KEY = "defend-mokdong-v1";
 
@@ -59,19 +59,18 @@ export function mountDefend(root: HTMLElement): void {
   let audioStarted = false;
   let screen: "menu" | "play" | "end" = "menu";
 
-  // Preload unit stickers, keeper, ball, Leoul, and rival mascot walk strips
   const imgs: DefendImages = {
     stickers: new Map(),
     mascots: new Map(),
-    ball: loadImg(`${playBase}ball.webp`),
-    leoul: loadImg(`${playBase}leoul-celebrate.webp`),
+    ball: null,
+    leoul: null,
     keeper: loadImg(`${stickersBase}1-home.webp`),
   };
-  for (const id of UNIT_ORDER) {
-    imgs.stickers.set(UNITS[id].num, loadImg(`${stickersBase}${UNITS[id].num}-home.webp`));
-  }
-  for (const slug of OPPONENT_SLUGS) {
-    imgs.mascots.set(slug, loadImg(`${mascotsBase}${slug}.webp`));
+  // A wave uses only one or two teams. Warm their walk sheets during the build countdown.
+  function prepareWave(wave: number) {
+    for (const { slug } of buildWaveQueue(wave, mapId)) {
+      if (!imgs.mascots.has(slug)) imgs.mascots.set(slug, loadImg(`${mascotsBase}${slug}.webp`));
+    }
   }
 
   const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
@@ -80,6 +79,15 @@ export function mountDefend(root: HTMLElement): void {
   const endScreen = q<HTMLElement>('[data-dm-screen="end"]');
   const canvas = q<HTMLCanvasElement>("[data-dm-canvas]");
   const ctx = canvas.getContext("2d")!;
+  new ResizeObserver(() => {
+    const width = canvas.clientWidth;
+    if (!width) return;
+    const scale = Math.max(1, Math.min(1.75, width * devicePixelRatio / FIELD_W));
+    canvas.width = Math.round(FIELD_W * scale);
+    canvas.height = Math.round(FIELD_H * scale);
+    ctx.setTransform(canvas.width / FIELD_W, 0, 0, canvas.height / FIELD_H, 0, 0);
+    if (sim) renderDefend(ctx, sim, imgs, { buildUnit, selectedUnitId, hoverPad });
+  }).observe(canvas);
 
   const hudGold = q<HTMLElement>("[data-dm-gold]");
   const hudLives = q<HTMLElement>("[data-dm-lives]");
@@ -128,6 +136,10 @@ export function mountDefend(root: HTMLElement): void {
   }
 
   function setScreen(next: "menu" | "play" | "end"): void {
+    if (next === "play" && screen !== "play") {
+      lastTs = performance.now();
+      raf = requestAnimationFrame(frame);
+    } else if (next !== "play") cancelAnimationFrame(raf);
     screen = next;
     menuScreen.hidden = next !== "menu";
     playScreen.hidden = next !== "play";
@@ -222,6 +234,13 @@ export function mountDefend(root: HTMLElement): void {
   function startMatch(chosenMap: MapId): void {
     unlockAudio();
     mapId = chosenMap;
+    imgs.ball ??= loadImg(`${playBase}ball-spin.webp`);
+    imgs.leoul ??= loadImg(`${playBase}leoul-celebrate.webp`);
+    for (const id of UNIT_ORDER) {
+      const num = UNITS[id].num;
+      if (!imgs.stickers.has(num)) imgs.stickers.set(num, loadImg(`${stickersBase}${num}-home.webp`));
+    }
+    prepareWave(1);
     sim = new DefendSim(mapId);
     buildUnit = "baek";
     selectedUnitId = null;
@@ -400,6 +419,7 @@ export function mountDefend(root: HTMLElement): void {
         audio.bossHorn();
         flashBanner(t.bossIncoming.replace("{name}", OPPONENTS[e.slug as OpponentSlug].name));
       } else if (e.type === "wave-clear") {
+        if (sim && (!sim.map.totalWaves || sim.wave < sim.map.totalWaves)) prepareWave(sim.wave + 1);
         audio.waveClear();
       } else if (e.type === "win" || e.type === "lose") {
         finishGame();
@@ -434,12 +454,21 @@ export function mountDefend(root: HTMLElement): void {
     }
   });
 
-  document.addEventListener("visibilitychange", () => audio.suspend(document.hidden));
+  document.addEventListener("visibilitychange", () => {
+    audio.suspend(document.hidden);
+    if (document.hidden && screen === "play") {
+      paused = true;
+      syncHud();
+    }
+  });
 
   // Main animation loop
   let lastTs = performance.now();
+  let raf = 0;
   let hudTick = 0;
   function frame(ts: number): void {
+    raf = requestAnimationFrame(frame);
+    if (paused && ts - lastTs < 100) return;
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
     if (screen === "play" && sim) {
@@ -459,9 +488,7 @@ export function mountDefend(root: HTMLElement): void {
         }
       }
     }
-    requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
 
   syncAudioButtons();
   syncMenuStats();

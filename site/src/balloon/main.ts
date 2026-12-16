@@ -88,6 +88,10 @@ export function mountBalloonBattle(root: HTMLElement): void {
   // ------------------------------------------------------------ screens
 
   function show(next: Mode): void {
+    if (next === "playing" && !raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
     mode = next;
     for (const el of qa("[data-bb-screen]")) el.hidden = el.dataset.bbScreen !== next;
     hud.hidden = !(next === "playing" || next === "paused");
@@ -604,8 +608,9 @@ export function mountBalloonBattle(root: HTMLElement): void {
   let qaBot: ((g: Game) => void) | null = null;
   let acc = 0;
   let last = performance.now();
+  let raf = 0;
   function frame(now: number): void {
-    requestAnimationFrame(frame);
+    raf = 0;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (!game || !renderer) return;
@@ -634,7 +639,10 @@ export function mountBalloonBattle(root: HTMLElement): void {
       }
       updateHud(game);
     }
-    if (mode === "playing" || mode === "paused" || mode === "result" || mode === "over" || mode === "ending") renderer.draw(game, now / 1000);
+    if (mode === "playing" || mode === "paused" || mode === "result" || mode === "over" || mode === "ending") {
+      renderer.draw(game, now / 1000);
+      raf = requestAnimationFrame(frame);
+    }
   }
 
   // ------------------------------------------------------------ boot
@@ -655,7 +663,6 @@ export function mountBalloonBattle(root: HTMLElement): void {
     const cont = q("[data-bb-play]");
     if (cont && save.unlocked > 0) cont.textContent = t.continueLabel;
     show("title");
-    requestAnimationFrame(frame);
   }
   void boot();
   void HERO_STATS;

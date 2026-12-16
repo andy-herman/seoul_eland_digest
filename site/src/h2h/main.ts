@@ -121,6 +121,10 @@ export function mountHeadToHead(root: HTMLElement): void {
     q("[data-h2h-hud]")!.hidden = !(next === "match" || next === "paused");
     document.body.classList.toggle("h2h-lock-scroll", next === "match" || next === "paused");
     controls.enabled = next === "match";
+    if ((next === "match" || next === "paused") && !raf) {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
     if (next !== "match") controls.reset();
     if (next === "match" || next === "paused") requestAnimationFrame(layout);
     if (next === "paused") {
@@ -180,7 +184,7 @@ export function mountHeadToHead(root: HTMLElement): void {
         const li = document.createElement("li");
         if (p.num === selected.num) li.dataset.captain = "true";
         li.dataset.color = c.color;
-        li.innerHTML = `<img src="${assets}thumbs/${p.num}.webp" alt="" width="40" height="40" loading="lazy" /><span><b>${p.ko}</b><small>#${p.num} ${p.en}</small></span><em><strong>${c.ovr}</strong>${t.posLabel(c.pos)}</em>`;
+        li.innerHTML = `<img src="${assets}heads/${p.num}.webp" alt="" width="40" height="40" loading="lazy" /><span><b>${p.ko}</b><small>#${p.num} ${p.en}</small></span><em><strong>${c.ovr}</strong>${t.posLabel(c.pos)}</em>`;
         list.append(li);
       }
     }
@@ -684,13 +688,12 @@ export function mountHeadToHead(root: HTMLElement): void {
       updateHud(match.state);
       updateTouch(match.state);
     }
-    raf = requestAnimationFrame(frame);
+    raf = mode === "match" || mode === "paused" ? requestAnimationFrame(frame) : 0;
   }
 
   syncSelected();
   renderSeason();
   show("select");
-  raf = requestAnimationFrame(frame);
 
   const toSide = (side: string): Side => (side === "left" || side === "home" ? "home" : "away");
   const api = {

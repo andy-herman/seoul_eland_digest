@@ -1,5 +1,5 @@
 ---
-import TranslateButton from "./TranslateButton.astro";
+import GameMarquee from "./GameMarquee.astro";
 import { IMAGE_FILES, type ImageKey } from "../game/assets";
 import { CARDS } from "../game/cards";
 import { STRINGS, type Locale } from "../game/i18n";
@@ -20,20 +20,7 @@ const profiles = [
 ---
 
 <div class="pp-page">
-  <header class="supporter-panel pp-hero rounded-[1.25rem] sm:rounded-[2rem]">
-    <div class="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-3 p-4 sm:p-7">
-      <div class="min-w-0">
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h1 class="mt-2 max-w-3xl text-[1.55rem] font-black uppercase leading-[1.02] tracking-tight sm:text-4xl">{t.heading}</h1>
-        <p class="mt-2 max-w-3xl text-sm leading-6 sm:text-base" style="color: var(--color-link);">{t.intro}</p>
-      </div>
-      {isPortuguese ? (
-        <TranslateButton href="/play/penalty-party" code="EN" label="Inglês" ariaLabel="Jogar em inglês" />
-      ) : (
-        <TranslateButton href="/pt/play/penalty-party" code="PT" label="Português" ariaLabel="Play in Portuguese" />
-      )}
-    </div>
-  </header>
+  <GameMarquee game="penalty-party" locale={locale} copy={t} />
 
   <section class="pp-game" data-pp-root data-locale={locale} data-assets={withBase("/play/")} aria-label={t.heading}>
     <div class="pp-stage">

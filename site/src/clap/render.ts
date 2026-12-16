@@ -100,7 +100,7 @@ export class ClapRenderer {
     private readonly base: { rhythm: string; play: string; mascots: string },
   ) {
     this.ctx = canvas.getContext("2d")!;
-    for (const k of ["stand-wide-bg", "stand-wide-a", "stand-wide-b", "stand-tall-bg", "stand-tall-a", "stand-tall-b", "note-gold", "note-sky"]) this.load(k, `${base.rhythm}${k}.webp`);
+    for (const k of ["note-gold", "note-sky"]) this.load(k, `${base.rhythm}${k}.webp`);
     this.load("leoul", `${base.play}leoul-wave.webp`);
     this.load("leoul2", `${base.play}leoul-celebrate.webp`);
     this.load("lenyang", `${base.play}lenyang-jump.webp`);
@@ -125,6 +125,12 @@ export class ClapRenderer {
 
   resize(): void {
     const r = this.canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const kind = r.height > r.width * 1.1 ? "tall" : "wide";
+    for (const part of ["bg", "a", "b"]) {
+      const key = `stand-${kind}-${part}`;
+      if (!this.img.has(key)) this.load(key, `${this.base.rhythm}${key}.webp`);
+    }
     this.dpr = Math.min(2, window.devicePixelRatio || 1);
     this.w = Math.max(1, Math.round(r.width * this.dpr));
     this.h = Math.max(1, Math.round(r.height * this.dpr));

@@ -25,7 +25,7 @@ export function marketAction(p: Point) {
 
 export function assets(round: Round) {
   if (round instanceof Market) return dishes.map((_, i) => `crew/dish-${i}`);
-  if (round instanceof Camera) return ["night", "../ball", ...attackers(round).map(n => `../h2h/players/${n}-home`)];
+  if (round instanceof Camera) return ["night-small", "../ball-still", ...attackers(round).map(n => `../h2h/players/${n}-home`)];
   const numbers = round instanceof Train ? round.riders : round.numbers;
   return [...numbers.values()].map(n => `../h2h/heads/${n}`);
 }
@@ -212,7 +212,7 @@ export class Board {
   private camera(m: Camera) {
     const c = this.c, {x,y} = m.subject;
     const [passer, scorer, keeper] = attackers(m);
-    c.drawImage(this.pictures.get("night")!, 0, 0, 480, 216);
+    c.drawImage(this.pictures.get("night-small")!, 0, 0, 480, 216);
     this.box(0, 163, 480, 251, 0, "#108866");
     for (let i = 0; i < 5; i++) this.box(0, 163 + i * 50, 480, 21, 0, "#45b78055");
     this.box(85, 158, 310, 106, 1, "#eaf7ff22", white, 6);
@@ -242,7 +242,7 @@ export class Board {
       const foot = x + direction * 35;
       const bx = foot + (m.phase === 0 ? other - foot : 240 - foot) * kick;
       const by = (y + 60) * (1 - kick) + (m.phase === 0 ? 312 : 172) * kick - Math.sin(Math.PI * kick) * 72;
-      c.drawImage(this.pictures.get("../ball")!, 0, 0, 256, 256, bx - 14, by - 14, 28, 28);
+      c.drawImage(this.pictures.get("../ball-still")!, bx - 14, by - 14, 28, 28);
     } else {
       for (let i = 0; i < 48; i++) this.box((i * 175) % 480, (m.time * 110 + i * 37) % 355 + 45, 5, 10, 1, dishes[i % 7]);
     }

@@ -1,5 +1,5 @@
 ---
-import TranslateButton from "./TranslateButton.astro";
+import GameMarquee from "./GameMarquee.astro";
 import { withBase } from "../lib/paths";
 import { RHYTHM_STRINGS, type Locale } from "../rhythm/i18n";
 import { CLUB_SONGS, songTitle } from "../lib/clubSongs";
@@ -11,7 +11,6 @@ interface Props {
 
 const { locale = "en" } = Astro.props;
 const t = RHYTHM_STRINGS[locale];
-const isPt = locale === "pt";
 const diffs = [
   { id: "easy", stars: 2 },
   { id: "normal", stars: 5 },
@@ -21,20 +20,7 @@ const R = withBase("/play/rhythm/");
 ---
 
 <div class="ss-page">
-  <header class="supporter-panel rounded-[1.25rem] sm:rounded-[2rem]">
-    <div class="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-3 p-4 sm:p-7">
-      <div>
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h1 class="mt-2 max-w-3xl text-[1.65rem] font-black uppercase leading-[1.02] tracking-tight sm:text-4xl">{t.heading} <span class="ss-ko">{t.ko}</span></h1>
-        <p class="mt-2 max-w-3xl text-sm leading-6 sm:text-base" style="color: var(--color-link);">{t.intro}</p>
-      </div>
-      {isPt ? (
-        <TranslateButton href="/play/seoul-song" code="EN" label={t.translateLabel} ariaLabel={t.translateAria} />
-      ) : (
-        <TranslateButton href="/pt/play/seoul-song" code="PT" label={t.translateLabel} ariaLabel={t.translateAria} />
-      )}
-    </div>
-  </header>
+  <GameMarquee game="seoul-song" locale={locale} copy={t} />
 
   <section class="ss-game" data-ss-root data-mode="loading" data-locale={locale} data-assets={R} data-play={withBase("/play/")} style={`--ss-wide-bg: url(${R}stand-wide-bg.webp); --ss-wide-a: url(${R}stand-wide-a.webp); --ss-wide-b: url(${R}stand-wide-b.webp); --ss-tall-bg: url(${R}stand-tall-bg.webp); --ss-tall-a: url(${R}stand-tall-a.webp); --ss-tall-b: url(${R}stand-tall-b.webp);`}>
     <div class="ss-stage" data-ss-stage>
@@ -177,7 +163,6 @@ const R = withBase("/play/rhythm/");
 <style>
   :global(.ss-lock-scroll) { overflow: hidden; }
   .ss-page { display: grid; gap: 1rem; }
-  .ss-ko { display: inline-block; font-size: .62em; letter-spacing: 0; color: var(--color-gold, #f2b705); vertical-align: middle; }
   .ss-game { position: relative; --ink: #0b1238; --gold: #ffc23a; --sky: #58c6ff; color: #fff; scroll-margin-top: 5.5rem; }
   .ss-stage { position: relative; display: none; width: 100%; aspect-ratio: 16 / 9; border: 4px solid var(--ink); border-radius: 1.2rem; overflow: hidden; background: #070b24; box-shadow: 0 8px 0 var(--ink); container-type: size; }
   .ss-game[data-mode="play"] .ss-stage, .ss-game[data-mode="paused"] .ss-stage { display: block; }
@@ -224,8 +209,11 @@ const R = withBase("/play/rhythm/");
   .ss-poster-title span { margin-top: .3rem; font-size: clamp(1rem, 3vw, 1.7rem); font-weight: 900; color: var(--gold); }
   @media (max-width: 699px) {
     .ss-poster { aspect-ratio: 4 / 3; background-image: var(--ss-tall-a), var(--ss-tall-b), var(--ss-tall-bg); background-position: center 58%; }
-    .ss-poster img { height: 58%; }
+    .ss-poster img { height: 60%; }
+    .ss-poster-title { bottom:auto; top:9%; width:95%; }
+    .ss-poster-title b { font-size:clamp(1.05rem,5.85vw,2.1rem); paint-order:stroke fill; }
   }
+  @media (prefers-reduced-motion:reduce) { .ss-poster img { animation:none; } }
   .ss-pick-label { margin: .2rem 0 -.2rem; font-size: .8rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
   .ss-songs { display: grid; gap: .6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
   .ss-song { display: grid; gap: .2rem; text-align: left; padding: .7rem 1rem; border: 3px solid var(--ink); border-radius: 1rem; background: #1b2660; color: #fff; box-shadow: 0 4px 0 var(--ink); cursor: pointer; }

@@ -1,5 +1,5 @@
 ---
-import TranslateButton from "./TranslateButton.astro";
+import GameMarquee from "./GameMarquee.astro";
 import { OPPONENT_SLUGS, OPPONENTS, SPRITES, type Hero, type Locale } from "../dash/data";
 import { DASH_STRINGS } from "../dash/i18n";
 import { withBase } from "../lib/paths";
@@ -21,20 +21,7 @@ const round = (n: number) => Math.round(n * 2.2);
 ---
 
 <div class="dd-page">
-  <header class="supporter-panel dd-hero rounded-[1.25rem] sm:rounded-[2rem]">
-    <div class="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-3 p-4 sm:p-7">
-      <div class="min-w-0">
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h1 class="mt-2 max-w-3xl text-[1.55rem] font-black uppercase leading-[1.02] tracking-tight sm:text-4xl">{t.heading}</h1>
-        <p class="mt-2 max-w-3xl text-sm leading-6 sm:text-base" style="color: var(--color-link);">{t.intro}</p>
-      </div>
-      {isPortuguese ? (
-        <TranslateButton href="/play/dribble-dash" code="EN" label={t.translateLabel} ariaLabel={t.translateAria} />
-      ) : (
-        <TranslateButton href="/pt/play/dribble-dash" code="PT" label={t.translateLabel} ariaLabel={t.translateAria} />
-      )}
-    </div>
-  </header>
+  <GameMarquee game="dribble-dash" locale={locale} copy={t} />
 
   <section class="dd-game" data-dd-root data-locale={locale} data-assets={withBase("/play/dash/")} data-play-assets={withBase("/play/")} aria-label={t.heading}>
     <div class="dd-pad-wrap dd-pad-wrap-slide">

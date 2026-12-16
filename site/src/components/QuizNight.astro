@@ -1,5 +1,5 @@
 ---
-import TranslateButton from "./TranslateButton.astro";
+import GameMarquee from "./GameMarquee.astro";
 import { clubPlaylistAttr } from "../lib/clubPlaylist";
 import { withBase } from "../lib/paths";
 import { QUIZ_STRINGS } from "../quiz/i18n";
@@ -16,24 +16,7 @@ const gamesHref = isPt ? "/pt/play" : "/play";
 ---
 
 <div class="qz-page">
-  <header class="supporter-panel rounded-[1.25rem] sm:rounded-[2rem]">
-    <div class="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-3 p-4 sm:p-7">
-      <div class="min-w-0">
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h1 class="mt-2 max-w-3xl text-[1.75rem] font-black uppercase leading-[1.02] tracking-tight sm:text-4xl">
-          {t.heading} <span class="qz-ko">{t.ko}</span>
-        </h1>
-        <p class="mt-2 max-w-3xl text-sm leading-6 sm:text-base" style="color: var(--color-link);">{t.intro}</p>
-      </div>
-      {
-        isPt ? (
-          <TranslateButton href="/play/quiz-night" code="EN" label={t.translateLabel} ariaLabel={t.translateAria} />
-        ) : (
-          <TranslateButton href="/pt/play/quiz-night" code="PT" label={t.translateLabel} ariaLabel={t.translateAria} />
-        )
-      }
-    </div>
-  </header>
+  <GameMarquee game="quiz-night" locale={locale} copy={t} />
 
   <section
     class="qz-cabinet"
@@ -73,13 +56,6 @@ const gamesHref = isPt ? "/pt/play" : "/play";
   .qz-page {
     display: grid;
     gap: 1.25rem;
-  }
-
-  .qz-ko {
-    color: var(--color-gold-light);
-    font-size: 0.6em;
-    font-weight: 800;
-    vertical-align: middle;
   }
 
   .qz-cabinet {
@@ -179,9 +155,10 @@ const gamesHref = isPt ? "/pt/play" : "/play";
   }
 
   .qz-mode-head img {
-    height: 3.6rem;
+    height: 5.1rem;
     width: auto;
     object-fit: contain;
+    filter: drop-shadow(0 5px #060c2b77);
   }
 
   .qz-date-pill {
@@ -381,8 +358,8 @@ const gamesHref = isPt ? "/pt/play" : "/play";
   }
 
   .qz-media {
-    width: 7.2rem;
-    height: 7.2rem;
+    width: clamp(8rem, 19vw, 11rem);
+    aspect-ratio: 1;
     flex-shrink: 0;
     border-radius: 1rem;
     border: 2px solid rgba(255, 227, 138, 0.35);

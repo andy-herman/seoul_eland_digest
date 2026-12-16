@@ -53,8 +53,8 @@ export function mountKeepy(root: HTMLElement): void {
   let audioStarted = false;
 
   const imgs: KeepyImages = {
-    backdrop: loadImg(`${playBase}backdrop.webp`),
-    ball: loadImg(`${playBase}ball.webp`),
+    backdrop: loadImg(`${playBase}sticker/night-small.webp`),
+    ball: loadImg(`${playBase}ball-spin.webp`),
     star: loadImg(`${playBase}icon-star.webp`),
     treat: loadImg(`${playBase}icon-fish.webp`),
     leoulReady: loadImg(`${playBase}leoul-ready.webp`),
@@ -62,12 +62,20 @@ export function mountKeepy(root: HTMLElement): void {
     leoulCelebrate: loadImg(`${playBase}leoul-celebrate.webp`),
     lenyangReady: loadImg(`${playBase}lenyang-ready.webp`),
     lenyangJump: loadImg(`${playBase}lenyang-jump.webp`),
-    rivals: new Map(OPPONENT_SLUGS.map((slug) => [slug, loadImg(`${dashBase}${slug}-leap.webp`)])),
+    rivals: new Map(),
   };
 
   const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
   const canvas = q<HTMLCanvasElement>("[data-kp-canvas]");
   const ctx = canvas.getContext("2d")!;
+  new ResizeObserver(() => {
+    if (!canvas.clientWidth) return;
+    const scale = Math.max(1, Math.min(2, canvas.clientWidth * devicePixelRatio / STAGE_W));
+    canvas.width = Math.round(STAGE_W * scale);
+    canvas.height = Math.round(STAGE_H * scale);
+    ctx.setTransform(canvas.width / STAGE_W, 0, 0, canvas.height / STAGE_H, 0, 0);
+    renderKeepy(ctx, sim, imgs, t.readyHint);
+  }).observe(canvas);
   const hudJuggles = q<HTMLElement>("[data-kp-juggles]");
   const hudScore = q<HTMLElement>("[data-kp-score]");
   const hudBest = q<HTMLElement>("[data-kp-best]");
@@ -112,16 +120,13 @@ export function mountKeepy(root: HTMLElement): void {
   }
 
   function syncHud(): void {
-    hudJuggles.textContent = String(sim.juggles);
-    hudScore.textContent = String(sim.score);
-    hudBest.textContent = String(save.bestJuggles);
-    hudCombo.textContent = `x${sim.multiplier}`;
+    if (hudJuggles.textContent !== String(sim.juggles)) hudJuggles.textContent = String(sim.juggles);
+    if (hudScore.textContent !== String(sim.score)) hudScore.textContent = String(sim.score);
+    if (hudBest.textContent !== String(save.bestJuggles)) hudBest.textContent = String(save.bestJuggles);
+    if (hudCombo.textContent !== `x${sim.multiplier}`) hudCombo.textContent = `x${sim.multiplier}`;
     const kmh = Math.round(Math.abs(sim.wind) * 0.14);
-    if (kmh < 2) {
-      hudWind.textContent = t.hud.calm;
-    } else {
-      hudWind.textContent = `${sim.wind > 0 ? "→" : "←"} ${kmh} km/h`;
-    }
+    const wind = kmh < 2 ? t.hud.calm : `${sim.wind > 0 ? "→" : "←"} ${kmh} km/h`;
+    if (hudWind.textContent !== wind) hudWind.textContent = wind;
   }
 
   function resetRun(): void {
@@ -134,6 +139,10 @@ export function mountKeepy(root: HTMLElement): void {
   }
 
   function handleEvents(events: ReturnType<KeepySim["step"]>): void {
+    // Rivals first appear at ten touches. Give their sprites five touches to load.
+    if (sim.juggles >= 5 && !imgs.rivals.size) {
+      for (const slug of OPPONENT_SLUGS) imgs.rivals.set(slug, loadImg(`${dashBase}${slug}-leap.webp`));
+    }
     for (const ev of events) {
       if (ev.type === "kick") audio.juggle(sim.combo, false);
       else if (ev.type === "perfect") audio.juggle(sim.combo, true);
@@ -259,12 +268,13 @@ export function mountKeepy(root: HTMLElement): void {
 
   let lastTs = performance.now();
   function frame(ts: number): void {
+    requestAnimationFrame(frame);
+    if (sim.status === "over" || (sim.status === "ready" && ts - lastTs < 40)) return;
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
     handleEvents(sim.step(dt));
     renderKeepy(ctx, sim, imgs, t.readyHint);
     if (sim.status === "playing") syncHud();
-    requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 

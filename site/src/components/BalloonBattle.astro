@@ -1,5 +1,5 @@
 ---
-import TranslateButton from "./TranslateButton.astro";
+import GameMarquee from "./GameMarquee.astro";
 import { ALL_MASCOTS, ENEMIES, HERO_STATS, OPPONENTS, WORLDS, type Hero, type Locale } from "../balloon/data";
 import { STAGES } from "../balloon/levels";
 import { BB_STRINGS } from "../balloon/i18n";
@@ -34,20 +34,7 @@ const albumIds = [...heroes, ...ALL_MASCOTS];
 ---
 
 <div class="bb-page" style={`--bb-chars:url(${asset("chars.webp")});`}>
-  <header class="supporter-panel bb-hero-panel rounded-[1.25rem] sm:rounded-[2rem]">
-    <div class="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-3 p-4 sm:p-7">
-      <div class="min-w-0">
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h1 class="mt-2 max-w-3xl text-[1.55rem] font-black uppercase leading-[1.02] tracking-tight sm:text-4xl">{t.heading}</h1>
-        <p class="mt-2 max-w-3xl text-sm leading-6 sm:text-base" style="color: var(--color-link);">{t.intro}</p>
-      </div>
-      {isPortuguese ? (
-        <TranslateButton href="/play/balloon-battle" code="EN" label={t.translateLabel} ariaLabel={t.translateAria} />
-      ) : (
-        <TranslateButton href="/pt/play/balloon-battle" code="PT" label={t.translateLabel} ariaLabel={t.translateAria} />
-      )}
-    </div>
-  </header>
+  <GameMarquee game="balloon-battle" locale={locale} copy={t} />
 
   <section
     class="bb-game"
@@ -104,7 +91,7 @@ const albumIds = [...heroes, ...ALL_MASCOTS];
             const s = HERO_STATS[id];
             return (
               <button type="button" class={`bb-hero-card bb-hero-${id}`} data-bb-hero={id} aria-pressed="false" data-bb-autofocus={i === 0 ? "" : undefined}>
-                <span class="bb-avatar bb-avatar-lg" style={avatar(id)}></span>
+                <img class="bb-portrait" src={withBase(id === "leoul" ? "/play/leoul-ready.webp" : "/play/lenyang-jump.webp")} width="100" height="110" alt="" />
                 <span class="bb-hero-name">{t.heroes[id].name}</span>
                 <span class="bb-hero-type">{t.heroes[id].type}</span>
                 <span class="bb-hero-desc">{t.heroes[id].desc}</span>
@@ -504,11 +491,11 @@ const albumIds = [...heroes, ...ALL_MASCOTS];
     background-position: 0 calc(var(--row) * -40px);
   }
 
-  .bb-avatar-lg {
-    width: 90px;
-    height: 100px;
-    background-size: 540px 1800px;
-    background-position: 0 calc(var(--row) * -100px);
+  .bb-portrait {
+    width:100%;
+    height:clamp(5rem,16vw,7rem);
+    object-fit:contain;
+    filter:drop-shadow(0 4px 0 #20214825);
   }
 
   .bb-avatar-xl {
@@ -1413,12 +1400,6 @@ const albumIds = [...heroes, ...ALL_MASCOTS];
       gap: 0.45rem;
     }
 
-    .bb-avatar-lg {
-      width: 72px;
-      height: 80px;
-      background-size: 432px 1440px;
-      background-position: 0 calc(var(--row) * -80px);
-    }
 
     .bb-hero-desc {
       display: none;

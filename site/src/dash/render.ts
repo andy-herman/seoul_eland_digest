@@ -456,7 +456,7 @@ export class DashRenderer {
     ctx.save();
     ctx.translate(b.x, g - b.y - BALL_R);
     ctx.rotate(b.spin);
-    ctx.drawImage(this.img.ball, 0, 0, 256, 256, -BALL_R - 1, -BALL_R - 1, BALL_R * 2 + 2, BALL_R * 2 + 2);
+    ctx.drawImage(this.img.ball, -BALL_R - 1, -BALL_R - 1, BALL_R * 2 + 2, BALL_R * 2 + 2);
     ctx.restore();
   }
 

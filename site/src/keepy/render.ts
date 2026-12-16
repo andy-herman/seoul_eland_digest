@@ -43,11 +43,11 @@ export function renderKeepy(
   // Soft stadium backdrop silhouette if loaded
   if (imgs.backdrop && imgs.backdrop.complete && imgs.backdrop.naturalWidth > 0) {
     ctx.save();
-    ctx.globalAlpha = 0.28;
-    const scale = Math.max(STAGE_W / imgs.backdrop.naturalWidth, (GROUND_Y * 0.72) / imgs.backdrop.naturalHeight);
+    ctx.globalAlpha = sim.feverLeft > 0 ? .48 : .76;
+    const scale = Math.max(STAGE_W / imgs.backdrop.naturalWidth, GROUND_Y / imgs.backdrop.naturalHeight);
     const dw = imgs.backdrop.naturalWidth * scale;
     const dh = imgs.backdrop.naturalHeight * scale;
-    ctx.drawImage(imgs.backdrop, (STAGE_W - dw) / 2, GROUND_Y - dh, dw, dh);
+    ctx.drawImage(imgs.backdrop, (STAGE_W - dw) * .9, GROUND_Y - dh, dw, dh);
     ctx.restore();
   }
 
@@ -187,7 +187,7 @@ export function renderKeepy(
   ctx.translate(sim.hx, heroGroundY);
   if (sim.heroFacing < 0) ctx.scale(-1, 1);
   if (heroImg && heroImg.complete && heroImg.naturalWidth > 0) {
-    const hh = sim.hero === "lenyang" ? 108 : 124;
+    const hh = sim.hero === "lenyang" ? 129 : 146;
     const hw = (heroImg.naturalWidth / heroImg.naturalHeight) * hh;
     ctx.drawImage(heroImg, -hw / 2, -hh + 10, hw, hh);
   }
@@ -203,6 +203,10 @@ export function renderKeepy(
   // 9. Soccer Ball (with Fever gold halo & 4x4 sprite-sheet spin)
   ctx.save();
   ctx.translate(sim.bx, sim.by);
+  ctx.fillStyle = "#0b153f88";
+  ctx.beginPath();
+  ctx.arc(0, 2, BALL_R + 3, 0, Math.PI * 2);
+  ctx.fill();
   if (sim.feverLeft > 0) {
     ctx.fillStyle = "rgba(255, 227, 138, 0.38)";
     ctx.beginPath();

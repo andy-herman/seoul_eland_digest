@@ -42,7 +42,7 @@ const controls = [
         ))}
       </div>
     </nav>
-    <section class:list={["arena", { drop: !bank }]} style={{ backgroundImage: `url("${src("sticker/night")}")` }} aria-label={g.title}>
+    <section class:list={["arena", { drop: !bank }]} style={{ "--stadium": `url("${src("sticker/night")}")`, "--small": `url("${src("sticker/night-small")}")` }} aria-label={g.title}>
       <header>
         <div class="crest">SEOUL E-LAND <span>★</span> FC</div>
         <h1>{g.title.slice(0, split)} <em>{g.title.slice(split + 1)}</em></h1>
@@ -140,7 +140,7 @@ const controls = [
     isolation: isolate; position: relative; overflow: hidden; border: 1px solid #778ae0; border-radius: 1.6rem;
     display: grid; grid-template-columns: minmax(0,1fr) min(43%, 27.5rem, 56svh) minmax(0,1fr);
     grid-template-rows: auto 1fr; grid-template-areas: "title game controls" "title game details";
-    padding: clamp(.85rem,2.1vw,1.6rem); gap: 1rem clamp(1rem,2.4vw,2rem); background: #29235a center/100% 100%;
+    padding: clamp(.85rem,2.1vw,1.6rem); gap: 1rem clamp(1rem,2.4vw,2rem); background: #29235a var(--stadium) center/100% 100%;
   }
   .arena.drop { --ice: #ffcf81; }
   .arena::before { content:""; position:absolute; inset:0; z-index:-1; background: linear-gradient(180deg,#070f3544 0%,transparent 42%,#080e33bf 88%,#080e33fa),linear-gradient(90deg,#0c0d382b,transparent 35%,#070c3340); }
@@ -201,6 +201,7 @@ const controls = [
   .sa footer { font-size:.86rem; color:#aebcdd; margin-top:1rem; }
   .sa footer a { flex-shrink:0; font-weight:800; }
   @media(max-width:900px), (max-height:680px) {
+    .arena { background-image:var(--small); }
     .arena { grid-template-columns:minmax(0,1fr) minmax(0,min(55%,25rem)); grid-template-areas:"title game" "controls game" "details game"; grid-template-rows:auto auto 1fr; }
     .arena header { flex-direction:row; justify-content:center; padding:0; align-self:center; }
     .hero { width:4.75rem; margin:0 .5rem 0 0; order:-1; }

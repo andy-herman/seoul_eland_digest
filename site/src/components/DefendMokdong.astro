@@ -1,5 +1,5 @@
 ---
-import TranslateButton from "./TranslateButton.astro";
+import GameMarquee from "./GameMarquee.astro";
 import { clubPlaylistAttr } from "../lib/clubPlaylist";
 import { withBase } from "../lib/paths";
 import { DEFEND_STRINGS, type Locale } from "../defend/i18n";
@@ -17,24 +17,7 @@ const mapIds: MapId[] = ["mokdong", "gauntlet", "endless"];
 ---
 
 <div class="dm-page">
-  <header class="supporter-panel rounded-[1.25rem] sm:rounded-[2rem]">
-    <div class="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-3 p-4 sm:p-7">
-      <div class="min-w-0">
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h1 class="mt-2 max-w-3xl text-[1.75rem] font-black uppercase leading-[1.02] tracking-tight sm:text-4xl">
-          {t.heading} <span class="dm-ko">{t.ko}</span>
-        </h1>
-        <p class="mt-2 max-w-3xl text-sm leading-6 sm:text-base" style="color: var(--color-link);">{t.intro}</p>
-      </div>
-      {
-        isPt ? (
-          <TranslateButton href="/play/defend-mokdong" code="EN" label={t.translateLabel} ariaLabel={t.translateAria} />
-        ) : (
-          <TranslateButton href="/pt/play/defend-mokdong" code="PT" label={t.translateLabel} ariaLabel={t.translateAria} />
-        )
-      }
-    </div>
-  </header>
+  <GameMarquee game="defend-mokdong" locale={locale} copy={t} />
 
   <section
     class="dm-cabinet"
@@ -160,13 +143,6 @@ const mapIds: MapId[] = ["mokdong", "gauntlet", "endless"];
     gap: 1.25rem;
   }
 
-  .dm-ko {
-    color: var(--color-gold-light);
-    font-size: 0.6em;
-    font-weight: 800;
-    vertical-align: middle;
-  }
-
   .dm-cabinet {
     border: 3px solid var(--color-navy);
     border-radius: 1.5rem;
@@ -187,14 +163,15 @@ const mapIds: MapId[] = ["mokdong", "gauntlet", "endless"];
   }
 
   .dm-menu-hero {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    text-align: center;
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 1.2rem;
-    background: rgba(9, 12, 32, 0.6);
+    background: radial-gradient(ellipse at 50% 140%, #086b68 0%, transparent 70%), #091535;
     padding: 0.9rem 1.2rem;
     margin-bottom: 1rem;
   }
@@ -206,17 +183,28 @@ const mapIds: MapId[] = ["mokdong", "gauntlet", "endless"];
   }
 
   .dm-menu-hero img {
-    height: 5.5rem;
+    height: clamp(4rem,10vw,7.5rem);
     width: auto;
     object-fit: contain;
+    filter: drop-shadow(0 5px 0 #09153588);
   }
 
   .dm-menu-records {
     margin: 0.35rem 0 0;
     display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
     gap: 0.5rem;
     font-size: 0.88rem;
     color: #ffe38a;
+  }
+  @media (max-width: 600px) {
+    .dm-cabinet { padding:.65rem; }
+    .dm-menu-hero { gap:.2rem; padding:.55rem; margin-bottom:.6rem; }
+    .dm-menu-hero h2 { font-size:1rem; line-height:1.1; }
+    .dm-menu-hero img { max-width:15vw; }
+    .dm-menu-records { font-size:.7rem; gap:.2rem; }
+    .dm-menu-records span:nth-child(2) { display:none; }
   }
 
   .dm-map-grid {

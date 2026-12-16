@@ -31,9 +31,14 @@ export function renderDefend(
   const stripeCount = 12;
   const stripeW = FIELD_W / stripeCount;
   for (let i = 0; i < stripeCount; i++) {
-    ctx.fillStyle = i % 2 === 0 ? "#2d7d46" : "#27713e";
+    ctx.fillStyle = i % 2 === 0 ? "#138464" : "#10765d";
     ctx.fillRect(i * stripeW, 0, stripeW + 1, FIELD_H);
   }
+  const lights = ctx.createRadialGradient(FIELD_W / 2, FIELD_H / 2, 70, FIELD_W / 2, FIELD_H / 2, 560);
+  lights.addColorStop(0, "#adffc415");
+  lights.addColorStop(1, "#031b416b");
+  ctx.fillStyle = lights;
+  ctx.fillRect(0, 0, FIELD_W, FIELD_H);
 
   // Stadium pitch markings
   ctx.strokeStyle = "rgba(255, 255, 255, 0.25)";
@@ -62,7 +67,7 @@ export function renderDefend(
 
   ctx.beginPath();
   pts.forEach((p, i) => (i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y)));
-  ctx.strokeStyle = "#d9c39b";
+  ctx.strokeStyle = "#86c6a5";
   ctx.lineWidth = 44;
   ctx.stroke();
 
@@ -118,7 +123,7 @@ export function renderDefend(
   const keeperImg = imgs.keeper;
   if (keeperImg && keeperImg.complete && keeperImg.naturalWidth > 0) {
     const bob = Math.sin(sim.time * 4.2) * 2.5;
-    const kh = 68;
+    const kh = 81;
     const kw = (keeperImg.naturalWidth / keeperImg.naturalHeight) * kh;
     ctx.drawImage(keeperImg, gx - kw * 0.55, gy - kh * 0.55 + bob, kw, kh);
   }
@@ -202,9 +207,11 @@ export function renderDefend(
     ctx.fill();
 
     ctx.save();
-    ctx.scale(u.facing * kickPop, kickPop);
+    // A printed shirt, crest and number must not face backwards when aiming left.
+    ctx.rotate(u.facing * (u.attackFlash > 0 ? .105 : .035));
+    ctx.scale(kickPop, kickPop);
     if (sticker && sticker.complete && sticker.naturalWidth > 0) {
-      const h = 62;
+      const h = 72;
       const w = (sticker.naturalWidth / sticker.naturalHeight) * h;
       ctx.drawImage(sticker, -w / 2, -h * 0.72, w, h);
     } else {
@@ -220,14 +227,14 @@ export function renderDefend(
     ctx.strokeStyle = "#ffe38a";
     ctx.lineWidth = 1.5;
     ctx.beginPath();
-    ctx.roundRect(-22, 12, 44, 15, 7);
+    ctx.roundRect(-27, 14, 54, 18, 9);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = "#ffe38a";
-    ctx.font = "900 10px sans-serif";
+    ctx.font = "900 12px sans-serif";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText(`#${spec.num} ${"★".repeat(u.level)}`, 0, 20);
+    ctx.fillText(`#${spec.num} ${"★".repeat(u.level)}`, 0, 24, 48);
     ctx.restore();
   }
 

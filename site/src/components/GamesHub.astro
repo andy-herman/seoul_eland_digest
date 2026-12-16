@@ -24,7 +24,7 @@ const copy = isKorean
       featuredTitle: "K LEAGUE CLASH",
       featuredSub: "K리그 클래시 TCG",
       featuredDesc:
-        "미스터리 포일 팩을 뜯어 112장(2026 홈·원정 선수단 70장·시대별 레전드 10명·김도균 감독·서울 이랜드 리포터·누에보·군청·레울걸스·리더·서포터즈 드럼·주장 완장·레울샵·머플러·클래식 유니폼)의 3D 홀로그램 카드를 모으세요. 10장 덱으로 90분 최다 득점 PvP를 펼치는 한국어 지원 카드 게임입니다.",
+        "팩을 열어 2026시즌 선수와 역대 레전드를 모으세요. 카드 10장으로 팀을 꾸려 친구와 90분 득점 대결을 펼쳐 보세요.",
       featuredPills: ["112장 홀로그램 카드", "한국어 완전 지원", "서포터즈 드럼·레울샵·클래식 킷", "기사 읽기·댓글 팩 보상"],
       featuredCta: "미스터리 팩 뜯고 시작하기",
       featuredNote: "무료 스타터 팩 2개 즉시 지급 · 한국어판",
@@ -49,7 +49,7 @@ const copy = isKorean
       featuredTitle: "K LEAGUE CLASH",
       featuredSub: "K리그 클래시 TCG",
       featuredDesc:
-        "Rasgue pacotes misteriosos em busca de cartas holográficas 3D entre 112 colecionáveis: elenco 2026 Casa e Reserva (70 cartas), 10 lendas (2015-2024), Kim Do-gyun, Repórter do Seoul E-Land, torcidas, Líder e 8 itens oficiais (Caixa da Torcida, Faixa de Capitão, Leoul Shop, cachecóis e camisas clássicas). Marque o máximo de gols em 90 minutos.",
+        "Abra pacotes com o elenco de 2026 e as lendas do clube. Monte um time de dez cartas e desafie um amigo a marcar mais gols em 90 minutos.",
       featuredPills: ["112 Cartas Holográficas", "Versões Casa & Reserva", "Itens & Mantos Clássicos", "Pacotes por Ler & Comentar"],
       featuredCta: "Abrir Pacotes e Jogar",
       featuredNote: "2 Pacotes Misteriosos grátis para começar",
@@ -73,7 +73,7 @@ const copy = isKorean
       featuredTitle: "K LEAGUE CLASH",
       featuredSub: "K리그 클래시 TCG",
       featuredDesc:
-        "Rip mystery foil packs chasing scarce 3D holographic Hyper & Secret Rares across 112 cards: 2026 Home & Away Kit squads (70 cards), 10 Era Legends (2015-2024), Coach Kim Do-gyun, Seoul E-Land Reporter, supporters, Leader, and 8 club gear spells (Supporters Drums, Captain's Armband, Leoul Shop, scarves and classic kits). Score as many goals as possible in 90 minutes.",
+        "Open a pack, build a ten-card team from the 2026 squad and club legends, then challenge a friend to outscore you in 90 minutes.",
       featuredPills: ["112 Holographic Cards", "Home & Away Kit Variants", "Club Gear & Classic Kits", "Earn Packs Reading & Commenting"],
       featuredCta: "Rip Mystery Packs & Play",
       featuredNote: "Starts with 2 free Mystery Packs",
@@ -175,7 +175,7 @@ const games = [
   ...stickerGames.map(slug => ({
     slug,
     href: gameHref(slug),
-    isNew: true,
+    isNew: slug !== "bank-shot" && slug !== "squad-drop",
     ...catalog[locale][slug],
     art: [{ src: withBase(`/play/sticker/${slug}.webp`), cls: "games-art-cover", w: 780, h: 344 }],
     accent: slug,
@@ -195,7 +195,7 @@ const games = [
   {
     slug: "defend-mokdong",
     href: gameHref("defend-mokdong"),
-    isNew: true,
+    isNew: false,
     title: isKorean ? koCopy["defend-mokdong"].title : "Defend Mokdong",
     desc: isKorean ? koCopy["defend-mokdong"].desc : isPortuguese
       ? "Defesa de torre no gramado de Mokdong. Posicione seis jogadores do elenco 2026 cujas notas reais definem alcance e força, evolua até o Nv.3 e pare ondas de mascotes rivais e chefões gigantes."
@@ -207,7 +207,7 @@ const games = [
   {
     slug: "quiz-night",
     href: gameHref("quiz-night"),
-    isNew: true,
+    isNew: false,
     title: isKorean ? koCopy["quiz-night"].title : isPortuguese ? "Noite de Quiz E-Land" : "E-Land Quiz Night",
     desc: isKorean ? koCopy["quiz-night"].desc : isPortuguese
       ? "Mais de 100 perguntas reais sobre a temporada 2026 da K League 2, camisas do elenco, silhuetas de jogadores e mascotes rivais. Encare o Desafio Diário de 10 perguntas e compartilhe sua grade."
@@ -219,7 +219,7 @@ const games = [
   {
     slug: "keepy-uppy",
     href: gameHref("keepy-uppy"),
-    isNew: true,
+    isNew: false,
     title: isKorean ? koCopy["keepy-uppy"].title : isPortuguese ? "Embaixadinha do Leoul" : "Leoul Keepy-Uppy",
     desc: isKorean ? koCopy["keepy-uppy"].desc : isPortuguese
       ? "Embaixadinha com um toque em Mokdong com o Leoul ou a Lenyang. Acerte o centro da bola para combos Perfeitos, carregue a Febre x5, enfrente rajadas de vento e desvie dos mascotes rivais voando."
@@ -448,6 +448,11 @@ const showcaseCards = [
     </div>
   </header>
 
+  <nav class="jump" aria-label={copy.eyebrow}>
+    <a href="#arcade-core-heading">{copy.coreHeading} ↓</a>
+    <a href="#classic">{copy.vaultHeading} ↓</a>
+  </nav>
+
   <!-- Headline Flagship Spotlight: K League Clash TCG -->
   <section class="clash-headline" aria-label="Featured Game: K League Clash TCG">
     <a href={clashHref} class="clash-headline-card">
@@ -514,7 +519,7 @@ const showcaseCards = [
   </section>
 
   <!-- Collapsed Classic & Experimental Archive -->
-  <details class="games-vault">
+  <details class="games-vault" id="classic">
     <summary class="games-vault-summary">
       <span>
         <strong>{copy.vaultHeading} ({archiveGames.length})</strong>
@@ -526,6 +531,7 @@ const showcaseCards = [
       {archiveGames.map((game) => (
         <li>
           <a href={withBase(game.href)} class="games-vault-row">
+            <img class="gvr-art" alt="" src={withBase(`/play/marquee/${game.slug}.webp`)} width="106" height="75" loading="lazy" decoding="async" />
             <span class="gvr-main">
               <strong>{game.title}</strong>
               <small>{game.desc}</small>
@@ -544,7 +550,20 @@ const showcaseCards = [
   <p class="games-credit">{copy.credit}</p>
 </div>
 
+<script>
+  const classics = document.querySelector<HTMLDetailsElement>("#classic");
+  if (classics) {
+    if (location.hash === "#classic") classics.open = true;
+    document.querySelector('.jump a[href="#classic"]')?.addEventListener("click", () => {
+      classics.open = true;
+    });
+  }
+</script>
+
 <style>
+  .jump { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; margin-top:.85rem; }
+  .jump a { color:#c4e6ff; font-weight:800; font-size:.85rem; padding:.4rem 0; }
+  #arcade-core-heading, #classic { scroll-margin-top:6rem; }
   /* Headline Flagship Showcase */
   .clash-headline {
     margin-top: 1.35rem;
@@ -793,8 +812,12 @@ const showcaseCards = [
   .clash-headline-card:hover .hero-card-5 { transform: translate(68%, -45%) rotate(21deg) scale(0.88); }
 
   @media (max-width: 560px) {
-    .clash-hl-stage { min-height: 12.8rem; }
-    .clash-hl-fan { height: 12.4rem; }
+    .clash-headline { margin-top:.75rem; }
+    .clash-headline-card { gap:.6rem; padding:1rem; }
+    .clash-hl-copy { gap:.55rem; }
+    .clash-hl-pills { display:none; }
+    .clash-hl-stage { min-height:10rem; grid-row:1; padding:.2rem 0; }
+    .clash-hl-fan { height:10rem; }
     .clash-mini-card { width: 5.9rem; padding: 0.32rem 0.24rem 0.38rem; }
     .clash-mini-card img { height: 4.3rem; }
     .hero-card-1 { transform: translate(-138%, -44%) rotate(-16deg) scale(0.82); }
@@ -895,7 +918,7 @@ const showcaseCards = [
 
   .games-vault-row {
     display: grid;
-    grid-template-columns: 1fr auto auto;
+    grid-template-columns: 6rem minmax(0,1fr) auto auto;
     align-items: center;
     gap: 0.75rem;
     border: 1px solid rgba(255, 255, 255, 0.1);
@@ -911,6 +934,8 @@ const showcaseCards = [
     border-color: rgba(255, 227, 138, 0.55);
     background: rgba(17, 62, 174, 0.34);
   }
+
+  .gvr-art { width:100%; height:auto; object-fit:contain; }
 
   .gvr-main strong {
     display: block;
@@ -950,8 +975,11 @@ const showcaseCards = [
 
   @media (max-width: 680px) {
     .games-vault-row {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 4rem minmax(0,1fr);
+      padding:.7rem;
+      gap:.3rem .55rem;
     }
+    .gvr-cta { grid-column:2; }
     .gvr-tags {
       display: none;
     }

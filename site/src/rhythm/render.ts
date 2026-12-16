@@ -116,6 +116,7 @@ export class RhythmRenderer {
 
   resize(): void {
     const r = this.canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return;
     const big = r.width * r.height > 1.4e6;
     this.dpr = Math.min(window.devicePixelRatio || 1, big ? 1.5 : 2);
     this.W = Math.max(2, Math.round(r.width * this.dpr));

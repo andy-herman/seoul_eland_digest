@@ -81,6 +81,11 @@ export function mountSeoulSong(root: HTMLElement): void {
     for (const el of qa("[data-ss-screen]")) el.hidden = el.dataset.ssScreen !== m && !(m === "paused" && el.dataset.ssScreen === "paused");
     q("[data-ss-screen='paused']")!.hidden = m !== "paused";
     document.body.classList.toggle("ss-lock-scroll", coarse && (m === "play" || m === "paused"));
+    cancelAnimationFrame(raf);
+    if (m === "play" || m === "paused") {
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
     if (m === "play" || m === "paused") requestAnimationFrame(() => renderer.resize());
   };
 
@@ -497,7 +502,6 @@ export function mountSeoulSong(root: HTMLElement): void {
     () => setMode("menu"),
     () => setMode("menu"),
   );
-  raf = requestAnimationFrame(frame);
 
   const api = {
     get engine() {

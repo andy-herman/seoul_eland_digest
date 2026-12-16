@@ -1,0 +1,92 @@
+---
+import { localePrefix, type Locale } from "../lib/i18n";
+import { withBase } from "../lib/paths";
+
+const colors = {
+  "balloon-battle": "#91e7ff", "dribble-dash": "#9de981", "penalty-party": "#98deff",
+  "head-to-head": "#ffd696", "defend-mokdong": "#67e8c2", "keepy-uppy": "#7ad9ff",
+  "quiz-night": "#ffc75c", "k-league-clash": "#eab7ff", "mascot-kart": "#ff996b",
+  "tifo-master": "#eea9e9", "take-five": "#83e5bb", "seoul-song": "#9cc5ff",
+  "clap-for-seoul": "#ffe197", "yut-nori": "#9deb99",
+};
+interface Props {
+  game: keyof typeof colors;
+  locale: Locale;
+  copy: { heading: string; eyebrow: string; intro: string; ko?: string };
+}
+const { game, locale, copy } = Astro.props;
+const labels = {
+  en: ["Mokdong Arcade", "Game guide"],
+  pt: ["Fliperama de Mokdong", "Como jogar"],
+  ko: ["목동 아케이드", "게임 안내"],
+}[locale];
+const languages: Locale[] = game === "k-league-clash" ? ["en", "pt", "ko"] : ["en", "pt"];
+---
+<header class="marquee" style={{ "--accent": colors[game] }}>
+  <nav aria-label={labels[0]}>
+    <a href={withBase(`${localePrefix[locale]}/play`)}>← {labels[0]}</a>
+    <div>
+      {languages.map(lang => (
+        <a lang={lang} hreflang={lang} href={withBase(`${localePrefix[lang]}/play/${game}`)}
+          aria-current={lang === locale ? "page" : undefined}
+          aria-label={{ en: "English", pt: "Português", ko: "한국어" }[lang]}>
+          {lang === "ko" ? "한국어" : lang.toUpperCase()}
+        </a>
+      ))}
+    </div>
+  </nav>
+  <div class="ticket">
+    <div class="title">
+      <p>{copy.eyebrow}</p>
+      <h1>{copy.heading} {copy.ko && <span lang="ko">{copy.ko}</span>}</h1>
+      <div class="intro">{copy.intro}</div>
+    </div>
+    <img src={withBase(`/play/marquee/${game}.webp`)} width="424" height="298" alt="" decoding="async" />
+    <details><summary>{labels[1]}</summary><p>{copy.intro}</p></details>
+  </div>
+</header>
+
+<style>
+  .marquee { margin-top:-1.1rem; color:white; min-width:0; }
+  nav, nav div { display:flex; align-items:center; }
+  nav { justify-content:space-between; margin-bottom:.55rem; font-size:.9rem; font-weight:800; }
+  nav a { color:#d3ddff; text-decoration:none; }
+  nav a:hover { color:white; text-decoration:underline; }
+  nav div { padding:3px; border:1px solid #889cda73; border-radius:2rem; }
+  nav div a { padding:.35rem .78rem; border-radius:1.2rem; font-size:.78rem; font-weight:900; }
+  nav div a[aria-current] { background:#eaf2ff; color:#0c1638; }
+  .ticket {
+    display:grid; grid-template-columns:minmax(0,1fr) clamp(12rem,24%,17rem);
+    align-items:center; overflow:hidden; position:relative; isolation:isolate;
+    background:linear-gradient(112deg,#111a46 15%,#162961 64%,#1949a8);
+    border:1px solid #5c70ae; border-radius:1.3rem; box-shadow:inset 0 -4px #050f344d;
+  }
+  .ticket::before {
+    content:""; position:absolute; inset:0; z-index:-1;
+    background:
+      radial-gradient(ellipse closest-side at 90% 100%,color-mix(in srgb,var(--accent) 38%,transparent),transparent),
+      repeating-conic-gradient(from -14deg at 89% 89%,#ffffff10 0deg 7deg,transparent 7deg 16deg);
+    mask-image:linear-gradient(110deg,transparent 52%,black 89%);
+  }
+  .title { padding:1.1rem 0 1.1rem 1.5rem; }
+  .title p { margin:0 0 .32rem; line-height:1.25; color:var(--accent); font-size:.7rem; font-weight:900; letter-spacing:.14em; text-transform:uppercase; }
+  h1 { margin:0; font-size:clamp(1.75rem,3.2vw,2.45rem); line-height:1.04; letter-spacing:-.035em; font-weight:950; text-transform:uppercase; text-wrap:balance; text-shadow:0 .075em #080e32; }
+  h1 span { display:inline-block; font-size:.57em; line-height:1.3; letter-spacing:0; color:var(--accent); white-space:nowrap; vertical-align:middle; }
+  img { display:block; justify-self:center; width:100%; height:9.5rem; object-fit:contain; filter:drop-shadow(0 5px 0 #0d103978); }
+  .intro, details p { margin:.55rem 0 0; font-size:.94rem; color:#e0e7ff; line-height:1.42; max-width:78ch; }
+  details { display:none; }
+  @media(max-width:760px) {
+    .marquee { margin-top:-.6rem; }
+    .ticket { grid-template-columns:minmax(0,1fr) 32%; border-radius:1rem; }
+    .title { padding:.85rem 0 .25rem .85rem; }
+    .title p, .intro { display:none; }
+    h1 { font-size:clamp(1.15rem,5.4vw,1.65rem); }
+    h1 span { display:block; margin-top:.2rem; }
+    img { height:clamp(4rem,21vw,6.4rem); grid-area:1 / 2 / 3 / 3; }
+    details { display:block; grid-area:2 / 1 / 3 / 2; padding:0 0 .55rem .85rem; font-size:.81rem; color:var(--accent); }
+    details[open] { grid-column:1 / -1; padding-right:.85rem; }
+    .ticket:has(details[open]) img { grid-row:1; }
+    summary { width:fit-content; padding:.3rem 0; cursor:pointer; font-weight:800; }
+    details p { margin-top:.25rem; }
+  }
+</style>

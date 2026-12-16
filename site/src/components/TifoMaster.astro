@@ -1,5 +1,5 @@
 ---
-import TranslateButton from "./TranslateButton.astro";
+import GameMarquee from "./GameMarquee.astro";
 import { withBase } from "../lib/paths";
 import { clubPlaylistAttr } from "../lib/clubPlaylist";
 import { PALETTE, TIFO_STRINGS, type Locale } from "../tifo/data";
@@ -7,20 +7,10 @@ import { PALETTE, TIFO_STRINGS, type Locale } from "../tifo/data";
 interface Props { locale?: Locale }
 const { locale = "en" } = Astro.props;
 const t = TIFO_STRINGS[locale];
-const isPt = locale === "pt";
 ---
 
 <div class="tf-page">
-  <header class="supporter-panel rounded-[1.25rem] sm:rounded-[2rem]">
-    <div class="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-3 p-4 sm:p-7">
-      <div>
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h1 class="mt-2 max-w-3xl text-[1.75rem] font-black uppercase leading-none tracking-tight sm:text-4xl">{t.heading} <span class="tf-ko">{t.ko}</span></h1>
-        <p class="mt-2 max-w-3xl text-sm leading-6 sm:text-base" style="color: var(--color-link);">{t.intro}</p>
-      </div>
-      {isPt ? <TranslateButton href="/play/tifo-master" code="EN" label={t.translateLabel} ariaLabel={t.translateAria} /> : <TranslateButton href="/pt/play/tifo-master" code="PT" label={t.translateLabel} ariaLabel={t.translateAria} />}
-    </div>
-  </header>
+  <GameMarquee game="tifo-master" locale={locale} copy={t} />
 
   <section class="tf-game" data-tifo-root data-mode="menu" data-locale={locale} data-assets={withBase("/play/tifo/")} data-song={clubPlaylistAttr()}>
     <div class="tf-screen tf-menu" data-tifo-screen="menu">
@@ -132,7 +122,6 @@ const isPt = locale === "pt";
 <style is:global>
   .tf-lock-scroll { overflow: hidden !important; height: 100dvh !important; max-height: 100dvh !important; }
   .tf-page { display: grid; gap: 1rem; }
-  .tf-ko { display: inline-block; color: #ffc23a; font-size: .58em; letter-spacing: 0; vertical-align: middle; }
   .tf-game { --ink: #071228; --navy: #1b2446; --gold: #ffc23a; color: #fff; }
   .tf-game button, .tf-game input, .tf-game select { font: inherit; }
   .tf-screen { border: 4px solid var(--ink); border-radius: 1.25rem; background: linear-gradient(160deg, #0d1832, #14244a); box-shadow: 0 8px 0 var(--ink); padding: 1rem; }
@@ -143,9 +132,9 @@ const isPt = locale === "pt";
   .tf-poster { position: relative; display: grid; grid-template-columns: 1fr 1.4fr 1fr; align-items: end; min-height: 18rem; overflow: hidden; border: 3px solid var(--ink); border-radius: 1rem; background: radial-gradient(circle at 50% 0, #385191, #08122a 72%); }
   .tf-poster img { width: min(28vw, 220px); max-height: 17rem; object-fit: contain; filter: drop-shadow(0 8px 0 rgba(0,0,0,.35)); }
   .tf-poster img:last-of-type { justify-self: end; }
-  .tf-poster h2 { position: absolute; left: 1rem; bottom: 1rem; max-width: min(34rem, 62%); margin: 0; font-size: clamp(2rem, 7vw, 5rem); line-height: .92; font-weight: 1000; text-transform: uppercase; text-shadow: 0 4px 0 #000; }
+  .tf-poster h2 { position:absolute; inset:0 23%; display:grid; align-content:center; text-align:center; margin:0; font-size:clamp(1.6rem,5vw,4.2rem); line-height:.97; font-weight:1000; text-transform:uppercase; text-shadow:0 4px 0 #0b1238; }
   .tf-poster h2 span { display: block; margin-top: .4rem; font-size: .34em; line-height: 1.1; color: var(--gold); letter-spacing: 0; }
-  .tf-poster-stand { align-self: center; display: grid; grid-template-columns: repeat(16, 1fr); gap: 2px; transform: perspective(480px) rotateX(18deg); }
+  .tf-poster-stand { align-self:start; margin-top:2rem; display:grid; grid-template-columns:repeat(8,1fr); gap:4px; transform:perspective(480px) rotateX(18deg); }
   .tf-poster-stand i { height: .8rem; background: var(--c); box-shadow: 0 0 10px color-mix(in srgb, var(--c), transparent 60%); }
   .tf-mode-buttons, .tf-actions, .tf-toolrow, .tf-controls, .tf-frames, .tf-showbar, .tf-topbar { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; }
   .tf-mode-buttons { justify-content: center; margin-top: 1rem; }
@@ -185,7 +174,9 @@ const isPt = locale === "pt";
     .tf-toolrow, .tf-controls, .tf-actions, .tf-frames { overflow-x: auto; flex-wrap: nowrap; padding-bottom: .15rem; }
     .tf-panel { order: 2; }
     .tf-info { grid-template-columns: 1fr; }
-    .tf-poster { min-height: 15rem; grid-template-columns: .7fr 1.2fr .7fr; }
-    .tf-poster h2 { max-width: 74%; font-size: clamp(1.7rem, 12vw, 3.4rem); }
+    .tf-poster { min-height:12rem; grid-template-columns:1fr 1.5fr 1fr; }
+    .tf-poster h2 { inset:0 24%; font-size:clamp(1.28rem,6.8vw,2.35rem); }
+    .tf-poster img { max-width:100%; max-height:10rem; }
+    .tf-poster-stand { margin-top:1.1rem; }
   }
 </style>

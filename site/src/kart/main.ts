@@ -157,6 +157,8 @@ export function mountMascotKart(root: HTMLElement): void {
     q("[data-kart-touch]")!.hidden = !(racing && coarse);
     controls.enabled = mode === "race";
     document.body.classList.toggle("kart-lock-scroll", racing && coarse);
+    cancelAnimationFrame(raf);
+    if (racing) raf = requestAnimationFrame(frame);
     if (racing) requestAnimationFrame(resize);
   };
   const show = (screen: Screen | null) => {
@@ -825,8 +827,6 @@ export function mountMascotKart(root: HTMLElement): void {
       renderer.lowerQuality();
     }
   }
-  raf = requestAnimationFrame(frame);
-
   // first screen
   setMode("menu");
   show("menu");

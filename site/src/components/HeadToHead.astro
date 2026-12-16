@@ -1,5 +1,5 @@
 ---
-import TranslateButton from "./TranslateButton.astro";
+import GameMarquee from "./GameMarquee.astro";
 import { withBase } from "../lib/paths";
 import { clubPlaylistAttr } from "../lib/clubPlaylist";
 import { H2H_STRINGS } from "../h2h/i18n";
@@ -26,20 +26,7 @@ const groups = [
 ---
 
 <div class="h2h-page">
-  <header class="supporter-panel h2h-hero rounded-[1.25rem] sm:rounded-[2rem]">
-    <div class="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-3 p-4 sm:p-7">
-      <div>
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h1 class="mt-2 max-w-3xl text-[1.65rem] font-black uppercase leading-[1.02] tracking-tight sm:text-4xl">{t.heading}</h1>
-        <p class="mt-2 max-w-3xl text-sm leading-6 sm:text-base" style="color: var(--color-link);">{t.intro}</p>
-      </div>
-      {isPt ? (
-        <TranslateButton href="/play/head-to-head" code="EN" label={t.translateLabel} ariaLabel={t.translateAria} />
-      ) : (
-        <TranslateButton href="/pt/play/head-to-head" code="PT" label={t.translateLabel} ariaLabel={t.translateAria} />
-      )}
-    </div>
-  </header>
+  <GameMarquee game="head-to-head" locale={locale} copy={t} />
 
   <section class="h2h-game" data-h2h-root data-locale={locale} data-assets={asset("")} data-play-assets={withBase("/play/")} data-music={clubPlaylistAttr()}>
     <div class="h2h-hud" data-h2h-hud hidden>
@@ -88,7 +75,7 @@ const groups = [
                   const c = CARDS[p.num];
                   return (
                     <button type="button" class="h2h-player-card" data-h2h-player={p.num} data-color={c.color} aria-pressed="false">
-                      <img src={asset(`thumbs/${p.num}.webp`)} alt="" width="132" height="132" loading="lazy" />
+                      <img src={asset(`heads/${p.num}.webp`)} alt="" width="132" height="132" loading="lazy" decoding="async" />
                       <span><strong>#{p.num} {p.ko}</strong><small>{p.en}</small></span>
                       <em><b>{c.ovr}</b>{t.posLabel(c.pos)}</em>
                     </button>
@@ -270,9 +257,6 @@ const groups = [
 <style>
   :global(.h2h-lock-scroll) { overflow: hidden; touch-action: none; }
   .h2h-page { display: grid; gap: 1rem; min-width: 0; }
-  .h2h-hero { background: linear-gradient(135deg, #fbf7ef 0%, #eaf0ff 100%); }
-  .h2h-hero h1 { color: var(--color-navy); text-shadow: none; }
-  .h2h-hero p:not(.eyebrow) { color: #46516f !important; }
   .h2h-game { display: grid; gap: .65rem; }
   .h2h-stage { position: relative; display: block; width: 100%; min-width: 0; border: 0; border-radius: 1.4rem; overflow: visible; background: transparent; box-shadow: none; }
   .h2h-stage canvas { display: none; max-width: 100%; height: auto !important; aspect-ratio: 16 / 9; background: #90cdf4; border: 4px solid #111a33; border-radius: 1.4rem; box-shadow: 0 8px 0 #111a33; touch-action: none; }
@@ -313,7 +297,8 @@ const groups = [
   .fc-card-top { position: absolute !important; top: .45rem; left: .6rem; display: grid; justify-items: center; line-height: 1; }
   .fc-card-top strong { font-size: 2.1rem; font-weight: 1000; letter-spacing: -.02em; }
   .fc-card-top span { font-size: .8rem; font-weight: 1000; letter-spacing: .06em; }
-  .fc-card-art { width: 8.5rem; height: 8.8rem; object-fit: contain; margin-top: .2rem; filter: drop-shadow(0 4px 0 rgba(17,26,51,.25)); }
+  .fc-card-art { width:85%; height:10.5rem; object-fit:contain; justify-self:end; margin-top:.25rem; filter:drop-shadow(0 5px 0 #111a3340); }
+  .fc-card-top { z-index:2; }
   .fc-card-name { display: grid; justify-items: center; line-height: 1.1; margin: 0; text-align: center; }
   .fc-card-name b { font-size: 1.05rem; font-weight: 1000; }
   .fc-card-name small { font-size: .7rem; font-weight: 800; opacity: .8; }
@@ -344,7 +329,8 @@ const groups = [
   .h2h-player-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: .55rem; }
   .h2h-player-card { display: grid; grid-template-columns: 58px minmax(0, 1fr) auto; gap: .45rem; align-items: center; text-align: left; border: 2px solid #111a33; border-radius: .85rem; background: #fff; padding: .35rem; }
   .h2h-player-card[aria-pressed="true"] { outline: 4px solid #ffd64a; }
-  .h2h-player-card img { width: 58px; height: 58px; object-fit: contain; }
+  .h2h-player-card img { width:58px; height:58px; object-fit:contain; background:radial-gradient(closest-side,#ffffff,#c1d9fa); border-radius:50%; padding:.13rem; }
+  .h2h-player-card[aria-pressed=true] img { background:#ffda75; }
   .h2h-player-card small { display: block; color: #475569; }
   .h2h-player-card span { min-width: 0; }
   .h2h-player-card strong, .h2h-player-card small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -60,7 +60,7 @@ export async function mount(root: HTMLElement) {
   try {
     await Promise.all([...new Set(numbers)].map(async num => {
       const img = new Image();
-      img.src = !bank ? head(num) : num ? `${root.dataset.base}h2h/stickers/${num}-home.webp` : `${root.dataset.base}ball.webp`;
+      img.src = !bank ? head(num) : num ? `${root.dataset.base}h2h/stickers/${num}-home.webp` : `${root.dataset.base}ball-still.webp`;
       await img.decode();
       sprites.set(num, img);
     }));
@@ -121,6 +121,8 @@ export async function mount(root: HTMLElement) {
     button("pause").disabled = !!mode;
     button("restart").disabled = !!mode;
     if (mode) {
+      cancelAnimationFrame(raf);
+      raf = 0;
       secondary.hidden = mode === "pause";
       primary.hidden = false;
       set(summary, "");
@@ -140,12 +142,15 @@ export async function mount(root: HTMLElement) {
       primary.focus({ preventScroll: true });
     } else {
       canvas.focus({ preventScroll: true });
+      last = performance.now();
+      wake();
     }
     hud();
   }
   function reset(index: number) {
     day = seoulDate();
     sim = bank ? new BankShot(index) : dailyGame(day);
+    dropping = false;
     aim = bank ? 0 : WIDTH / 2;
     particles = [];
     updateLevels();
@@ -174,6 +179,7 @@ export async function mount(root: HTMLElement) {
   if (clear) clear.onclick = () => {
     if (overlay || !(sim instanceof SquadDrop)) return;
     sim.clearSmallest();
+    wake();
     canvas.focus({ preventScroll: true });
   };
   function play() {
@@ -182,8 +188,10 @@ export async function mount(root: HTMLElement) {
       if (sim.flight) return;
       sim.shoot(aim);
     } else if (sim.drop(aim)) {
+      dropping = true;
       aim = clampX(aim, sim.current);
     }
+    wake();
   }
   function aimAt(e: PointerEvent) {
     const rect = canvas.getBoundingClientRect();
@@ -192,6 +200,7 @@ export async function mount(root: HTMLElement) {
     aim = sim instanceof BankShot
       ? Math.max(-MAX_ANGLE, Math.min(MAX_ANGLE, Math.atan2(x - WIDTH / 2, Math.max(1, SPOT - y))))
       : clampX(x, sim.current);
+    wake();
   }
   canvas.onpointerdown = e => {
     if (overlay || pointer !== undefined || e.button !== 0 || (sim instanceof BankShot && sim.flight)) return;
@@ -217,6 +226,7 @@ export async function mount(root: HTMLElement) {
       aim = sim instanceof BankShot
         ? Math.max(-MAX_ANGLE, Math.min(MAX_ANGLE, aim + d * (e.shiftKey ? .005 : .025)))
         : clampX(aim + d * (e.shiftKey ? 2 : 10), sim.current);
+      wake();
     } else if (e.code === "Space" || e.key === "Enter") {
       if (!e.repeat) play();
     } else return;
@@ -244,9 +254,19 @@ export async function mount(root: HTMLElement) {
     }
     show("result");
   }
-  let last = performance.now(), elapsed = 0;
+  let last = performance.now(), elapsed = 0, raf = 0;
+  let dropping = false;
+  function wake() {
+    if (raf || overlay) return;
+    raf = requestAnimationFrame(frame);
+  }
   function frame(now: number) {
+    raf = 0;
     if (!overlay) {
+      if (sim instanceof BankShot && !sim.flight && !sim.field.speed && !particles.length && now - last < 40) {
+        wake();
+        return;
+      }
       elapsed += Math.min(.1, (now - last) / 1000);
       while (elapsed >= STEP && !overlay) {
         tick();
@@ -256,12 +276,12 @@ export async function mount(root: HTMLElement) {
       hud();
     }
     last = now;
-    requestAnimationFrame(frame);
+    if (!overlay && (bank || dropping)) wake();
   }
   updateLevels();
   veil.hidden = true;
   button("restart").disabled = button("pause").disabled = false;
   hud();
   draw();
-  requestAnimationFrame(frame);
+  wake();
 }

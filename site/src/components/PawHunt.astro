@@ -22,7 +22,7 @@ const t = PAW_STRINGS[locale];
     </div>
     <p class="progress-copy"><strong data-paw-count>0</strong> / {PAW_TOTAL} {t.progress}</p>
   </div>
-  <img src={withBase("/play/lenyang-hug.webp")} alt="Lenyang" loading="eager" />
+  <img src={withBase("/play/marquee/paw-hunt.webp")} width="424" height="298" alt="Lenyang" loading="eager" />
 </section>
 
 <section class="paw-how">
@@ -111,7 +111,7 @@ const t = PAW_STRINGS[locale];
   }
 
   .paw-hero img {
-    width: min(16rem, 70vw);
+    width: min(22rem, 56vw);
     justify-self: center;
     filter: drop-shadow(0 22px 34px rgba(0, 0, 0, 0.35));
   }
@@ -294,6 +294,12 @@ const t = PAW_STRINGS[locale];
     .paw-hero,
     .paw-reward {
       grid-template-columns: minmax(0, 1fr) auto;
+    }
+    @media (max-width: 759px) {
+      .paw-hero { gap:.4rem; padding:1.15rem; }
+      .paw-hero h1 { max-width:none; font-size:clamp(1.6rem,6.4vw,2.3rem); }
+      .lead { margin-top:.6rem; font-size:.95rem; }
+      .paw-hero img { max-height:9rem; object-fit:contain; }
     }
   }
 </style>

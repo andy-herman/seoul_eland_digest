@@ -155,8 +155,8 @@ export function mountQuiz(root: HTMLElement): void {
 
           <article class="qz-mode-card">
             <div class="qz-mode-head">
-              <span class="qz-date-pill">⚡ ${QUIZ_BANK.length} Qs</span>
-              <img src="${playBase}lenyang-ready.webp" alt="" width="56" height="62" />
+              <span class="qz-date-pill">⚡ ${QUIZ_BANK.length} ${locale === "pt" ? "perguntas" : "questions"}</span>
+              <img src="${playBase}sticker/crew/10.webp" alt="" width="68" height="82" />
             </div>
             <h2>${escapeHtml(t.modes.blitzTitle)}</h2>
             <p>${escapeHtml(t.modes.blitzDesc)}</p>
@@ -166,8 +166,8 @@ export function mountQuiz(root: HTMLElement): void {
 
           <article class="qz-mode-card is-sudden">
             <div class="qz-mode-head">
-              <span class="qz-date-pill">🔥 1 Life</span>
-              <img src="${playBase}leoul-kick.webp" alt="" width="56" height="72" />
+              <span class="qz-date-pill">🔥 1 ${locale === "pt" ? "vida" : "life"}</span>
+              <img src="${playBase}lenyang-starry.webp" alt="" width="56" height="72" />
             </div>
             <h2>${escapeHtml(t.modes.suddenTitle)}</h2>
             <p>${escapeHtml(t.modes.suddenDesc)}</p>

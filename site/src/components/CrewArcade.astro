@@ -36,7 +36,7 @@ const gallery = Array.from({ length: stages * 2 }, (_, i) => {
         ))}
       </div>
     </nav>
-    <section class="cabinet" aria-label={g.title} style={{backgroundImage:`url(${base}night.webp)`}}>
+    <section class="cabinet" aria-label={g.title} style={{"--stadium":`url("${base}night.webp")`, "--small":`url("${base}night-small.webp")`}}>
       <header>
         <span class="brand">★ {t.album} · 0{idx + 1}</span>
         <h1>{g.title}</h1>
@@ -114,7 +114,7 @@ const gallery = Array.from({ length: stages * 2 }, (_, i) => {
   .crew a[aria-current] { color:var(--ink); background:white; }
   .cabinet {
     position:relative; isolation:isolate; border:1px solid #8b99ea; border-radius:1.6rem; overflow:clip;
-    background:#322455 center/100% 100%; display:grid; grid-template-areas:"title machine side";
+    background:#322455 var(--stadium) center/100% 100%; display:grid; grid-template-areas:"title machine side";
     grid-template-columns:minmax(0,1fr) minmax(355px,min(44%,62svh)) minmax(270px,1.12fr);
     gap:clamp(.8rem,1.7vw,1.5rem); padding:clamp(.8rem,1.8vw,1.4rem);
   }
@@ -168,6 +168,7 @@ const gallery = Array.from({ length: stages * 2 }, (_, i) => {
   .foot { margin-top:1rem; font-size:.85rem; color:#acbade; flex-wrap:wrap; }
   .foot div { gap:1rem; flex-wrap:wrap; font-weight:800; }
   @media(max-width:970px) {
+    .cabinet { background-image:var(--small); }
     .cabinet { grid-template-columns:minmax(260px,1fr) minmax(0,1.3fr); grid-template-areas:"title machine" "side machine"; grid-template-rows:auto 1fr; }
     .crew header { padding:0; flex-direction:row; justify-content:center; gap:.75rem; }
     .crew header img { order:-1; height:4.5rem; max-width:23%; }

@@ -50,6 +50,7 @@ export function mount(root: HTMLElement) {
   let lastTime = 0;
   let request = 0;
   let flashUntil = 0;
+  let lastDraw = 0;
 
   function updateMedals() {
     tiles.forEach((tile, i) => {
@@ -162,8 +163,19 @@ export function mount(root: HTMLElement) {
     const dt = Math.max(0, (now - lastTime) / 1000);
     lastTime = now;
     if (round instanceof Market || round instanceof Camera) round.tick(dt);
-    if (round instanceof Scarf) round.elapsed += dt;
-    render();
+    let changed = true;
+    if (round instanceof Scarf) {
+      const remaining = round.limit - round.elapsed;
+      round.elapsed += dt;
+      changed = Math.ceil(remaining) !== Math.ceil(remaining - dt);
+    } else if (round instanceof Market) {
+      changed = now - lastDraw >= 32;
+    }
+    // Static boards need a redraw only for a changed clock, feedback or input.
+    if (changed || round.done || (lastDraw < flashUntil && now >= flashUntil)) {
+      lastDraw = now;
+      render();
+    }
     if (round.done) panel("end");
     else request = requestAnimationFrame(frame);
   }
@@ -226,6 +238,7 @@ export function mount(root: HTMLElement) {
       board.feedback = `${points} / 100`;
       flashUntil = performance.now() + 380;
     }
+    lastDraw = performance.now();
     render();
     if (round.done) panel("end");
   }

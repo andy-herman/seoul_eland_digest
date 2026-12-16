@@ -1,5 +1,5 @@
 ---
-import TranslateButton from "./TranslateButton.astro";
+import GameMarquee from "./GameMarquee.astro";
 import { withBase } from "../lib/paths";
 import { CLAP_STRINGS, type Locale } from "../clap/i18n";
 import { AI_TIER, OPPONENTS, OPPONENT_SLUGS } from "../h2h/data";
@@ -22,20 +22,7 @@ const mascots = withBase("/play/h2h/mascot-heads/");
 ---
 
 <div class="cs-page">
-  <header class="supporter-panel rounded-[1.25rem] sm:rounded-[2rem]">
-    <div class="relative flex flex-wrap items-end justify-between gap-x-6 gap-y-3 p-4 sm:p-7">
-      <div>
-        <p class="eyebrow">{t.eyebrow}</p>
-        <h1 class="mt-2 max-w-3xl text-[1.65rem] font-black uppercase leading-[1.02] tracking-tight sm:text-4xl">{t.heading} <span class="cs-ko">{t.ko}</span></h1>
-        <p class="mt-2 max-w-3xl text-sm leading-6 sm:text-base" style="color: var(--color-link);">{t.intro}</p>
-      </div>
-      {isPt ? (
-        <TranslateButton href="/play/clap-for-seoul" code="EN" label={t.translateLabel} ariaLabel={t.translateAria} />
-      ) : (
-        <TranslateButton href="/pt/play/clap-for-seoul" code="PT" label={t.translateLabel} ariaLabel={t.translateAria} />
-      )}
-    </div>
-  </header>
+  <GameMarquee game="clap-for-seoul" locale={locale} copy={t} />
 
   <section
     class="cs-game"
@@ -185,7 +172,6 @@ const mascots = withBase("/play/h2h/mascot-heads/");
 <style is:global>
   html.cs-lock-scroll, .cs-lock-scroll body { overflow: hidden; overscroll-behavior: none; }
   .cs-page { display: grid; gap: 1rem; }
-  .cs-ko { display: inline-block; font-size: .62em; letter-spacing: 0; color: var(--color-gold, #f2b705); vertical-align: middle; }
   .cs-game { position: relative; --ink: #0b1238; --gold: #ffc23a; --sky: #8fd8ff; color: #fff; scroll-margin-top: 5.5rem; }
   .cs-game button { font: inherit; }
   .cs-stage { position: relative; display: none; width: 100%; aspect-ratio: 16 / 9; max-height: calc(100vh - 7rem); border: 4px solid var(--ink); border-radius: 1.2rem; overflow: hidden; background: #070b24; box-shadow: 0 8px 0 var(--ink); }
@@ -234,8 +220,12 @@ const mascots = withBase("/play/h2h/mascot-heads/");
   @keyframes cs-clap { 0% { opacity: 1; transform: scale(1.35); } 12% { opacity: .35; transform: scale(1); } 100% { opacity: .25; } }
   @media (max-width: 699px) {
     .cs-poster { aspect-ratio: 4 / 3; background-image: var(--cs-tall-a), var(--cs-tall); background-position: center 58%; }
-    .cs-poster > img { height: 56%; }
+    .cs-poster > img { height:60%; }
+    .cs-poster-title { bottom:auto; top:9%; }
+    .cs-poster-title b { font-size:clamp(1.12rem,6vw,2rem); }
+    .cs-poster-claps { top:auto; bottom:10%; gap:.1rem; font-size:clamp(.7rem,3.6vw,1.1rem); }
   }
+  @media (prefers-reduced-motion:reduce) { .cs-poster > img, .cs-poster-claps i { animation:none; opacity:1; } }
   .cs-note { margin: 0; padding: .6rem .9rem; border-radius: .8rem; background: rgba(143, 216, 255, .15); font-weight: 800; }
   .cs-note[data-bad="true"] { background: rgba(255, 110, 110, .2); }
   .cs-block { display: grid; gap: .55rem; }

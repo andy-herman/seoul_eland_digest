@@ -377,6 +377,7 @@ export function mountDribbleDash(root: HTMLElement): void {
 
   function frame(now: number): void {
     raf = requestAnimationFrame(frame);
+    if (mode !== "playing" && now - last < 1000 / 24) return;
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (!renderer || !sim) return;
@@ -570,7 +571,7 @@ export function mountDribbleDash(root: HTMLElement): void {
     for (const slug of OPPONENT_SLUGS) files.push(base + SPRITES.opponents[slug].tackle.file, base + SPRITES.opponents[slug].leap.file);
     for (const who of ["leoul", "lenyang"] as Hero[]) for (const pose of PLAYER_POSES) files.push(base + SPRITES.players[who][pose].file);
     files.push(base + SPRITES.cone.file, base + SPRITES.boards.file, base + SPRITES.stands.file);
-    files.push(`${playBase}ball.webp`, `${playBase}icon-meat.webp`, `${playBase}icon-fish.webp`);
+    files.push(`${playBase}ball-still.webp`, `${playBase}icon-meat.webp`, `${playBase}icon-fish.webp`);
     let done = 0;
     const loaded = await Promise.all(
       files.map((src) =>
