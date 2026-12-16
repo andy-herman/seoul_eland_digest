@@ -22,6 +22,11 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs]
 
 # Seoul E-Land x Busan IPark - Prévia da Semifinal dos Playoffs
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-po-sf.webp" alt="Aquarela de um gol vazio sob os refletores à noite, com um cachecol azul-marinho e um vermelho amarrados no travessão e uma bola na marca do pênalti." width="1600" height="1073" loading="eager" />
+  <figcaption>Um jogo, 90 minutos, e o empate classifica o mandante. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## Em Resumo
 
 | Item | Detalhe |

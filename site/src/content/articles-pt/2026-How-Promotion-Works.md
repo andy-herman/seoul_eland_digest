@@ -5,7 +5,15 @@ date: 2026-12-03
 series: "Corrida pelo Acesso"
 order: 12
 tags: [seoul-eland, feature, promotion-race, playoffs, explainer]
+art: "/assets/articles/art/2026-how-promotion-works.webp"
+artAlt: "Aquarela de um torcedor com cachecol azul-marinho e branco, visto de costas, diante de quatro portas no fim de um túnel de estádio: duas escancaradas com luz dourada, uma entreaberta e uma que desce por uma escada escura."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-how-promotion-works.webp" alt="Aquarela de um torcedor com cachecol azul-marinho e branco, visto de costas, diante de quatro portas no fim de um túnel de estádio: duas escancaradas com luz dourada, uma entreaberta e uma que desce por uma escada escura." width="1600" height="1073" loading="eager" />
+  <figcaption>Quatro portas em 2026: duas abertas automaticamente, uma pela final dos playoffs e uma pelo confronto com o lanterna da K League 1. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 Primeiro, a resposta curta. Se Seoul E-Land e Daegu estiverem empatados após 90 minutos em Mokdong no sábado, o Seoul E-Land sobe para a K League 1. Não vai para outro playoff, não enfrenta um clube da primeira divisão: sobe. Não há prorrogação nem disputa de pênaltis, e o clube que terminou mais bem colocado na fase regular fica com a vaga. O Seoul terminou em terceiro, com 61 pontos, e o Daegu em quarto, com 60.
 
 Não é a nossa leitura de um comunicado. É a regra do regulamento da K League 2 de 2026, que já descrevemos quando explicamos o formato em [A Subida pelo Caminho Mais Longo](/pt/articles/2026-the-playoff-route), e foi assim que todos os veículos que cobriram as semifinais de quarta-feira descreveram a final. O Kyunghyang Sports foi direto: se este jogo também terminar empatado, o Seoul E-Land, mais bem colocado, sobe ([Sports Kyunghyang](https://sports.khan.co.kr/article/202612022126003/)). A Newsis escreveu que o Seoul sobe se vencer ou empatar, e a News1 abriu com a mesma frase ([Newstong/Newsis](https://www.newstong.co.kr/view3.aspx?seq=14856737); [News1](https://www.news1.kr/sports/soccer/6374095)).

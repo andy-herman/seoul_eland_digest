@@ -5,7 +5,15 @@ date: 2026-11-26
 series: "Feature"
 order: 4
 tags: [seoul-eland, feature, promotion-race, opinion]
+art: "/assets/articles/art/2026-the-month-it-slipped.webp"
+artAlt: "Watercolour close-up of two hands in navy-and-white supporter gloves losing their grip on a wet football, with calendar pages and autumn leaves blowing away behind."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-the-month-it-slipped.webp" alt="Watercolour close-up of two hands in navy-and-white supporter gloves losing their grip on a wet football, with calendar pages and autumn leaves blowing away behind." width="1600" height="1073" loading="eager" />
+  <figcaption>Level with Suwon FC on October 25, fourth by November 22. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 On Sunday October 25, Suwon FC lost 0-1 at home to Chungnam Asan. Seoul E-Land had the bye that weekend, and when the final whistle went in Suwon the two clubs were level on 54 points with four matches each to play. Seoul had won the season series against Suwon FC, 3-0 at Mokdong and 2-2 in Suwon. The model behind [Chasing K1](/articles/2026-chasing-k1-promotion) put Seoul's chance of the top two at 34 percent, the highest it had been since early September. For a week, automatic promotion was a real thing again.
 
 Four weeks later it is gone. Suwon FC are promoted. Seoul are fourth, a point behind Daegu, and whether they finish third is no longer up to them. This piece is about how that happened, and about why this ending stings more than fourth place on 58 points, with a match to play, suggests it should.

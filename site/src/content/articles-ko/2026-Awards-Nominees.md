@@ -5,7 +5,15 @@ date: 2026-12-02
 series: "Feature"
 order: 11
 tags: [seoul-eland, feature, awards, euller, park-jae-yong, baek-ji-woong, oh-in-pyo, park-chang-hwan]
+art: "/assets/articles/art/2026-awards-nominees.webp"
+artAlt: "작은 무대 위 금빛 트로피 옆에 선 서울 이랜드 후보 다섯 명, 오인표, 박창환, 에울레르, 박재용, 백지웅을 그린 스티커 일러스트. 한 명은 손가락을 꼬고 있다."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-awards-nominees.webp" alt="작은 무대 위 금빛 트로피 옆에 선 서울 이랜드 후보 다섯 명, 오인표, 박창환, 에울레르, 박재용, 백지웅을 그린 스티커 일러스트. 한 명은 손가락을 꼬고 있다." width="1600" height="1073" loading="eager" />
+  <figcaption>후보 다섯 명, 그중 MVP 최종 후보 한 명. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 한국프로축구연맹은 11월 26일 2026시즌 개인상 후보 명단을 발표했다. 서울 이랜드 FC는 MVP 후보로 [[Euller|에울레르]]를 올렸고, K리그2 베스트11 후보에는 5명이 이름을 올렸다. 오른쪽 미드필더 에울레르, 공격수 [[Park Jae-yong|박재용]], 중앙 수비수 [[Baek Ji-woong|백지웅]], 오른쪽 수비수 [[Oh In-pyo|오인표]], 중앙 미드필더 [[Park Chang-hwan|박창환]]이다. 베스트11 후보가 서울 이랜드보다 많은 팀은 7명의 수원FC뿐이다. 우승팀 수원 삼성도 5명이다.
 
 이 글은 다섯 명이 올 시즌 무엇을 했는지 살피고, 같은 자리를 다투는 경쟁자와 비교하고, 어느 후보가 강하고 어느 후보가 약한지 숨기지 않고 적는다. 끝에는 우리의 예측을 남긴다. 결과가 나오면 채점한다.

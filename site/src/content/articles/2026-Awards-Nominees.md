@@ -5,7 +5,15 @@ date: 2026-12-02
 series: "Feature"
 order: 11
 tags: [seoul-eland, feature, awards, euller, park-jae-yong, baek-ji-woong, oh-in-pyo, park-chang-hwan]
+art: "/assets/articles/art/2026-awards-nominees.webp"
+artAlt: "Sticker-style illustration of Seoul E-Land's five award nominees, Oh In-pyo, Park Chang-hwan, Euller, Park Jae-yong and Baek Ji-woong, standing on a small stage beside a gold trophy, one crossing his fingers."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-awards-nominees.webp" alt="Sticker-style illustration of Seoul E-Land's five award nominees, Oh In-pyo, Park Chang-hwan, Euller, Park Jae-yong and Baek Ji-woong, standing on a small stage beside a gold trophy, one crossing his fingers." width="1600" height="1073" loading="eager" />
+  <figcaption>Five on the ballot, one MVP finalist. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 The K League published its 2026 award shortlists on November 26. Seoul E-Land have one MVP finalist, [[Euller]], and five players on the K League 2 Best XI shortlist: Euller on the right of midfield, [[Park Jae-yong]] up front, [[Baek Ji-woong]] at center-back, [[Oh In-pyo]] at right-back and [[Park Chang-hwan]] in central midfield. Only Suwon FC, with seven, have more players on the Best XI list. Suwon Samsung, the champions, also have five.
 
 This piece looks at what each of the five did this season, measures them against the players they are competing with, and says plainly which cases are strong and which are not. It ends with our calls, which we will grade when the results come out.

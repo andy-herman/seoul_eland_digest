@@ -21,6 +21,11 @@ tags: [seoul-eland, pre-match-preview, scouting]
 
 # Gyeongnam FC vs Seoul E-Land - Pre-Match Preview
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-r34.webp" alt="Watercolour of a navy team coach on a coastal motorway at dawn, heading toward a port city with shipyard cranes." width="1600" height="1073" loading="eager" />
+  <figcaption>The last trip of the regular season, south to Changwon. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## At a Glance
 
 | Item | Detail |

@@ -5,7 +5,15 @@ date: 2026-11-26
 series: "Especial"
 order: 4
 tags: [seoul-eland, feature, promotion-race, opinion]
+art: "/assets/articles/art/2026-the-month-it-slipped.webp"
+artAlt: "Aquarela em close de duas mãos com luvas de torcedor azul-marinho e brancas perdendo uma bola molhada, com folhas de calendário e folhas de outono voando ao fundo."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-the-month-it-slipped.webp" alt="Aquarela em close de duas mãos com luvas de torcedor azul-marinho e brancas perdendo uma bola molhada, com folhas de calendário e folhas de outono voando ao fundo." width="1600" height="1073" loading="eager" />
+  <figcaption>Empatado com o Suwon FC em 25 de outubro, quarto em 22 de novembro. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 No domingo, 25 de outubro, o Suwon FC perdeu por 0-1 em casa para o Chungnam Asan. O Seoul E-Land estava de folga naquele fim de semana, e quando soou o apito final em Suwon os dois clubes estavam empatados com 54 pontos, com quatro jogos cada um por disputar. O Seoul tinha levado a melhor no confronto da temporada contra o Suwon FC, com 3-0 em Mokdong e 2-2 em Suwon. O modelo por trás de [Rumo à K1](/pt/articles/2026-chasing-k1-promotion) dava ao Seoul 34 por cento de chance de terminar no top 2, a mais alta desde o início de setembro. Por uma semana, o acesso direto voltou a ser algo real.
 
 Quatro semanas depois, acabou. O Suwon FC garantiu o acesso. O Seoul é quarto, um ponto atrás do Daegu, e terminar em terceiro já não depende dele. Este texto é sobre como isso aconteceu, e sobre por que este final dói mais do que o quarto lugar com 58 pontos, com um jogo por disputar, sugere que deveria.

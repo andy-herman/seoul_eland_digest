@@ -5,7 +5,15 @@ date: 2026-12-03
 series: "Promotion Race"
 order: 12
 tags: [seoul-eland, feature, promotion-race, playoffs, explainer]
+art: "/assets/articles/art/2026-how-promotion-works.webp"
+artAlt: "경기장 터널 끝 네 개의 문 앞에 선 남색과 흰색 머플러 차림 팬의 뒷모습을 그린 수채화. 두 문은 활짝 열려 황금빛이 쏟아지고, 하나는 살짝 열려 있으며, 하나는 어두운 계단으로 이어진다."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-how-promotion-works.webp" alt="경기장 터널 끝 네 개의 문 앞에 선 남색과 흰색 머플러 차림 팬의 뒷모습을 그린 수채화. 두 문은 활짝 열려 황금빛이 쏟아지고, 하나는 살짝 열려 있으며, 하나는 어두운 계단으로 이어진다." width="1600" height="1073" loading="eager" />
+  <figcaption>2026년의 문은 넷이다. 둘은 자동으로 열리고, 하나는 플레이오프 결승, 하나는 K리그1 최하위와의 승강 플레이오프를 거쳐야 열린다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 결론부터 말한다. 토요일 목동에서 서울 이랜드와 대구가 90분 동안 승부를 가리지 못하면 서울 이랜드가 K리그1로 승격한다. 플레이오프를 한 번 더 치르지도, 1부 팀과 맞붙지도 않는다. 그대로 승격이다. 연장전과 승부차기는 없고, 정규리그 순위가 높은 팀이 올라간다. 서울 이랜드는 승점 61로 3위, 대구는 승점 60으로 4위였다.
 
 보도자료를 자의적으로 해석한 결론이 아니다. 하나은행 K리그2 2026 대회 요강에 적힌 규정이다. 이 사이트는 [돌아서 가는 승격길](/ko/articles/2026-the-playoff-route)에서 이 방식을 처음 정리했고, 수요일 준플레이오프를 다룬 매체도 모두 결승을 같은 방식으로 설명했다. 스포츠경향은 "이 경기에서도 무승부가 나오면 정규리그 순위가 높은 이랜드가 승격한다"고 썼다([스포츠경향](https://sports.khan.co.kr/article/202612022126003/)). 뉴시스는 서울 이랜드가 이기거나 비기면 승격한다고 전했고, 뉴스1도 같은 내용을 제목에 올렸다([뉴스통/뉴시스](https://www.newstong.co.kr/view3.aspx?seq=14856737), [뉴스1](https://www.news1.kr/sports/soccer/6374095)).

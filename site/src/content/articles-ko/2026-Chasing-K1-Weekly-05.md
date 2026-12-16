@@ -6,7 +6,15 @@ series: "Chasing K1 Weekly"
 part: "No. 5"
 order: 5
 tags: [seoul-eland, promotion-race, weekly, suwon-samsung, suwon-fc, daegu, busan-ipark, hwaseong]
+art: "/assets/articles/art/2026-chasing-k1-weekly-05.webp"
+artAlt: "허리에 손을 얹은 남색 유니폼 선수의 뒷모습 너머로, 황금빛 속에서 기뻐하는 두 선수 앞의 자동 유리문이 닫히고 옆의 작은 문이 반쯤 열려 있는 수채화."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-chasing-k1-weekly-05.webp" alt="허리에 손을 얹은 남색 유니폼 선수의 뒷모습 너머로, 황금빛 속에서 기뻐하는 두 선수 앞의 자동 유리문이 닫히고 옆의 작은 문이 반쯤 열려 있는 수채화." width="1600" height="1073" loading="eager" />
+  <figcaption>자동문은 닫혔다. 옆문은 플레이오프다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 주간 편지의 다섯 번째 회이자, 자동 승격 두 자리가 정해진 뒤 쓰는 첫 회다. 수원 삼성과 수원FC는 승격하고, 서울 이랜드는 플레이오프로 간다. 이번 회는 32라운드 마지막 날인 11월 8일 일요일과 33라운드를 다룬다. 이제부터 이 편지는 3위 싸움과 플레이오프 대진을 따라간다. [K리그1을 향해](/ko/articles/2026-chasing-k1-promotion) 페이지는 계속 갱신되는 요약본이다. 이 글은 일지다.
 
 ## 이번 주 숫자

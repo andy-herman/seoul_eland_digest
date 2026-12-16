@@ -5,7 +5,15 @@ date: 2026-11-26
 series: "Promotion Race"
 order: 10
 tags: [seoul-eland, feature, promotion-race, playoffs, predictions, simulation]
+art: "/assets/articles/art/2026-the-playoff-picture.webp"
+artAlt: "Watercolour of a dressing-room chalkboard with a knockout bracket drawn as circles and lines leading to a chalk trophy, a football on a bench and a navy jacket on a hook."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-the-playoff-picture.webp" alt="Watercolour of a dressing-room chalkboard with a knockout bracket drawn as circles and lines leading to a chalk trophy, a football on a bench and a navy jacket on a hook." width="1600" height="1073" loading="eager" />
+  <figcaption>Two semi-finals, one final, and a draw always favours the higher-placed club. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 Suwon Samsung are champions and Suwon FC are promoted. Two more K League 2 clubs can still go up this year, and both places run through a playoff that starts on Wednesday December 2. Daegu, Seoul E-Land, Busan and Hwaseong are in it whatever happens on Sunday. Sunday decides only the order, and in this year's format the order matters a great deal.
 
 All the numbers here come from the [Run-In Predictor](/articles/2026-run-in-predictor), the model behind [Chasing K1](/articles/2026-chasing-k1-promotion), rerun on the table after Round 33. We have extended it to play the last round, carry any suspensions it produces into the semi-finals, and then play the semi-finals and the final under the 2026 rules, 250,000 times. Single knockout matches are where any model is least reliable, so read these as the shape of the field, not as certainties.

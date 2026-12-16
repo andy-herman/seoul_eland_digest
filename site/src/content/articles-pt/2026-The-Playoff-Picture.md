@@ -5,7 +5,15 @@ date: 2026-11-26
 series: "Corrida pelo Acesso"
 order: 10
 tags: [seoul-eland, feature, promotion-race, playoffs, predictions, simulation]
+art: "/assets/articles/art/2026-the-playoff-picture.webp"
+artAlt: "Aquarela de um quadro-negro de vestiário com uma chave eliminatória desenhada em círculos e linhas até um troféu de giz, uma bola num banco e uma jaqueta azul-marinho num gancho."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-the-playoff-picture.webp" alt="Aquarela de um quadro-negro de vestiário com uma chave eliminatória desenhada em círculos e linhas até um troféu de giz, uma bola num banco e uma jaqueta azul-marinho num gancho." width="1600" height="1073" loading="eager" />
+  <figcaption>Duas semifinais, uma final, e o empate sempre favorece o mais bem colocado. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 O Suwon Samsung é campeão e o Suwon FC garantiu o acesso. Mais dois clubes da K League 2 ainda podem subir neste ano, e as duas vagas passam por um playoff que começa na quarta-feira, 2 de dezembro. Daegu, Seoul E-Land, Busan e Hwaseong estão nele aconteça o que acontecer no domingo. O domingo decide apenas a ordem, e no formato deste ano a ordem importa muito.
 
 Todos os números aqui vêm do [Previsor da Reta Final](/pt/articles/2026-run-in-predictor), o modelo por trás de [Rumo à K1](/pt/articles/2026-chasing-k1-promotion), rodado de novo sobre a tabela após a 33ª rodada. Nós o ampliamos para jogar a última rodada, levar às semifinais as suspensões que ela produzir e depois jogar as semifinais e a final pelas regras de 2026, 250.000 vezes. Mata-matas de jogo único são onde qualquer modelo é menos confiável, então leia estes números como um retrato da disputa, não como certezas.

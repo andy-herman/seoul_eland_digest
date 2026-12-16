@@ -21,6 +21,11 @@ tags: [seoul-eland, pre-match-preview, scouting]
 
 # Seoul E-Land vs Chungnam Asan - Pre-Match Preview
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-r33.webp" alt="Watercolour of an empty stadium at dusk, navy seats and scarves on the railings, floodlights switching on under a violet sky and apartment towers behind, a groundsman marking the lines." width="1600" height="1073" loading="eager" />
+  <figcaption>The last home match of the regular season. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## At a Glance
 
 | Item | Detail |

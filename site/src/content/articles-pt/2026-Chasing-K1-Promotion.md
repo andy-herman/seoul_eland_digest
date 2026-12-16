@@ -5,7 +5,15 @@ date: 2026-11-26
 series: "Rumo à K1"
 order: 0
 tags: [seoul-eland, promotion-race, weekly, playoff-race]
+art: "/assets/articles/art/2026-chasing-k1-promotion.webp"
+artAlt: "Aquarela de ônibus de times subindo uma estrada sinuosa de montanha rumo a uma bandeira no cume, com um ônibus azul-marinho no pelotão de perseguição atrás de dois líderes."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-chasing-k1-promotion.webp" alt="Aquarela de ônibus de times subindo uma estrada sinuosa de montanha rumo a uma bandeira no cume, com um ônibus azul-marinho no pelotão de perseguição atrás de dois líderes." width="1600" height="1073" loading="eager" />
+  <figcaption>A corrida pela K League 1, rodada a rodada. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 Atualizado após cada rodada. Para o Seoul E-Land em si, e não a corrida ao redor, veja o relatório [Estado do Clube](/pt/articles/2026-state-of-the-club-august), e o [Rastreador](/pt/tracker) avalia nossas previsões de julho e setembro semana a semana. A atualização do modelo após a 26ª rodada está em [Panorama Após a 26ª Rodada](/pt/articles/2026-outlook-after-round-26); os números abaixo foram rodados de novo após a 33ª rodada, com uma rodada por disputar. A [carta semanal](/pt/articles/2026-chasing-k1-weekly-05) na aba Artigos acompanha os resultados de cada semana e como eles movem as chances do Seoul.
 
 **O modelo desde a 29ª rodada.** Os números desta página vêm do modelo de [O Previsor da Reta Final](/pt/articles/2026-run-in-predictor): 250.000 simulações de todos os jogos restantes da K League 2, construídas sobre todos os resultados desde 2024 e testadas nesta temporada antes de as usarmos. Ele lê a forma recente com mais cautela do que o modelo que esta página usou até a 28ª rodada, espera mais empates e simula cartões amarelos e suspensões. Os números de antes da 29ª rodada, aqui e nas cartas semanais, vieram do modelo antigo. Onde esta página compara com semanas anteriores, ela usa o mesmo modelo rodado de novo sobre a tabela da época.

@@ -22,6 +22,11 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs, promotion-relegation]
 
 # Gwangju FC x Seoul E-Land - Prévia do Jogo de Volta do Playoff de Acesso e Rebaixamento
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-pr-l2.webp" alt="Aquarela de um ônibus azul-marinho chegando à noite a um estádio iluminado de amarelo, com bandeiras amarelas no telhado e torcedores de amarelo entrando por uma rua molhada." width="1600" height="1073" loading="eager" />
+  <figcaption>O jogo de volta, fora de casa, em Gwangju. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## Em Resumo
 
 | Item | Detalhe |

@@ -22,6 +22,11 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs, promotion-relegation]
 
 # Seoul E-Land x Gwangju FC - Prévia do Playoff de Acesso e Rebaixamento
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-pr-l1.webp" alt="Aquarela de uma balança de latão no círculo central de um gramado iluminado à noite, com um cachecol azul-marinho num prato e um amarelo no outro, perfeitamente equilibrados, e prédios ao fundo." width="1600" height="1073" loading="eager" />
+  <figcaption>Jogo de ida em casa: dois jogos contra o Gwangju por uma vaga na K League 1. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## Em Resumo
 
 | Item | Detalhe |

@@ -142,6 +142,8 @@ function cleanPreviewBody(body: string) {
 function descriptionFromBody(body: string, locale: PreviewLocale = "en") {
   const paragraph = body
     .replace(/^# .+$/m, "")
+    // Lead illustrations are raw <figure> blocks; keep them out of the deck.
+    .replace(/<figure[\s\S]*?<\/figure>/g, "")
     .split(/\r?\n/)
     .map((line) => line.trim())
     .find((line) => line && !line.startsWith("#") && !line.startsWith(">") && !line.startsWith("|"));
@@ -523,6 +525,18 @@ export function renderPreviewMarkdown(
 
     if (line === "---") {
       html.push("<hr />");
+      continue;
+    }
+
+    // A lead illustration is authored as a raw <figure> block (trusted repo
+    // content, same markup as articles and digests); pass it through as is.
+    if (line.startsWith("<figure")) {
+      const figureLines = [lines[i]];
+      while (!lines[i].includes("</figure>") && i + 1 < lines.length) {
+        i += 1;
+        figureLines.push(lines[i]);
+      }
+      html.push(figureLines.join("\n"));
       continue;
     }
 

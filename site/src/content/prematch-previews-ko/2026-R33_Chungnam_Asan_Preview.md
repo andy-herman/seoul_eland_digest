@@ -21,6 +21,11 @@ tags: [seoul-eland, pre-match-preview, scouting]
 
 # 서울 이랜드 vs 충남아산FC 프리뷰
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-r33.webp" alt="해 질 무렵 빈 경기장을 그린 수채화. 남색 좌석과 난간에 걸린 머플러, 보랏빛 하늘 아래 켜지는 조명과 뒤편 아파트, 라인을 긋는 관리인이 보인다." width="1600" height="1073" loading="eager" />
+  <figcaption>정규리그 마지막 홈경기다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## 한눈에 보기
 
 | 항목 | 내용 |

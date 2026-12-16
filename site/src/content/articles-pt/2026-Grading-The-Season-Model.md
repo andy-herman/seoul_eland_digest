@@ -5,7 +5,15 @@ date: 2026-11-29
 series: "Corrida pelo Acesso"
 order: 11
 tags: [seoul-eland, feature, promotion-race, predictions, model-accuracy, playoffs]
+art: "/assets/articles/art/2026-grading-the-season-model.webp"
+artAlt: "Aquarela de uma mesa à noite com um notebook aberto mostrando um gráfico de linhas, um boletim com marcas vermelhas de certo e errado, uma lupa, uma bola de cristal e uma bola de futebol."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-grading-the-season-model.webp" alt="Aquarela de uma mesa à noite com um notebook aberto mostrando um gráfico de linhas, um boletim com marcas vermelhas de certo e errado, uma lupa, uma bola de cristal e uma bola de futebol." width="1600" height="1073" loading="eager" />
+  <figcaption>Previmos 60 pontos e vieram 61. Jogo a jogo, a história foi mais confusa. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 O Seoul E-Land venceu o Gyeongnam por 2 a 0, fora de casa, no domingo. O Daegu empatou em 1 a 1 com o Cheonan, e assim o Seoul fechou a fase de pontos em **terceiro, com 61 pontos**, um à frente do Daegu: 18 vitórias, 7 empates e 7 derrotas, 60 gols marcados e 39 sofridos. O Suwon Samsung é campeão com 70 e o Suwon FC sobe em segundo com 64. O Hwaseong venceu o Gimpo por 1 a 0 fora e terminou em quinto, com 51, e o Busan empatou sem gols com o Chungnam Asan e ficou em sexto, com 50.
 
 Isso fecha o chaveamento. Na quarta-feira, 2 de dezembro, o Seoul recebe o Busan em Mokdong, e o empate basta.

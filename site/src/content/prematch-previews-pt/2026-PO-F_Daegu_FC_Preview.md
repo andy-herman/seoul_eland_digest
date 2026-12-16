@@ -22,6 +22,11 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs]
 
 # Seoul E-Land x Daegu FC - Prévia da Final dos Playoffs
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-po-f.webp" alt="Aquarela vista de dentro de um túnel de estádio, com um troféu dourado sobre um pedestal no gramado, uma flâmula azul-marinho e outra azul-celeste nas paredes e nuvens cinzentas no céu." width="1600" height="1073" loading="eager" />
+  <figcaption>Um jogo pelo acesso. O empate basta para o Seoul E-Land. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## Em Resumo
 
 | Item | Detalhe |

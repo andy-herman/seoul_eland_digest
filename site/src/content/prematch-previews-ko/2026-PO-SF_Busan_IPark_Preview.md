@@ -22,6 +22,11 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs]
 
 # 서울 이랜드 vs 부산 아이파크 준플레이오프 프리뷰
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-po-sf.webp" alt="밤 조명 아래 빈 골대 크로스바에 남색과 빨간색 머플러가 함께 묶여 있고 페널티 지점에 공이 놓인 수채화." width="1600" height="1073" loading="eager" />
+  <figcaption>단판 90분. 비기면 홈 팀이 올라간다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## 한눈에 보기
 
 | 항목 | 내용 |

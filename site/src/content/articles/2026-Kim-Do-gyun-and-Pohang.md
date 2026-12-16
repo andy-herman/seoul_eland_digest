@@ -5,7 +5,15 @@ date: 2026-11-26
 series: "Feature"
 order: 5
 tags: [seoul-eland, feature, kim-do-gyun, pohang, coaching]
+art: "/assets/articles/art/2026-kim-do-gyun-and-pohang.webp"
+artAlt: "Watercolour caricature of Kim Do-gyun in a winter coat at a coastal crossroads, holding a map and scratching his head, with signposts showing only question marks toward a steelworks port city and a big-city skyline."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-kim-do-gyun-and-pohang.webp" alt="Watercolour caricature of Kim Do-gyun in a winter coat at a coastal crossroads, holding a map and scratching his head, with signposts showing only question marks toward a steelworks port city and a big-city skyline." width="1600" height="1073" loading="eager" />
+  <figcaption>Pohang need a coach. No outlet has linked Kim Do-gyun to the job. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 The question has reached us more than once this week: is Kim Do-gyun leaving Seoul E-Land for Pohang Steelers? It is a fair thing to ask. Pohang have no permanent head coach, Seoul's season has just turned sour, and Kim has already done the job of taking a K League 2 club up and keeping it in K League 1. So we went looking for the source.
 
 We did not find one. As of Thursday November 26, we could not find a single Korean or English outlet that names Kim Do-gyun as a candidate for the Pohang job, and no outlet has reported talks, a shortlist or an approach. Neither club has said anything on the subject, because there has been no report for either of them to answer. Until a named outlet reports it, this is talk, not news.

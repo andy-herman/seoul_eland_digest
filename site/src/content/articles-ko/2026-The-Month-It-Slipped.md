@@ -5,7 +5,15 @@ date: 2026-11-26
 series: "Feature"
 order: 4
 tags: [seoul-eland, feature, promotion-race, opinion]
+art: "/assets/articles/art/2026-the-month-it-slipped.webp"
+artAlt: "남색과 흰색 응원 장갑을 낀 두 손에서 젖은 축구공이 미끄러져 나가고, 뒤로 달력 종이와 낙엽이 날리는 장면을 가까이 그린 수채화."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-the-month-it-slipped.webp" alt="남색과 흰색 응원 장갑을 낀 두 손에서 젖은 축구공이 미끄러져 나가고, 뒤로 달력 종이와 낙엽이 날리는 장면을 가까이 그린 수채화." width="1600" height="1073" loading="eager" />
+  <figcaption>10월 25일에는 수원FC와 승점이 같았고, 11월 22일에는 4위였다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 10월 25일(일), 수원FC가 홈에서 충남아산에 0-1로 졌다. 그 주말 경기가 없던 서울 이랜드는 수원에서 종료 휘슬이 울린 순간 수원FC와 승점 54로 같아졌다. 두 팀 모두 4경기를 남겨 두고 있었다. 올 시즌 맞대결에서도 서울 이랜드가 앞섰다. 목동에서 3-0으로 이겼고, 수원 원정에서 2-2로 비겼다. [K리그1을 향해](/ko/articles/2026-chasing-k1-promotion)의 예측 모델은 서울 이랜드가 2위 안에 들 확률을 34%로 봤다. 9월 초 이후 가장 높은 숫자였다. 한 주 동안 자동 승격은 다시 현실적인 목표가 됐다.
 
 4주 뒤, 그 목표는 사라졌다. 수원FC는 승격을 확정했다. 서울 이랜드는 대구에 승점 1점 뒤진 4위이고, 3위로 마칠지는 더 이상 스스로 정할 수 없다. 이 글은 어떻게 여기까지 왔는지, 그리고 한 경기를 남긴 승점 58의 4위라는 성적이 말해 주는 것보다 이 결말이 왜 더 쓰라린지에 관한 이야기다.

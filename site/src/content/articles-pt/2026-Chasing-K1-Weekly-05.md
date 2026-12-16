@@ -6,7 +6,14 @@ series: "Rumo à K1 Semanal"
 part: "Nº 5"
 order: 5
 tags: [seoul-eland, promotion-race, weekly, suwon-samsung, suwon-fc, daegu, busan-ipark, hwaseong]
+art: "/assets/articles/art/2026-chasing-k1-weekly-05.webp"
+artAlt: "Aquarela de um jogador de azul-marinho, de costas e com as mãos na cintura, enquanto portas automáticas de vidro se fecham diante de dois jogadores comemorando sob luz dourada; ao lado, uma porta menor está entreaberta."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-chasing-k1-weekly-05.webp" alt="Aquarela de um jogador de azul-marinho, de costas e com as mãos na cintura, enquanto portas automáticas de vidro se fecham diante de dois jogadores comemorando sob luz dourada; ao lado, uma porta menor está entreaberta." width="1600" height="1073" loading="eager" />
+  <figcaption>A porta automática se fecha. A porta lateral são os playoffs. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
 
 A quinta edição da carta semanal, e a primeira escrita depois de definidas as vagas de acesso direto. Suwon Samsung e Suwon FC vão subir; o Seoul E-Land vai aos playoffs. Esta carta cobre o domingo, 8 de novembro, o último dia da 32ª rodada, e a 33ª rodada, e daqui em diante acompanha a corrida pelo terceiro lugar e o chaveamento dos playoffs. A página [Rumo à K1](/pt/articles/2026-chasing-k1-promotion) segue como o resumo corrente; isto aqui é o diário.
 
