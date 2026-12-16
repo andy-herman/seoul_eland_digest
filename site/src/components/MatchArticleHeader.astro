@@ -4,7 +4,8 @@ import KoreanButton from "./KoreanButton.astro";
 import { getTeamInitials, getTeamLogo } from "../lib/teamLogos";
 import { withBase } from "../lib/paths";
 import { dateLocale, type Locale } from "../lib/i18n";
-import { koTeam } from "../lib/teamNamesKo";
+import { koTeam, stadiumKo } from "../lib/teamNamesKo";
+import { allFixtures } from "../data/matches";
 import { roundText } from "../lib/matchMeta";
 
 interface Props {
@@ -24,12 +25,16 @@ const { slug, season, round, stage, date, opponent, venue, result, locale = "en"
 const roundLabel = roundText(round, stage, locale);
 const isPortuguese = locale === "pt";
 const isKorean = locale === "ko";
+const fixtureStadium = allFixtures.find((f) => f.round === round)?.stadium;
+const stadium = fixtureStadium ? (isKorean ? stadiumKo(fixtureStadium) : fixtureStadium) : undefined;
 const opponentLogo = getTeamLogo(opponent);
 const opponentInitials = getTeamInitials(opponent);
 const displayOpponent = isKorean ? koTeam(opponent, "short") : opponent;
 const resultLetter = result.trim().charAt(0).toUpperCase();
 const scorePart = result.trim().slice(1).trim();
-const [elandScore = "—", opponentScore = "—"] = scorePart.split("-").map((part) => part.trim());
+const aet = /\baet\b/i.test(scorePart);
+const [elandScore = "-", opponentScore = "-"] = scorePart.replace(/\s*aet\b/i, "").split("-").map((part) => part.trim());
+const aetLabel = isKorean ? "연장" : isPortuguese ? "prorrogação" : "aet";
 const shortDateLabel = date.toLocaleDateString(dateLocale[locale], {
   weekday: "short",
   month: "short",
@@ -98,7 +103,7 @@ const labels = isKorean
       <img src={withBase("/assets/crest.png")} alt={labels.crestAlt} class="ms-crest" width="40" height="40" />
       <span class="ms-name">{labels.homeName}</span>
     </div>
-    <p class="ms-figures"><span>{elandScore}</span><span class="ms-dash" aria-hidden="true">-</span><span>{opponentScore}</span></p>
+    <p class="ms-figures"><span>{elandScore}</span><span class="ms-dash" aria-hidden="true">-</span><span>{opponentScore}</span>{aet && <span class="ms-aet">{aetLabel}</span>}</p>
     <div class="ms-team ms-away">
       <span class="ms-name">{displayOpponent}</span>
       {opponentLogo ? (
@@ -111,7 +116,7 @@ const labels = isKorean
 
   <div class="article-byline">
     <span class="byline-item byline-result" data-result={resultLetter}>{labels.resultText}, {labels.fullTime.toLowerCase()}</span>
-    <span class="byline-item">{labels.venue}</span>
+    <span class="byline-item">{stadium ? `${labels.venue}, ${stadium}` : labels.venue}</span>
     <time class="byline-item" datetime={date.toISOString()}>{shortDateLabel}</time>
     <TranslateButton href={labels.toggleHref} code={labels.toggleCode} label={labels.toggleLabel} ariaLabel={labels.toggleAria} />
     {isKorean && (
