@@ -4,10 +4,19 @@
    splits the font into unicode-range chunks, so a page downloads only the glyphs
    it uses instead of the whole 2 MB file. */
 @import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+/* Article type (SIL Open Font License), self-hosted like Pretendard: Newsreader
+   for English and Portuguese headlines and body copy, Gowun Batang for Korean
+   headlines. The same faces draw the share cards (site/scripts/og-fonts). Both
+   are split by unicode-range, so a page only fetches the files it uses. */
+@import "@fontsource-variable/newsreader/opsz.css";
+@import "@fontsource-variable/newsreader/wght-italic.css";
+@import "@fontsource/gowun-batang/700.css";
 
 @theme {
   --font-sans: "Pretendard Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: ui-serif, Georgia, serif;
+  --font-news: "Newsreader Variable", "Iowan Old Style", Georgia, serif;
+  --font-news-ko: "Gowun Batang", "Noto Serif KR", AppleMyungjo, serif;
 
   /* Seoul E-Land FC official palette */
   --color-navy: #0B1752;
@@ -145,7 +154,7 @@ a {
 .prose-eland {
   max-width: 68ch;
   line-height: 1.75;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .prose-eland h1 { @apply text-3xl font-bold mt-0 mb-6; }
 .prose-eland h2 { @apply text-2xl font-semibold mt-10 mb-3; color: var(--color-gold); }
@@ -1297,4 +1306,447 @@ a {
   margin-top: 0.3rem;
   font-size: 0.68rem;
   color: var(--color-editorial-muted);
+}
+
+
+/* ==========================================================================
+   Article pages: the Broadsheet sheet (Dec 2026)
+   One sheet of paper per story on the navy site, square, no shadow, a gold
+   rule on top like the front page masthead. Text sits on one reading column
+   (about 66 characters); tables and figures may run wider. Serif for the
+   headline and body copy (Newsreader; Gowun Batang for Korean headlines,
+   Pretendard for Korean body copy), sans for labels, captions and tables.
+   ========================================================================== */
+
+.editorial-shell {
+  --ed-paper: #f8f4ec;
+  --ed-ink: #16181f;
+  --ed-body: #25272f;
+  --ed-muted: #5f6472;
+  --ed-hair: #d9cfbe;
+  --ed-accent: #8a5a2c;
+  --ed-link: #0b1752;
+  background: var(--ed-paper);
+  color: var(--ed-ink);
+  border: 0;
+  border-top: 3px solid var(--color-gold);
+  border-radius: 0;
+  box-shadow: none;
+  padding: clamp(1.75rem, 4.5vw, 3.75rem) clamp(1.15rem, 5vw, 4rem) clamp(2.25rem, 5vw, 4rem);
+}
+.editorial-shell.preview-article { max-width: 64rem; }
+
+@media (max-width: 639px) {
+  .editorial-shell {
+    margin-inline: -1rem;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 1.6rem 1.15rem 2.25rem;
+  }
+}
+
+/* Header: kicker, headline, standfirst, byline. Same column as the text. */
+.article-head {
+  max-width: 40rem;
+  margin: 0 auto 2.25rem;
+}
+.article-kicker {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ed-accent);
+}
+.article-title {
+  margin-top: 0.55rem;
+  font-family: var(--font-news);
+  font-optical-sizing: auto;
+  font-size: clamp(2.05rem, 5.4vw, 3.3rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  color: var(--ed-ink);
+  text-wrap: balance;
+}
+.article-dek {
+  margin-top: 1rem;
+  font-family: var(--font-news);
+  font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+  line-height: 1.45;
+  color: #464a56;
+  text-wrap: pretty;
+}
+.article-byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+  margin-top: 1.4rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--ed-ink);
+  border-bottom: 1px solid var(--ed-hair);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  color: var(--ed-muted);
+}
+.byline-item { white-space: nowrap; }
+.byline-updated { color: var(--ed-accent); font-weight: 700; }
+.byline-result { color: var(--ed-ink); font-weight: 700; }
+.article-byline a.translate-button {
+  display: inline;
+  gap: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0;
+  background: none !important;
+  color: var(--ed-link) !important;
+  font-size: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-gold) 70%, transparent);
+  text-underline-offset: 3px;
+}
+.article-byline a.translate-button:hover { text-decoration-color: currentColor; }
+.article-byline a.translate-button > span:first-child { display: none; }
+.article-byline a.translate-button:first-of-type { margin-left: auto; }
+@media (max-width: 639px) {
+  .article-byline a.translate-button:first-of-type { margin-left: 0; }
+}
+
+:lang(ko) .article-title {
+  font-family: var(--font-news-ko);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4.6vw, 2.7rem);
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+:lang(ko) .article-dek {
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  line-height: 1.7;
+}
+
+/* Body: a reading column with room either side for wide material. */
+.preview-article .digest-body {
+  display: grid;
+  grid-template-columns: [full-start] minmax(0, 1fr) [text-start] minmax(0, 40rem) [text-end] minmax(0, 1fr) [full-end];
+  max-width: none;
+  font-family: var(--font-news);
+  font-optical-sizing: auto;
+  font-size: 1.16rem;
+  line-height: 1.62;
+  color: var(--ed-body);
+  overflow-wrap: break-word;
+}
+.preview-article .digest-body > * {
+  grid-column: text;
+  min-width: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.preview-article .digest-body > * + * { margin-top: 1.05em; }
+.preview-article .digest-body > .table-scroll.is-wide,
+.preview-article .digest-body > figure.wide,
+.preview-article .digest-body > .coach-grid { grid-column: full; }
+
+.preview-article .digest-body p,
+.preview-article .digest-body li { color: var(--ed-body); }
+.preview-article .digest-body li + li { margin-top: 0.4em; }
+.preview-article .digest-body li::marker { color: var(--ed-muted); }
+
+.preview-article .digest-body h2 {
+  margin-top: 2.4rem;
+  padding-top: 0;
+  border-top: 0;
+  font-family: var(--font-news);
+  font-size: clamp(1.45rem, 3.2vw, 1.8rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.005em;
+  color: var(--ed-ink);
+}
+.preview-article .digest-body h3 {
+  margin-top: 1.9rem;
+  font-family: var(--font-sans);
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--ed-ink);
+}
+.preview-article .digest-body > h2 + *,
+.preview-article .digest-body > h3 + * { margin-top: 0.55rem; }
+.preview-article .digest-body strong { color: inherit; font-weight: 650; }
+.preview-article .digest-body a {
+  color: var(--ed-link);
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--color-gold) 75%, transparent);
+  text-underline-offset: 3px;
+}
+.preview-article .digest-body a:hover { color: var(--ed-link); text-decoration-color: currentColor; }
+.preview-article .digest-body hr {
+  width: 6rem;
+  margin: 2.5rem auto;
+  border: 0;
+  border-top: 1px solid var(--ed-hair);
+}
+
+/* Notes and callouts: a tinted panel with one rule, no card, no shadow. */
+.preview-article .digest-body blockquote {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+  padding: 0.9rem 1.1rem;
+  border: 0;
+  border-left: 3px solid var(--color-gold);
+  border-radius: 0;
+  background: #efe8da;
+  box-shadow: none;
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ed-body);
+}
+.preview-article .digest-body blockquote p { margin: 0; color: inherit; }
+.preview-article .digest-body blockquote p + p { margin-top: 0.6em; }
+.preview-article .digest-body > blockquote + * { margin-top: 1.5rem; }
+
+/* Pictures and diagrams: square, captioned underneath, credit run in. */
+.preview-article .digest-body figure { margin-top: 1.9rem; }
+.preview-article .digest-body > figure + * { margin-top: 1.9rem; }
+.preview-article .digest-body figure img,
+.preview-article .digest-body p > img {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.preview-article .digest-body figcaption {
+  margin-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ed-hair);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.45;
+  text-align: left;
+  color: var(--ed-muted);
+}
+.preview-article .digest-body figcaption .fig-credit {
+  display: inline;
+  margin: 0 0 0 0.35rem;
+  font-size: 0.78rem;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.85;
+}
+.preview-article .digest-body figure.diagram img { background: transparent; border-radius: 0; }
+
+:lang(ko) .preview-article .digest-body {
+  font-family: var(--font-sans);
+  font-size: 1.06rem;
+  line-height: 1.85;
+}
+:lang(ko) .preview-article .digest-body h2 {
+  font-family: var(--font-news-ko);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+@media (max-width: 639px) {
+  .preview-article .digest-body { font-size: 1.08rem; line-height: 1.6; }
+  :lang(ko) .preview-article .digest-body { font-size: 1rem; line-height: 1.8; }
+  .preview-article .digest-body h2 { margin-top: 2rem; }
+}
+
+/* Match reports: a score line in the header instead of a scoreboard panel. */
+.match-score {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.4rem;
+  font-family: var(--font-sans);
+}
+.ms-team { display: flex; align-items: center; gap: 0.65rem; min-width: 0; font-size: 1rem; font-weight: 700; line-height: 1.25; color: var(--ed-ink); }
+.ms-away { justify-content: flex-end; text-align: right; }
+.ms-crest { flex: none; width: 2.6rem; height: 2.6rem; object-fit: contain; }
+.ms-initials { display: grid; place-items: center; border: 1px solid var(--ed-hair); background: #fff; font-size: 0.8rem; font-weight: 800; }
+.ms-figures {
+  display: flex;
+  gap: 0.3em;
+  font-family: var(--font-news);
+  font-size: clamp(2.6rem, 8vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ed-ink);
+}
+.ms-dash { color: var(--ed-muted); }
+.match-head .article-byline { margin-top: 1.25rem; }
+@media (max-width: 639px) {
+  .match-score { gap: 0.6rem; }
+  .ms-team { flex-direction: column; align-items: flex-start; gap: 0.35rem; font-size: 0.84rem; }
+  .ms-away { align-items: flex-end; flex-direction: column-reverse; }
+  .ms-crest { width: 2.1rem; height: 2.1rem; }
+}
+
+.match-sticky-strip {
+  position: sticky;
+  top: 3.5rem;
+  z-index: 30;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  max-width: 40rem;
+  height: 2.4rem;
+  margin: -2.25rem auto 0;
+  padding: 0;
+  align-items: center;
+  border-bottom: 1px solid var(--ed-hair);
+  background: color-mix(in srgb, var(--ed-paper) 94%, transparent);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+@media (min-width: 640px) { .match-sticky-strip { top: 4.75rem; } }
+.mss-round { color: var(--ed-accent); font-weight: 700; }
+.mss-match { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--ed-ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.mss-result { color: var(--ed-muted); }
+/* The strip only matters once the score line has scrolled away: it fades in
+   over the first screen of scrolling where the browser can animate on scroll. */
+@supports (animation-timeline: scroll()) {
+  .match-sticky-strip {
+    opacity: 0;
+    pointer-events: none;
+    animation: mss-reveal linear both;
+    animation-timeline: scroll(root);
+    animation-range: 22rem 28rem;
+  }
+  @keyframes mss-reveal { to { opacity: 1; pointer-events: auto; } }
+}
+
+/* Series navigation at the foot of a story. */
+.series-nav {
+  max-width: 40rem;
+  margin: 3rem auto 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ed-ink);
+  font-family: var(--font-sans);
+}
+.series-pair { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 539px) { .series-pair { grid-template-columns: minmax(0, 1fr); } .series-next { text-align: left !important; } }
+.series-link { display: block; color: var(--ed-ink); text-decoration: none; }
+.series-next { text-align: right; }
+.series-label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--ed-accent); }
+.series-title { display: block; margin-top: 0.2rem; font-family: var(--font-news); font-size: 1.12rem; font-weight: 600; line-height: 1.3; }
+:lang(ko) .series-title { font-family: var(--font-news-ko); font-weight: 700; }
+.series-link:hover .series-title { text-decoration: underline; text-decoration-color: var(--color-gold); text-underline-offset: 3px; }
+.series-all { display: inline-block; margin-top: 1.1rem; font-size: 0.9rem; font-weight: 700; color: var(--ed-link); text-decoration: underline; text-decoration-color: var(--color-gold); text-underline-offset: 3px; }
+.series-list { margin-top: 1rem; font-size: 0.92rem; color: var(--ed-body); }
+.series-list summary { cursor: pointer; font-weight: 700; color: var(--ed-muted); }
+.series-list ol { margin-top: 0.6rem; padding-left: 1.4rem; list-style: none; columns: 2 16rem; column-gap: 2rem; }
+.series-list li { break-inside: avoid; padding: 0.15rem 0; }
+.series-list a { color: var(--ed-link); text-decoration: none; }
+.series-list a:hover { text-decoration: underline; }
+
+.article-back { max-width: 64rem; margin: 2rem auto 0; }
+.article-back a { font-size: 0.92rem; font-weight: 700; color: var(--color-gold-light); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, var(--color-gold) 50%, transparent); }
+.article-back a:hover { color: var(--color-ink); }
+
+/* ==========================================================================
+   Tables in article bodies (markdown and previews). Built by
+   src/lib/tableLayout.mjs: each table sits in a .table-scroll frame and its
+   columns carry "num" (figures, right-aligned, one line) or "wrap" (prose).
+   On a phone the frame scrolls sideways; nothing is squeezed. Shadows at the
+   edges show when there is more table to scroll to.
+   ========================================================================== */
+.table-scroll {
+  --ts-bg: var(--ed-paper, #f8f4ec);
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  margin: 1.75rem 0;
+  /* A soft shadow on the right edge while there is more table to the right;
+     the paper-coloured layer scrolls with the content and covers it at the end. */
+  background:
+    linear-gradient(to left, var(--ts-bg) 35%, color-mix(in srgb, var(--ts-bg) 0%, transparent)) right center / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 100% 50%, rgba(22, 24, 31, 0.22), transparent) right center / 0.9rem 100% no-repeat scroll;
+}
+.preview-article .digest-body > .table-scroll { margin-top: 1.75rem; }
+.preview-article .digest-body > .table-scroll + * { margin-top: 1.75rem; }
+.table-scroll:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+
+.data-table {
+  width: 100%;
+  min-width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--ed-ink, #16181f);
+  overflow-wrap: normal;
+  word-break: normal;
+  font-variant-numeric: lining-nums;
+}
+:lang(ko) .data-table { word-break: keep-all; overflow-wrap: normal; }
+.data-table th,
+.data-table td {
+  padding: 0.55rem 0.8rem;
+  border: 0;
+  border-bottom: 1px solid var(--ed-hair, #d9cfbe);
+  background: transparent;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.data-table th:first-child,
+.data-table td:first-child { padding-left: 0; }
+.data-table th:last-child,
+.data-table td:last-child { padding-right: 0.25rem; }
+.data-table thead th {
+  vertical-align: bottom;
+  border-bottom: 2px solid var(--ed-ink, #16181f);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ed-muted, #5f6472);
+  white-space: normal;
+  min-width: 3.5rem;
+}
+.data-table thead th:first-child { min-width: 0; }
+.data-table td:first-child { font-weight: 650; }
+.data-table .num {
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.data-table .wrap {
+  white-space: normal;
+  min-width: 13rem;
+}
+.data-table .wrap.label { min-width: 8.5rem; max-width: 12rem; }
+@media (max-width: 639px) { .data-table .wrap { min-width: 11.5rem; } .data-table .wrap.label { min-width: 7.5rem; } }
+:lang(ko) .data-table .wrap { min-width: 11rem; }
+.data-table tbody tr:hover td { background: color-mix(in srgb, var(--color-gold) 9%, transparent); }
+.data-table a { white-space: nowrap; }
+.data-table .nowrap { white-space: nowrap; }
+.data-table .wrap a { white-space: normal; }
+
+/* Wide tables keep their first column in view while the rest scrolls. */
+.data-table.sticky-first th:first-child,
+.data-table.sticky-first td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--ed-paper, #f8f4ec);
+  padding-right: 0.9rem;
+  box-shadow: inset -1px 0 0 var(--ed-hair, #d9cfbe);
+}
+.data-table.sticky-first tbody tr:hover td:first-child { background: var(--ed-paper, #f8f4ec); }
+@media (min-width: 1024px) {
+  .data-table.sticky-first th:first-child,
+  .data-table.sticky-first td:first-child { position: static; box-shadow: none; }
 }

@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from "astro:content";
+import { showDek } from "../../../lib/articleDek";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
 import KoreanButton from "../../../components/KoreanButton.astro";
@@ -62,20 +63,18 @@ const updatedStr = updated?.toLocaleDateString("pt-BR", {
   lang="pt"
 >
   <article class="editorial-shell preview-article mx-auto">
-    <header class="mb-8 border-b pb-6" style="border-color: #e7dac9;">
-      <p class="text-xs font-black uppercase tracking-[0.18em]" style="color: var(--color-gold);">
+    <header class="article-head">
+      <p class="article-kicker">
         {entry.data.series}{entry.data.part ? ` · ${entry.data.part}` : ""}
       </p>
-      <h1 class="mt-3 text-3xl font-black leading-tight tracking-tight sm:text-5xl" style="color: var(--color-navy);">
+      <h1 class="article-title">
         {entry.data.title}
       </h1>
-      <p class="mt-4 max-w-3xl text-base font-semibold leading-7" style="color: var(--color-editorial-muted);">
-        {entry.data.description}
-      </p>
-      <div class="mt-5 flex flex-wrap items-center gap-2">
-        <span class="metadata-chip" style="background: #fff; color: var(--color-navy);">{dateStr}</span>
+      {showDek(entry.data.description, entry.body) && <p class="article-dek">{entry.data.description}</p>}
+      <div class="article-byline">
+        <span class="byline-item">{dateStr}</span>
         {updated && (
-          <span class="metadata-chip" style="background: var(--color-gold); color: var(--color-navy);">Atualizado em {updatedStr}</span>
+          <span class="byline-item byline-updated">Atualizado em {updatedStr}</span>
         )}
         {hasEnglish && (
           <TranslateButton
@@ -99,32 +98,32 @@ const updatedStr = updated?.toLocaleDateString("pt-BR", {
       <Content />
     </div>
     {entry.data.part && series.length > 1 && (
-      <nav class="series-nav mt-12 border-t pt-6" style="border-color: #e7dac9;" aria-label="Nesta série">
-        <div class="grid gap-3 sm:grid-cols-2">
+      <nav class="series-nav" aria-label="Nesta série">
+        <div class="series-pair">
           {prevPart ? (
-            <a href={withBase(`/pt/articles/${prevPart.slug}`)} class="block rounded-xl border p-4 no-underline" style="border-color: #e7dac9; background: #fff;">
-              <span class="block text-xs font-black uppercase tracking-[0.14em]" style="color: var(--color-gold);">← Anterior{prevPart.part ? ` · ${prevPart.part}` : ""}</span>
-              <span class="mt-1 block text-sm font-bold leading-snug" style="color: var(--color-navy);">{shortTitle(prevPart.title)}</span>
+            <a href={withBase(`/pt/articles/${prevPart.slug}`)} class="series-link">
+              <span class="series-label">Anterior{prevPart.part ? ` · ${prevPart.part}` : ""}</span>
+              <span class="series-title">{shortTitle(prevPart.title)}</span>
             </a>
           ) : <span />}
           {nextPart && (
-            <a href={withBase(`/pt/articles/${nextPart.slug}`)} class="block rounded-xl border p-4 text-right no-underline" style="border-color: #e7dac9; background: #fff;">
-              <span class="block text-xs font-black uppercase tracking-[0.14em]" style="color: var(--color-gold);">Próximo{nextPart.part ? ` · ${nextPart.part}` : ""} →</span>
-              <span class="mt-1 block text-sm font-bold leading-snug" style="color: var(--color-navy);">{shortTitle(nextPart.title)}</span>
+            <a href={withBase(`/pt/articles/${nextPart.slug}`)} class="series-link series-next">
+              <span class="series-label">Próximo{nextPart.part ? ` · ${nextPart.part}` : ""}</span>
+              <span class="series-title">{shortTitle(nextPart.title)}</span>
             </a>
           )}
         </div>
         {(entry.data.player || entry.data.series === "Avaliação da Temporada") && (
-          <a href={withBase("/pt/articles/season-review")} class="mt-4 inline-block text-xs font-black uppercase tracking-[0.14em] no-underline" style="color: var(--color-gold);">Todos os cartões →</a>
+          <a href={withBase("/pt/articles/season-review")} class="series-all">Todos os cartões</a>
         )}
-        <details class="mt-4">
-          <summary class="cursor-pointer text-xs font-black uppercase tracking-[0.14em]" style="color: var(--color-editorial-muted);">Nesta série: {series.length}</summary>
-          <ol class="mt-3 grid gap-1 text-sm sm:grid-cols-2" style="color: var(--color-navy);">
+        <details class="series-list">
+          <summary>Nesta série: {series.length}</summary>
+          <ol>
             {series.map((s) => (
               <li>
                 {s.slug === slug
                   ? <strong>{s.part ? `${s.part}. ` : ""}{shortTitle(s.title).split(",")[0]}</strong>
-                  : <a href={withBase(`/pt/articles/${s.slug}`)} style="color: var(--color-navy);">{s.part ? `${s.part}. ` : ""}{shortTitle(s.title).split(",")[0]}</a>}
+                  : <a href={withBase(`/pt/articles/${s.slug}`)}>{s.part ? `${s.part}. ` : ""}{shortTitle(s.title).split(",")[0]}</a>}
               </li>
             ))}
           </ol>
@@ -133,9 +132,8 @@ const updatedStr = updated?.toLocaleDateString("pt-BR", {
     )}
   </article>
 
-  <nav class="mx-auto mt-10 max-w-5xl border-t pt-6" style="border-color: var(--color-rule);">
-    <a href={withBase("/pt/articles")} class="text-sm font-black no-underline transition-colors hover:text-white" style="color: var(--color-gold-light);">
-      ← Todos os artigos
+  <nav class="article-back">
+    <a href={withBase("/pt/articles")}>Todos os artigos
     </a>
   </nav>
 </BaseLayout>

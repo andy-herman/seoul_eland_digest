@@ -100,33 +100,36 @@ const whenText = [roundText(round, stage, locale), dateText, stadium].filter(Boo
 
 <style>
   .glance {
-    margin: 0 auto 2rem;
-    max-width: 46rem;
-    border-top: 3px solid var(--color-gold-light);
-    border-bottom: 1px solid var(--color-rule);
-    padding: 1rem 0 1.1rem;
+    font-family: var(--font-sans);
+    color: var(--ed-ink, #16181f);
+    margin: 1.25rem auto 2.25rem;
+    max-width: 40rem;
+    border-bottom: 1px solid var(--ed-hair, #d9cfbe);
+    padding: 0 0 1.25rem;
   }
   .glance-title {
-    font-size: 0.78rem;
-    font-weight: 900;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-gold-light);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--ed-ink, #16181f);
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
   .glance-facts { margin-top: 0.6rem; display: grid; gap: 0.45rem; }
   .glance-facts > div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 0.75rem; }
-  .glance-facts dt { font-size: 0.8rem; font-weight: 800; color: var(--color-muted); }
+  .glance-facts dt { font-size: 0.82rem; font-weight: 700; color: var(--ed-muted, #5f6472); }
   .glance-facts dd { font-size: 0.95rem; line-height: 1.45; min-width: 0; }
-  .glance-facts a { color: var(--color-gold-light); font-weight: 800; text-decoration: none; white-space: nowrap; }
+  .glance-facts a { color: var(--ed-link, #0b1752); font-weight: 700; text-decoration: none; white-space: nowrap; }
   .glance-facts a:hover { text-decoration: underline; }
   .glance-score { font-weight: 900; }
   .glance-summary { margin-top: 0.8rem; padding-left: 1.1rem; list-style: disc; display: grid; gap: 0.3rem; font-size: 0.95rem; }
   .glance-toc { margin-top: 0.9rem; }
-  .glance-toc-label { font-size: 0.78rem; font-weight: 800; color: var(--color-muted); }
+  .glance-toc-label { font-size: 0.82rem; font-weight: 700; color: var(--ed-muted, #5f6472); }
   .glance-toc ol { margin-top: 0.35rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.85rem; counter-reset: toc; }
   .glance-toc li { counter-increment: toc; }
-  .glance-toc li::before { content: counter(toc) ". "; color: var(--color-muted); }
-  .glance-toc a { color: var(--color-link); text-decoration: none; }
+  .glance-toc li::before { content: counter(toc) ". "; color: var(--ed-muted, #5f6472); }
+  .glance-toc a { color: var(--ed-link, #0b1752); text-decoration: none; }
   .glance-toc a:hover { text-decoration: underline; }
   @media (max-width: 520px) {
     .glance-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }

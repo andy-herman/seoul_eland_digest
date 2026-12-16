@@ -29,7 +29,7 @@ const slug = entry.id.replace(/\.md$/, "");
   ogType="article"
   publishedDate={entry.data.date.toISOString()}
 >
-  <article class="mx-auto max-w-5xl">
+  <article class="editorial-shell preview-article match-article mx-auto">
     <MatchArticleHeader
       slug={slug}
       season={entry.data.season}
@@ -54,10 +54,8 @@ const slug = entry.id.replace(/\.md$/, "");
       summary={entry.data.summary}
     />
 
-    <div class="editorial-shell mx-auto">
-      <div class="prose-eland digest-body mx-auto">
-        <Content />
-      </div>
+    <div class="prose-eland digest-body">
+      <Content />
     </div>
   </article>
 
@@ -65,9 +63,8 @@ const slug = entry.id.replace(/\.md$/, "");
 
   <MatchLinks locale="pt" round={entry.data.round} opponent={entry.data.opponent} current="review" />
 
-  <nav class="mx-auto mt-10 max-w-5xl border-t pt-6" style="border-color: var(--color-rule);">
-    <a href={withBase("/pt/rounds")} class="text-sm font-black no-underline transition-colors hover:text-white" style="color: var(--color-gold-light);">
-      ← Todas as rodadas
+  <nav class="article-back">
+    <a href={withBase("/pt/rounds")}>Todas as rodadas
     </a>
   </nav>
 </BaseLayout>
