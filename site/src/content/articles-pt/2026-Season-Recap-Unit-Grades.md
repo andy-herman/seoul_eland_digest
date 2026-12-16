@@ -5,7 +5,14 @@ date: 2026-12-16
 series: "Especial"
 order: 18
 tags: [seoul-eland, feature, season-review, grades, kim-do-gyun, euller, min-sung-jun, osmar]
+art: "/assets/articles/art/2026-season-recap-unit-grades.webp"
+artAlt: "Boletim ilustrado sobre uma mesa com o título 2026 REPORT CARD, com as notas Coaching B, Attack B+, Midfield B-, Center Backs B, Full Backs B e Goalkeeper C+, e Season B- circulado em vermelho."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-season-recap-unit-grades.webp" alt="Boletim ilustrado sobre uma mesa com o título 2026 REPORT CARD, com as notas Coaching B, Attack B+, Midfield B-, Center Backs B, Full Backs B e Goalkeeper C+, e Season B- circulado em vermelho." width="1600" height="1073" loading="eager" />
+  <figcaption>O boletim de 2026, setor por setor. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
 
 A temporada 2026 do Seoul E-Land terminou, e pode ser descrita de duas maneiras igualmente verdadeiras. Foi a melhor temporada regular da história do clube em vitórias: 18, terceiro lugar com 61 pontos, 60 gols e o MVP da K League 2, [Euller](/pt/articles/2026-season-review-euller). Também foi uma temporada que tinha como meta "acesso, sem condições" e terminou sem vencer nenhum dos quatro jogos eliminatórios, o último perdido três minutos depois do início da prorrogação em Gwangju. O técnico que montou esse time [saiu em 15 de dezembro](/pt/articles/2026-kim-do-gyun-leaves).
 

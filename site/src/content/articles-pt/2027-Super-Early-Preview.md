@@ -5,7 +5,14 @@ date: 2026-12-16
 series: "Especial"
 order: 17
 tags: [seoul-eland, feature, preview, season-2027, transfers, offseason, valdivia, lima, euller]
+art: "/assets/articles/art/2027-super-early-preview.webp"
+artAlt: "Caricatura de Euller ajoelhado no círculo central de um estádio iluminado, com a camisa azul-marinho do E-Land e um punhado de grama na mão, sob o título LOYAL TO THE SOIL, com torcedores agitando cachecóis ao fundo."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2027-super-early-preview.webp" alt="Caricatura de Euller ajoelhado no círculo central de um estádio iluminado, com a camisa azul-marinho do E-Land e um punhado de grama na mão, sob o título LOYAL TO THE SOIL, com torcedores agitando cachecóis ao fundo." width="1600" height="1073" loading="eager" />
+  <figcaption>Loyal to the Soil (fiel à terra): o inverno que a torcida do Seoul espera. Euller não disse nada publicamente sobre o futuro, e estimamos em 75% a chance de ele ficar. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
 
 Hoje é 16 de dezembro. O Seoul E-Land não tem técnico, a primeira rodada de 2027 está a uns três meses de distância, e os dois jogadores com mais chance de definir a nova temporada foram noticiados por um jornal e confirmados por ninguém. Por qualquer critério razoável, é cedo demais para fazer a prévia de uma temporada. Fazemos mesmo assim, porque o [balanço de 2026](/pt/articles/2026-season-recap-unit-grades) deixou uma lista clara de pontos fracos, e o inverno é a única época em que um clube pode corrigi-los.
 

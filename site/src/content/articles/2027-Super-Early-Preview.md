@@ -5,7 +5,14 @@ date: 2026-12-16
 series: "Feature"
 order: 17
 tags: [seoul-eland, feature, preview, season-2027, transfers, offseason, valdivia, lima, euller]
+art: "/assets/articles/art/2027-super-early-preview.webp"
+artAlt: "Caricature of Euller kneeling in the center circle of a floodlit stadium in a navy E-Land shirt, holding a handful of turf, under the title LOYAL TO THE SOIL, with fans waving scarves behind him."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2027-super-early-preview.webp" alt="Caricature of Euller kneeling in the center circle of a floodlit stadium in a navy E-Land shirt, holding a handful of turf, under the title LOYAL TO THE SOIL, with fans waving scarves behind him." width="1600" height="1073" loading="eager" />
+  <figcaption>Loyal to the Soil: the winter Seoul fans are hoping for. Euller has said nothing on record about his future, and we put his staying at 75%. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
 
 It is December 16. Seoul E-Land have no head coach, the first round of 2027 is about three months away, and the two players most likely to define the new season have been reported by one newspaper and confirmed by nobody. This is, by any reasonable standard, too early to preview a season. We are doing it anyway, because the [2026 recap](/articles/2026-season-recap-unit-grades) left a clear list of weak spots, and the winter is the only time a club can fix them.
 

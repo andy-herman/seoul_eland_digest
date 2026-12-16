@@ -5,7 +5,14 @@ date: 2026-12-16
 series: "Feature"
 order: 18
 tags: [seoul-eland, feature, season-review, grades, kim-do-gyun, euller, min-sung-jun, osmar]
+art: "/assets/articles/art/2026-season-recap-unit-grades.webp"
+artAlt: "책상 위에 놓인 2026 REPORT CARD 성적표 일러스트. 감독 B, 공격 B+, 미드필드 B-, 센터백 B, 풀백 B, 골키퍼 C+가 적혀 있고 시즌 평점 B-에 빨간 동그라미가 쳐져 있다."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-season-recap-unit-grades.webp" alt="책상 위에 놓인 2026 REPORT CARD 성적표 일러스트. 감독 B, 공격 B+, 미드필드 B-, 센터백 B, 풀백 B, 골키퍼 C+가 적혀 있고 시즌 평점 B-에 빨간 동그라미가 쳐져 있다." width="1600" height="1073" loading="eager" />
+  <figcaption>2026시즌 성적표, 포지션별로. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
 
 서울 이랜드 FC의 2026시즌이 끝났다. 이 시즌은 두 가지로 설명할 수 있고 둘 다 사실이다. 승수로 보면 구단 역사상 최고의 정규리그였다. 18승, 승점 61로 3위, 60골, 그리고 K리그2 MVP [에울레르](/ko/articles/2026-season-review-euller)를 배출했다. 동시에 '조건 없는 승격'을 목표로 내걸고 시작해 녹아웃 4경기에서 한 번도 이기지 못하고 끝난 시즌이기도 하다. 마지막 경기는 광주에서 연장 시작 3분 만에 내준 골로 졌다. 이 팀을 만든 감독은 [12월 15일 팀을 떠났다](/ko/articles/2026-kim-do-gyun-leaves).
 

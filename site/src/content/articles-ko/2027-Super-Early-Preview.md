@@ -5,7 +5,14 @@ date: 2026-12-16
 series: "Feature"
 order: 17
 tags: [seoul-eland, feature, preview, season-2027, transfers, offseason, valdivia, lima, euller]
+art: "/assets/articles/art/2027-super-early-preview.webp"
+artAlt: "조명이 켜진 경기장 센터서클에 무릎을 꿇고 잔디 한 줌을 쥔 에울레르 캐리커처. 남색 서울 이랜드 유니폼 차림이고, 위에는 LOYAL TO THE SOIL이라는 제목이, 뒤에는 머플러를 흔드는 팬들이 보인다."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2027-super-early-preview.webp" alt="조명이 켜진 경기장 센터서클에 무릎을 꿇고 잔디 한 줌을 쥔 에울레르 캐리커처. 남색 서울 이랜드 유니폼 차림이고, 위에는 LOYAL TO THE SOIL이라는 제목이, 뒤에는 머플러를 흔드는 팬들이 보인다." width="1600" height="1073" loading="eager" />
+  <figcaption>Loyal to the Soil. 서울 이랜드 팬들이 바라는 겨울이다. 에울레르는 거취에 대해 공개적으로 밝힌 말이 없고, 이 글은 잔류 가능성을 75%로 본다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
 
 오늘은 12월 16일이다. 서울 이랜드는 감독이 없고, 2027시즌 개막까지는 석 달쯤 남았다. 새 시즌을 좌우할 가능성이 가장 큰 두 선수는 한 신문이 보도했을 뿐 아무도 확인하지 않았다. 어떤 기준으로 봐도 시즌 프리뷰를 쓰기에는 너무 이르다. 그래도 쓴다. [2026시즌 결산](/ko/articles/2026-season-recap-unit-grades)이 약점 목록을 분명하게 남겼고, 구단이 그 약점을 고칠 수 있는 때는 겨울뿐이기 때문이다.
 
