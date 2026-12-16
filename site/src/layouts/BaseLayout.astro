@@ -75,9 +75,37 @@ const jsonLd =
         dateModified: modifiedDate || undefined,
         inLanguage: locale === "pt" ? "pt-BR" : htmlLang[locale],
         image: [ogImageUrl],
-        author: { "@type": "Organization", name: siteName },
+        author: { "@type": "Person", name: "Andy Herman", url: new URL(withBase(locale === "en" ? "/about" : `/${locale}/about`), Astro.site).href },
         publisher: { "@type": "Organization", name: siteName, logo: { "@type": "ImageObject", url: new URL(withBase("/assets/brand/leopard-logo-512.png"), Astro.site).href, width: 512, height: 512 } },
         mainEntityOfPage: canonicalUrl,
+      })
+    : undefined;
+// BreadcrumbList for pages one level below a section index (an article, a
+// round, a preview, a player). Rounds have no index page (/rounds redirects
+// home), so their trail is Home > page.
+const SECTION_NAMES: Record<string, Record<Locale, string>> = {
+  previews: { en: "Previews", pt: "Prévias", ko: "프리뷰" },
+  articles: { en: "Articles", pt: "Artigos", ko: "기사" },
+  guides: { en: "Guides", pt: "Guias", ko: "가이드" },
+  players: { en: "Players", pt: "Jogadores", ko: "선수단" },
+  play: { en: "Play", pt: "Jogos", ko: "게임" },
+};
+const HOME_NAMES: Record<Locale, string> = { en: "Home", pt: "Início", ko: "홈" };
+const crumbSegments = stripBase(Astro.url.pathname).split("/").filter(Boolean);
+const crumbPrefix = crumbSegments[0] === "pt" || crumbSegments[0] === "ko" ? `/${crumbSegments.shift()}` : "";
+const absolute = (path: string) => withoutTrailingSlash(new URL(withBase(path || "/"), Astro.site).href);
+const breadcrumbLd =
+  crumbSegments.length === 2 && (crumbSegments[0] === "rounds" || SECTION_NAMES[crumbSegments[0]]) && !robots
+    ? JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { name: HOME_NAMES[locale], item: absolute(crumbPrefix || "/") },
+          ...(SECTION_NAMES[crumbSegments[0]]
+            ? [{ name: SECTION_NAMES[crumbSegments[0]][locale], item: absolute(`${crumbPrefix}/${crumbSegments[0]}`) }]
+            : []),
+          { name: title.split(/ [|:] /)[0], item: canonicalUrl },
+        ].map((crumb, index) => ({ "@type": "ListItem", position: index + 1, ...crumb })),
       })
     : undefined;
 ---
@@ -127,6 +155,7 @@ const jsonLd =
     {description && <meta name="twitter:description" content={description} />}
     <meta name="twitter:image" content={ogImageUrl} />
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
+    {breadcrumbLd && <script type="application/ld+json" set:html={breadcrumbLd} />}
     {/* Cookieless Vercel Web Analytics + Cookieless First-Party Page-View Counter.
         Both are skipped when the reader has opted out on the Privacy page
         (localStorage "sed-analytics-off") or the browser sends Global Privacy Control. */}
