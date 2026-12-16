@@ -25,6 +25,13 @@ const dateStr = entry.data.date.toLocaleDateString("ko-KR", {
   month: "long",
   timeZone: "UTC",
 });
+const updated = entry.data.updated;
+const updatedStr = updated?.toLocaleDateString("ko-KR", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
 
 const categoryKo = (category: string) =>
   ({
@@ -42,6 +49,7 @@ const categoryKo = (category: string) =>
   lang="ko"
   ogType="article"
   publishedDate={entry.data.date.toISOString()}
+  modifiedDate={updated?.toISOString()}
 >
   <article class="editorial-shell preview-article mx-auto">
     <header class="mb-8 border-b pb-6" style="border-color: #e7dac9;">
@@ -55,7 +63,14 @@ const categoryKo = (category: string) =>
         {entry.data.description}
       </p>
       <div class="mt-5 flex flex-wrap items-center gap-2">
-        <span class="metadata-chip" style="background: #fff; color: var(--color-navy);">업데이트 {dateStr}</span>
+        {updated ? (
+          <>
+            <span class="metadata-chip" style="background: var(--color-gold); color: var(--color-navy);">업데이트 {updatedStr}</span>
+            <span class="metadata-chip" style="background: #fff; color: var(--color-navy);">처음 게재 {dateStr}</span>
+          </>
+        ) : (
+          <span class="metadata-chip" style="background: #fff; color: var(--color-navy);">업데이트 {dateStr}</span>
+        )}
         {hasEnglish && (
           <TranslateButton
             href={`/guides/${slug}`}

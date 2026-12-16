@@ -2,10 +2,13 @@
 title: "Panorama do Clube: o Seoul E-Land Depois de Vinte Partidas"
 description: "O Seoul E-Land FC tem 37 pontos em 20 partidas, está invicto há cinco jogos e é o vice-líder da K League 2 em agosto. É também um time que perdeu mais partidas em casa do que fora, não consegue furar um adversário que se fecha..."
 date: 2026-08-09
+updated: 2026-12-16
 series: "Especial"
 order: 1
 tags: [seoul-eland, club-report, season-review, playoff-race]
 ---
+> **Pós-escrito, 16 de dezembro de 2026.** Este texto descreve o clube depois de 20 jogos, e o mantivemos como foi escrito. O que veio depois: o Seoul terminou em 3º com 61 pontos, um a mais que a projeção citada abaixo; Euller foi eleito o melhor jogador (MVP) da K League 2; nos playoffs vieram um empate com o Busan, uma derrota por 0 a 2 para o Daegu em casa na final e a eliminação para o Gwangju FC no confronto de acesso e rebaixamento, 3 a 2 no agregado, na prorrogação. O Seoul segue na K League 2, e Kim Do-gyun deixou o clube em 15 de dezembro. [The Season Closes](/pt/articles/2026-the-season-closes) avalia todas as previsões, e o [guia do clube](/pt/guides/seoul-e-land-fc-explained) traz o quadro atualizado.
+
 ## A Versão Curta
 
 O Seoul E-Land FC tem 37 pontos em 20 partidas, está invicto há cinco jogos e é o vice-líder da K League 2 em agosto. É também um time que perdeu mais partidas em casa do que fora, não consegue furar um adversário que se fecha atrás, e acabou de passar noventa minutos em Hwaseong sendo salvo pelo próprio goleiro. Chegou ao segundo lugar, aliás, numa partida em que não marcou.

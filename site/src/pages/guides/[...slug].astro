@@ -24,6 +24,13 @@ const dateStr = entry.data.date.toLocaleDateString("en-US", {
   month: "long",
   timeZone: "UTC",
 });
+const updated = entry.data.updated;
+const updatedStr = updated?.toLocaleDateString("en-US", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
 ---
 
 <BaseLayout
@@ -31,6 +38,7 @@ const dateStr = entry.data.date.toLocaleDateString("en-US", {
   description={entry.data.description}
   ogType="article"
   publishedDate={entry.data.date.toISOString()}
+  modifiedDate={updated?.toISOString()}
 >
   <article class="editorial-shell preview-article mx-auto">
     <header class="mb-8 border-b pb-6" style="border-color: #e7dac9;">
@@ -44,7 +52,14 @@ const dateStr = entry.data.date.toLocaleDateString("en-US", {
         {entry.data.description}
       </p>
       <div class="mt-5 flex flex-wrap items-center gap-2">
-        <span class="metadata-chip" style="background: #fff; color: var(--color-navy);">Updated {dateStr}</span>
+        {updated ? (
+          <>
+            <span class="metadata-chip" style="background: var(--color-gold); color: var(--color-navy);">Updated {updatedStr}</span>
+            <span class="metadata-chip" style="background: #fff; color: var(--color-navy);">First published {dateStr}</span>
+          </>
+        ) : (
+          <span class="metadata-chip" style="background: #fff; color: var(--color-navy);">Updated {dateStr}</span>
+        )}
         {hasPortuguese && (
           <TranslateButton
             href={`/pt/guides/${slug}`}

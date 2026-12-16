@@ -2,12 +2,15 @@
 title: "How to Watch K League 2 From Abroad (2026)"
 description: "Every legal way to watch Seoul E-Land and K League 2 outside Korea: the free official K League TV stream, regional TV options, highlights channels, and kickoff times in your time zone."
 date: 2026-08-13
+updated: 2026-12-16
 category: "Watching"
 order: 2
 tags: [watch-guide, streaming]
 ---
 
 The good news up front: unlike most second divisions anywhere in the world, every K League 2 match is legally watchable from almost anywhere, for free. Here is the full picture as of August 2026.
+
+> **Updated December 16, 2026.** The 2026 season, playoffs included, is over, and Seoul E-Land stay in K League 2 for 2027. International rights for 2027 have not been announced yet, so the country-by-country notes below describe 2026. We will revise this guide once the 2027 fixtures and broadcast deals are out. In the meantime, the off-season is the time to catch up on highlights and on our [transfer tracker](/transfers).
 
 ## The main answer: K League TV
 
@@ -55,7 +58,7 @@ Weekend afternoon kickoffs in Korea land in the middle of the night for the Amer
 
 ## The short version
 
-Bookmark [tv.kleague.com](https://tv.kleague.com/en-int/page/home), check [LiveSoccerTV](https://www.livesoccertv.com/) once in case your country has a TV deal, and subscribe to this site's [RSS feed](/rss.xml) so every match report lands the morning after. Nobody following from abroad needs to miss a minute of the promotion race.
+Bookmark [tv.kleague.com](https://tv.kleague.com/en-int/page/home), check [LiveSoccerTV](https://www.livesoccertv.com/) once in case your country has a TV deal, and subscribe to this site's [RSS feed](/rss.xml) so every match report lands the morning after. Nobody following from abroad needs to miss a minute of the 2027 season. And if you want the shirt to watch it in, the club's online [Leoul Shop](https://leoulshop.seoulelandfc.com/) is in Korean; we could not confirm that it ships abroad, so a Korean parcel-forwarding service may be the practical route.
 
 ## Sources and further reading
 
