@@ -171,8 +171,10 @@ const teamShort = (name: string) => (locale === "ko" ? koTeam(name, "short") : n
     {league.length > 0 && (
       <section class="glance-record">
         <p class="glance-head">{isLeague ? T.record : T.finalRecord}</p>
-        <p class="season-wdl">{T.wdl(tally.W, tally.D, tally.L)}</p>
-        <p class="season-sub"><strong>{T.pts(points)}</strong> · {T.recSub(league.length)}</p>
+        <div class="season-row">
+          <p class="season-wdl">{T.wdl(tally.W, tally.D, tally.L)}</p>
+          <p class="season-sub"><strong>{T.pts(points)}</strong><span>{T.recSub(league.length)}</span></p>
+        </div>
       </section>
     )}
 
@@ -267,8 +269,17 @@ const teamShort = (name: string) => (locale === "ko" ? koTeam(name, "short") : n
     font-variant-numeric: lining-nums tabular-nums;
   }
   :global(:lang(ko)) .season-wdl { font-family: var(--font-sans); font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
-  .season-sub { margin-top: 0.5rem; font-size: 0.82rem; color: #a8aec9; }
+  .season-sub { margin-top: 0.5rem; display: flex; gap: 0.5rem; align-items: baseline; font-size: 0.82rem; color: #a8aec9; }
   .season-sub strong { color: var(--color-gold-light); font-weight: 800; }
+  /* On a phone the block is full width: figures on the left, points and
+     matches stacked on the right, so the row is filled edge to edge. */
+  @media (max-width: 619px) {
+    .season-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: 0.4rem; }
+    .season-row .season-wdl { margin-top: 0; }
+    .season-sub { margin-top: 0; flex-direction: column; align-items: flex-end; gap: 0.15rem; text-align: right; }
+    .season-sub strong { font-family: var(--font-news); font-size: 1.6rem; font-weight: 600; line-height: 1; }
+    :global(:lang(ko)) .season-sub strong { font-family: var(--font-sans); font-size: 1.35rem; font-weight: 800; }
+  }
 
   /* Form: five stones on a thread, each with the opponent under it; this match the big one. */
   .form-trail { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0.9rem 0 0; padding: 0; list-style: none; }
