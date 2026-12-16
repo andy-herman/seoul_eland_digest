@@ -3,7 +3,7 @@ Regenerate a single round digest grounded DIRECTLY in the user-supplied
 match-commentary transcript(s), bypassing Recent_News_Research_Brief.md.
 
 Why this exists: compile_brief.py builds one ~400K-char season-wide prompt that
-(a) rate-limits the Azure deployment (429) and (b) is hardcoded to emit only
+(a) hits rate limits (429) and (b) is hardcoded to emit only
 R1-R10 sections. For a freshly-played round we already have the richest possible
 ground truth, the YouTube highlights transcript (and, when present, the head
 coach's post-match press conference). Feed those straight to the analyst.

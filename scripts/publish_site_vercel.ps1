@@ -52,8 +52,7 @@ $stagedFiles = git diff --cached --name-only
 if ($stagedFiles) {
     Write-Step "Committing website update..."
     git commit `
-        -m "Update published Seoul E-Land site" `
-        -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+        -m "Update published Seoul E-Land site"
     if ($LASTEXITCODE -ne 0) {
         throw "Git commit failed."
     }

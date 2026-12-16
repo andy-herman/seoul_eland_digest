@@ -17,27 +17,21 @@ window:
   days_lookback: 7
   timezone: "America/Los_Angeles"
 
-# All jobs route through a single Azure OpenAI deployment (keyless auth via
-# DefaultAzureCredential / az login). Set the deployment name in .env via
-# AZURE_OPENAI_DEPLOYMENT, or override per-job below with a 'deployment' key.
-# Temperature is fixed at the deployment default - GPT-5 family rejects custom values.
+# All jobs call Claude through the Anthropic API (modules/llm_client.py).
+# Auth: ANTHROPIC_API_KEY in .env, or an `ant auth login` profile.
+# Each job can set `model` (default claude-opus-5-5), `effort` (default high)
+# and `max_tokens` (default 64000; thinking tokens count toward it).
 models:
-  translation:
-    max_tokens: 4000
+  translation: {}
 
-  deduplication:
-    max_tokens: 2000
+  deduplication: {}
 
-  analyst_voice:
-    max_tokens: 8000
+  analyst_voice: {}
 
-  portuguese_digest:
-    max_tokens: 8000
+  portuguese_digest: {}
 
   # Korean edition (scripts/translate_digest_ko.py): transcreate, then a desk-edit pass.
-  # Hangul text needs more tokens than Portuguese for the same article.
-  korean_digest:
-    max_tokens: 12000
+  korean_digest: {}
 
 # Logging
 logging:

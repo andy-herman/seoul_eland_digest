@@ -12,15 +12,15 @@ Weekly pipeline that gathers Korean news about Seoul E-Land FC (K League 2), tra
    - Write: `modules/obsidian_writer.py`
 2. **Brief-based weekly flow**, what `run_weekly.bat` actually runs today. It bypasses the live Naver scrape: `scripts/fetch_kleague_fixtures.py`, `scripts/fetch_kleagueunited_preview.py`, `scripts/compile_brief.py` (rebuilds `Recent_News_Research_Brief.md` from `research_dump/`), `scripts/regenerate_from_brief.py` (regenerates the round digest from the brief), `scripts/sweep_us_english.py`, `scripts/translate_digest_pt.py`, `scripts/translate_digest_ko.py` (non-fatal), `scripts/dedupe_player_notes.py`, `scripts/vault_audit.py`, then `scripts/publish_site_vercel.ps1`.
 
-All LLM calls go through `modules/llm_client.py`: a single Azure OpenAI deployment, keyless auth via `DefaultAzureCredential` (requires `az login`). The README's architecture section (Hermes via Nous Portal plus Claude Sonnet) is stale; trust the code and `.env.example`. Temperature is not configurable (GPT-5 family deployments reject custom values).
+All LLM calls go through `modules/llm_client.py`: Claude through the Anthropic API (`claude-opus-5-5` at high effort by default, streaming, adaptive thinking, server-side refusal fallback). Auth is `ANTHROPIC_API_KEY` in `.env` or an `ant auth login` profile. The README's architecture section (Hermes via Nous Portal plus Claude Sonnet) is stale; trust the code and `.env.example`.
 
 ## Config split
 
-- `config.yaml`: vault paths, per-job `max_tokens`, feature flags (`max_articles_per_run`, `dedupe_threshold`), team name variants for filtering
+- `config.yaml`: vault paths, per-job model settings (`model`, `effort`, `max_tokens`, all optional), feature flags (`max_articles_per_run`, `dedupe_threshold`), team name variants for filtering
 - `sources.yaml`: tiered Korean source list. Mostly documentation; the v1 scraper leans on Naver search, which aggregates most Tier 1 outlets. Tier 3 fan forums are not yet wired in
 - `data/fixtures.yaml`: authoritative fixture list and results. Rounds not yet played carry `result: "TBD"`. Everything (season record, digest grounding, opponent-name exclusions) derives from it
 - `data/exclusions.yaml`: names that must not become player notes (opponents, venues)
-- `.env` (from `.env.example`): `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`, API version, token scope
+- `.env` (from `.env.example`): `ANTHROPIC_API_KEY`
 
 ## Vault output contract
 
@@ -72,4 +72,4 @@ Never stage `.env`, `logs/`, `research_dump/`, or private pipeline scripts when 
 
 ## Running locally
 
-Always use the project venv, never system Python: `venv\Scripts\python.exe seoul_eland_digest.py --round 8`, or the individual `scripts/*.py`. Requires `az login` beforehand. Full weekly flow: `run_weekly.bat`. A run costs roughly $0.05 to $0.30 depending on news volume; the analyst-voice stage is the main token spend, capped by `features.max_articles_per_run`.
+Always use the project venv, never system Python: `venv\Scripts\python.exe seoul_eland_digest.py --round 8`, or the individual `scripts/*.py`. Needs `ANTHROPIC_API_KEY` in `.env` (or an `ant auth login` profile). Full weekly flow: `run_weekly.bat`. Cost depends on news volume; the analyst-voice stage is the main token spend, capped by `features.max_articles_per_run`.
