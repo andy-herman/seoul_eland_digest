@@ -11,6 +11,11 @@ tags: [k-league-2, seoul-e-land, round-digest]
 
 # Digest da 33ª Rodada: Seoul E-Land FC x Chungnam Asan
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-r33.webp" alt="Ilustração em estilo adesivo de Euller comemorando seu gol de braços abertos perto da bandeirinha de escanteio, enquanto uma pequena nuvem de chuva se forma sobre o gol atrás dele." width="1600" height="1073" loading="eager" />
+  <figcaption>O 14º gol de Euller na temporada, e uma nuvem já sobre o gol. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *O 14º gol de Euller colocou o Seoul E-Land na frente a 16 minutos do fim, e um chute do Chungnam Asan que desviou em Caio e entrou deixou tudo em 1-1 a quatro minutos do apito final. O empate acabou com a esperança de acesso direto e deixou o Seoul em quarto, um ponto atrás do Daegu, com uma rodada por disputar. "Terminar os jogos lamentando, toda vez, ainda é o retrato atual deste time", disse Kim Do-gyun.*
 
 ## O Resumo da Rodada em um Parágrafo

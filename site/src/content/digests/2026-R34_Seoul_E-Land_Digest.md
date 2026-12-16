@@ -11,6 +11,11 @@ tags: [k-league-2, seoul-e-land, round-digest]
 
 # Round 34 Digest: Gyeongnam vs Seoul E-Land FC
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-r34.webp" alt="Sticker-style illustration of Kim Hyun holding up two fingers for his two goals while goalkeeper Min Sung-jun, in orange, makes a diving save." width="1600" height="1073" loading="eager" />
+  <figcaption>Two for Kim Hyun, a clean sheet for Min Sung-jun, and third place. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *Eight changes, two goals from Kim Hyun and a clean sheet built on Min Sung-jun's saves: Seoul E-Land won 2-0 at Gyeongnam, Daegu drew at Cheonan, and Seoul took third place on the last afternoon of the regular season with a club-record 18th league win. "We will prepare to play a match we win, not a match we hold on in," said Kim Do-gyun.*
 
 ## The Round in One Paragraph

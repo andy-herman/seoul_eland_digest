@@ -11,6 +11,11 @@ tags: [k-league-2, seoul-e-land, round-digest]
 
 # Digest da 34ª Rodada: Gyeongnam x Seoul E-Land FC
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-r34.webp" alt="Ilustração em estilo adesivo de Kim Hyun mostrando dois dedos pelos seus dois gols enquanto o goleiro Min Sung-jun, de laranja, faz uma defesa em mergulho." width="1600" height="1073" loading="eager" />
+  <figcaption>Dois gols de Kim Hyun, Min Sung-jun sem sofrer gols e o terceiro lugar. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *Oito mudanças, dois gols de Kim Hyun e um jogo sem sofrer gols construído nas defesas de Min Sung-jun: o Seoul E-Land venceu o Gyeongnam por 2-0 fora de casa, o Daegu empatou em Cheonan, e o Seoul ficou com o terceiro lugar na última tarde da fase regular, com a 18ª vitória no campeonato, recorde do clube. "Vamos nos preparar para fazer um jogo de vencer, e não um jogo de segurar o resultado", disse Kim Do-gyun.*
 
 ## O Resumo da Rodada em um Parágrafo

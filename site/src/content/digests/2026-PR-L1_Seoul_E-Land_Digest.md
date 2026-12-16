@@ -12,6 +12,11 @@ tags: [k-league-2, seoul-e-land, round-digest, playoffs, promotion-relegation]
 
 # Promotion-Relegation Playoff, Leg 1 Digest: Seoul E-Land FC vs Gwangju FC
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-pr-l1.webp" alt="Sticker-style illustration of Lee Ju-hyeok scoring at Mokdong under the floodlights, the ball flying past a diving goalkeeper as home fans cheer." width="1600" height="1073" loading="eager" />
+  <figcaption>Lee Ju-hyeok's opener from a corner. Gwangju levelled before half-time. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *Seoul E-Land sat deep, took the lead from a corner and held Gwangju FC to 1-1 at Mokdong. Lee Ju-hyeok volleyed in on 20 minutes; a Bah Loua header came back off the bar and in off Baek Ji-woong in first-half stoppage time. Gwangju had about two thirds of the ball and twice as many shots on target, and could not find a winner. Everything is level for Saturday in Gwangju, where the winner of the match takes the last place in K League 1. "Not a bad result," said Kim Do-gyun. "Not satisfied at all," said Lee Jung-gyu.*
 
 ## The Round in One Paragraph

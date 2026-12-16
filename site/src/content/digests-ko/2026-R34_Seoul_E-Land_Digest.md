@@ -11,6 +11,11 @@ tags: [k-league-2, seoul-e-land, round-digest]
 
 # 34라운드 리뷰: 경남FC vs 서울 이랜드 FC
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-r34.webp" alt="두 골을 넣고 손가락 두 개를 펼친 김현과 주황색 유니폼으로 몸을 날려 막아내는 골키퍼 민성준 스티커 일러스트." width="1600" height="1073" loading="eager" />
+  <figcaption>김현의 두 골, 민성준의 무실점, 그리고 3위. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *선발 8명 교체, 김현의 멀티골, 민성준의 선방이 지켜 낸 무실점. 서울 이랜드가 경남 원정에서 2-0으로 이겼고, 대구가 천안 원정에서 비기면서 정규리그 마지막 날 3위를 차지했다. 리그 18승은 구단 한 시즌 최다승 기록이다. 김도균 감독은 "지키는 경기보다 이기는 경기를 할 수 있도록 준비하겠다"고 말했다.*
 
 ## 한 문단 요약

@@ -12,6 +12,11 @@ tags: [k-league-2, seoul-e-land, round-digest, playoffs, promotion-relegation]
 
 # 승강 플레이오프 2차전 리뷰: 광주FC vs 서울 이랜드 FC
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-pr-l2.webp" alt="두 칸 스티커 일러스트. 왼쪽은 황금빛 속에서 골을 기뻐하는 서진석, 오른쪽은 빗속 젖은 잔디에 앉은 그를 동료가 위로하고 뒤에서 노란 유니폼 선수들이 기뻐하는 장면." width="1600" height="1073" loading="eager" />
+  <figcaption>서진석의 골로 서울 이랜드는 승격을 약 3분 30초 앞두고 있었다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *서울 이랜드는 창단 첫 승격까지 3분 30초 남짓을 남겨 두고 있었다. 후반 16분 서진석이 프리킥 뒤 혼전에서 선제골을 넣었고, 리드는 추가시간까지 이어졌다. 그러나 주앙 페드로의 크로스를 반 흐룬스벤이 머리로 돌려놓았고, 공은 백지웅을 맞고 들어갔다. 연장 전반 3분에는 민성준의 킥이 바 루아에게 끊겼고, 바 루아의 패스를 받은 친정팀 출신 아이데일이 광주의 K리그1 잔류를 결정지었다. 광주가 연장 끝에 2-1로 이겼고 합계 3-2로 앞섰다. 서울 이랜드는 K리그2에 남는다. 김도균 감독은 "솔직히 연장전을 안 갈 것이라고 봤다"고 털어놓았다.*
 
 ## 한 문단 요약

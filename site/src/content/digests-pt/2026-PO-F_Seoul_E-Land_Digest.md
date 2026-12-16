@@ -12,6 +12,11 @@ tags: [k-league-2, seoul-e-land, round-digest, playoffs]
 
 # Resumo da Final dos Playoffs: Seoul E-Land FC x Daegu FC
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-po-f.webp" alt="Aquarela de um jogador do Seoul E-Land ajoelhado num gramado alagado sob chuva forte, visto de costas, enquanto jogadores de azul-celeste comemoram ao fundo." width="1600" height="1073" loading="eager" />
+  <figcaption>O empate bastava. O Daegu venceu por 2 a 0 debaixo de chuva. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *Um empate em casa bastava. O Seoul E-Land perdeu por 2 a 0 para o Daegu debaixo de chuva no Mokdong, com gols de Seraphim aos 18 minutos e de Ko Jae-hyun no meio do segundo tempo. O Daegu volta direto à K League 1 depois de uma temporada fora. O acesso do Seoul agora depende de dois jogos contra o Gwangju FC, em 9 e 12 de dezembro. "No fim, foi uma falha minha", disse Kim Do-gyun.*
 
 ## A Rodada em Um Parágrafo

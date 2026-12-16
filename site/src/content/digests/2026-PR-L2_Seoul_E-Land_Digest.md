@@ -12,6 +12,11 @@ tags: [k-league-2, seoul-e-land, round-digest, playoffs, promotion-relegation]
 
 # Promotion-Relegation Playoff, Leg 2 Digest: Gwangju FC vs Seoul E-Land FC
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-pr-l2.webp" alt="Two-panel sticker-style illustration: on the left Seo Jin-seok celebrates his goal in golden light; on the right he sits on the wet grass in the rain as a team-mate consoles him and players in yellow celebrate behind." width="1600" height="1073" loading="eager" />
+  <figcaption>Seo Jin-seok's goal had Seoul three and a half minutes from K League 1. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *Seoul E-Land were about three and a half minutes from the first promotion in their history. Seo Jin-seok put them ahead from a free-kick scramble on 61 minutes, and the lead held until stoppage time, when Van Grunsven's header from João Pedro's cross went in off Baek Ji-woong. Three minutes into extra time Min Sung-jun gave the ball away, Bah Loua found John Iredale, and Seoul's former striker scored the goal that kept Gwangju FC in K League 1. Gwangju win 2-1 after extra time and 3-2 on aggregate. Seoul E-Land stay in K League 2. "I honestly thought it would not go to extra time," said Kim Do-gyun.*
 
 ## The Round in One Paragraph
