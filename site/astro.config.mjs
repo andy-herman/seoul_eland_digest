@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import remarkWikiLink from "remark-wiki-link";
 import { visit } from "unist-util-visit";
 import shareCards from "./src/integrations/shareCards.mjs";
+import { KEEP_TOGETHER, tableLayout } from "./src/lib/tableLayout.mjs";
 
 // The production domain is the default so canonical URLs, OG tags, the sitemap
 // and the RSS feed come out right on Vercel builds, where SITE_URL is not set.
@@ -223,6 +224,74 @@ function rehypePortugueseEditionLinks({ sections = ["players"] } = {}) {
   };
 }
 
+
+// Article tables: wrap each one in a frame that scrolls sideways on phones and
+// tag its columns (numbers right-aligned on one line, prose columns allowed to
+// wrap, a pinned first column on wide tables). The rules live in
+// src/lib/tableLayout.mjs so the preview renderer uses the same ones.
+function hastText(node) {
+  if (node.type === "text") return node.value;
+  return (node.children ?? []).map(hastText).join("");
+}
+
+const TABLE_LABEL = { en: "Table, scrolls sideways", pt: "Tabela, role para o lado", ko: "표, 옆으로 넘겨 보기" };
+
+function keepTogether(node) {
+  node.children = (node.children ?? []).flatMap((child) => {
+    if (child.type === "element") {
+      keepTogether(child);
+      return [child];
+    }
+    if (child.type !== "text") return [child];
+    const out = [];
+    let last = 0;
+    for (const m of child.value.matchAll(KEEP_TOGETHER)) {
+      if (m.index > last) out.push({ type: "text", value: child.value.slice(last, m.index) });
+      out.push({ type: "element", tagName: "span", properties: { className: ["nowrap"] }, children: [{ type: "text", value: m[0] }] });
+      last = m.index + m[0].length;
+    }
+    if (last < child.value.length) out.push({ type: "text", value: child.value.slice(last) });
+    return out.length ? out : [child];
+  });
+}
+
+function rehypeTableFrames() {
+  return (tree, file) => {
+    const source = String(file.path ?? file.history?.[0] ?? "");
+    const lang = /[\\/]content[\\/][^\\/]+-ko[\\/]/.test(source) ? "ko" : /[\\/]content[\\/][^\\/]+-pt[\\/]/.test(source) ? "pt" : "en";
+    visit(tree, "element", (node, index, parent) => {
+      if (node.tagName !== "table" || !parent || index === undefined) return;
+      if (parent.properties?.className?.includes?.("table-scroll")) return;
+      const rows = [];
+      visit(node, "element", (row) => {
+        if (row.tagName !== "tr") return;
+        rows.push(row.children.filter((c) => c.type === "element" && (c.tagName === "td" || c.tagName === "th")));
+      });
+      if (rows.length === 0) return;
+      const [head, ...body] = rows;
+      const { cols, sticky } = tableLayout(head.map(hastText), body.map((r) => r.map(hastText)));
+      for (const row of rows) {
+        row.forEach((cell, i) => {
+          if (!cols[i]) return;
+          const existing = cell.properties.className ?? [];
+          cell.properties.className = [...(Array.isArray(existing) ? existing : [existing]), ...cols[i].split(" ")];
+          // GFM writes alignment as an inline style; our column rules decide instead.
+          if (cols[i] === "num") delete cell.properties.align;
+          if (cols[i].startsWith("wrap")) keepTogether(cell);
+        });
+      }
+      node.properties.className = ["data-table", ...(sticky ? ["sticky-first"] : [])];
+      parent.children[index] = {
+        type: "element",
+        tagName: "div",
+        properties: { className: ["table-scroll", ...(cols.length >= 5 ? ["is-wide"] : [])], tabIndex: 0, role: "region", ariaLabel: TABLE_LABEL[lang] },
+        children: [node],
+      };
+      return "skip";
+    });
+  };
+}
+
 export default defineConfig({
   site,
   base,
@@ -246,6 +315,9 @@ export default defineConfig({
       rehypeDropLeadingH1,
       rehypeKoreanEditionLinks,
       [rehypePortugueseEditionLinks, { sections: ["players", "rounds", "previews"] }],
+      // Bump rules when src/lib/tableLayout.mjs changes: Astro's content cache
+      // only re-renders markdown when this config visibly changes.
+      [rehypeTableFrames, { rules: 4 }],
     ],
   },
 });

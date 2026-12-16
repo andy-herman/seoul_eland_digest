@@ -1,4 +1,5 @@
 ---
+import { showDek } from "../../../lib/articleDek";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
 import { withBase } from "../../../lib/paths";
@@ -47,23 +48,21 @@ const pageDescription = matchPreview ? previewDescription(preview.data, preview.
   publishedDate={preview.data.date ? `${preview.data.date}T00:00:00Z` : undefined}
 >
   <article class="editorial-shell preview-article mx-auto">
-    <header class="mb-8 border-b pb-6" style="border-color: #e7dac9;">
-      <p class="text-xs font-black uppercase tracking-[0.18em]" style="color: var(--color-gold);">
+    <header class="article-head">
+      <p class="article-kicker">
         {isSeason ? `시즌 프리뷰 · ${preview.data.label || "2라운드 로빈"}` : `경기 프리뷰 · ${roundText(preview.data.round, preview.data.stage, "ko")}`}
       </p>
-      <h1 class="mt-3 text-3xl font-black leading-tight tracking-tight sm:text-5xl" style="color: var(--color-navy);">
+      <h1 class="article-title">
         {preview.title}
       </h1>
-      <p class="mt-4 max-w-3xl text-base font-semibold leading-7" style="color: var(--color-editorial-muted);">
-        {preview.description}
-      </p>
-      <div class="mt-5 flex flex-wrap items-center gap-2">
+      {showDek(preview.description, preview.body) && <p class="article-dek">{preview.description}</p>}
+      <div class="article-byline">
         {isSeason ? (
-          <span class="metadata-chip" style="background: #fff; color: var(--color-navy);">{preview.data.round_range || "18-34"}라운드</span>
+          <span class="byline-item">{preview.data.round_range || "18-34"}라운드</span>
         ) : (
           <>
-            <span class="metadata-chip" style="background: #fff; color: var(--color-navy);">상대: {preview.data.opponent ? koTeam(preview.data.opponent) : "미정"}</span>
-            <span class="metadata-chip" style="background: #fff; color: var(--color-navy);">{preview.data.date ? formatDate(preview.data.date, "ko", { weekday: "short" }) : "날짜 미정"}</span>
+            <span class="byline-item">상대: {preview.data.opponent ? koTeam(preview.data.opponent) : "미정"}</span>
+            <span class="byline-item">{preview.data.date ? formatDate(preview.data.date, "ko", { weekday: "short" }) : "날짜 미정"}</span>
           </>
         )}
         {hasEnglish && (
@@ -89,9 +88,8 @@ const pageDescription = matchPreview ? previewDescription(preview.data, preview.
     <MatchLinks locale="ko" round={preview.data.round} opponent={preview.data.opponent} current="preview" />
   )}
 
-  <nav class="mx-auto mt-10 max-w-5xl border-t pt-6" style="border-color: var(--color-rule);">
-    <a href={withBase("/ko/previews")} class="text-sm font-black no-underline transition-colors hover:text-white" style="color: var(--color-gold-light);">
-      ← 모든 프리뷰
+  <nav class="article-back">
+    <a href={withBase("/ko/previews")}>모든 프리뷰
     </a>
   </nav>
 </BaseLayout>

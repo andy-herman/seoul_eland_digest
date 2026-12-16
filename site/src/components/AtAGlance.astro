@@ -1,14 +1,19 @@
 ---
-// "At a glance" box for match reports. Everything in it is read from data the
-// site already holds (fixtures, the forecast ledger, the report's own section
-// headings) plus an optional hand-written `summary` list in the frontmatter.
-// Nothing here is machine-written prose, so it cannot drift from the report.
+// The box at the top of a match report: what the forecast said against what
+// happened (one bar, the real outcome lit, the rest faded), the last five
+// results and the league record after the match, then a plain "jump to" line.
+// Everything is read from data the site already holds (fixtures, the forecast
+// ledger, the report's own section headings) plus an optional hand-written
+// `summary` list in the frontmatter, so it cannot drift from the report.
+// Score, date and stadium are in the page header and are not repeated here.
 import { withBase } from "../lib/paths";
 import type { Locale } from "../lib/i18n";
 import { allFixtures } from "../data/matches";
-import { ledgerRowForRound, wholePercents, BRIER_BASELINE } from "../lib/forecastLedger";
-import { matchDate, roundText, scoreLine } from "../lib/matchMeta";
-import { stadiumKo } from "../lib/teamNamesKo";
+import { ledgerRowForRound, wholePercents } from "../lib/forecastLedger";
+import { koTeam } from "../lib/teamNamesKo";
+import { fixtures as leagueFixtures } from "../data/matches";
+import { matchRatings, ratingNamesKo } from "../data/matchRatings";
+import { matchGoals, goalNamesKo, minuteValue, type GoalRow } from "../data/matchGoals";
 
 interface Props {
   locale?: Locale;
@@ -25,110 +30,558 @@ interface Props {
 const { locale = "en", round, stage, date, opponent, venue, result, headings = [], summary = [] } = Astro.props;
 const prefix = locale === "en" ? "" : `/${locale}`;
 const fixture = allFixtures.find((f) => f.round === round);
-const stadium = fixture?.stadium ? (locale === "ko" ? stadiumKo(fixture.stadium) : fixture.stadium) : undefined;
 const row = ledgerRowForRound(round);
 const pct = row ? wholePercents(row.probs) : undefined;
-const num = (n: number) => (locale === "pt" ? n.toFixed(2).replace(".", ",") : n.toFixed(2));
 const sections = headings.filter((h) => h.depth === 2);
 
+type O = "W" | "D" | "L";
 const T = {
   en: {
     title: "At a glance",
-    result: "Result",
-    when: "When and where",
-    forecast: "Our forecast",
-    fc: (w: number, d: number, l: number) => `Seoul win ${w}%, draw ${d}%, loss ${l}%`,
-    score: (b: string) => `scored ${b} (guessing scores ${num(BRIER_BASELINE)}; lower is better)`,
+    said: "Our pre-match forecast",
+    happened: "What happened",
+    out: { W: "Seoul win", D: "Draw", L: "Seoul loss" } as Record<O, string>,
+    letter: { W: "W", D: "D", L: "L" } as Record<O, string>,
+    seg: { W: "Win", D: "Draw", L: "Loss" } as Record<O, string>,
+    wdl: (w: number, d: number, l: number) => `${w}-${d}-${l}`,
+    pts: (p: number) => `${p} pts`,
+    ninety: "90-minute score",
     ledger: "Every forecast, scored",
-    contents: "In this report",
+    form: "Last five",
+    formAria: "Last five results, oldest first",
+    record: "League record",
+    finalRecord: "League season",
+    recSub: (n: number) => `${n} matches`,
+    jump: "Jump to",
+    goals: "Goals",
+    noGoals: "No goals",
+    seoul: "Seoul E-Land",
+    assist: "Assist",
+    kind: { pen: "Penalty", fk: "Free kick", og: "Own goal" },
+    unnamed: "Scorer not reported",
+    nth: (n: number) => `${n}${["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10 < 4 ? n % 10 : 0]} league goal`,
+    scorers: "League scorers",
+    scorersFinal: "League scorers, final",
+    et: "ET",
+    timeAria: "When the goals came",
+    ratings: "Player ratings",
+    ratingsSrc: "K League ratings, out of 10",
+    mom: "Man of the match",
+    momShort: "MOM",
+    stats: "Match stats",
+    statNames: ["Possession", "Shots", "On target", "Corners"],
   },
   pt: {
     title: "Em resumo",
-    result: "Resultado",
-    when: "Quando e onde",
-    forecast: "Nossa previsão",
-    fc: (w: number, d: number, l: number) => `Vitória do Seoul ${w}%, empate ${d}%, derrota ${l}%`,
-    score: (b: string) => `pontuação ${b} (o chute dá ${num(BRIER_BASELINE)}; quanto menor, melhor)`,
+    said: "Nossa previsão antes do jogo",
+    happened: "O que aconteceu",
+    out: { W: "Vitória do Seoul", D: "Empate", L: "Derrota do Seoul" } as Record<O, string>,
+    letter: { W: "V", D: "E", L: "D" } as Record<O, string>,
+    seg: { W: "Vitória", D: "Empate", L: "Derrota" } as Record<O, string>,
+    wdl: (w: number, d: number, l: number) => `${w}V ${d}E ${l}D`,
+    pts: (p: number) => `${p} pontos`,
+    ninety: "Placar dos 90 minutos",
     ledger: "Todas as previsões, pontuadas",
-    contents: "Neste relato",
+    form: "Últimos cinco",
+    formAria: "Últimos cinco resultados, do mais antigo ao mais recente",
+    record: "Campanha na liga",
+    finalRecord: "Campanha na liga",
+    recSub: (n: number) => `${n} jogos`,
+    jump: "Ir para",
+    goals: "Gols",
+    noGoals: "Sem gols",
+    seoul: "Seoul E-Land",
+    assist: "Assistência",
+    kind: { pen: "Pênalti", fk: "Falta", og: "Gol contra" },
+    unnamed: "Autor não informado",
+    nth: (n: number) => `${n}º gol na liga`,
+    scorers: "Artilheiros na liga",
+    scorersFinal: "Artilheiros na liga, final",
+    et: "Prorr.",
+    timeAria: "Quando saíram os gols",
+    ratings: "Notas dos jogadores",
+    ratingsSrc: "Notas da K League, de 0 a 10",
+    mom: "Melhor em campo",
+    momShort: "MOM",
+    stats: "Estatísticas",
+    statNames: ["Posse de bola", "Finalizações", "No alvo", "Escanteios"],
   },
   ko: {
     title: "한눈에 보기",
-    result: "결과",
-    when: "일시와 장소",
-    forecast: "경기 전 예측",
-    fc: (w: number, d: number, l: number) => `서울 이랜드 승 ${w}%, 무 ${d}%, 패 ${l}%`,
-    score: (b: string) => `예측 점수 ${b}(찍기는 ${num(BRIER_BASELINE)}, 낮을수록 정확하다)`,
+    said: "경기 전 예측",
+    happened: "실제 결과",
+    out: { W: "서울 이랜드 승", D: "무승부", L: "서울 이랜드 패" } as Record<O, string>,
+    letter: { W: "승", D: "무", L: "패" } as Record<O, string>,
+    seg: { W: "승", D: "무", L: "패" } as Record<O, string>,
+    wdl: (w: number, d: number, l: number) => `${w}승 ${d}무 ${l}패`,
+    pts: (p: number) => `승점 ${p}`,
+    ninety: "90분 스코어 기준",
     ledger: "전체 예측 성적표",
-    contents: "이 글의 순서",
+    form: "최근 5경기",
+    formAria: "최근 5경기 결과, 오래된 순",
+    record: "리그 성적",
+    finalRecord: "정규리그 최종 성적",
+    recSub: (n: number) => `${n}경기`,
+    jump: "바로 가기",
+    goals: "득점",
+    noGoals: "득점 없음",
+    seoul: "서울 이랜드",
+    assist: "도움",
+    kind: { pen: "페널티킥", fk: "프리킥", og: "자책골" },
+    unnamed: "득점자 미확인",
+    nth: (n: number) => `리그 ${n}호 골`,
+    scorers: "팀 리그 득점",
+    scorersFinal: "팀 리그 득점, 최종",
+    et: "연장",
+    timeAria: "득점 시간",
+    ratings: "선수 평점",
+    ratingsSrc: "K리그 공식 평점, 10점 만점",
+    mom: "맨 오브 더 매치",
+    momShort: "MOM",
+    stats: "경기 기록",
+    statNames: ["점유율", "슈팅", "유효슈팅", "코너킥"],
   },
 }[locale];
 
-const dateText = matchDate(date, locale, true);
-const whenText = [roundText(round, stage, locale), dateText, stadium].filter(Boolean).join(" · ");
+const outcomeOf = (r: string | undefined): O | undefined => {
+  const c = String(r ?? "").trim().charAt(0).toUpperCase();
+  return c === "W" || c === "D" || c === "L" ? c : undefined;
+};
+
+// Forecast against result. The real outcome is the one segment drawn at full strength.
+const actual = row?.result ?? outcomeOf(result);
+const order: O[] = ["W", "D", "L"];
+
+// Last five results up to and including this one, oldest first.
+const played = [...allFixtures]
+  .filter((f) => f.result !== "TBD")
+  .sort((a, b) => a.date.localeCompare(b.date));
+const at = played.findIndex((f) => f.round === round);
+const lastFive = at >= 0 ? played.slice(Math.max(0, at - 4), at + 1) : [];
+
+// League record after this match (a playoff page shows the finished league season).
+const isLeague = leagueFixtures.some((f) => f.round === round && !f.stage);
+const cutoff = fixture?.date ?? "";
+const league = leagueFixtures.filter((f) => f.result !== "TBD" && (!isLeague || f.date <= cutoff));
+const tally = { W: 0, D: 0, L: 0 } as Record<O, number>;
+for (const f of league) {
+  const o = outcomeOf(f.result);
+  if (o) tally[o] += 1;
+}
+const points = tally.W * 3 + tally.D;
+const shortHead = (text: string) => text.replace(/\s*\(.*\)\s*$/, "");
+
+// The forecast ring: three arcs sized by probability, starting at twelve o'clock.
+const R = 54;
+const C = 2 * Math.PI * R;
+const GAP = 3;
+let start = 0;
+const arcs = pct
+  ? order.map((o) => {
+      const len = (pct[o] / 100) * C;
+      const arc = { o, dash: `${Math.max(len - GAP, 0.5)} ${C}`, offset: -start };
+      start += len;
+      return arc;
+    })
+  : [];
+// Graded on 90 minutes when a match went to extra time, so show that score here.
+const teamShort = (name: string) => (locale === "ko" ? koTeam(name, "short") : name.replace(/\s+(FC|IPark|Bluewings|Samsung)$/i, (m) => (/samsung|bluewings/i.test(m) ? " Samsung" : "")).trim());
+
+// Goals, from the published reports (data/matchGoals.ts), with each Seoul
+// scorer's running league count and the club's league scoring list after
+// this match. A playoff page shows the finished league list.
+const nameOf = (n: string) => (locale === "ko" ? goalNamesKo[n] ?? n : n);
+const hasGoalData = Object.prototype.hasOwnProperty.call(matchGoals, round);
+const goals: GoalRow[] = matchGoals[round] ?? [];
+const nthHere: number[] = [];
+const scorerTally = new Map<string, number>();
+for (const f of [...league].sort((a, b) => a.date.localeCompare(b.date))) {
+  (matchGoals[f.round] ?? []).forEach((g, i) => {
+    if (g[0] !== "S" || !g[2] || g[4] === "og") return;
+    const n = (scorerTally.get(g[2]) ?? 0) + 1;
+    scorerTally.set(g[2], n);
+    if (f.round === round) nthHere[i] = n;
+  });
+}
+const scorers = [...scorerTally].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
+const topCount = scorers[0]?.[1] ?? 1;
+const scoredHere = new Set(goals.filter((g) => g[0] === "S" && g[4] !== "og").map((g) => g[2]));
+const extraTime = /aet/i.test(fixture?.result ?? result);
+const span = extraTime ? 120 : 90;
+const timed = goals.length > 0 && goals.every((g) => minuteValue(g[1]) !== undefined);
+const xOf = (min: string) => 2 + (Math.min(minuteValue(min) ?? 0, span + 1) / (span + 1)) * 96;
+const ticks = extraTime ? [0, 45, 90, 105, 120] : [0, 45, 90];
+// Official ratings, man of the match and team stats (data/matchRatings.ts).
+const rt = matchRatings[round];
+const rName = (n: string) => (locale === "ko" ? ratingNamesKo[n] ?? goalNamesKo[n] ?? n : n);
+const band = (v: number) => (v >= 8 ? "r-top" : v >= 7 ? "r-good" : v >= 6 ? "r-mid" : "r-low");
+const statRows = rt
+  ? [rt.stats.possession, rt.stats.shots, rt.stats.onTarget, rt.stats.corners].map((pair, i) => ({ name: T.statNames[i], s: pair[0], o: pair[1], pct: i === 0 }))
+  : [];
+
+// The man of the match's first goal carries the badge in the goal list too.
+const momGoal = rt?.mom ? goals.findIndex((g) => g[2] === rt.mom![1] && g[4] !== "og" && (g[0] === "S") === (rt.mom![0] === "S")) : -1;
+
+// Minute labels that would collide on the line step up (Seoul) or down (opponent).
+const labelLevel: number[] = [];
+for (const side of ["S", "O"] as const) {
+  let lastX = -99;
+  let lastLv = 0;
+  goals.forEach((g, i) => {
+    if (g[0] !== side || !timed) return;
+    const x = xOf(g[1]);
+    lastLv = x - lastX < 6 ? lastLv + 1 : 0;
+    labelLevel[i] = lastLv;
+    lastX = x;
+  });
+}
+const maxLevel = Math.max(0, ...labelLevel.filter((n) => n !== undefined));
+const anyMinute = goals.some((g) => g[1]);
+const goalWho = (g: GoalRow) => (g[2] ? nameOf(g[2]) : g[4] === "og" ? T.kind.og : T.unnamed);
+const goalMeta = (g: GoalRow, i: number) =>
+  [
+    g[0] === "O" ? teamShort(opponent) : "",
+    g[4] && (g[2] || g[4] !== "og") ? T.kind[g[4]] : "",
+    g[3] ? `${T.assist} ${nameOf(g[3])}` : "",
+    nthHere[i] && isLeague ? T.nth(nthHere[i]) : "",
+  ].filter(Boolean);
+const goalAria = goals.map((g) => `${g[1] ? `${g[1]}′ ` : ""}${goalWho(g)} (${g[0] === "S" ? T.seoul : teamShort(opponent)})`).join(", ");
 ---
 
 <aside class="glance" aria-labelledby="glance-title">
-  <h2 id="glance-title" class="glance-title">{T.title}</h2>
-  <dl class="glance-facts">
-    <div><dt>{T.result}</dt><dd class="glance-score">{scoreLine(opponent, venue, result, locale)}</dd></div>
-    <div><dt>{T.when}</dt><dd>{whenText}</dd></div>
-    {pct && (
-      <div>
-        <dt>{T.forecast}</dt>
-        <dd>
-          {T.fc(pct.W, pct.D, pct.L)}{row?.brier !== undefined && <>, {T.score(num(row.brier))}</>}.
-          {" "}<a href={withBase(`${prefix}/forecasts`)}>{T.ledger} →</a>
-        </dd>
-      </div>
+  <h2 id="glance-title" class="sr-only">{T.title}</h2>
+
+  <div class={`glance-panel${pct && actual ? "" : " no-fc"}`}>
+    {hasGoalData && (
+      <section class="glance-goals">
+        <p class="glance-head">{T.goals}</p>
+        {goals.length === 0 ? (
+          <p class="goals-none">{T.noGoals}</p>
+        ) : (
+          <>
+            {timed && (
+              <div class="goal-line" style={`--lvmax:${maxLevel}`} role="img" aria-label={`${T.timeAria}: ${goalAria}`}>
+                <span class="gl-axis" aria-hidden="true"></span>
+                {extraTime && <span class="gl-et" style={`left:${xOf("90")}%;right:${100 - xOf("120")}%`} aria-hidden="true">{T.et}</span>}
+                {ticks.map((t) => <><span class="gl-notch" style={`left:${xOf(String(t))}%`} aria-hidden="true"></span><span class="gl-tick" style={`left:${xOf(String(t))}%`} aria-hidden="true">{t}′</span></>)}
+                {goals.map((g, i) => (
+                  <span class={`gl-mark ${g[0] === "S" ? "gl-s" : "gl-o"}`} style={`left:${xOf(g[1])}%;--lv:${labelLevel[i] ?? 0}`} aria-hidden="true"><b>{g[1]}′</b></span>
+                ))}
+              </div>
+            )}
+            <ol class={`goal-list${goals.length > 3 ? " is-long" : ""}${anyMinute ? "" : " no-min"}`}>
+              {goals.map((g, i) => (
+                <li class={`goal ${g[0] === "S" ? "goal-s" : "goal-o"}`}>
+                  {anyMinute && <span class="goal-min">{g[1] ? `${g[1]}′` : ""}</span>}
+                  <span class="goal-body">
+                    <span class="goal-who">{goalWho(g)}{momGoal === i && <span class="mom-badge" title={T.mom}>{T.momShort}</span>}</span>
+                    {goalMeta(g, i).length > 0 && <span class="goal-meta">{goalMeta(g, i).join(" · ")}</span>}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+      </section>
     )}
-  </dl>
+
+    {statRows.length > 0 && (
+      <section class="glance-stats">
+        <p class="glance-head">{T.stats}</p>
+        <div class="st-teams" aria-hidden="true"><span>{T.seoul}</span><span>{teamShort(opponent)}</span></div>
+        <dl class="st-list">
+          {statRows.map((r) => (
+            <div class="st-row">
+              <dt>{r.name}</dt>
+              <dd>
+                <span class="st-n st-s">{r.s}{r.pct && "%"}</span>
+                <span class="st-bar" aria-hidden="true"><i class="st-bs" style={`width:${(r.s / Math.max(1, r.s + r.o)) * 100}%`}></i><i class="st-bo"></i></span>
+                <span class="st-n st-o">{r.o}{r.pct && "%"}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    {pct && actual && (
+      <section class="glance-forecast">
+        <p class="glance-head">
+          {T.said}
+          {row?.afterNinety && <span class="fc-ninety">{T.ninety}</span>}
+        </p>
+        <div class="fc-wrap">
+          <svg class="fc-ring" viewBox="0 0 140 140" role="img" aria-label={`${order.map((o) => `${T.out[o]} ${pct[o]}%`).join(", ")}. ${T.happened}: ${T.out[actual]}.`}>
+            <circle cx="70" cy="70" r={R} class="fc-track" />
+            <g transform="rotate(-90 70 70)">
+              {arcs.map((a) => (
+                <circle cx="70" cy="70" r={R} class={`fc-arc fc-${a.o.toLowerCase()}${a.o === actual ? " is-actual" : ""}`} stroke-dasharray={a.dash} stroke-dashoffset={a.offset} />
+              ))}
+            </g>
+            <image href={withBase("/assets/crest.png")} x="44" y="44" width="52" height="52" />
+          </svg>
+          <ul class="fc-legend">
+            {order.map((o) => (
+              <li class={`fc-${o.toLowerCase()}${o === actual ? " is-actual" : ""}`}>
+                <span class="fc-pct">{pct[o]}<small>%</small></span>
+                <span class="fc-name">{T.seg[o]}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <a class="fc-ledger" href={withBase(`${prefix}/forecasts`)}>{T.ledger}</a>
+      </section>
+    )}
+
+    {scorers.length > 0 && (
+      <section class="glance-scorers">
+        <p class="glance-head">{isLeague ? T.scorers : T.scorersFinal}</p>
+        <ol class="sc-list">
+          {scorers.map(([n, c]) => (
+            <li class={scoredHere.has(n) ? "is-here" : ""}>
+              <span class="sc-name">{nameOf(n)}</span>
+              <span class="sc-bar" aria-hidden="true"><i style={`width:${(c / topCount) * 100}%`}></i></span>
+              <span class="sc-n">{c}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {league.length > 0 && (
+      <section class="glance-record">
+        <p class="glance-head">{isLeague ? T.record : T.finalRecord}</p>
+        <div class="season-row">
+          <p class="season-wdl">{T.wdl(tally.W, tally.D, tally.L)}</p>
+          <p class="season-sub"><strong>{T.pts(points)}</strong><span>{T.recSub(league.length)}</span></p>
+        </div>
+      </section>
+    )}
+
+    {lastFive.length > 0 && (
+      <section class="glance-form">
+        <p class="glance-head">{T.form}</p>
+        <ol class="form-trail" aria-label={T.formAria}>
+          {lastFive.map((f) => {
+            const o = outcomeOf(f.result) ?? "D";
+            return (
+              <li class={`form-step${f.round === round ? " is-this" : ""}`}>
+                <span class={`form-dot form-${o.toLowerCase()}`} aria-hidden="true">{T.letter[o]}</span>
+                <span class="form-opp" aria-hidden="true">{teamShort(f.opponent)}</span>
+                <span class="sr-only">{T.out[o]}, {f.opponent} {f.result}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    )}
+
+    {rt && rt.seoul.length > 0 && (
+      <section class="glance-ratings">
+        <p class="glance-head">{T.ratings}<span class="rt-src">{T.ratingsSrc}</span></p>
+        {rt.mom?.[0] === "O" && (
+          <p class="rt-mom-opp"><span class="mom-badge">{T.momShort}</span>{rName(rt.mom[1])}<span class="rt-opp-team">{teamShort(opponent)}</span></p>
+        )}
+        <ol class="rt-list" style={`--rows:${Math.ceil(rt.seoul.length / 3)}`}>
+          {rt.seoul.map(([n, v], i) => {
+            const isMom = rt.mom?.[0] === "S" && rt.mom[1] === n;
+            return (
+              <li class={`${i === 0 ? "is-top " : ""}${isMom ? "is-mom" : ""}`}>
+                <span class={`rt-val ${band(v)}`}>{v.toFixed(1)}</span>
+                <span class="rt-name">{rName(n)}</span>
+                {isMom && <span class="mom-badge" title={T.mom}>{T.momShort}</span>}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    )}
+  </div>
+
   {summary.length > 0 && (
     <ul class="glance-summary">
       {summary.map((line) => <li>{line}</li>)}
     </ul>
   )}
+
   {sections.length > 2 && (
-    <nav class="glance-toc" aria-label={T.contents}>
-      <p class="glance-toc-label">{T.contents}</p>
-      <ol>
-        {sections.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
-      </ol>
+    <nav class="glance-jump" aria-label={T.jump}>
+      <span class="glance-jump-label">{T.jump}</span>
+      <ul>
+        {sections.map((h) => <li><a href={`#${h.slug}`}>{shortHead(h.text)}</a></li>)}
+      </ul>
     </nav>
   )}
 </aside>
 
 <style>
-  .glance {
-    margin: 0 auto 2rem;
-    max-width: 46rem;
-    border-top: 3px solid var(--color-gold-light);
-    border-bottom: 1px solid var(--color-rule);
-    padding: 1rem 0 1.1rem;
+  .glance { max-width: 40rem; margin: 0 auto 2.5rem; font-family: var(--font-sans); }
+
+  /* One dark plate on the paper: navy, gold rule on top, three blocks. */
+  .glance-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    background:
+      radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--color-blue) 40%, transparent) 0, transparent 20rem),
+      var(--color-navy-deep);
+    border-top: 3px solid var(--color-gold);
+    color: #eef0fa;
   }
-  .glance-title {
-    font-size: 0.78rem;
-    font-weight: 900;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--color-gold-light);
+  .glance-panel > section { padding: 1.1rem 1.25rem; }
+  .glance-panel > section + section { border-top: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
+  @media (min-width: 620px) {
+    .glance-panel {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      grid-template-areas: "goals goals" "stats scorers" "fc record" "form form" "ratings ratings";
+    }
+    .glance-goals { grid-area: goals; }
+    .glance-forecast { grid-area: fc; }
+    .glance-scorers { grid-area: scorers; }
+    .glance-record { grid-area: record; }
+    .glance-form { grid-area: form; }
+    .glance-ratings { grid-area: ratings; }
+    .glance-stats { grid-area: stats; }
+    .glance-panel.no-fc { grid-template-areas: "goals goals" "stats scorers" "form record" "ratings ratings"; }
+    .glance-panel > section + section { border-top: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
+    .glance-scorers, .glance-record { border-left: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
   }
-  .glance-facts { margin-top: 0.6rem; display: grid; gap: 0.45rem; }
-  .glance-facts > div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 0.75rem; }
-  .glance-facts dt { font-size: 0.8rem; font-weight: 800; color: var(--color-muted); }
-  .glance-facts dd { font-size: 0.95rem; line-height: 1.45; min-width: 0; }
-  .glance-facts a { color: var(--color-gold-light); font-weight: 800; text-decoration: none; white-space: nowrap; }
-  .glance-facts a:hover { text-decoration: underline; }
-  .glance-score { font-weight: 900; }
-  .glance-summary { margin-top: 0.8rem; padding-left: 1.1rem; list-style: disc; display: grid; gap: 0.3rem; font-size: 0.95rem; }
-  .glance-toc { margin-top: 0.9rem; }
-  .glance-toc-label { font-size: 0.78rem; font-weight: 800; color: var(--color-muted); }
-  .glance-toc ol { margin-top: 0.35rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; font-size: 0.85rem; counter-reset: toc; }
-  .glance-toc li { counter-increment: toc; }
-  .glance-toc li::before { content: counter(toc) ". "; color: var(--color-muted); }
-  .glance-toc a { color: var(--color-link); text-decoration: none; }
-  .glance-toc a:hover { text-decoration: underline; }
-  @media (max-width: 520px) {
-    .glance-facts > div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+
+  /* Goals: a minute line (only when every minute is known), then the list. */
+  .goals-none { margin-top: 0.4rem; font-family: var(--font-news); font-size: 1.35rem; color: #c9cfe6; }
+  .goal-line { position: relative; height: calc(4.6rem + var(--lvmax, 0) * 1.7rem); margin: 0.4rem 0 0.6rem; }
+  .gl-axis { position: absolute; left: 2%; right: 2%; top: 50%; border-top: 1.5px solid color-mix(in srgb, #fff 28%, transparent); }
+  .gl-et { position: absolute; top: 50%; height: 1.1rem; background: color-mix(in srgb, #fff 6%, transparent); font-size: 0.6rem; line-height: 1.1rem; text-align: center; color: #a8aec9; }
+  .gl-notch { position: absolute; top: calc(50% - 0.3rem); height: 0.6rem; border-left: 1px solid color-mix(in srgb, #fff 30%, transparent); }
+  .gl-tick { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 0.62rem; line-height: 1; color: #8d94b3; font-variant-numeric: tabular-nums; }
+  .gl-mark { position: absolute; width: 0.8rem; height: 0.8rem; margin-left: -0.4rem; border-radius: 50%; top: calc(50% - 0.4rem); }
+  .gl-mark b { position: absolute; left: 50%; transform: translateX(-50%); font-size: 0.66rem; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .gl-s { background: #d4a872; box-shadow: 0 0 0 2px var(--color-navy-deep); }
+  .gl-s b { bottom: calc(1.05rem + var(--lv, 0) * 0.85rem); color: #e9cfa6; }
+  .gl-o { background: var(--color-navy-deep); border: 2px solid #ef7f8f; }
+  .gl-o b { top: calc(1.05rem + var(--lv, 0) * 0.85rem); color: #f3a3ae; }
+  .goal-list { list-style: none; margin: 0.35rem 0 0; padding: 0; display: grid; gap: 0.1rem 1.4rem; }
+  @media (min-width: 620px) { .goal-list.is-long { display: block; columns: 2; column-gap: 1.4rem; } .goal-list.is-long .goal { break-inside: avoid; margin-bottom: 0.1rem; } }
+  .goal { display: grid; grid-template-columns: 3.7rem minmax(0, 1fr); align-items: baseline; padding: 0.4rem 0 0.4rem 0.6rem; border-left: 3px solid #d4a872; }
+  .no-min .goal { grid-template-columns: minmax(0, 1fr); padding-left: 0.8rem; }
+  .goal-o { border-left-color: #ef7f8f; }
+  .goal-min { font-family: var(--font-news); font-size: 1.15rem; font-weight: 600; color: #e9cfa6; font-variant-numeric: lining-nums tabular-nums; }
+  .goal-o .goal-min { color: #f3a3ae; }
+  .goal-body { display: flex; flex-direction: column; min-width: 0; }
+  .goal-who .mom-badge { margin-left: 0.45rem; vertical-align: 0.15em; }
+  .goal-who { font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.25; }
+  .goal-o .goal-who { font-weight: 600; color: #d9dcec; }
+  .goal-meta { font-size: 0.74rem; color: #a8aec9; line-height: 1.35; }
+
+
+  /* Ratings: the league's 10-point scores, coloured by band; MOM gets the blue badge. */
+  .rt-src { margin-left: auto; font-size: 0.66rem; font-weight: 500; color: #8d94b3; }
+  .rt-list { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.35rem 1rem; }
+  @media (min-width: 620px) { .rt-list { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: column; grid-template-rows: repeat(var(--rows, 6), auto); } }
+  .rt-list li { display: flex; align-items: center; gap: 0.5rem; min-width: 0; font-size: 0.84rem; color: #d9dcec; }
+  .rt-val { flex: none; width: 2.3rem; padding: 0.12rem 0; text-align: center; font-size: 0.8rem; font-weight: 800; color: #0b1030; font-variant-numeric: tabular-nums; border-radius: 3px; }
+  .r-top { background: #4fa3f7; }
+  .r-good { background: #4cc38a; }
+  .r-mid { background: #f0a948; }
+  .r-low { background: #ef6f6f; }
+  .rt-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .rt-list li.is-top .rt-name, .rt-list li.is-mom .rt-name { color: #fff; font-weight: 700; }
+  .mom-badge { flex: none; display: inline-grid; place-items: center; padding: 0.08rem 0.32rem; border-radius: 3px; background: var(--color-gold); color: var(--color-navy-deep); font-size: 0.6rem; font-weight: 900; letter-spacing: 0.04em; }
+  .rt-mom-opp { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.55rem; font-size: 0.84rem; color: #d9dcec; }
+  .rt-opp-team { color: #8d94b3; font-size: 0.76rem; }
+
+  /* Team stats: Seoul gold on the left, the opponent rose on the right. */
+  .st-teams { display: flex; justify-content: space-between; margin-top: 0.55rem; font-size: 0.7rem; font-weight: 700; color: #e9cfa6; }
+  .st-teams span + span { color: #f3a3ae; }
+  .st-list { margin: 0.3rem 0 0; display: grid; gap: 0.5rem; }
+  .st-row dt { font-size: 0.7rem; color: #a8aec9; text-align: center; }
+  .st-row dd { margin: 0.1rem 0 0; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) 2.6rem; align-items: center; gap: 0.5rem; }
+  .st-n { font-family: var(--font-news); font-size: 1.05rem; font-weight: 600; color: #fff; font-variant-numeric: lining-nums tabular-nums; }
+  .st-o { text-align: right; }
+  .st-bar { display: flex; height: 0.45rem; background: color-mix(in srgb, #ef7f8f 55%, transparent); }
+  .st-bs { display: block; height: 100%; background: #d4a872; border-right: 2px solid var(--color-navy-deep); }
+  /* League scorers after this match: name, bar, count; anyone who scored here in gold. */
+  .sc-list { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; gap: 0.42rem; }
+  .sc-list li { display: grid; grid-template-columns: minmax(0, 7.2rem) minmax(0, 1fr) 1.8rem; align-items: center; gap: 0.6rem; font-size: 0.84rem; color: #c9cfe6; }
+  .sc-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sc-bar { height: 0.5rem; background: color-mix(in srgb, #fff 6%, transparent); }
+  .sc-bar i { display: block; height: 100%; background: color-mix(in srgb, #9aa3c7 70%, transparent); }
+  .sc-n { text-align: right; font-family: var(--font-news); font-size: 1.1rem; font-weight: 600; color: #fff; font-variant-numeric: lining-nums tabular-nums; }
+  .sc-list li.is-here { color: #fff; font-weight: 700; }
+  .sc-list li.is-here .sc-bar i { background: #d4a872; }
+  .sc-list li.is-here .sc-n { color: #e9cfa6; }
+  .glance-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; font-size: 0.78rem; font-weight: 700; color: var(--color-gold-light); }
+
+  /* Forecast: a ring with the crest in it; the outcome that happened is the solid arc. */
+  .fc-wrap { display: flex; align-items: center; gap: 1.1rem; margin-top: 0.7rem; }
+  .fc-ring { flex: none; width: 6.2rem; height: 6.2rem; }
+  .fc-track { fill: none; stroke: color-mix(in srgb, white 6%, transparent); stroke-width: 14; }
+  .fc-arc { fill: none; stroke: var(--c); stroke-width: 10; opacity: 0.28; }
+  .fc-arc.is-actual { stroke-width: 16; opacity: 1; }
+  .fc-w { --c: #d4a872; }
+  .fc-d { --c: #9aa3c7; }
+  .fc-l { --c: #ef7f8f; }
+  .fc-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .fc-legend li { display: flex; align-items: baseline; gap: 0.55rem; color: color-mix(in srgb, #eef0fa 42%, transparent); }
+  .fc-legend li.is-actual { color: var(--c); }
+  .fc-pct { min-width: 2.6ch; font-family: var(--font-news); font-size: 1.5rem; font-weight: 600; line-height: 1.1; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+  .fc-pct small { font-size: 0.6em; margin-left: 0.05em; }
+  .is-actual .fc-pct { font-size: 1.85rem; }
+  .fc-name { font-size: 0.82rem; font-weight: 700; }
+  .is-actual .fc-name { color: #fff; }
+  .fc-ninety { padding: 0 0.35rem; border: 1px solid color-mix(in srgb, #fff 30%, transparent); color: #c9cfe6; font-size: 0.68rem; }
+  .fc-ledger { display: inline-block; margin-top: 0.7rem; font-size: 0.78rem; font-weight: 700; color: #c9cfe6; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-gold) 55%, transparent); text-underline-offset: 3px; }
+  .fc-ledger:hover { color: #fff; }
+
+  /* Record: the number is the design. */
+  .glance-record { display: flex; flex-direction: column; justify-content: center; }
+  .season-wdl {
+    margin-top: 0.4rem;
+    font-family: var(--font-news);
+    font-size: clamp(2.4rem, 6vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: #fff;
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  :global(:lang(ko)) .season-wdl { font-family: var(--font-sans); font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+  .season-sub { margin-top: 0.5rem; display: flex; gap: 0.5rem; align-items: baseline; font-size: 0.82rem; color: #a8aec9; }
+  .season-sub strong { color: var(--color-gold-light); font-weight: 800; }
+  /* On a phone the block is full width: figures on the left, points and
+     matches stacked on the right, so the row is filled edge to edge. */
+  @media (max-width: 619px) {
+    .season-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-top: 0.4rem; }
+    .season-row .season-wdl { margin-top: 0; }
+    .season-sub { margin-top: 0; flex-direction: column; align-items: flex-end; gap: 0.15rem; text-align: right; }
+    .season-sub strong { font-family: var(--font-news); font-size: 1.6rem; font-weight: 600; line-height: 1; }
+    :global(:lang(ko)) .season-sub strong { font-family: var(--font-sans); font-size: 1.35rem; font-weight: 800; }
+  }
+
+  /* Form: five stones on a thread, each with the opponent under it; this match the big one. */
+  .form-trail { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0.9rem 0 0; padding: 0; list-style: none; }
+  .form-trail::before { content: ""; position: absolute; left: 10%; right: 10%; top: 1.3rem; border-top: 1px dashed color-mix(in srgb, var(--color-gold) 50%, transparent); }
+  .form-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; min-width: 0; }
+  .form-dot { display: grid; place-items: center; width: 2rem; height: 2rem; margin-top: 0.3rem; border-radius: 50%; font-size: 0.78rem; font-weight: 800; border: 1.5px solid transparent; }
+  .form-w { background: #d4a872; color: var(--color-navy-deep); }
+  .form-d { background: var(--color-navy-deep); color: #c9cfe6; border-color: #9aa3c7; }
+  .form-l { background: var(--color-navy-deep); color: #ef7f8f; border-color: #ef7f8f; }
+  .is-this .form-dot { width: 2.6rem; height: 2.6rem; margin-top: 0; font-size: 1rem; box-shadow: 0 0 0 3px var(--color-navy-deep), 0 0 0 4.5px var(--color-gold-light); }
+  .form-opp { max-width: 100%; font-size: 0.68rem; line-height: 1.2; text-align: center; color: #a8aec9; overflow-wrap: anywhere; }
+  .is-this .form-opp { color: #fff; font-weight: 700; }
+
+  .glance-summary { margin-top: 1rem; padding-left: 1.1rem; list-style: disc; display: grid; gap: 0.3rem; font-size: 0.95rem; color: var(--ed-ink, #16181f); }
+
+  /* Jump links: one quiet line on the paper, scrolls sideways on a phone. */
+  .glance-jump { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--ed-hair, #d9cfbe); font-size: 0.84rem; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .glance-jump::-webkit-scrollbar { display: none; }
+  .glance-jump-label { flex: none; font-weight: 700; color: var(--ed-muted, #5f6472); }
+  .glance-jump ul { display: flex; list-style: none; margin: 0; padding: 0; }
+  .glance-jump li + li::before { content: "·"; margin: 0 0.55rem; color: var(--ed-muted, #5f6472); }
+  .glance-jump a { color: var(--ed-link, #0b1752); text-decoration: none; }
+  .glance-jump a:hover { text-decoration: underline; text-decoration-color: var(--color-gold); text-underline-offset: 3px; }
+
+  @media (max-width: 619px) {
+    .glance { margin-inline: -1.15rem; }
+    .glance-jump { padding-inline: 1.15rem; }
   }
 </style>

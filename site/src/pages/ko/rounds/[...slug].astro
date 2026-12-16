@@ -31,7 +31,7 @@ const { title: pageTitle, description: pageDescription } = koDigestMeta(entry);
   ogType="article"
   publishedDate={entry.data.date.toISOString()}
 >
-  <article class="mx-auto max-w-5xl">
+  <article class="editorial-shell preview-article match-article mx-auto">
     <MatchArticleHeader
       slug={slug}
       season={entry.data.season}
@@ -56,10 +56,8 @@ const { title: pageTitle, description: pageDescription } = koDigestMeta(entry);
       summary={entry.data.summary}
     />
 
-    <div class="editorial-shell mx-auto">
-      <div class="prose-eland digest-body mx-auto">
-        <Content />
-      </div>
+    <div class="prose-eland digest-body">
+      <Content />
     </div>
   </article>
 
@@ -67,9 +65,8 @@ const { title: pageTitle, description: pageDescription } = koDigestMeta(entry);
 
   <MatchLinks locale="ko" round={entry.data.round} opponent={entry.data.opponent} current="review" />
 
-  <nav class="mx-auto mt-10 max-w-5xl border-t pt-6" style="border-color: var(--color-rule);">
-    <a href={withBase("/ko/rounds")} class="text-sm font-black no-underline transition-colors hover:text-white" style="color: var(--color-gold-light);">
-      ← 모든 라운드
+  <nav class="article-back">
+    <a href={withBase("/ko/rounds")}>모든 라운드
     </a>
   </nav>
 </BaseLayout>

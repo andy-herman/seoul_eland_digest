@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { withBase } from "./paths";
+import { keepFiguresTogether, plainText, tableLayout } from "./tableLayout.mjs";
 import { koreanPlayerName } from "./playerLocalisation";
 import { koTeam } from "./teamNamesKo";
 
@@ -503,10 +504,12 @@ function renderTable(lines: string[], options?: { hideForecastRead?: boolean; lo
   const filteredBody = options?.hideForecastRead
     ? body.filter((row) => !["forecast read", "leitura do modelo"].includes(row[0]?.trim().toLowerCase() || ""))
     : body;
-  return `<div class="preview-table-wrap"><table><thead><tr>${head
-    .map((cell) => `<th>${cell}</th>`)
+  const { cols, sticky } = tableLayout(head.map(plainText), filteredBody.map((row) => row.map(plainText)));
+  const cls = (i: number) => (cols[i] ? ` class="${cols[i]}"` : "");
+  return `<div class="table-scroll preview-table-wrap${cols.length >= 5 ? " is-wide" : ""}" tabindex="0" role="region" aria-label="${options?.locale === "ko" ? "표, 옆으로 넘겨 보기" : options?.locale === "pt" ? "Tabela, role para o lado" : "Table, scrolls sideways"}"><table class="data-table${sticky ? " sticky-first" : ""}"><thead><tr>${head
+    .map((cell, i) => `<th${cls(i)}>${cell}</th>`)
     .join("")}</tr></thead><tbody>${filteredBody
-    .map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`)
+    .map((row) => `<tr>${row.map((cell, i) => `<td${cls(i)}>${cols[i]?.startsWith("wrap") ? keepFiguresTogether(cell) : cell}</td>`).join("")}</tr>`)
     .join("")}</tbody></table></div>`;
 }
 
