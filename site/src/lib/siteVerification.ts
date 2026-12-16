@@ -4,7 +4,7 @@
 // - Bing Webmaster Tools: meta tag option (msvalidate.01); importing from Google Search Console also works
 // - Google Search Console: the Domain property is verified by the DNS TXT record, so this stays empty
 export const SITE_VERIFICATION = {
-  naver: "",
+  naver: "afa42ae3d5b9319447a9098295d4e6c7bb63e1a4",
   bing: "",
   google: "",
 } as const;
