@@ -1,0 +1,43 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import RoundArchive from "../../../components/RoundArchive.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import KoreanButton from "../../../components/KoreanButton.astro";
+import { withBase } from "../../../lib/paths";
+
+const digests = await getCollection("digestsPt");
+const latest = [...digests].sort((a, b) => b.data.season - a.data.season || b.data.round - a.data.round)[0];
+const season = latest?.data.season;
+const seasonDigests = digests.filter((d) => d.data.season === season);
+const tally = (k: string) => seasonDigests.filter((d) => d.data.result.trim().startsWith(k)).length;
+const record = season ? `Temporada ${season} · ${seasonDigests.length} relatos · ${tally("W")}V ${tally("D")}E ${tally("L")}D` : "";
+---
+
+<BaseLayout
+  title="Relatos do Seoul E-Land: todas as rodadas e resultados"
+  description="Todos os relatos de partidas do Seoul E-Land FC por temporada: o placar, os gols e o que cada resultado significou na briga pelo acesso."
+  lang="pt"
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">Relatos de partidas</p>
+      <h1 class="mt-3 text-[2.2rem] font-black uppercase leading-none tracking-tight sm:text-6xl">Todas as rodadas</h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        Um relato completo depois de cada jogo do Seoul E-Land na liga e nos playoffs, do mais recente ao mais antigo. Cada um traz o placar, os gols, os lances decisivos e o efeito do resultado na briga pelo acesso.
+      </p>
+      {season && (
+        <p class="hero-meta-line mt-4 text-sm font-black uppercase tracking-[0.14em]" style="color: var(--color-gold-light);">
+          {record}
+        </p>
+      )}
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/rounds" code="EN" label="English" ariaLabel="Read the rounds in English" hreflang="en" />
+        <KoreanButton />
+        <a href={withBase("/pt/matches")} class="text-sm font-black no-underline transition-colors hover:text-white" style="color: var(--color-muted);">Calendário e resultados →</a>
+      </div>
+    </div>
+  </section>
+
+  <RoundArchive locale="pt" digests={digests} />
+</BaseLayout>

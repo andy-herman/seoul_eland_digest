@@ -1,0 +1,64 @@
+---
+// Every match report, grouped by season. This used to be the bottom half of the
+// homepage; it now has its own page at /rounds (and /pt/rounds, /ko/rounds) so
+// the front page can carry articles and sections instead of 36 score cards.
+import DigestCard from "./DigestCard.astro";
+import type { Locale } from "../lib/i18n";
+
+interface Props {
+  locale?: Locale;
+  digests: any[];
+  /** Show only the newest N reports, without season headings (homepage use). */
+  limit?: number;
+}
+
+const { locale = "en", digests, limit } = Astro.props;
+const prefix = locale === "en" ? "" : `/${locale}`;
+const sorted = [...digests].sort(
+  (a, b) => b.data.season - a.data.season || b.data.round - a.data.round,
+);
+const seasons = [...new Set(sorted.map((d) => d.data.season))].sort((a, b) => b - a);
+
+const T = {
+  en: { eyebrow: "Round archive", season: (s: number) => `Season ${s}`, count: (n: number) => `${n} match reports` },
+  pt: { eyebrow: "Arquivo de rodadas", season: (s: number) => `Temporada ${s}`, count: (n: number) => `${n} relatos de partidas` },
+  ko: { eyebrow: "라운드 리뷰 아카이브", season: (s: number) => `${s}시즌`, count: (n: number) => `경기 리뷰 ${n}편` },
+}[locale];
+
+const card = (d: any) => ({
+  href: `${prefix}/rounds/${d.id.replace(/\.md$/, "")}`,
+  round: d.data.round,
+  stage: d.data.stage,
+  date: d.data.date,
+  opponent: d.data.opponent,
+  venue: d.data.venue,
+  result: d.data.result,
+  locale,
+});
+---
+
+{limit ? (
+  <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    {sorted.slice(0, limit).map((d) => <DigestCard {...card(d)} />)}
+  </div>
+) : (
+  seasons.map((season) => {
+    const seasonDigests = sorted.filter((d) => d.data.season === season);
+    return (
+      <section class="mb-12" aria-labelledby={`${locale}-season-${season}`}>
+        <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p class="eyebrow">{T.eyebrow}</p>
+            <h2 id={`${locale}-season-${season}`} class="mt-2 text-3xl font-black tracking-tight">{T.season(season)}</h2>
+          </div>
+          <p class="text-sm font-bold uppercase tracking-[0.14em]" style="color: var(--color-muted);">
+            {T.count(seasonDigests.length)}
+          </p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {seasonDigests.map((d) => <DigestCard {...card(d)} />)}
+        </div>
+      </section>
+    );
+  })
+)}
