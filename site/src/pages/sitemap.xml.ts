@@ -37,6 +37,8 @@ const STATIC_PATHS = [
   "/play/yut-nori",
   "/play/tifo-master",
   "/play/k-league-clash",
+  "/play/bank-shot",
+  "/play/squad-drop",
   "/play/defend-mokdong",
   "/play/quiz-night",
   "/play/keepy-uppy",
@@ -80,6 +82,8 @@ const STATIC_PATHS = [
   "/pt/play/yut-nori",
   "/pt/play/tifo-master",
   "/pt/play/k-league-clash",
+  "/pt/play/bank-shot",
+  "/pt/play/squad-drop",
   "/pt/play/defend-mokdong",
   "/pt/play/quiz-night",
   "/pt/play/keepy-uppy",
@@ -97,6 +101,8 @@ const STATIC_PATHS = [
   "/ko/players",
   "/ko/play",
   "/ko/play/k-league-clash",
+  "/ko/play/bank-shot",
+  "/ko/play/squad-drop",
 ];
 
 export async function GET(context: APIContext) {

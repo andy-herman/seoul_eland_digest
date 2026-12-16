@@ -1,6 +1,7 @@
 ---
 import TranslateButton from "./TranslateButton.astro";
 import { withBase } from "../lib/paths";
+import { catalog, games as stickerGames } from "../sticker/copy";
 
 interface Props {
   locale?: "en" | "pt" | "ko";
@@ -10,13 +11,13 @@ const { locale = "en" } = Astro.props;
 const isPortuguese = locale === "pt";
 const isKorean = locale === "ko";
 const prefix = isKorean ? "/ko" : isPortuguese ? "/pt" : "";
-const KOREAN_GAME_PAGES = new Set<string>(["k-league-clash"]);
+const KOREAN_GAME_PAGES = new Set<string>(["k-league-clash", ...stickerGames]);
 
 const copy = isKorean
   ? {
       eyebrow: "서울 이랜드 아케이드",
       heading: "K League Clash TCG & 목동 아케이드",
-      intro: "대표 카드 게임 K League Clash TCG(112장)를 중심으로 서울 이랜드 마스코트·선수단 아케이드 6종을 한곳에 모았습니다. 기사를 읽고 댓글을 남기면 무료 미스터리 팩도 적립됩니다.",
+      intro: "K League Clash TCG와 서울 이랜드 선수단, 마스코트가 등장하는 게임을 한곳에 모았습니다. 기사를 읽고 댓글을 남기면 무료 미스터리 팩도 적립됩니다.",
       englishBadge: "영어",
       newBadge: "신규",
       featuredEyebrow: "★ 대표 게임 · 112장 90분 TCG · PvP",
@@ -27,8 +28,8 @@ const copy = isKorean
       featuredPills: ["112장 홀로그램 카드", "한국어 완전 지원", "서포터즈 드럼·레울샵·클래식 킷", "기사 읽기·댓글 팩 보상"],
       featuredCta: "미스터리 팩 뜯고 시작하기",
       featuredNote: "무료 스타터 팩 2개 즉시 지급 · 한국어판",
-      coreHeading: "목동 아케이드 베스트 6",
-      coreSub: "K League Clash와 함께 즐기기 좋은 대표 마스코트·선수단 게임 6종입니다.",
+      coreHeading: "목동 아케이드",
+      coreSub: "뱅크샷 FC에서는 벽을 이용해 골을 넣고, 스쿼드 드롭에서는 같은 선수 스티커를 합쳐 보세요.",
       vaultHeading: "클래식·실험 미니게임 아카이브",
       vaultSub: "이전에 공개된 미니게임 8종도 언제든 플레이할 수 있습니다.",
       play: "게임 열기",
@@ -42,7 +43,7 @@ const copy = isKorean
     ? {
       eyebrow: "Fliperama do Seoul E-Land",
       heading: "K League Clash TCG e o Fliperama de Mokdong",
-      intro: "Nosso jogo principal de cartas colecionáveis com pacotes misteriosos, acompanhado pelos 6 melhores jogos dos mascotes e do elenco 2026. Leia matérias e comente no site para ganhar pacotes grátis.",
+      intro: "Abra pacotes misteriosos no K League Clash TCG ou jogue com os mascotes e o elenco de 2026. Leia matérias e comente no site para ganhar pacotes grátis.",
       newBadge: "Novo",
       featuredEyebrow: "★ DESTAQUE · TCG DE 112 CARTAS · PVP",
       featuredTitle: "K LEAGUE CLASH",
@@ -53,7 +54,7 @@ const copy = isKorean
       featuredCta: "Abrir Pacotes e Jogar",
       featuredNote: "2 Pacotes Misteriosos grátis para começar",
       coreHeading: "Mais no Fliperama de Mokdong",
-      coreSub: "Seis jogos essenciais com o elenco real de 2026, os mascotes da K League 2 e as músicas do clube.",
+      coreSub: "Use as tabelas para marcar no Tabela FC ou combine figurinhas do elenco no Dupla de Craques.",
       vaultHeading: "Arquivo Clássico e Experimental",
       vaultSub: "Outros 8 minijogos anteriores seguem disponíveis aqui se quiser revisitar.",
       play: "Jogar",
@@ -66,7 +67,7 @@ const copy = isKorean
     : {
       eyebrow: "Seoul E-Land Arcade",
       heading: "K League Clash TCG & the Mokdong Arcade",
-      intro: "Headlined by our 112-card trading card game with mystery foil packs, Away Kit alternates, classic club gear and PvP, plus six hand-picked companion games. Reading articles and leaving comments earns free packs.",
+      intro: "Open mystery packs in K League Clash TCG or play alongside the 2026 squad and club mascots. Read articles and leave comments to earn free packs.",
       newBadge: "New",
       featuredEyebrow: "★ FLAGSHIP GAME · 112-CARD TCG · PVP",
       featuredTitle: "K LEAGUE CLASH",
@@ -77,7 +78,7 @@ const copy = isKorean
       featuredCta: "Rip Mystery Packs & Play",
       featuredNote: "Starts with 2 free Mystery Packs",
       coreHeading: "More from the Mokdong Arcade",
-      coreSub: "Six standout companion games across five-a-side football, tower defense, kart racing, daily trivia, rhythm and physics.",
+      coreSub: "Bend a pass around a bumper in Bank Shot FC or pair up player stickers in Squad Drop.",
       vaultHeading: "Classic & Experimental Mini-Games",
       vaultSub: "Eight earlier arcade experiments kept here for returning players.",
       play: "Play",
@@ -171,6 +172,14 @@ function gameHref(slug: string) {
 }
 
 const games = [
+  ...stickerGames.map(slug => ({
+    slug,
+    href: gameHref(slug),
+    isNew: true,
+    ...catalog[locale][slug],
+    art: [{ src: withBase(`/play/sticker/${slug}.webp`), cls: "games-art-cover", w: 780, h: 344 }],
+    accent: slug,
+  })),
   {
     slug: "k-league-clash",
     href: gameHref("k-league-clash"),
@@ -359,25 +368,18 @@ const games = [
     accent: "party",
   },
 ];
-const CORE_SLUGS = new Set([
+const coreSlugs: string[] = [
+  ...stickerGames,
   "head-to-head",
   "defend-mokdong",
   "mascot-kart",
   "quiz-night",
   "seoul-song",
   "keepy-uppy",
-]);
+];
+const coreGames = coreSlugs.map((slug) => games.find((g) => g.slug === slug)!);
 
-const coreGames = [
-  "head-to-head",
-  "defend-mokdong",
-  "mascot-kart",
-  "quiz-night",
-  "seoul-song",
-  "keepy-uppy",
-].map((slug) => games.find((g) => g.slug === slug)!);
-
-const archiveGames = games.filter((g) => g.slug !== "k-league-clash" && !CORE_SLUGS.has(g.slug));
+const archiveGames = games.filter((g) => g.slug !== "k-league-clash" && !coreSlugs.includes(g.slug));
 
 const clashHref = withBase(gameHref("k-league-clash"));
 const showcaseCards = [
@@ -479,7 +481,7 @@ const showcaseCards = [
     </a>
   </section>
 
-  <!-- Curated 6-Game Companion Arcade -->
+  <!-- Curated companion arcade -->
   <section class="arcade-section" aria-labelledby="arcade-core-heading">
     <div class="arcade-section-head">
       <h2 id="arcade-core-heading">{copy.coreHeading}</h2>

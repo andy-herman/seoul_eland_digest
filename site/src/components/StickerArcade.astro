@@ -1,0 +1,262 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { localePrefix, type Locale } from "../lib/i18n";
+import { withBase } from "../lib/paths";
+import { catalog, games, text, type Game } from "../sticker/copy";
+import { pitches, KICKS } from "../sticker/bank";
+import { capacity, tiers } from "../sticker/drop";
+import squad from "../h2h/squad.json";
+
+interface Props {
+  locale: Locale;
+  game: Game;
+}
+
+const { locale, game } = Astro.props;
+const bank = game === "bank-shot";
+const t = text(locale);
+const g = catalog[locale][game];
+const split = g.title.lastIndexOf(" ");
+const other = bank ? games[1] : games[0];
+const play = `${localePrefix[locale]}/play`;
+const src = (path: string) => withBase(`/play/${path}.webp`);
+const playerName = (num: number) => {
+  const p = squad.find(s => s.num === num)!;
+  return locale === "ko" ? p.ko : p.en;
+};
+const hero = bank ? 10 : 16;
+const controls = [
+  ["restart", t.restart, "M3 11a9 9 0 1 1 2 7M3 4v7h7"],
+  ["pause", t.pause, "M7 5h2v14H7zM15 5h2v14h-2z"],
+];
+---
+<BaseLayout lang={locale} title={`${g.title} | ${t.arcade} | Seoul E-Land Digest`} description={g.desc} ogImage={`/play/sticker/${game}.webp`}>
+  <div class="sa" data-sticker data-game={game} data-locale={locale} data-base={withBase("/play/")}>
+    <nav aria-label={t.arcade}>
+      <a href={withBase(play)}>← {t.arcade}</a>
+      <div class="languages">
+        {(["en", "pt", "ko"] as const).map(l => (
+          <a href={withBase(`${localePrefix[l]}/play/${game}`)} hreflang={l} lang={l} aria-current={locale === l ? "page" : undefined}>
+            {l === "ko" ? "한국어" : l.toUpperCase()}
+          </a>
+        ))}
+      </div>
+    </nav>
+    <section class:list={["arena", { drop: !bank }]} style={{ backgroundImage: `url("${src("sticker/night")}")` }} aria-label={g.title}>
+      <header>
+        <div class="crest">SEOUL E-LAND <span>★</span> FC</div>
+        <h1>{g.title.slice(0, split)} <em>{g.title.slice(split + 1)}</em></h1>
+        <div class="hero">
+          <img src={src(`h2h/stickers/${hero}-home`)} alt={playerName(hero)} />
+          <strong><i>#{hero}</i> {playerName(hero)}</strong>
+        </div>
+      </header>
+      <div class="control">
+        {controls.map(([action, label, path]) => (
+          <button type="button" data-action={action} title={label} aria-label={label} disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={path}/></svg>
+          </button>
+        ))}
+      </div>
+      <div class="machine">
+        <div class="scoreboard">
+          <span>{bank ? t.pitch : t.score}<b data-first>{bank ? "01" : "0"}</b></span>
+          <span>{bank ? t.kicks : t.upNext}<b data-second>{bank ? KICKS : ""}</b>
+            {!bank && <img data-next alt="" src={src(`h2h/heads/${tiers[1].num}`)} />}
+          </span>
+          <span>{bank ? t.team : t.best}<b data-third>{bank ? "0 / 1" : "0"}</b></span>
+        </div>
+        <div class="stage">
+          <canvas width="880" height="1120" tabindex="0" aria-label={`${g.title}. ${g.aim} ${t.keys}`} aria-describedby="sa-rules">{g.desc}</canvas>
+          <div class="veil" data-veil>
+            <div class="result">
+              <img src={src(`h2h/stickers/${bank ? 7 : 16}-home`)} alt="" />
+              <h2 data-banner aria-live="polite">{t.loading}</h2>
+              <p data-summary></p>
+              <button type="button" class="primary" data-action="primary" hidden></button>
+              <button type="button" data-action="secondary" hidden></button>
+            </div>
+          </div>
+        </div>
+        <div class="strip">
+          <p data-hint role="status">{g.aim}</p>
+          {!bank && <button type="button" data-action="clear" disabled>{t.clear} 0/{capacity}</button>}
+        </div>
+      </div>
+      <aside>
+        <div class="panel">
+          <h2>{bank ? t.levels : t.order}</h2>
+          {bank ? (
+            <div class="selection">
+              {pitches.map((_, i) => (
+                <button type="button" disabled data-pitch={i} aria-label={`${t.pitch} ${i+1}`} aria-pressed={i === 0}>
+                  {i + 1}<small aria-hidden="true">···</small>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <ol>
+              {tiers.map(({num, color}) => (
+                <li style={{ "--tint": color }} title={playerName(num)}>
+                  <img src={src(`h2h/heads/${num}`)} width="40" height="40" alt={playerName(num)} />
+                  <b>{num}</b>
+                </li>
+              ))}
+            </ol>
+          )}
+          <strong class="record">{bank ? `★ ${t.stars}` : t.daily} <b data-record></b></strong>
+          {!bank && <p>{t.reset}</p>}
+        </div>
+        <div class="panel" id="sa-rules">
+          <h2>{t.help}</h2>
+          <p>{g.rules}</p>
+          <p>{g.tip}</p>
+        </div>
+      </aside>
+    </section>
+    <p data-storage role="status" hidden>{t.notSaved}</p>
+    <footer>
+      <span>{t.keys}</span>
+      <a href={withBase(`${play}/${other}`)}>{catalog[locale][other].title} →</a>
+    </footer>
+  </div>
+  <script>
+    import { mount } from "../sticker/main";
+    for (const root of document.querySelectorAll<HTMLElement>("[data-sticker]")) mount(root);
+  </script>
+</BaseLayout>
+
+<style>
+  .sa { --ice: #89ffde; --ink: #0a133c; --yellow: #ffe073; margin-top: -1rem; color: #fff; }
+  .sa nav, .sa footer, .record, .strip, .languages, .control { display: flex; align-items: center; gap: .5rem; }
+  .sa nav, .sa footer, .record { justify-content: space-between; }
+  .sa nav { margin-bottom: .7rem; font-weight: 850; }
+  .sa a { color: #c8dbff; text-decoration: none; }
+  .sa a:hover { color: white; text-decoration: underline; }
+  .languages { gap: 0; border: 1px solid #ffffff33; padding: 3px; border-radius: 2rem; }
+  .languages a { font-size: .78rem; padding: .37rem .77rem; border-radius: 1rem; }
+  .languages a[aria-current] { background: #e9f1ff; color: var(--ink); }
+  .arena {
+    isolation: isolate; position: relative; overflow: hidden; border: 1px solid #778ae0; border-radius: 1.6rem;
+    display: grid; grid-template-columns: minmax(0,1fr) min(43%, 27.5rem, 56svh) minmax(0,1fr);
+    grid-template-rows: auto 1fr; grid-template-areas: "title game controls" "title game details";
+    padding: clamp(.85rem,2.1vw,1.6rem); gap: 1rem clamp(1rem,2.4vw,2rem); background: #29235a center/100% 100%;
+  }
+  .arena.drop { --ice: #ffcf81; }
+  .arena::before { content:""; position:absolute; inset:0; z-index:-1; background: linear-gradient(180deg,#070f3544 0%,transparent 42%,#080e33bf 88%,#080e33fa),linear-gradient(90deg,#0c0d382b,transparent 35%,#070c3340); }
+  .arena header { grid-area: title; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding: 2rem 0; min-width: 0; }
+  .crest { color: #fff; font-weight: 900; font-size: .79rem; letter-spacing:.14em; text-shadow:0 1px 4px #212343; }
+  .crest span { color: var(--yellow); }
+  h1 { position:relative; z-index:1; text-align:center; margin: .85rem -1rem auto; text-transform: uppercase; font-size: clamp(2rem, 4.3vw, 3.35rem); font-weight: 1000; letter-spacing: -.055em; line-height:.96; transform: rotate(-6deg) skewX(-9deg); text-shadow: 0 .09em 0 #10143b, 0 .15em 0 #261455, 0 .17em .27em #18174788; -webkit-text-stroke:.11em #11173e; paint-order: stroke fill; }
+  h1 em { display:block; font-size:1.46em; color:var(--ice); font-style: normal; }
+  [data-locale="pt"] h1 { font-size:clamp(1.5rem,3.2vw,2.65rem); }
+  [data-locale="pt"] .drop h1 em { font-size:1.12em; }
+  .hero { display:grid; justify-items:center; margin: 1.8rem auto 0; width:100%; }
+  .hero img { width:100%; height:clamp(11rem,26vw,18.5rem); object-fit:contain; filter:drop-shadow(0 8px 1px #08133288) drop-shadow(0 2px 18px #ffe6bb88); }
+  .hero strong { position:relative; transform:rotate(-4deg); margin-top:-.35rem; background:#ffefcd; color:#171942; border:3px solid #101437; border-radius:.6rem; padding:.29rem .85rem; font-size:clamp(.85rem,1.5vw,1.13rem); box-shadow:0 4px #101437; font-weight:1000; }
+  .hero i { color:#b10b40; margin-right:.2rem; }
+  .control { grid-area:controls; justify-content:center; }
+  .sa button { cursor:pointer; color:#fff; font-weight:850; background:#1f3071; border:1px solid #91a5e077; box-shadow:0 3px 0 #07133c; border-radius:.68rem; padding:.55rem .8rem; line-height:1.1; touch-action:manipulation; }
+  .sa button:disabled { opacity:.6; cursor:default; }
+  .sa button:enabled:hover { border-color:var(--ice); filter:brightness(1.15); }
+  .sa button:enabled:active { transform:translateY(2px); box-shadow:none; }
+  .sa :focus-visible { outline:3px solid var(--yellow); outline-offset:2px; }
+  .control button { display:grid; place-items:center; width:2.7rem; height:2.7rem; background:#0b1840d9; border-radius:50%; padding:0; position:relative; }
+  .machine { grid-area:game; min-width:0; width:100%; align-self:center; scroll-margin-top:5.25rem; border-radius:1.25rem; border:2px solid #839ef8; padding:0 6px; box-shadow:0 6px #0a1034, 0 15px 36px #0d113985, inset 0 2px #b7d2ff66; background:linear-gradient(125deg,#192964,#0c1231 48%,#202b5e); }
+  .scoreboard { display:flex; padding:.67rem 0; text-align:center; }
+  .scoreboard span { flex:1; color:#b3ccfa; font-size:.65rem; font-weight:850; letter-spacing:.12em; text-transform:uppercase; line-height:1.1; position:relative; }
+  .scoreboard span+span { border-left:1px solid #ffffff26; }
+  .scoreboard b { display:block; margin-top:.22rem; font-weight:950; font-size:1.36rem; letter-spacing:-.015em; font-variant-numeric:tabular-nums; color:white; }
+  .scoreboard span:first-child b { color:var(--ice); }
+  .scoreboard span:nth-child(2) b { color:var(--yellow); }
+  .drop .scoreboard span:nth-child(2) b { padding-left:1.7rem; font-size:1.08rem; margin-top:.4rem; }
+  .scoreboard img { position:absolute; width:1.75rem; height:1.75rem; object-fit:contain; right:51%; bottom:-.25rem; }
+  .stage { position:relative; }
+  canvas { display:block; width:100%; aspect-ratio:440/560; border-radius:.65rem; outline:1px solid #ffffff33; background:#152858; touch-action:none; cursor:crosshair; user-select:none; -webkit-user-select:none; }
+  .strip { min-height: 2.85rem; justify-content: center; padding:.3rem .15rem; }
+  .strip p { margin:0; font-size:clamp(.72rem,1.2vw,.87rem); font-weight:750; text-align:center; line-height:1.2; }
+  .strip button { flex:none; font-size:.78rem; padding:.56rem; }
+  .strip button:enabled, .sa .primary { background:var(--yellow); color:var(--ink); box-shadow:0 3px #ca7b3d; border-color:#fff3b6; }
+  aside { grid-area:details; display:flex; flex-direction:column; gap:1rem; justify-content:flex-end; }
+  .panel { background:linear-gradient(135deg,#112055f7,#0b1335f0); box-shadow:0 5px 0 #0a103555; border-radius:1.05rem; border:1px solid #b0c1ff70; padding:clamp(.8rem,1.5vw,1.1rem); }
+  h2 { margin:0; font-weight:950; font-size:1.08rem; line-height:1.15; letter-spacing:-.02em; }
+  .panel p { margin:.55rem 0 0; color:#dae4ff; line-height:1.4; font-size:clamp(.8rem,1.28vw,.93rem); text-wrap:pretty; }
+  .panel p+p { color:var(--ice); }
+  .selection, ol { display:grid; grid-template-columns:repeat(4,1fr); gap:.42rem; margin: .85rem 0; padding:0; list-style:none; }
+  .selection button { font-size:1rem; padding:.34rem 0 .21rem; min-height:2.75rem; }
+  .selection button[aria-pressed="true"] { background:var(--ice); color:#0a1542; }
+  small { display:block; font-size:.64rem; letter-spacing:.05em; height:.7rem; margin-top:.19rem; color:var(--yellow); }
+  .selection button[aria-pressed="true"] small { color:#0c4380; }
+  .record { font-size:.82rem; color:var(--yellow); }
+  ol li { position:relative; background:var(--tint); border:2px solid white; border-radius:50%; aspect-ratio:1; display:grid; place-items:center; }
+  ol img { width:85%; height:85%; object-fit:contain; }
+  ol b { position:absolute; right:-4px; bottom:-2px; line-height:1.4; text-align:center; border-radius:1em; min-width:1.45em; font-size:.7rem; background:#041538; }
+  .veil:not([hidden]) { display:grid; place-items:center; }
+  .veil { position:absolute; inset:0; border-radius:.65rem; background:#050e32b3; backdrop-filter:blur(3px); }
+  .result { width:82%; padding:1rem 1.2rem 1.45rem; border:2px solid #a8c2ff; border-radius:1.35rem; background:linear-gradient(160deg,#304897,#0d1546); text-align:center; box-shadow:0 8px 0 #040e32; }
+  .result img { height:clamp(72px,17vh,133px); width:100%; object-fit:contain; margin:-2.4rem auto .6rem; filter:drop-shadow(0 4px 3px #040e32bb); }
+  .result h2 { font-size:clamp(1.4rem,3vw,2rem); }
+  .result p { margin:.45rem 0; font-size:1.16rem; color:var(--yellow); font-weight:900; }
+  .result button { margin:.5rem .22rem 0; min-height:44px; }
+  .sa footer { font-size:.86rem; color:#aebcdd; margin-top:1rem; }
+  .sa footer a { flex-shrink:0; font-weight:800; }
+  @media(max-width:900px), (max-height:680px) {
+    .arena { grid-template-columns:minmax(0,1fr) minmax(0,min(55%,25rem)); grid-template-areas:"title game" "controls game" "details game"; grid-template-rows:auto auto 1fr; }
+    .arena header { flex-direction:row; justify-content:center; padding:0; align-self:center; }
+    .hero { width:4.75rem; margin:0 .5rem 0 0; order:-1; }
+    .hero img { height:5.8rem; }
+    .hero strong,.crest { display:none; }
+    h1, [data-locale="pt"] h1 { margin:0; font-size:clamp(1.2rem,3.7vw,2rem); }
+    aside { gap:.6rem; justify-content:center; }
+    .panel { padding:.75rem; }
+    .panel p { font-size:.82rem; }
+    ol li { max-width:55px; justify-self:center; width:100%; }
+    .sa footer { flex-wrap:wrap; }
+  }
+  @media(max-width:680px) {
+    .sa { margin:-.6rem -.6rem 0; }
+    .sa nav { font-size:.87rem; margin:0 .25rem .5rem; }
+    .arena { border-radius:1rem; padding:.55rem .45rem .85rem; grid-template-columns:1fr auto; grid-template-rows:auto auto auto; grid-template-areas:"title controls" "game game" "details details"; gap:.78rem .3rem; background-size:auto 660px; background-position:50% 0; background-repeat:no-repeat; }
+    .arena header { justify-content:flex-start; }
+    h1, [data-locale="pt"] h1 { font-size:clamp(1rem,4.55vw,1.45rem); }
+    .hero { width:clamp(2.1rem,11vw,3.5rem); margin-right:.2rem; }
+    .hero img { height:3.05rem; }
+    .control { gap:.25rem; }
+    .control button { height:2.75rem; width:2.75rem; }
+    .control svg { width:17px; }
+    .machine { max-width:min(26rem,max(17rem, (100svh - 14.5rem) * .786)); justify-self:center; padding:0 4px; }
+    .scoreboard { padding:.47rem 0; }
+    .scoreboard b { font-size:1.18rem; }
+    .scoreboard span { letter-spacing:.05em; }
+    .strip { min-height:2.5rem; }
+    .strip p { font-size:.77rem; }
+    aside { width:100%; max-width:26rem; justify-self:center; }
+    .panel { padding:.95rem; }
+    .panel p { font-size:.94rem; }
+    .selection { grid-template-columns:repeat(6,1fr); }
+    .sa footer { padding:0 .45rem; }
+  }
+  @media (orientation:landscape) and (max-height:650px) {
+    .arena { grid-template-columns:1fr auto auto; grid-template-areas:"title controls game" "details details game"; grid-template-rows:auto 1fr; gap:.65rem; padding:.6rem; }
+    .arena header { justify-content:flex-start; }
+    .hero { width:3rem; }
+    .hero img { height:3.5rem; }
+    h1, [data-locale="pt"] h1 { font-size:1.1rem; }
+    .machine { width:clamp(175px, (100svh - 10rem) * .786, 22rem); align-self:start; position:sticky; top:5.25rem; }
+    .arena { overflow:clip; }
+    .scoreboard { padding:.3rem 0; }
+    .scoreboard span { font-size:.55rem; letter-spacing:0; }
+    .scoreboard b, .drop .scoreboard span:nth-child(2) b { font-size:.9rem; }
+    .scoreboard img { width:1.35rem; height:1.35rem; }
+    .strip { min-height:1.8rem; }
+    .strip p { font-size:.68rem; }
+    .drop .strip p { display:none; }
+    .strip button { padding:.32rem; }
+    .result { width:94%; padding:.5rem; }
+    .result img { display:none; }
+    .result h2, .result p { font-size:1rem; }
+    .selection { grid-template-columns:repeat(6,1fr); gap:.32rem; }
+    .panel { padding:.65rem; }
+    aside { justify-content:flex-start; }
+  }
+</style>
