@@ -251,7 +251,7 @@ const readingOrder = [
   if (t.kind === "guide") {
     const link = guideLink(t.id);
     const entry = find(link.fallback ? enGuides : guides, t.id);
-    return entry ? { href: link.href, title: entry.data.title, dek: clip(entry.data.description), fallback: link.fallback, stickers: false } : undefined;
+    return entry ? { href: link.href, title: entry.data.title, dek: clip(entry.data.description), fallback: link.fallback, stickers: false, art: art(entry), artAlt: entry.data.artAlt } : undefined;
   }
   const entry = find(articles, t.id);
   return entry ? { href: href(`/articles/${t.id}`), title: entry.data.title, dek: clip(entry.data.description), fallback: false, stickers: Boolean(t.stickers) && !entry.data.art, art: art(entry), artAlt: entry.data.artAlt } : undefined;
@@ -623,6 +623,8 @@ const readingOrder = [
   .fp:lang(ko) .fp-river li a, .fp:lang(ko) .fp-reading li a { word-break: keep-all; }
 
   @media (max-width: 639px) {
+    .fp-reading li.fp-has-thumb { padding-right: 5rem; }
+    .fp-reading li.fp-has-thumb .fp-thumb { width: 4.25rem; }
     .fp-has-stickers { padding-right: 0 !important; min-height: 0; }
     .fp-stickers { position: static; display: block; margin-top: 0.6rem; height: 5.5rem; position: relative; }
   }
