@@ -13,6 +13,9 @@ import { getTeamProfiles } from "../lib/teamProfiles";
 
 const STATIC_PATHS = [
   "/",
+  "/rounds",
+  "/pt/rounds",
+  "/ko/rounds",
   "/matches",
   "/previews",
   "/tracker",

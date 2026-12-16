@@ -1,0 +1,515 @@
+---
+// The homepage, in all three languages. One component so EN, PT and KO stay
+// the same shape. The layout follows SITE_MODE (src/data/siteMode.ts):
+//
+//   offseason: masthead, lead story + latest river, start-here box,
+//              section boxes, playground + email. No score cards.
+//   inseason:  the same, plus the matchday card and forecast record up top
+//              and the six newest results under the section boxes.
+import { getCollection } from "astro:content";
+import MatchdayCard from "./MatchdayCard.astro";
+import ForecastSlot from "./ForecastSlot.astro";
+import SubscribeBox from "./SubscribeBox.astro";
+import TranslateButton from "./TranslateButton.astro";
+import KoreanButton from "./KoreanButton.astro";
+import RoundArchive from "./RoundArchive.astro";
+import { withBase } from "../lib/paths";
+import { formatDate, seriesKo, type Locale } from "../lib/i18n";
+import { safeGetCollection } from "../lib/safeContent";
+import { SITE_MODE } from "../data/siteMode";
+import { allFixtures, season } from "../data/matches";
+import { RUMOURS, LAST_CHECKED, expectedDepartures } from "../data/transferTracker";
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = "en" } = Astro.props;
+const inSeason = SITE_MODE === "inseason";
+const p = locale === "en" ? "" : `/${locale}`;
+const href = (path: string) => withBase(`${p}${path}`);
+
+const [articles, guides, digests] = await Promise.all([
+  locale === "ko" ? safeGetCollection("articlesKo") : getCollection(locale === "pt" ? "articlesPt" : "articles"),
+  locale === "ko" ? safeGetCollection("guidesKo") : getCollection(locale === "pt" ? "guidesPt" : "guides"),
+  locale === "ko" ? safeGetCollection("digestsKo") : getCollection(locale === "pt" ? "digestsPt" : "digests"),
+]);
+
+// Newest first. Same-day pieces fall back to the `order` field, as on /articles.
+const river = [...articles]
+  .filter((a: any) => a.data.series !== "Season Review")
+  .sort((a: any, b: any) => b.data.date.getTime() - a.data.date.getTime() || b.data.order - a.data.order);
+const lead = river[0];
+const latest = river.slice(1, 6);
+const slug = (entry: any) => entry.id.replace(/\.md$/, "");
+const guideIds = new Set(guides.map((g: any) => slug(g)));
+
+// A guide that has no translation yet links to the English page, labelled so.
+const guideLink = (id: string) =>
+  guideIds.has(id) ? { href: href(`/guides/${id}`), fallback: false } : { href: withBase(`/guides/${id}`), fallback: true };
+
+const series = (value: string) => {
+  if (locale === "ko") return seriesKo(value);
+  if (locale === "pt") {
+    const pt: Record<string, string> = {
+      Feature: "Reportagem",
+      "Promotion Race": "Briga pelo acesso",
+      "Season Review": "Avaliação da temporada",
+      "Season Preview": "Prévia da temporada",
+      "Chasing K1": "Rumo à K1",
+      "Chasing K1 Weekly": "Rumo à K1 · Semanal",
+    };
+    return pt[value] ?? value;
+  }
+  return value;
+};
+const shortDate = (d: Date) => formatDate(d, locale, { year: undefined, month: "short" });
+const longDate = (d: Date) => formatDate(d, locale, { year: undefined });
+
+// Season numbers come from the fixture list, the same source as /matches.
+const played = allFixtures.filter((m) => m.result !== "TBD");
+const count = (k: string) => played.filter((m) => m.result.trim().startsWith(k)).length;
+const [w, d, l] = [count("W"), count("D"), count("L")];
+
+const openRumours = RUMOURS.filter((r) => r.status === "open").length;
+const expected = Math.round(expectedDepartures());
+const gameCount = Object.keys(import.meta.glob("/src/pages/play/*.astro")).filter((f) => !f.endsWith("/index.astro")).length;
+
+const T = {
+  en: {
+    eyebrow: "Independent supporter publication",
+    tagline: inSeason
+      ? "Match reports, previews and a graded forecast for every Seoul E-Land game, in English."
+      : "Seoul E-Land FC in English. The 2026 season is over; the off-season starts here: the coach search, the transfer window, and the guides if you are new.",
+    support: "Support me",
+    leadKicker: "Lead story",
+    read: "Read",
+    latest: "Latest",
+    allArticles: "All articles",
+    startEyebrow: "New to Seoul E-Land?",
+    startHead: "Start here",
+    startLede: "Six reads that take you from never having heard of the club to knowing the squad, the stadium and why 2026 mattered.",
+    inEnglish: "in English",
+    transfersEyebrow: "Transfer tracker",
+    transfersHead: "Who stays, who goes",
+    transfersBody: `${openRumours} open rumours, each with its source. On our frozen forecast, about ${expected} players leave before round 1 of 2027. Last checked ${longDate(new Date(`${LAST_CHECKED}T00:00:00Z`))}.`,
+    transfersCta: "Open the tracker",
+    groundEyebrow: "Stadium and matchday",
+    groundHead: "Going to a game",
+    groundLinks: [
+      { id: "mokdong-stadium-matchday-guide", label: "Mokdong Stadium matchday guide" },
+      { id: "how-to-watch-k-league-2-abroad", label: "How to watch K League 2 from abroad" },
+    ],
+    fixtures: "Fixtures and results",
+    seasonEyebrow: `The ${season} season`,
+    seasonHead: `${w} wins, ${d} draws, ${l} losses`,
+    seasonBody: inSeason ? `${played.length} matches played so far. Every one has a full report.` : `${played.length} matches, from round 1 to the promotion playoff. Every one has a full report.`,
+    seasonLinks: [
+      { path: "/rounds", label: "Every match report" },
+      { path: "/articles/season-review", label: "The squad, graded" },
+      { path: "/tracker", label: "The promotion race" },
+      { path: "/forecasts", label: "How our forecasts did" },
+    ],
+    playEyebrow: "Playground",
+    playHead: "The Mokdong arcade",
+    playBody: `${gameCount} browser games with the mascots Leoul and Lenyang, plus a card game and quizzes. Free, no sign-up.`,
+    playCta: "Play",
+    recentEyebrow: "Latest results",
+    recentAll: "Every match report",
+  },
+  pt: {
+    eyebrow: "Publicação independente para torcedores",
+    tagline: inSeason
+      ? "Relatos, prévias e uma previsão avaliada para cada jogo do Seoul E-Land, em português."
+      : "O Seoul E-Land FC em português. A temporada 2026 acabou e a pré-temporada começa aqui: a busca por um técnico, a janela de transferências e os guias para quem está chegando.",
+    support: "Apoie o site",
+    leadKicker: "Destaque",
+    read: "Ler",
+    latest: "Mais recentes",
+    allArticles: "Todos os artigos",
+    startEyebrow: "Chegou agora ao Seoul E-Land?",
+    startHead: "Comece por aqui",
+    startLede: "Seis leituras para ir do zero a conhecer o elenco, o estádio e o que esteve em jogo em 2026.",
+    inEnglish: "em inglês",
+    transfersEyebrow: "Transferências",
+    transfersHead: "Quem fica, quem sai",
+    transfersBody: `${openRumours} rumores em aberto, cada um com a fonte. Pela nossa previsão congelada, cerca de ${expected} jogadores saem antes da 1ª rodada de 2027. Última checagem em ${longDate(new Date(`${LAST_CHECKED}T00:00:00Z`))}.`,
+    transfersCta: "Abrir o rastreador",
+    groundEyebrow: "Estádio e dia de jogo",
+    groundHead: "Indo ao jogo",
+    groundLinks: [
+      { id: "mokdong-stadium-matchday-guide", label: "Guia do Estádio de Mokdong" },
+      { id: "how-to-watch-k-league-2-abroad", label: "Como assistir à K League 2 de fora da Coreia" },
+    ],
+    fixtures: "Calendário e resultados",
+    seasonEyebrow: `A temporada ${season}`,
+    seasonHead: `${w} vitórias, ${d} empates, ${l} derrotas`,
+    seasonBody: inSeason ? `${played.length} jogos disputados até agora. Cada um tem um relato completo.` : `${played.length} jogos, da 1ª rodada ao playoff de acesso. Cada um tem um relato completo.`,
+    seasonLinks: [
+      { path: "/rounds", label: "Todos os relatos" },
+      { path: "/articles/season-review", label: "O elenco, com nota" },
+      { path: "/tracker", label: "A briga pelo acesso" },
+      { path: "/forecasts", label: "Como foram nossas previsões" },
+    ],
+    playEyebrow: "Diversão",
+    playHead: "O fliperama de Mokdong",
+    playBody: `${gameCount} jogos no navegador com os mascotes Leoul e Lenyang, além de um jogo de cartas e quizzes. Grátis e sem cadastro.`,
+    playCta: "Jogar",
+    recentEyebrow: "Últimos resultados",
+    recentAll: "Todos os relatos",
+  },
+  ko: {
+    eyebrow: "팬이 만드는 독립 매체",
+    tagline: inSeason
+      ? "서울 이랜드 모든 경기의 리뷰와 프리뷰, 그리고 채점하는 예측까지 한국어로 전한다."
+      : "2026시즌이 끝났다. 감독 선임, 이적 시장, 그리고 처음 온 팬을 위한 안내까지, 서울 이랜드의 비시즌은 여기서 시작한다.",
+    support: "후원하기",
+    leadKicker: "톱기사",
+    read: "읽기",
+    latest: "최신 기사",
+    allArticles: "기사 전체 보기",
+    startEyebrow: "서울 이랜드가 처음이라면",
+    startHead: "여기서 시작",
+    startLede: "구단 이름만 아는 사람도 선수단과 경기장, 2026시즌의 의미까지 알게 되는 여섯 편이다.",
+    inEnglish: "영문",
+    transfersEyebrow: "이적 트래커",
+    transfersHead: "누가 남고 누가 떠나나",
+    transfersBody: `출처를 단 이적설 ${openRumours}건이 아직 결론 나지 않았다. 고정 예측으로는 2027시즌 1라운드 전까지 약 ${expected}명이 떠난다. ${longDate(new Date(`${LAST_CHECKED}T00:00:00Z`))} 마지막 확인.`,
+    transfersCta: "트래커 보기",
+    groundEyebrow: "경기장·직관",
+    groundHead: "경기 보러 가기",
+    groundLinks: [
+      { id: "mokdong-stadium-matchday-guide", label: "목동 직관 가이드" },
+      { id: "how-to-watch-k-league-2-abroad", label: "해외에서 K리그2 보는 법" },
+    ],
+    fixtures: "일정·결과",
+    seasonEyebrow: `${season}시즌`,
+    seasonHead: `${w}승 ${d}무 ${l}패`,
+    seasonBody: inSeason ? `지금까지 ${played.length}경기를 치렀다. 경기마다 리뷰가 있다.` : `1라운드부터 승강 플레이오프까지 ${played.length}경기. 경기마다 리뷰가 있다.`,
+    seasonLinks: [
+      { path: "/rounds", label: "모든 경기 리뷰" },
+      { path: "/articles/season-review", label: "선수단 평가" },
+      { path: "/tracker", label: "승격 레이스" },
+      { path: "/forecasts", label: "예측 성적표" },
+    ],
+    playEyebrow: "놀이터",
+    playHead: "목동 게임 센터",
+    playBody: `마스코트 레울·레냥과 함께하는 브라우저 게임 ${gameCount}종에 카드 게임과 퀴즈까지. 무료이고 가입도 필요 없다.`,
+    playCta: "게임하기",
+    recentEyebrow: "최근 결과",
+    recentAll: "모든 경기 리뷰",
+  },
+}[locale];
+
+// Start-here tiles. Titles come from the content files where one exists, so a
+// retitled guide or article updates here too.
+// Short dek for the tiles: cut at a word (or, for Korean, any character) near 110.
+function clip(text: string, max = locale === "ko" ? 70 : 110) {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[,.;:]$/, "")}...`;
+}
+const find = (list: any[], id: string) => list.find((e) => slug(e) === id);
+const enGuides = locale === "en" ? guides : await getCollection("guides");
+const startTiles = [
+  { kind: "guide", id: "seoul-e-land-fc-explained" },
+  { kind: "page", path: "/players", label: { en: "Meet the squad", pt: "Conheça o elenco", ko: "선수단 소개" }[locale], dek: { en: "Every player: photo, number, position and season stats.", pt: "Todos os jogadores: foto, número, posição e números da temporada.", ko: "선수 전원의 사진, 등번호, 포지션, 시즌 기록." }[locale] },
+  { kind: "article", id: "2026-mokdongs-twin-cannons" },
+  { kind: "guide", id: "euller-the-left-foot-of-mokdong" },
+  { kind: "page", path: "/articles/season-review", label: { en: "The 2026 squad, graded", pt: "O elenco de 2026, com nota", ko: "2026시즌 선수단 평가" }[locale], dek: { en: "A grade and a short review for every player with ten or more league games.", pt: "Nota e avaliação curta para cada jogador com dez ou mais jogos na liga.", ko: "리그 10경기 이상 뛴 선수 모두에게 평점과 짧은 평을 붙였다." }[locale] },
+  { kind: "article", id: "2026-awards-winners" },
+].map((t: any) => {
+  if (t.kind === "page") return { href: href(t.path), title: t.label, dek: t.dek, fallback: false };
+  if (t.kind === "guide") {
+    const link = guideLink(t.id);
+    const entry = find(link.fallback ? enGuides : guides, t.id);
+    return { href: link.href, title: entry?.data.title ?? t.id, dek: entry?.data.description ?? "", fallback: link.fallback };
+  }
+  const entry = find(articles, t.id);
+  return entry ? { href: href(`/articles/${t.id}`), title: entry.data.title, dek: entry.data.description, fallback: false } : undefined;
+}).filter(Boolean).map((t: any) => ({ ...t, dek: clip(t.dek) })) as { href: string; title: string; dek: string; fallback: boolean }[];
+
+---
+
+<div class="hf">
+  <section class="supporter-panel hf-masthead mb-6 rounded-[1.5rem] sm:rounded-[2rem]">
+    <div class="relative grid min-w-0 gap-6 p-5 sm:p-8 lg:p-10" class:list={[inSeason && "lg:grid-cols-[1.15fr_0.85fr]"]}>
+      <div class="flex min-w-0 flex-col justify-center">
+        <p class="eyebrow">{T.eyebrow}</p>
+        <h1 class="mt-3 max-w-3xl text-[2.08rem] font-black uppercase leading-[0.95] tracking-tight min-[380px]:text-[2.45rem] sm:text-6xl">
+          Seoul E-Land Digest
+        </h1>
+        <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+          {T.tagline}
+        </p>
+        <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-6">
+          {locale === "en" && <TranslateButton href="/pt" code="PT" label="Português" ariaLabel="Read the Portuguese edition" />}
+          {locale === "en" && <KoreanButton />}
+          {locale === "pt" && <TranslateButton href="/" code="EN" label="English" ariaLabel="Read the English edition" hreflang="en" />}
+          {locale === "pt" && <KoreanButton />}
+          {locale === "ko" && <TranslateButton href="/" code="EN" label="영어" ariaLabel="영어판 보기" hreflang="en" />}
+          {locale === "ko" && <TranslateButton href="/pt" code="PT" label="포르투갈어" ariaLabel="포르투갈어판 보기" hreflang="pt" />}
+          <a href={href("/support")} class="support-link text-sm font-black no-underline transition-colors hover:text-white" style="color: var(--color-muted);">
+            {T.support} →
+          </a>
+        </div>
+      </div>
+      {inSeason && <MatchdayCard locale={locale} />}
+    </div>
+  </section>
+
+  {inSeason && (
+    <div class="mb-6">
+      <ForecastSlot locale={locale} />
+    </div>
+  )}
+
+  {lead && (
+    <section class="hf-front mb-6" aria-label={T.leadKicker}>
+      <a class="hf-lead" href={href(`/articles/${slug(lead)}`)}>
+        <p class="hf-kicker">{T.leadKicker} · {series(lead.data.series)} · {shortDate(lead.data.date)}</p>
+        <h2 class="hf-lead-title">{lead.data.title}</h2>
+        <p class="hf-lead-dek">{lead.data.description}</p>
+        <span class="hf-cta">{T.read} →</span>
+      </a>
+      <div class="hf-river">
+        <p class="hf-kicker">{T.latest}</p>
+        <ol>
+          {latest.map((a: any) => (
+            <li>
+              <a href={href(`/articles/${slug(a)}`)}>
+                <span class="hf-river-meta">{series(a.data.series)} · {shortDate(a.data.date)}</span>
+                <span class="hf-river-title">{a.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <a class="hf-cta" href={href("/articles")}>{T.allArticles} →</a>
+      </div>
+    </section>
+  )}
+
+  <section class="hf-box hf-start mb-6" aria-labelledby={`hf-start-${locale}`}>
+    <div class="hf-start-head">
+      <p class="hf-kicker">{T.startEyebrow}</p>
+      <h2 id={`hf-start-${locale}`} class="hf-head">{T.startHead}</h2>
+      <p class="hf-body">{T.startLede}</p>
+    </div>
+    <ul class="hf-start-grid">
+      {startTiles.map((tile, i) => (
+        <li>
+          <a href={tile.href}>
+            <span class="hf-start-num">{i + 1}</span>
+            <span class="hf-start-title">{tile.title}{tile.fallback && <span class="hf-lang-note"> ({T.inEnglish})</span>}</span>
+            <span class="hf-start-dek">{tile.dek}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <div class="hf-sections mb-6">
+    <section class="hf-box hf-transfers" aria-labelledby={`hf-tr-${locale}`}>
+      <p class="hf-kicker">{T.transfersEyebrow}</p>
+      <h2 id={`hf-tr-${locale}`} class="hf-head">{T.transfersHead}</h2>
+      <p class="hf-body">{T.transfersBody}</p>
+      <a class="hf-cta" href={href("/transfers")}>{T.transfersCta} →</a>
+    </section>
+
+    <section class="hf-box" aria-labelledby={`hf-gr-${locale}`}>
+      <p class="hf-kicker">{T.groundEyebrow}</p>
+      <h2 id={`hf-gr-${locale}`} class="hf-head">{T.groundHead}</h2>
+      <ul class="hf-links">
+        {T.groundLinks.map((g) => {
+          const link = guideLink(g.id);
+          return (
+            <li><a href={link.href}>{g.label}{link.fallback && <span class="hf-lang-note"> ({T.inEnglish})</span>}</a></li>
+          );
+        })}
+        <li><a href={href("/matches")}>{T.fixtures}</a></li>
+      </ul>
+    </section>
+
+    <section class="hf-box" aria-labelledby={`hf-se-${locale}`}>
+      <p class="hf-kicker">{T.seasonEyebrow}</p>
+      <h2 id={`hf-se-${locale}`} class="hf-head">{T.seasonHead}</h2>
+      <p class="hf-body">{T.seasonBody}</p>
+      <ul class="hf-links">
+        {T.seasonLinks.map((s) => <li><a href={href(s.path)}>{s.label}</a></li>)}
+      </ul>
+    </section>
+  </div>
+
+  {inSeason && digests.length > 0 && (
+    <section class="mb-8" aria-labelledby={`hf-recent-${locale}`}>
+      <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <h2 id={`hf-recent-${locale}`} class="eyebrow">{T.recentEyebrow}</h2>
+        <a class="hf-cta" href={href("/rounds")}>{T.recentAll} →</a>
+      </div>
+      <RoundArchive locale={locale} digests={digests} limit={6} />
+    </section>
+  )}
+
+  <div class="hf-bottom">
+    <a class="hf-box hf-play" href={href("/play")}>
+      <img src={withBase("/play/leoul-kick.webp")} alt="" width="96" height="96" loading="lazy" decoding="async" />
+      <span>
+        <span class="hf-kicker">{T.playEyebrow}</span>
+        <span class="hf-head hf-play-head">{T.playHead}</span>
+        <span class="hf-body">{T.playBody}</span>
+        <span class="hf-cta">{T.playCta} →</span>
+      </span>
+    </a>
+    <SubscribeBox locale={locale} source="home" />
+  </div>
+</div>
+
+<style>
+  .hf-box {
+    display: block;
+    min-width: 0;
+    border: 1px solid var(--color-rule);
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+    background: color-mix(in srgb, white 5%, transparent);
+  }
+  .hf-kicker {
+    display: block;
+    color: var(--color-gold-light);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  :global(:lang(ko)) .hf-kicker { letter-spacing: 0.02em; }
+  .hf-head {
+    display: block;
+    margin-top: 0.45rem;
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+  .hf-body {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--color-link);
+  }
+  .hf-cta {
+    display: inline-block;
+    margin-top: 0.75rem;
+    color: var(--color-gold-light);
+    font-weight: 800;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+  .hf-lang-note { color: var(--color-muted); font-weight: 600; font-size: 0.85em; }
+
+  /* Lead story and the dated river beside it. */
+  .hf-front {
+    display: grid;
+    gap: 1rem;
+  }
+  @media (min-width: 1024px) {
+    .hf-front { grid-template-columns: 1.6fr 1fr; }
+  }
+  .hf-lead {
+    display: block;
+    min-width: 0;
+    border-radius: 1.5rem;
+    padding: 1.5rem;
+    text-decoration: none;
+    color: var(--color-ink);
+    background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-blue) 100%);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 45%, var(--color-rule));
+    transition: transform 0.2s;
+  }
+  .hf-lead:hover { transform: translateY(-2px); }
+  @media (min-width: 640px) { .hf-lead { padding: 2rem; } }
+  .hf-lead-title {
+    margin-top: 0.75rem;
+    font-size: clamp(1.7rem, 4.2vw, 2.9rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+  .hf-lead-dek {
+    margin-top: 1rem;
+    max-width: 44rem;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--color-link);
+  }
+  .hf-river {
+    min-width: 0;
+    border-top: 3px solid var(--color-gold);
+    padding-top: 0.9rem;
+  }
+  .hf-river ol { list-style: none; margin: 0.4rem 0 0; padding: 0; }
+  .hf-river li { border-bottom: 1px solid var(--color-rule); }
+  .hf-river li a { display: block; padding: 0.75rem 0; text-decoration: none; color: var(--color-ink); }
+  .hf-river li a:hover .hf-river-title { color: var(--color-gold-light); }
+  .hf-river-meta { display: block; font-size: 0.72rem; font-weight: 700; color: var(--color-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  :global(:lang(ko)) .hf-river-meta { letter-spacing: normal; }
+  .hf-river-title { display: block; margin-top: 0.2rem; font-size: 1rem; font-weight: 800; line-height: 1.35; }
+
+  /* Start here. */
+  .hf-start { padding: 1.5rem; border-color: color-mix(in srgb, var(--color-gold) 35%, var(--color-rule)); }
+  .hf-start-head { max-width: 44rem; }
+  .hf-start-grid {
+    list-style: none;
+    margin: 1.1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  @media (min-width: 640px) { .hf-start-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .hf-start-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .hf-start-grid a {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    height: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, white 4%, transparent);
+    border: 1px solid var(--color-rule);
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+  .hf-start-grid a:hover { border-color: var(--color-gold); }
+  .hf-start-num { grid-row: span 2; font-size: 1.5rem; font-weight: 900; color: var(--color-gold); line-height: 1.1; }
+  .hf-start-title { font-weight: 800; line-height: 1.3; }
+  .hf-start-dek {
+    margin-top: 0.3rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--color-muted);
+  }
+  @media (max-width: 639px) {
+    .hf-start-dek { display: none; }
+    .hf-start-num { grid-row: auto; font-size: 1.2rem; }
+  }
+
+  /* Section boxes. */
+  .hf-sections { display: grid; gap: 1rem; }
+  @media (min-width: 768px) { .hf-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .hf-sections { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .hf-transfers { border-top: 3px solid var(--color-red); }
+  .hf-links { list-style: none; margin: 0.6rem 0 0; padding: 0; }
+  .hf-links li { border-top: 1px solid var(--color-rule); }
+  .hf-links a { display: block; padding: 0.55rem 0; font-weight: 700; font-size: 0.95rem; color: var(--color-ink); text-decoration: none; }
+  .hf-links a::after { content: " →"; color: var(--color-gold-light); }
+  .hf-links a:hover { color: var(--color-gold-light); }
+
+  /* Playground and email, last. */
+  .hf-bottom { display: grid; gap: 1rem; margin-bottom: 1rem; }
+  @media (min-width: 1024px) { .hf-bottom { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hf-play { display: flex; gap: 1rem; align-items: center; text-decoration: none; color: var(--color-ink); }
+  .hf-play img { width: 84px; height: 84px; object-fit: contain; flex: none; }
+  .hf-play:hover { border-color: var(--color-gold); }
+  .hf-play-head { font-size: 1.15rem; }
+</style>
