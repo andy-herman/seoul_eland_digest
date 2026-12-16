@@ -115,7 +115,7 @@ export function trimDek(dek, headline, locale = "en") {
   return out.length >= 30 ? out : undefined;
 }
 
-export function cardTree({ headline: rawHeadline, kicker, dek: rawDek, date, locale, mark }) {
+export function cardTree({ headline: rawHeadline, kicker, dek: rawDek, date, locale, mark, crests }) {
   const headline = keepHyphens(rawHeadline);
   const trimmed = trimDek(rawDek, rawHeadline, locale);
   const dek = trimmed && keepHyphens(trimmed);
@@ -132,10 +132,20 @@ export function cardTree({ headline: rawHeadline, kicker, dek: rawDek, date, loc
       el("div", { display: "flex", width: "100%", alignItems: "flex-start", justifyContent: "space-between" }, [
         el(
           "div",
-          { display: "flex", color: ACCENT, fontSize: 24, letterSpacing: locale === "ko" ? 0 : 3, textTransform: locale === "ko" ? "none" : "uppercase", maxWidth: 900 },
+          { display: "flex", color: ACCENT, fontSize: 24, letterSpacing: locale === "ko" ? 0 : 3, textTransform: locale === "ko" ? "none" : "uppercase", maxWidth: crests ? 820 : 900 },
           kicker,
         ),
-        { type: "img", props: { src: mark, width: 64, height: 64, style: { marginTop: -8 } } },
+        crests
+          ? el(
+              "div",
+              { display: "flex", alignItems: "center", marginTop: -14 },
+              [
+                { type: "img", props: { src: crests[0], width: 76, height: 76, style: { objectFit: "contain" } } },
+                el("div", { display: "flex", margin: "0 12px", fontFamily: "Newsreader", fontWeight: 600, fontSize: 24, color: MUTED }, "v"),
+                { type: "img", props: { src: crests[1], width: 76, height: 76, style: { objectFit: "contain" } } },
+              ],
+            )
+          : { type: "img", props: { src: mark, width: 64, height: 64, style: { marginTop: -8 } } },
       ]),
       el(
         "div",
@@ -173,6 +183,30 @@ async function loadAssets(root) {
   return { fonts, mark: `data:image/png;base64,${markPng.toString("base64")}` };
 }
 
+// Crests are rasterised once each (SVG or PNG from site/public) to 152px PNG
+// data URIs, trimmed to their own outline so every badge sits at the same size.
+const crestCache = new Map();
+async function crestData(root, path) {
+  if (!crestCache.has(path)) {
+    crestCache.set(
+      path,
+      (async () => {
+        try {
+          const png = await sharp(join(root, "public", path), { density: 300 })
+            .trim()
+            .resize(152, 152, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
+            .png()
+            .toBuffer();
+          return `data:image/png;base64,${png.toString("base64")}`;
+        } catch {
+          return undefined;
+        }
+      })(),
+    );
+  }
+  return crestCache.get(path);
+}
+
 export async function renderCard(data, assets) {
   const svg = await satori(cardTree({ ...data, mark: assets.mark }), { width: W, height: H, fonts: assets.fonts });
   return sharp(Buffer.from(svg)).png({ compressionLevel: 9, palette: true, quality: 90 }).toBuffer();
@@ -207,9 +241,12 @@ export default function shareCards({ base = "/" } = {}) {
           const pagePath = relative.replace(/^\/og/, "").replace(/\.png$/, "");
           const section = pagePath.replace(/^\/(pt|ko)\//, "/").split("/")[1];
           const { headline, kicker } = splitTitle(meta(html, "property", "og:title") ?? "", section);
+          const crestPaths = meta(html, "name", "share-crests")?.split("|");
+          const crests = crestPaths?.length === 2 ? await Promise.all(crestPaths.map((p) => crestData(root, p))) : undefined;
           jobs.push({
             out: join(outDir, relative),
             data: {
+              crests: crests?.every(Boolean) ? crests : undefined,
               headline,
               kicker: kicker ?? KICKERS[section]?.[locale] ?? "Seoul E-Land Digest",
               dek: meta(html, "name", "description"),

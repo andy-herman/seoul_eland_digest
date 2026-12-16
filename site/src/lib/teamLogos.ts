@@ -60,3 +60,16 @@ export function getTeamInitials(teamName: string) {
     .map((part) => part[0]?.toUpperCase())
     .join("");
 }
+
+/**
+ * Home and away crest paths (site-relative, without the base) for a Seoul
+ * E-Land match, for the share card. Undefined when either crest is missing or
+ * not served from this site, so the card falls back to the masthead mark.
+ */
+export function matchCrests(opponent?: string, venue?: string): [string, string] | undefined {
+  if (!opponent) return undefined;
+  const seoul = RAW_TEAM_LOGOS["Seoul E-Land FC"];
+  const other = TEAM_LOGOS[normaliseTeamName(opponent)];
+  if (!other || !other.startsWith("/")) return undefined;
+  return venue === "away" ? [other, seoul] : [seoul, other];
+}
