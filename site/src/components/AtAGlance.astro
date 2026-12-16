@@ -12,6 +12,7 @@ import { allFixtures } from "../data/matches";
 import { ledgerRowForRound, wholePercents } from "../lib/forecastLedger";
 import { koTeam } from "../lib/teamNamesKo";
 import { fixtures as leagueFixtures } from "../data/matches";
+import { matchGoals, goalNamesKo, minuteValue, type GoalRow } from "../data/matchGoals";
 
 interface Props {
   locale?: Locale;
@@ -51,6 +52,17 @@ const T = {
     finalRecord: "League season",
     recSub: (n: number) => `${n} matches`,
     jump: "Jump to",
+    goals: "Goals",
+    noGoals: "No goals",
+    seoul: "Seoul E-Land",
+    assist: "Assist",
+    kind: { pen: "Penalty", fk: "Free kick", og: "Own goal" },
+    unnamed: "Scorer not reported",
+    nth: (n: number) => `${n}${["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10 < 4 ? n % 10 : 0]} league goal`,
+    scorers: "League scorers",
+    scorersFinal: "League scorers, final",
+    et: "ET",
+    timeAria: "When the goals came",
   },
   pt: {
     title: "Em resumo",
@@ -69,6 +81,17 @@ const T = {
     finalRecord: "Campanha na liga",
     recSub: (n: number) => `${n} jogos`,
     jump: "Ir para",
+    goals: "Gols",
+    noGoals: "Sem gols",
+    seoul: "Seoul E-Land",
+    assist: "Assistência",
+    kind: { pen: "Pênalti", fk: "Falta", og: "Gol contra" },
+    unnamed: "Autor não informado",
+    nth: (n: number) => `${n}º gol na liga`,
+    scorers: "Artilheiros na liga",
+    scorersFinal: "Artilheiros na liga, final",
+    et: "Prorr.",
+    timeAria: "Quando saíram os gols",
   },
   ko: {
     title: "한눈에 보기",
@@ -87,6 +110,17 @@ const T = {
     finalRecord: "정규리그 최종 성적",
     recSub: (n: number) => `${n}경기`,
     jump: "바로 가기",
+    goals: "득점",
+    noGoals: "득점 없음",
+    seoul: "서울 이랜드",
+    assist: "도움",
+    kind: { pen: "페널티킥", fk: "프리킥", og: "자책골" },
+    unnamed: "득점자 미확인",
+    nth: (n: number) => `리그 ${n}호 골`,
+    scorers: "팀 리그 득점",
+    scorersFinal: "팀 리그 득점, 최종",
+    et: "연장",
+    timeAria: "득점 시간",
   },
 }[locale];
 
@@ -133,12 +167,94 @@ const arcs = pct
   : [];
 // Graded on 90 minutes when a match went to extra time, so show that score here.
 const teamShort = (name: string) => (locale === "ko" ? koTeam(name, "short") : name.replace(/\s+(FC|IPark|Bluewings|Samsung)$/i, (m) => (/samsung|bluewings/i.test(m) ? " Samsung" : "")).trim());
+
+// Goals, from the published reports (data/matchGoals.ts), with each Seoul
+// scorer's running league count and the club's league scoring list after
+// this match. A playoff page shows the finished league list.
+const nameOf = (n: string) => (locale === "ko" ? goalNamesKo[n] ?? n : n);
+const hasGoalData = Object.prototype.hasOwnProperty.call(matchGoals, round);
+const goals: GoalRow[] = matchGoals[round] ?? [];
+const nthHere: number[] = [];
+const scorerTally = new Map<string, number>();
+for (const f of [...league].sort((a, b) => a.date.localeCompare(b.date))) {
+  (matchGoals[f.round] ?? []).forEach((g, i) => {
+    if (g[0] !== "S" || !g[2] || g[4] === "og") return;
+    const n = (scorerTally.get(g[2]) ?? 0) + 1;
+    scorerTally.set(g[2], n);
+    if (f.round === round) nthHere[i] = n;
+  });
+}
+const scorers = [...scorerTally].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 5);
+const topCount = scorers[0]?.[1] ?? 1;
+const scoredHere = new Set(goals.filter((g) => g[0] === "S" && g[4] !== "og").map((g) => g[2]));
+const extraTime = /aet/i.test(fixture?.result ?? result);
+const span = extraTime ? 120 : 90;
+const timed = goals.length > 0 && goals.every((g) => minuteValue(g[1]) !== undefined);
+const xOf = (min: string) => 2 + (Math.min(minuteValue(min) ?? 0, span + 1) / (span + 1)) * 96;
+const ticks = extraTime ? [0, 45, 90, 105, 120] : [0, 45, 90];
+// Minute labels that would collide on the line step up (Seoul) or down (opponent).
+const labelLevel: number[] = [];
+for (const side of ["S", "O"] as const) {
+  let lastX = -99;
+  let lastLv = 0;
+  goals.forEach((g, i) => {
+    if (g[0] !== side || !timed) return;
+    const x = xOf(g[1]);
+    lastLv = x - lastX < 6 ? lastLv + 1 : 0;
+    labelLevel[i] = lastLv;
+    lastX = x;
+  });
+}
+const maxLevel = Math.max(0, ...labelLevel.filter((n) => n !== undefined));
+const anyMinute = goals.some((g) => g[1]);
+const goalWho = (g: GoalRow) => (g[2] ? nameOf(g[2]) : g[4] === "og" ? T.kind.og : T.unnamed);
+const goalMeta = (g: GoalRow, i: number) =>
+  [
+    g[0] === "O" ? teamShort(opponent) : "",
+    g[4] && (g[2] || g[4] !== "og") ? T.kind[g[4]] : "",
+    g[3] ? `${T.assist} ${nameOf(g[3])}` : "",
+    nthHere[i] && isLeague ? T.nth(nthHere[i]) : "",
+  ].filter(Boolean);
+const goalAria = goals.map((g) => `${g[1] ? `${g[1]}′ ` : ""}${goalWho(g)} (${g[0] === "S" ? T.seoul : teamShort(opponent)})`).join(", ");
 ---
 
 <aside class="glance" aria-labelledby="glance-title">
   <h2 id="glance-title" class="sr-only">{T.title}</h2>
 
-  <div class="glance-panel">
+  <div class={`glance-panel${pct && actual ? "" : " no-fc"}`}>
+    {hasGoalData && (
+      <section class="glance-goals">
+        <p class="glance-head">{T.goals}</p>
+        {goals.length === 0 ? (
+          <p class="goals-none">{T.noGoals}</p>
+        ) : (
+          <>
+            {timed && (
+              <div class="goal-line" style={`--lvmax:${maxLevel}`} role="img" aria-label={`${T.timeAria}: ${goalAria}`}>
+                <span class="gl-axis" aria-hidden="true"></span>
+                {extraTime && <span class="gl-et" style={`left:${xOf("90")}%;right:${100 - xOf("120")}%`} aria-hidden="true">{T.et}</span>}
+                {ticks.map((t) => <><span class="gl-notch" style={`left:${xOf(String(t))}%`} aria-hidden="true"></span><span class="gl-tick" style={`left:${xOf(String(t))}%`} aria-hidden="true">{t}′</span></>)}
+                {goals.map((g, i) => (
+                  <span class={`gl-mark ${g[0] === "S" ? "gl-s" : "gl-o"}`} style={`left:${xOf(g[1])}%;--lv:${labelLevel[i] ?? 0}`} aria-hidden="true"><b>{g[1]}′</b></span>
+                ))}
+              </div>
+            )}
+            <ol class={`goal-list${goals.length > 3 ? " is-long" : ""}${anyMinute ? "" : " no-min"}`}>
+              {goals.map((g, i) => (
+                <li class={`goal ${g[0] === "S" ? "goal-s" : "goal-o"}`}>
+                  {anyMinute && <span class="goal-min">{g[1] ? `${g[1]}′` : ""}</span>}
+                  <span class="goal-body">
+                    <span class="goal-who">{goalWho(g)}</span>
+                    {goalMeta(g, i).length > 0 && <span class="goal-meta">{goalMeta(g, i).join(" · ")}</span>}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </>
+        )}
+      </section>
+    )}
+
     {pct && actual && (
       <section class="glance-forecast">
         <p class="glance-head">
@@ -165,6 +281,21 @@ const teamShort = (name: string) => (locale === "ko" ? koTeam(name, "short") : n
           </ul>
         </div>
         <a class="fc-ledger" href={withBase(`${prefix}/forecasts`)}>{T.ledger}</a>
+      </section>
+    )}
+
+    {scorers.length > 0 && (
+      <section class="glance-scorers">
+        <p class="glance-head">{isLeague ? T.scorers : T.scorersFinal}</p>
+        <ol class="sc-list">
+          {scorers.map(([n, c]) => (
+            <li class={scoredHere.has(n) ? "is-here" : ""}>
+              <span class="sc-name">{nameOf(n)}</span>
+              <span class="sc-bar" aria-hidden="true"><i style={`width:${(c / topCount) * 100}%`}></i></span>
+              <span class="sc-n">{c}</span>
+            </li>
+          ))}
+        </ol>
       </section>
     )}
 
@@ -226,18 +357,64 @@ const teamShort = (name: string) => (locale === "ko" ? koTeam(name, "short") : n
     border-top: 3px solid var(--color-gold);
     color: #eef0fa;
   }
-  .glance-panel > section { padding: 1.35rem 1.4rem; }
+  .glance-panel > section { padding: 1.1rem 1.25rem; }
   .glance-panel > section + section { border-top: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
   @media (min-width: 620px) {
-    .glance-panel { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
-    .glance-record { border-top: 0 !important; border-left: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
-    .glance-form { grid-column: 1 / -1; }
+    .glance-panel {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      grid-template-areas: "goals goals" "fc scorers" "form record";
+    }
+    .glance-goals { grid-area: goals; }
+    .glance-forecast { grid-area: fc; }
+    .glance-scorers { grid-area: scorers; }
+    .glance-record { grid-area: record; }
+    .glance-form { grid-area: form; }
+    .glance-panel.no-fc { grid-template-areas: "goals goals" "scorers record" "form form"; }
+    .no-fc .glance-scorers { border-left: 0; }
+    .glance-panel > section + section { border-top: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
+    .glance-scorers, .glance-record { border-left: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
   }
+
+  /* Goals: a minute line (only when every minute is known), then the list. */
+  .goals-none { margin-top: 0.4rem; font-family: var(--font-news); font-size: 1.35rem; color: #c9cfe6; }
+  .goal-line { position: relative; height: calc(4.6rem + var(--lvmax, 0) * 1.7rem); margin: 0.4rem 0 0.6rem; }
+  .gl-axis { position: absolute; left: 2%; right: 2%; top: 50%; border-top: 1.5px solid color-mix(in srgb, #fff 28%, transparent); }
+  .gl-et { position: absolute; top: 50%; height: 1.1rem; background: color-mix(in srgb, #fff 6%, transparent); font-size: 0.6rem; line-height: 1.1rem; text-align: center; color: #a8aec9; }
+  .gl-notch { position: absolute; top: calc(50% - 0.3rem); height: 0.6rem; border-left: 1px solid color-mix(in srgb, #fff 30%, transparent); }
+  .gl-tick { position: absolute; bottom: 0; transform: translateX(-50%); font-size: 0.62rem; line-height: 1; color: #8d94b3; font-variant-numeric: tabular-nums; }
+  .gl-mark { position: absolute; width: 0.8rem; height: 0.8rem; margin-left: -0.4rem; border-radius: 50%; top: calc(50% - 0.4rem); }
+  .gl-mark b { position: absolute; left: 50%; transform: translateX(-50%); font-size: 0.66rem; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .gl-s { background: #d4a872; box-shadow: 0 0 0 2px var(--color-navy-deep); }
+  .gl-s b { bottom: calc(1.05rem + var(--lv, 0) * 0.85rem); color: #e9cfa6; }
+  .gl-o { background: var(--color-navy-deep); border: 2px solid #ef7f8f; }
+  .gl-o b { top: calc(1.05rem + var(--lv, 0) * 0.85rem); color: #f3a3ae; }
+  .goal-list { list-style: none; margin: 0.35rem 0 0; padding: 0; display: grid; gap: 0.1rem 1.4rem; }
+  @media (min-width: 620px) { .goal-list.is-long { display: block; columns: 2; column-gap: 1.4rem; } .goal-list.is-long .goal { break-inside: avoid; margin-bottom: 0.1rem; } }
+  .goal { display: grid; grid-template-columns: 3.7rem minmax(0, 1fr); align-items: baseline; padding: 0.4rem 0 0.4rem 0.6rem; border-left: 3px solid #d4a872; }
+  .no-min .goal { grid-template-columns: minmax(0, 1fr); padding-left: 0.8rem; }
+  .goal-o { border-left-color: #ef7f8f; }
+  .goal-min { font-family: var(--font-news); font-size: 1.15rem; font-weight: 600; color: #e9cfa6; font-variant-numeric: lining-nums tabular-nums; }
+  .goal-o .goal-min { color: #f3a3ae; }
+  .goal-body { display: flex; flex-direction: column; min-width: 0; }
+  .goal-who { font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.25; }
+  .goal-o .goal-who { font-weight: 600; color: #d9dcec; }
+  .goal-meta { font-size: 0.74rem; color: #a8aec9; line-height: 1.35; }
+
+  /* League scorers after this match: name, bar, count; anyone who scored here in gold. */
+  .sc-list { list-style: none; margin: 0.7rem 0 0; padding: 0; display: grid; gap: 0.42rem; }
+  .sc-list li { display: grid; grid-template-columns: minmax(0, 7.2rem) minmax(0, 1fr) 1.8rem; align-items: center; gap: 0.6rem; font-size: 0.84rem; color: #c9cfe6; }
+  .sc-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sc-bar { height: 0.5rem; background: color-mix(in srgb, #fff 6%, transparent); }
+  .sc-bar i { display: block; height: 100%; background: color-mix(in srgb, #9aa3c7 70%, transparent); }
+  .sc-n { text-align: right; font-family: var(--font-news); font-size: 1.1rem; font-weight: 600; color: #fff; font-variant-numeric: lining-nums tabular-nums; }
+  .sc-list li.is-here { color: #fff; font-weight: 700; }
+  .sc-list li.is-here .sc-bar i { background: #d4a872; }
+  .sc-list li.is-here .sc-n { color: #e9cfa6; }
   .glance-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; font-size: 0.78rem; font-weight: 700; color: var(--color-gold-light); }
 
   /* Forecast: a ring with the crest in it; the outcome that happened is the solid arc. */
-  .fc-wrap { display: flex; align-items: center; gap: 1.4rem; margin-top: 0.9rem; }
-  .fc-ring { flex: none; width: 7.5rem; height: 7.5rem; }
+  .fc-wrap { display: flex; align-items: center; gap: 1.1rem; margin-top: 0.7rem; }
+  .fc-ring { flex: none; width: 6.2rem; height: 6.2rem; }
   .fc-track { fill: none; stroke: color-mix(in srgb, white 6%, transparent); stroke-width: 14; }
   .fc-arc { fill: none; stroke: var(--c); stroke-width: 10; opacity: 0.28; }
   .fc-arc.is-actual { stroke-width: 16; opacity: 1; }
@@ -249,11 +426,11 @@ const teamShort = (name: string) => (locale === "ko" ? koTeam(name, "short") : n
   .fc-legend li.is-actual { color: var(--c); }
   .fc-pct { min-width: 2.6ch; font-family: var(--font-news); font-size: 1.5rem; font-weight: 600; line-height: 1.1; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
   .fc-pct small { font-size: 0.6em; margin-left: 0.05em; }
-  .is-actual .fc-pct { font-size: 2.1rem; }
+  .is-actual .fc-pct { font-size: 1.85rem; }
   .fc-name { font-size: 0.82rem; font-weight: 700; }
   .is-actual .fc-name { color: #fff; }
   .fc-ninety { padding: 0 0.35rem; border: 1px solid color-mix(in srgb, #fff 30%, transparent); color: #c9cfe6; font-size: 0.68rem; }
-  .fc-ledger { display: inline-block; margin-top: 1rem; font-size: 0.78rem; font-weight: 700; color: #c9cfe6; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-gold) 55%, transparent); text-underline-offset: 3px; }
+  .fc-ledger { display: inline-block; margin-top: 0.7rem; font-size: 0.78rem; font-weight: 700; color: #c9cfe6; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-gold) 55%, transparent); text-underline-offset: 3px; }
   .fc-ledger:hover { color: #fff; }
 
   /* Record: the number is the design. */
@@ -261,7 +438,7 @@ const teamShort = (name: string) => (locale === "ko" ? koTeam(name, "short") : n
   .season-wdl {
     margin-top: 0.4rem;
     font-family: var(--font-news);
-    font-size: clamp(2.6rem, 7vw, 3.2rem);
+    font-size: clamp(2.4rem, 6vw, 2.8rem);
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.015em;
