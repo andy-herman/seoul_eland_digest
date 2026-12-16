@@ -113,6 +113,9 @@ const articleSchema = z.object({
   part: z.string().optional(),
   /** Optional custom Open Graph preview image path under public/. */
   ogImage: z.string().optional(),
+  /** Optional illustration under public/, shown beside the piece on the homepage. */
+  art: z.string().optional(),
+  artAlt: z.string().optional(),
   order: z.number().default(0),
   tags: z.array(z.string()).default([]),
 });
