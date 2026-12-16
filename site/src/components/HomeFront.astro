@@ -16,6 +16,8 @@ import { safeGetCollection } from "../lib/safeContent";
 import { SITE_MODE } from "../data/siteMode";
 import { allFixtures, season } from "../data/matches";
 import { RUMOURS, LAST_CHECKED, expectedDepartures } from "../data/transferTracker";
+import { CLUB_RECORDS, RACE_STATUS, STANDINGS_AS_OF } from "../data/seasonRivals";
+import { koTeam } from "../lib/teamNamesKo";
 
 interface Props {
   locale?: Locale;
@@ -72,6 +74,23 @@ const openRumours = RUMOURS.filter((r) => r.status === "open").length;
 const expected = Math.round(expectedDepartures());
 const gameCount = Object.keys(import.meta.glob("/src/pages/play/*.astro")).filter((f) => !f.endsWith("/index.astro")).length;
 
+// The K League 2 table, ordered by the league's rule: points, then goals
+// scored, then goal difference.
+const SHORT: Record<string, string> = {
+  "suwon-samsung": "Suwon Samsung", "seoul-e-land": "Seoul E-Land", "suwon-fc": "Suwon FC", daegu: "Daegu",
+  hwaseong: "Hwaseong", "busan-ipark": "Busan", "chungnam-asan": "Chungnam Asan", gimpo: "Gimpo",
+  gyeongnam: "Gyeongnam", seongnam: "Seongnam", yongin: "Yongin", paju: "Paju", cheongju: "Cheongju",
+  cheonan: "Cheonan", ansan: "Ansan", jeonnam: "Jeonnam", gimhae: "Gimhae",
+};
+const table = CLUB_RECORDS.map((c) => ({
+  ...c,
+  label: locale === "ko" ? (c.slug === "seoul-e-land" ? "서울 이랜드" : koTeam(c.name, "short")) : (SHORT[c.slug] ?? c.name),
+  points: c.won * 3 + c.drawn,
+  gd: c.goalsFor - c.goalsAgainst,
+  status: RACE_STATUS[c.slug],
+})).sort((a, b) => b.points - a.points || b.goalsFor - a.goalsFor || b.gd - a.gd);
+const finalTable = /final/i.test(STANDINGS_AS_OF);
+
 const today = new Date();
 const edition = formatDate(today, locale, { weekday: "long" });
 const leadArt = lead?.data.art ? withBase(lead.data.art) : undefined;
@@ -112,6 +131,10 @@ const T = {
       { path: "/tracker", label: "The promotion race, week by week" },
       { path: "/forecasts", label: "How our forecasts did" },
     ],
+    tableCaption: finalTable ? "K League 2, final table" : `K League 2 table, ${STANDINGS_AS_OF}`,
+    cols: { club: "Club", w: "W", d: "D", l: "L", gf: "GF", ga: "GA", gd: "GD", pts: "Pts" },
+    colTitles: { w: "Won", d: "Drawn", l: "Lost", gf: "Goals for", ga: "Goals against", gd: "Goal difference", pts: "Points" },
+    tableKey: "Gold bar: promoted. Blue bar: into the playoffs.",
     recentHead: "Latest results",
     recentAll: "Every match report",
     stickerAlt: "Twin Cannons stickers for Euller (7) and Park Jae-yong (16)",
@@ -151,6 +174,10 @@ const T = {
       { path: "/tracker", label: "A briga pelo acesso, rodada a rodada" },
       { path: "/forecasts", label: "Como foram nossas previsões" },
     ],
+    tableCaption: finalTable ? "K League 2, classificação final" : `Classificação da K League 2, ${STANDINGS_AS_OF}`,
+    cols: { club: "Clube", w: "V", d: "E", l: "D", gf: "GP", ga: "GC", gd: "SG", pts: "Pts" },
+    colTitles: { w: "Vitórias", d: "Empates", l: "Derrotas", gf: "Gols pró", ga: "Gols contra", gd: "Saldo de gols", pts: "Pontos" },
+    tableKey: "Barra dourada: acesso. Barra azul: playoffs.",
     recentHead: "Últimos resultados",
     recentAll: "Todos os relatos",
     stickerAlt: "Figurinhas dos Canhões de Mokdong: Euller (7) e Park Jae-yong (16)",
@@ -190,6 +217,10 @@ const T = {
       { path: "/tracker", label: "라운드별 승격 레이스" },
       { path: "/forecasts", label: "예측 성적표" },
     ],
+    tableCaption: finalTable ? "K리그2 최종 순위" : `K리그2 순위 (${STANDINGS_AS_OF})`,
+    cols: { club: "구단", w: "승", d: "무", l: "패", gf: "득", ga: "실", gd: "차", pts: "승점" },
+    colTitles: { w: "승", d: "무", l: "패", gf: "득점", ga: "실점", gd: "득실차", pts: "승점" },
+    tableKey: "금색 막대는 승격, 파란 막대는 플레이오프 진출.",
     recentHead: "최근 결과",
     recentAll: "모든 경기 리뷰",
     stickerAlt: "목동 쌍포 스티커: 에울레르(7)와 박재용(16)",
@@ -322,6 +353,32 @@ const readingOrder = [
       <section aria-labelledby={`fp-se-${locale}`}>
         <h2 id={`fp-se-${locale}`} class="fp-col-head">{T.seasonHead}</h2>
         <p>{T.seasonBody}</p>
+        <table class="fp-table">
+          <caption>{T.tableCaption}</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="fp-t-pos"><span class="sr-only">#</span></th>
+              <th scope="col" class="fp-t-club">{T.cols.club}</th>
+              {(["w", "d", "l", "gf", "ga", "gd", "pts"] as const).map((k) => <th scope="col"><abbr title={T.colTitles[k]}>{T.cols[k]}</abbr></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {table.map((c, i) => (
+              <tr class:list={[c.slug === "seoul-e-land" && "fp-t-us", c.status && `fp-t-${c.status}`]}>
+                <td class="fp-t-pos">{i + 1}</td>
+                <th scope="row" class="fp-t-club">{c.label}</th>
+                <td>{c.won}</td>
+                <td>{c.drawn}</td>
+                <td>{c.lost}</td>
+                <td>{c.goalsFor}</td>
+                <td>{c.goalsAgainst}</td>
+                <td>{c.gd > 0 ? `+${c.gd}` : c.gd}</td>
+                <td class="fp-t-pts">{c.points}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="fp-table-key">{T.tableKey}</p>
         <ul>
           {T.seasonLinks.map((s) => <li><a href={href(s.path)}>{s.label}</a></li>)}
         </ul>
@@ -511,6 +568,22 @@ const readingOrder = [
   .fp-standing li { padding: 0.3rem 0; font-size: 0.95rem; }
   .fp-standing li a { font-weight: 600; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
   .fp-standing li a:hover { text-decoration-color: currentColor; color: var(--color-gold-light); }
+
+  /* League table: plain figures, one rule per row, Seoul's row picked out. */
+  .fp-table { width: 100%; margin-top: 0.9rem; border-collapse: collapse; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+  .fp-table caption { caption-side: top; text-align: left; padding-bottom: 0.4rem; font-weight: 700; font-size: 0.85rem; color: var(--color-ink); }
+  .fp-table th, .fp-table td { padding: 0.28rem 0.2rem; text-align: right; border-bottom: 1px solid color-mix(in srgb, var(--color-rule) 70%, transparent); }
+  .fp-table thead th { font-weight: 600; color: var(--color-muted); border-bottom-color: var(--color-muted); }
+  .fp-table abbr { text-decoration: none; cursor: help; }
+  .fp-table .fp-t-pos { width: 1.6rem; padding-left: 0.35rem; text-align: left; color: var(--color-muted); }
+  .fp-table .fp-t-club { text-align: left; font-weight: 600; color: var(--color-link); white-space: nowrap; }
+  .fp-table .fp-t-pts { font-weight: 800; color: var(--color-ink); }
+  .fp-t-champions .fp-t-pos, .fp-t-promoted .fp-t-pos { box-shadow: inset 3px 0 0 var(--color-gold); }
+  .fp-t-playoffs .fp-t-pos { box-shadow: inset 3px 0 0 var(--color-blue-mid); }
+  .fp-t-us { background: color-mix(in srgb, var(--color-gold) 16%, transparent); }
+  .fp-t-us .fp-t-club, .fp-t-us td { color: var(--color-ink); font-weight: 800; }
+  .fp-table-key { margin-top: 0.4rem !important; font-size: 0.78rem !important; color: var(--color-muted) !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
 
   .fp-results { margin-top: 3rem; }
   .fp-results-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-bottom: 1rem; }
