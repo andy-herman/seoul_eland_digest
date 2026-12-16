@@ -1,4 +1,5 @@
 ---
+import { matchCrests } from "../../lib/teamLogos";
 import { showDek } from "../../lib/articleDek";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TranslateButton from "../../components/TranslateButton.astro";
@@ -41,6 +42,7 @@ const pageDescription = matchPreview ? previewDescription(preview.data, preview.
   title={pageTitle}
   description={pageDescription}
   ogType="article"
+  shareCrests={matchCrests(preview.data.opponent, preview.data.venue_for_seoul)}
   publishedDate={preview.data.date ? `${preview.data.date}T00:00:00Z` : undefined}
 >
   <article class="editorial-shell preview-article mx-auto">

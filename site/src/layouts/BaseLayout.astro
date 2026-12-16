@@ -28,9 +28,11 @@ interface Props {
   /** Optional robots directive (e.g. "noindex, nofollow" for /admin and /unsubscribe). */
   robots?: string;
   alternates?: AlternateLink[];
+  /** Home and away crests (site-relative) drawn on a match page's generated share card. */
+  shareCrests?: [string, string];
 }
 
-const { title, description, lang = "en", ogType = "website", publishedDate, modifiedDate, ogImage: ogImageProp, robots, alternates } = Astro.props;
+const { title, description, lang = "en", ogType = "website", publishedDate, modifiedDate, ogImage: ogImageProp, robots, alternates, shareCrests } = Astro.props;
 // Article pages without an image of their own get a share card drawn for them
 // after the build (src/integrations/shareCards.mjs writes /og/<page path>.png).
 const articlePath = stripBase(Astro.url.pathname).replace(/\/+$/, "");
@@ -142,6 +144,7 @@ const breadcrumbLd =
     {description && <meta property="og:description" content={description} />}
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    {shareCrests && !ogImageProp && <meta name="share-crests" content={shareCrests.join("|")} />}
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={ogLocale[locale]} />

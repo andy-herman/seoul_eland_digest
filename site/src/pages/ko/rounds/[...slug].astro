@@ -1,4 +1,5 @@
 ---
+import { matchCrests } from "../../../lib/teamLogos";
 import { render } from "astro:content";
 import { safeGetCollection } from "../../../lib/safeContent";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
@@ -29,6 +30,7 @@ const { title: pageTitle, description: pageDescription } = koDigestMeta(entry);
   description={pageDescription}
   lang="ko"
   ogType="article"
+  shareCrests={matchCrests(entry.data.opponent, entry.data.venue)}
   publishedDate={entry.data.date.toISOString()}
 >
   <article class="editorial-shell preview-article match-article mx-auto">

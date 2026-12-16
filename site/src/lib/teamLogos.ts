@@ -33,11 +33,9 @@ const RAW_TEAM_LOGOS: Record<string, string> = {
   Cheongju: "/assets/teams/chungbuk-cheongju.png",
   "Gimhae FC": "/assets/teams/gimhae-fc.png",
   Gimhae: "/assets/teams/gimhae-fc.png",
-  // K League 1 opponent in the 2026 promotion-relegation tie. Served from the official
-  // K League emblem CDN (already allowed in vercel.json's img-src and used by
-  // KoreanCupBracket.astro) rather than a local copy.
-  "Gwangju FC": "https://www.kleague.com/assets/images/emblem/emblem_K22.png",
-  Gwangju: "https://www.kleague.com/assets/images/emblem/emblem_K22.png",
+  // K League 1 opponent in the 2026 promotion-relegation tie (local copy).
+  "Gwangju FC": "/assets/teams/gwangju-fc.png",
+  Gwangju: "/assets/teams/gwangju-fc.png",
   Yongin: "/assets/teams/yongin-fc.svg",
   "Yongin FC": "/assets/teams/yongin-fc.svg",
 };
@@ -59,4 +57,17 @@ export function getTeamInitials(teamName: string) {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase())
     .join("");
+}
+
+/**
+ * Home and away crest paths (site-relative, without the base) for a Seoul
+ * E-Land match, for the share card. Undefined when either crest is missing or
+ * not served from this site, so the card falls back to the masthead mark.
+ */
+export function matchCrests(opponent?: string, venue?: string): [string, string] | undefined {
+  if (!opponent) return undefined;
+  const seoul = RAW_TEAM_LOGOS["Seoul E-Land FC"];
+  const other = TEAM_LOGOS[normaliseTeamName(opponent)];
+  if (!other || !other.startsWith("/")) return undefined;
+  return venue === "away" ? [other, seoul] : [seoul, other];
 }

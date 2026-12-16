@@ -1,4 +1,5 @@
 ---
+import { matchCrests } from "../../lib/teamLogos";
 import { getCollection, render } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import MatchArticleHeader from "../../components/MatchArticleHeader.astro";
@@ -26,6 +27,7 @@ const slug = entry.id.replace(/\.md$/, "");
   title={reviewTitle(entry.data.round, entry.data.opponent, entry.data.venue, entry.data.result, "en", entry.data.stage)}
   description={reviewDescription(entry.data, entry.body, "en")}
   ogType="article"
+  shareCrests={matchCrests(entry.data.opponent, entry.data.venue)}
   publishedDate={entry.data.date.toISOString()}
 >
   <article class="editorial-shell preview-article match-article mx-auto">
