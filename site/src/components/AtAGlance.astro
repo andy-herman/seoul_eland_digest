@@ -285,27 +285,6 @@ const goalAria = goals.map((g) => `${g[1] ? `${g[1]}′ ` : ""}${goalWho(g)} (${
       </section>
     )}
 
-    {rt && rt.seoul.length > 0 && (
-      <section class="glance-ratings">
-        <p class="glance-head">{T.ratings}<span class="rt-src">{T.ratingsSrc}</span></p>
-        {rt.mom?.[0] === "O" && (
-          <p class="rt-mom-opp"><span class="mom-badge">{T.momShort}</span>{rName(rt.mom[1])}<span class="rt-opp-team">{teamShort(opponent)}</span></p>
-        )}
-        <ol class="rt-list" style={`--rows:${Math.ceil(rt.seoul.length / 3)}`}>
-          {rt.seoul.map(([n, v], i) => {
-            const isMom = rt.mom?.[0] === "S" && rt.mom[1] === n;
-            return (
-              <li class={`${i === 0 ? "is-top " : ""}${isMom ? "is-mom" : ""}`}>
-                <span class={`rt-val ${band(v)}`}>{v.toFixed(1)}</span>
-                <span class="rt-name">{rName(n)}</span>
-                {isMom && <span class="mom-badge" title={T.mom}>{T.momShort}</span>}
-              </li>
-            );
-          })}
-        </ol>
-      </section>
-    )}
-
     {statRows.length > 0 && (
       <section class="glance-stats">
         <p class="glance-head">{T.stats}</p>
@@ -396,6 +375,27 @@ const goalAria = goals.map((g) => `${g[1] ? `${g[1]}′ ` : ""}${goalWho(g)} (${
         </ol>
       </section>
     )}
+
+    {rt && rt.seoul.length > 0 && (
+      <section class="glance-ratings">
+        <p class="glance-head">{T.ratings}<span class="rt-src">{T.ratingsSrc}</span></p>
+        {rt.mom?.[0] === "O" && (
+          <p class="rt-mom-opp"><span class="mom-badge">{T.momShort}</span>{rName(rt.mom[1])}<span class="rt-opp-team">{teamShort(opponent)}</span></p>
+        )}
+        <ol class="rt-list" style={`--rows:${Math.ceil(rt.seoul.length / 3)}`}>
+          {rt.seoul.map(([n, v], i) => {
+            const isMom = rt.mom?.[0] === "S" && rt.mom[1] === n;
+            return (
+              <li class={`${i === 0 ? "is-top " : ""}${isMom ? "is-mom" : ""}`}>
+                <span class={`rt-val ${band(v)}`}>{v.toFixed(1)}</span>
+                <span class="rt-name">{rName(n)}</span>
+                {isMom && <span class="mom-badge" title={T.mom}>{T.momShort}</span>}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    )}
   </div>
 
   {summary.length > 0 && (
@@ -432,7 +432,7 @@ const goalAria = goals.map((g) => `${g[1] ? `${g[1]}′ ` : ""}${goalWho(g)} (${
   @media (min-width: 620px) {
     .glance-panel {
       grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      grid-template-areas: "goals goals" "ratings ratings" "stats scorers" "fc record" "form form";
+      grid-template-areas: "goals goals" "stats scorers" "fc record" "form form" "ratings ratings";
     }
     .glance-goals { grid-area: goals; }
     .glance-forecast { grid-area: fc; }
@@ -441,7 +441,7 @@ const goalAria = goals.map((g) => `${g[1] ? `${g[1]}′ ` : ""}${goalWho(g)} (${
     .glance-form { grid-area: form; }
     .glance-ratings { grid-area: ratings; }
     .glance-stats { grid-area: stats; }
-    .glance-panel.no-fc { grid-template-areas: "goals goals" "ratings ratings" "stats scorers" "form record"; }
+    .glance-panel.no-fc { grid-template-areas: "goals goals" "stats scorers" "form record" "ratings ratings"; }
     .glance-panel > section + section { border-top: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
     .glance-scorers, .glance-record { border-left: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
   }
