@@ -48,7 +48,7 @@ Um dia depois, o Sports Chosun publicou um segundo exclusivo: o Seoul contratou 
 
 A mesma repostagem trouxe a frase de que "Euller quer ficar", que agora circula. A fonte é um comentário do próprio usuário que repostou a manchete, dizendo que há um rumor de que ele fica. Isso não vale mais do que o rumor do Daejeon a que responde. A evidência melhor está no enquadramento: dois exclusivos em dois dias, que parecem informação vinda do clube, e ambos montam o novo ataque em torno de Euller. Baixamos a estimativa atual dele de 30 para 25 por cento. Uma história de lealdade ao clube precisa que Euller ou o clube digam isso publicamente, e nenhum dos dois disse ainda.
 
-**Valdivia e Lima substituem Gabriel e Cariús?** Em parte, e a conta indica que devem ser mais de dois. Desde 2026 não há limite de estrangeiros registrados, mas um clube da K League 2 só pode relacionar quatro por jogo. Se Valdivia e Lima chegarem e Euller e Osmar ficarem, as quatro vagas estão ocupadas. Cariús, Gabriel Santos e Caio Marcelo não entrariam nem no banco.
+**Valdivia e Lima substituem Gabriel e Cariús?** Em parte, e a conta indica que devem ser mais de dois. Desde 2026 não há limite de estrangeiros registrados, mas um clube da K League 2 só pode relacionar quatro por jogo. Se Valdivia e Lima chegarem e Euller e Osmar ficarem, as quatro vagas estão ocupadas. Cariús, Gabriel Santos e Caio Marcelo não entrariam nem no banco enquanto esses quatro estiverem em condições. (Até 2025 a regra da K League 2 era de cinco registrados e quatro por jogo; o limite de registro caiu a partir desta temporada, e o de quatro por jogo ficou.) Ou seja, a regra em si não obriga ninguém a sair. O salário obriga: um clube que precisa reduzir a folha a 60 por cento da receita até 2028 dificilmente vai pagar três estrangeiros para assistir, embora possa manter um como reserva para lesões.
 
 Por função, a troca é desigual:
 
@@ -56,7 +56,7 @@ Por função, a troca é desigual:
 - **Valdivia por Gabriel** não é. Valdivia é um criador, listado como meio-campista, com 10 gols e 7 assistências pelo Jeonnam em 2026. Gabriel é o centroavante, a referência no ataque em Gwangju. Valdivia ocupa a vaga de estrangeiro de Gabriel, não a posição. Quem ficaria com a posição é Park Jae-yong, o centroavante da seleção do campeonato que ficou no banco nos dois jogos contra o Gwangju. Talvez esse seja o verdadeiro objetivo.
 - **Caio Marcelo** é a saída que mais se encaixa. Ele já foi o estrangeiro deixado de fora das duas escalações contra o Gwangju, e com quatro estrangeiros de perfil ofensivo mais Osmar não há caminho de volta para ele.
 
-Então a leitura comum entre torcedores acerta os nomes e erra um pouco a lógica. Se os dois negócios saírem, espere três saídas de estrangeiros, não duas, e espere que a vaga de centroavante fique com um coreano. A nossa previsão congelada dava cerca de 75 por cento de chance de pelo menos um dos três sair. Esse número agora parece baixo, e será avaliado como foi publicado.
+Então a leitura comum entre torcedores acerta os nomes e erra um pouco a lógica. Se os dois negócios saírem, espere pelo menos duas saídas de estrangeiros, e possivelmente três, conforme o novo técnico queira ou não um quinto estrangeiro como reserva, e espere que a vaga de centroavante fique com um coreano. A nossa previsão congelada dava cerca de 75 por cento de chance de pelo menos um dos três sair. Esse número agora parece baixo, e será avaliado como foi publicado.
 
 ## O que observar
 

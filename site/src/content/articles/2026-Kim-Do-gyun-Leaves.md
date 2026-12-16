@@ -48,7 +48,7 @@ A day later Sports Chosun ran a second exclusive: Seoul have signed Lima, Ansan 
 
 The same repost carried the "Euller wants to stay" line that is now going around. Its source is one comment from the user who reposted the headline, saying there is a rumour he stays. That is no stronger than the Daejeon rumour it answers. The better evidence is the framing: two exclusives in two days, both of which read like club-side briefings, both build the new attack around Euller. We have moved his current estimate down from 30 to 25 percent. A "loyal to the soil" story needs Euller or the club to say it on the record, and neither has yet.
 
-**Do Valdivia and Lima replace Gabriel and Cariús?** Partly, and the arithmetic says it is likely to be more than two. Since 2026 there is no limit on how many foreigners a club may register, but a K League 2 club may name only four in a match-day squad. If Valdivia and Lima arrive and Euller and Osmar stay, those four places are full. Cariús, Gabriel Santos and Caio Marcelo would not make the bench, let alone the team.
+**Do Valdivia and Lima replace Gabriel and Cariús?** Partly, and the arithmetic says it is likely to be more than two. Since 2026 there is no limit on how many foreigners a club may register, but a K League 2 club may name only four in a match-day squad. If Valdivia and Lima arrive and Euller and Osmar stay, those four places are full. Cariús, Gabriel Santos and Caio Marcelo would not make the bench while those four are fit. (Before 2026 the K League 2 rule was five registered and four on match day; the cap on registration was abolished from this season, while the match-day limit of four stayed.) So the rule itself forces nobody out. Wages do: a club that must cut player costs to 60 percent of revenue by 2028 is unlikely to pay three foreigners to watch, though it may keep one as injury cover.
 
 By role, the pairing is uneven:
 
@@ -56,7 +56,7 @@ By role, the pairing is uneven:
 - **Valdivia for Gabriel** is not. Valdivia is a creator, listed as a midfielder, with 10 goals and 7 assists for Jeonnam in 2026. Gabriel is the striker, the one who led the line in Gwangju. Valdivia replaces Gabriel's foreign place, not his position. The man who would take Gabriel's position is Park Jae-yong, the Best XI striker who was benched in both Gwangju legs. That may be the real point of the move.
 - **Caio Marcelo** is the departure that fits best of all. He was already the foreigner left out of both Gwangju line-ups, and with four attacking-minded foreigners plus Osmar there is no route back for him.
 
-So the common fan reading is right about the names and slightly wrong about the logic. If both deals happen, expect three foreign departures, not two, and expect the striker's job to go to a Korean. Our frozen forecast had at least one of the three leaving at about 75 percent. That number now looks low, and it will be graded as published.
+So the common fan reading is right about the names and slightly wrong about the logic. If both deals happen, expect at least two foreign departures and quite possibly three, depending on whether the new manager wants a fifth foreigner as cover, and expect the striker's job to go to a Korean. Our frozen forecast had at least one of the three leaving at about 75 percent. That number now looks low, and it will be graded as published.
 
 ## What to watch
 
