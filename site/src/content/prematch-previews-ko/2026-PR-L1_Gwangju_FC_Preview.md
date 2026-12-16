@@ -22,6 +22,11 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs, promotion-relegation]
 
 # 서울 이랜드 FC vs 광주FC 승강 플레이오프 프리뷰
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-pr-l1.webp" alt="밤 조명이 켜진 그라운드 센터 서클 위 놋쇠 저울에 남색 머플러와 노란 머플러가 정확히 수평을 이루고, 뒤로 아파트가 보이는 수채화." width="1600" height="1073" loading="eager" />
+  <figcaption>1차전은 홈이다. K리그1 자리를 두고 광주와 두 경기를 치른다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## 한눈에 보기
 
 | 항목 | 내용 |

@@ -5,7 +5,15 @@ date: 2026-12-07
 series: "Feature"
 order: 12
 tags: [seoul-eland, feature, awards, euller, park-jae-yong, gwangju, promotion-relegation]
+art: "/assets/articles/art/2026-awards-winners.webp"
+artAlt: "Caricature of Euller holding a gold trophy under a spotlight as confetti falls, with team-mates in silhouette behind him."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-awards-winners.webp" alt="Caricature of Euller holding a gold trophy under a spotlight as confetti falls, with team-mates in silhouette behind him." width="1600" height="1073" loading="eager" />
+  <figcaption>Euller, K League 2 Most Valuable Player 2026. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 Seoul E-Land took two places in the 2026 K League 2 Best XI, announced on the morning of December 7 before the K League awards ceremony at the Grand Walkerhill Seoul: [[Euller]] at right midfield and [[Park Jae-yong]] up front. They were two of the club's five shortlisted players; [[Baek Ji-woong]], [[Oh In-pyo]] and [[Park Chang-hwan]] missed out. At the ceremony itself Euller was then named the K League 2 Most Valuable Player, ahead of Suwon Samsung goalkeeper Kim Jun-hong and Suwon FC's Frizzo. That makes three awards for Seoul, and the first MVP the club has ever had.
 
 This piece sets out what was decided, grades the calls from our [nominees article](/articles/2026-awards-nominees), and then deals with the question that matters more on Wednesday night: whether any of this changes the promotion-relegation tie against Gwangju. The short answer is that it barely does, and the longer answer is below.

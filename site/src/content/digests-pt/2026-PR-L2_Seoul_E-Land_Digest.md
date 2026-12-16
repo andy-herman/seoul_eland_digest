@@ -12,6 +12,11 @@ tags: [k-league-2, seoul-e-land, round-digest, playoffs, promotion-relegation]
 
 # Playoff de Acesso, Jogo de Volta: Gwangju FC vs Seoul E-Land FC
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-pr-l2.webp" alt="Ilustração em dois quadros no estilo adesivo: à esquerda Seo Jin-seok comemora seu gol sob luz dourada; à direita ele está sentado no gramado molhado, consolado por um companheiro, enquanto jogadores de amarelo comemoram ao fundo." width="1600" height="1073" loading="eager" />
+  <figcaption>O gol de Seo Jin-seok deixou o Seoul a três minutos e meio da K League 1. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *O Seoul E-Land ficou a cerca de três minutos e meio do primeiro acesso da sua história. Seo Jin-seok abriu o placar num bate-rebate depois de uma falta, aos 61 minutos, e a vantagem durou até os acréscimos, quando a cabeçada de Van Grunsven, após cruzamento de João Pedro, desviou em Baek Ji-woong e entrou. Aos três minutos da prorrogação, Min Sung-jun entregou a bola, Bah Loua achou John Iredale, e o ex-atacante do Seoul marcou o gol que manteve o Gwangju FC na K League 1. Gwangju 2 a 1 na prorrogação, 3 a 2 no agregado. O Seoul E-Land segue na K League 2. "Sinceramente, achei que não ia para a prorrogação", disse Kim Do-gyun.*
 
 ## A Rodada em Um Parágrafo

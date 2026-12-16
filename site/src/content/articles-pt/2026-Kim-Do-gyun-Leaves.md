@@ -5,7 +5,15 @@ date: 2026-12-15
 series: "Especial"
 order: 15
 tags: [seoul-eland, feature, transfers, offseason, kim-do-gyun, euller, valdivia]
+art: "/assets/articles/art/2026-kim-do-gyun-leaves.webp"
+artAlt: "Caricatura de Kim Do-gyun deixando o banco de Mokdong com uma caixa de papelão, uma prancheta e um cachecol azul-marinho e branco."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-kim-do-gyun-leaves.webp" alt="Caricatura de Kim Do-gyun deixando o banco de Mokdong com uma caixa de papelão, uma prancheta e um cachecol azul-marinho e branco." width="1600" height="1073" loading="eager" />
+  <figcaption>Três temporadas, três campanhas de playoff, uma caixa de papelão. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 Há dois dias este blog lançou o [Rastreador de Transferências](/pt/transfers) com o registro vazio: nenhum veículo tinha noticiado uma única movimentação do Seoul E-Land. Na segunda-feira o inverno começou de verdade. O técnico saiu, um atacante de um rival da K League 2 estaria chegando, e o melhor jogador do clube é alvo de um rumor que parte da torcida já trata como fato. São três tipos de notícia diferentes, e não devem ser lidas com a mesma confiança.
 
 ## Oficial: Kim Do-gyun saiu

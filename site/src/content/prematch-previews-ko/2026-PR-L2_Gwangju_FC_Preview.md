@@ -22,6 +22,11 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs, promotion-relegation]
 
 # 광주FC vs 서울 이랜드 FC 승강 플레이오프 2차전 프리뷰
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-pr-l2.webp" alt="밤에 노란 조명이 켜진 경기장 앞에 도착한 남색 팀 버스와 지붕 위 노란 깃발, 젖은 길을 따라 입장하는 노란 옷 팬들을 그린 수채화." width="1600" height="1073" loading="eager" />
+  <figcaption>2차전은 광주 원정이다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## 한눈에 보기
 
 | 항목 | 내용 |

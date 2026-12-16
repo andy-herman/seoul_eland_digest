@@ -12,6 +12,11 @@ tags: [k-league-2, seoul-e-land, round-digest, playoffs]
 
 # 플레이오프 리뷰: 서울 이랜드 FC vs 대구FC
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-po-f.webp" alt="폭우 속 물에 잠긴 그라운드에 무릎을 꿇은 서울 이랜드 선수의 뒷모습과 멀리서 기뻐하는 하늘색 유니폼 선수들을 그린 수채화." width="1600" height="1073" loading="eager" />
+  <figcaption>비기기만 해도 됐다. 대구가 빗속에서 2-0으로 이겼다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *비기기만 해도 됐다. 서울 이랜드는 빗속의 목동에서 대구에 0-2로 졌다. 전반 18분 세라핌, 후반 중반 고재현에게 실점했다. 대구는 한 시즌 만에 K리그1로 돌아간다. 서울 이랜드의 승격은 이제 12월 9일과 12일 광주FC와 치르는 승강 플레이오프에 달렸다. 김도균 감독은 "결국 저의 부족함"이라고 고개를 숙였다.*
 
 ## 한 문단 요약

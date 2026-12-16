@@ -12,6 +12,11 @@ tags: [k-league-2, seoul-e-land, round-digest, playoffs, promotion-relegation]
 
 # 승강 플레이오프 1차전 리뷰: 서울 이랜드 FC vs 광주FC
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-pr-l1.webp" alt="목동 조명 아래 몸을 날린 골키퍼를 지나 골을 넣는 이주혁과 환호하는 홈 팬들을 그린 스티커 일러스트." width="1600" height="1073" loading="eager" />
+  <figcaption>코너킥에서 나온 이주혁의 선제골. 광주는 전반이 끝나기 전에 따라붙었다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *서울 이랜드는 내려서서 버텼고, 코너킥으로 앞서 나갔고, 목동에서 광주FC와 1-1로 비겼다. 전반 20분 이주혁이 하프발리로 골망을 흔들었다. 전반 추가시간 바 루아의 헤딩이 크로스바를 맞고 백지웅의 몸에 맞아 들어갔다. 광주는 점유율 약 3분의 2, 유효슈팅 두 배를 기록하고도 결승골을 넣지 못했다. 토요일 광주에서 이기는 팀이 K리그1 마지막 자리를 가져간다. 김도균 감독은 "나쁘지 않은 결과"라고 했고, 이정규 감독은 "아예 만족 못한다"고 했다.*
 
 ## 한 문단 요약

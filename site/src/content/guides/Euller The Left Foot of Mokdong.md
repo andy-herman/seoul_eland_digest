@@ -5,7 +5,14 @@ date: 2026-08-13
 category: "Players"
 order: 5
 tags: [player-profile, euller, brazil]
+art: "/assets/articles/art/guide-euller-the-left-foot-of-mokdong.webp"
+artAlt: "Caricature of Euller striking a curling left-footed shot toward the top corner under the Mokdong floodlights."
 ---
+
+<figure>
+  <img src="/assets/articles/art/guide-euller-the-left-foot-of-mokdong.webp" alt="Caricature of Euller striking a curling left-footed shot toward the top corner under the Mokdong floodlights." width="1600" height="1073" loading="eager" />
+  <figcaption>The left foot in question. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
 
 Every promotion push has a face. Seoul E-Land's wears the number 7, answers to [[Euller]], and swings the best left foot in K League 2.
 

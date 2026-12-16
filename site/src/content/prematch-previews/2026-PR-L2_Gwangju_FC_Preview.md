@@ -22,6 +22,11 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs, promotion-relegation]
 
 # Gwangju FC vs Seoul E-Land - Promotion-Relegation Playoff, Leg 2 Preview
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-pr-l2.webp" alt="Watercolour of a navy team coach arriving at night outside a stadium lit in yellow, with yellow flags on the roof and supporters in yellow streaming in along a wet road." width="1600" height="1073" loading="eager" />
+  <figcaption>The second leg, away in Gwangju. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## At a Glance
 
 | Item | Detail |

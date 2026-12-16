@@ -5,7 +5,15 @@ date: 2026-12-07
 series: "Feature"
 order: 13
 tags: [seoul-eland, feature, euller, park-jae-yong, attack, promotion-playoff, gwangju-fc]
+art: "/assets/articles/art/2026-mokdongs-twin-cannons.webp"
+artAlt: "관중이 가득 찬 경기장의 밤하늘로 공을 쏘아 올린 남색·금색 대포에 손을 얹은 에울레르와 박재용 캐리커처."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-mokdongs-twin-cannons.webp" alt="관중이 가득 찬 경기장의 밤하늘로 공을 쏘아 올린 남색·금색 대포에 손을 얹은 에울레르와 박재용 캐리커처." width="1600" height="1073" loading="eager" />
+  <figcaption>장전 완료, 목동 쌍포. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 한국프로축구연맹이 오늘 오전 2026 K리그2 베스트11을 발표했다. 서울 이랜드 FC에서는 오른쪽 미드필더 [[Euller|에울레르]]와 공격수 [[Park Jae-yong|박재용]]이 이름을 올렸다. 에울레르는 2시즌 연속 베스트11이다. 12골로 올 시즌 K리그2 국내 선수 최다 득점을 기록한 박재용은 처음이다. 에울레르는 오후 시상식에서 K리그2 MVP까지 거머쥐었다. 환산 점수 43.91점으로 수원 삼성 골키퍼 김준홍(40.72점)을 3.19점 차로 따돌렸다. 감독과 주장 표가 에울레르에게 몰렸고 미디어 표는 김준홍이 더 많이 받았다(맥스포츠뉴스). 개인상 결과와 우리 예측의 채점은 [별도 기사](/ko/articles/2026-awards-nominees)에서 다룬다.
 
 이 글은 두 선수를 함께 본다. 서울 이랜드의 시즌은 아직 끝나지 않았다. 수요일 광주FC가 승강 플레이오프 1차전을 치르러 목동에 온다. 그 전에 두 선수가 어떤 공격수인지 정확히 짚어 둘 필요가 있다. 가장 쉬운 표현인 '환상의 듀오'는 두 선수의 가장 흥미로운 점을 놓치기 때문이다.

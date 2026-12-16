@@ -5,7 +5,15 @@ date: 2026-12-13
 series: "Especial"
 order: 14
 tags: [seoul-eland, feature, transfers, offseason, predictions, kim-do-gyun, euller, park-jae-yong]
+art: "/assets/articles/art/2026-offseason-transfer-tracker.webp"
+artAlt: "Ilustração em estilo adesivo de Euller, Park Jae-yong, Caio e Osmar presos num quadro de cortiça sob a faixa 'Staying or going?', cercados de recortes de jornal, pontos de interrogação e um cartão de embarque."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-offseason-transfer-tracker.webp" alt="Ilustração em estilo adesivo de Euller, Park Jae-yong, Caio e Osmar presos num quadro de cortiça sob a faixa 'Staying or going?', cercados de recortes de jornal, pontos de interrogação e um cartão de embarque." width="1600" height="1073" loading="eager" />
+  <figcaption>Todo rumor de inverno ganha um alfinete. Só as transferências oficiais ganham veredito. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 A temporada do Seoul E-Land terminou em Gwangju no sábado, e no domingo a pergunta já era outra: não mais se o time subiria, mas quem ainda estará aqui na próxima tentativa. Este texto lança o [Rastreador de Transferências](/pt/transfers), uma página que vai acompanhar essa pergunta durante todo o inverno coreano. Ela lista cada jogador, cada afirmação sobre o destino dele, de onde veio cada afirmação e a nossa estimativa da chance de cada um sair.
 
 ## O que existe no primeiro dia

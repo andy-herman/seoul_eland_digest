@@ -22,6 +22,11 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs]
 
 # Seoul E-Land vs Busan IPark - Playoff Semi-Final Preview
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-po-sf.webp" alt="Watercolour of an empty goal under floodlights at night with a navy scarf and a red scarf knotted around the crossbar and a ball on the penalty spot." width="1600" height="1073" loading="eager" />
+  <figcaption>One match, 90 minutes, and a draw sends the home side through. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## At a Glance
 
 | Item | Detail |

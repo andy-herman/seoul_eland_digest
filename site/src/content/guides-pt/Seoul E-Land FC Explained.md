@@ -5,7 +5,14 @@ date: 2026-08-13
 category: "O Clube"
 order: 1
 tags: [club-guide, history]
+art: "/assets/articles/art/guide-seoul-e-land-fc-explained.webp"
+artAlt: "Ilustração em estilo adesivo de Euller e Park Jae-yong como guias diante de um enorme mapa dobrável com um estádio, um trem de metrô, um parque, prédios, um troféu e um leopardo."
 ---
+
+<figure>
+  <img src="/assets/articles/art/guide-seoul-e-land-fc-explained.webp" alt="Ilustração em estilo adesivo de Euller e Park Jae-yong como guias diante de um enorme mapa dobrável com um estádio, um trem de metrô, um parque, prédios, um troféu e um leopardo." width="1600" height="1073" loading="eager" />
+  <figcaption>Seus guias de hoje. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
 
 Novo por aqui? Este é tudo o que vale saber sobre o outro clube de futebol de Seul, os Leopardos de azul-marinho e dourado de Mokdong, em uma sentada.
 

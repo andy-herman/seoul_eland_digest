@@ -5,7 +5,15 @@ date: 2026-11-26
 series: "Feature"
 order: 5
 tags: [seoul-eland, feature, kim-do-gyun, pohang, coaching]
+art: "/assets/articles/art/2026-kim-do-gyun-and-pohang.webp"
+artAlt: "해안 갈림길에서 겨울 외투 차림으로 지도를 들고 머리를 긁는 김도균 감독 캐리커처 수채화. 표지판에는 물음표만 있고 한쪽은 제철소 항구 도시, 다른 쪽은 대도시를 가리킨다."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-kim-do-gyun-and-pohang.webp" alt="해안 갈림길에서 겨울 외투 차림으로 지도를 들고 머리를 긁는 김도균 감독 캐리커처 수채화. 표지판에는 물음표만 있고 한쪽은 제철소 항구 도시, 다른 쪽은 대도시를 가리킨다." width="1600" height="1073" loading="eager" />
+  <figcaption>포항에는 감독이 필요하다. 김도균을 그 자리와 연결한 보도는 없다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 이번 주 같은 물음이 여러 번 들어왔다. 김도균 감독이 서울 이랜드를 떠나 포항 스틸러스로 가느냐는 것이다. 물을 만한 일이다. 포항에는 정식 감독이 없고, 서울 이랜드의 시즌은 막 틀어졌으며, 김 감독은 이미 K리그2 팀을 승격시키고 K리그1에 잔류시킨 경험이 있다. 그래서 출처를 찾아 나섰다.
 
 출처는 없었다. 11월 26일(목) 현재, 김도균 감독을 포항 감독 후보로 거론한 매체는 한국어 매체든 영어 매체든 단 한 곳도 찾지 못했다. 협상이나 후보 명단, 접촉을 보도한 매체도 없다. 두 구단 모두 이 문제에 관해 아무 말도 하지 않았다. 답할 보도 자체가 없었기 때문이다. 이름이 알려진 매체가 보도하기 전까지 이것은 뉴스가 아니라 소문이다.

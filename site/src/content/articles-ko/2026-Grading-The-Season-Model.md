@@ -5,7 +5,15 @@ date: 2026-11-29
 series: "Promotion Race"
 order: 11
 tags: [seoul-eland, feature, promotion-race, predictions, model-accuracy, playoffs]
+art: "/assets/articles/art/2026-grading-the-season-model.webp"
+artAlt: "밤의 책상 위에 꺾은선 그래프가 뜬 노트북, 빨간 체크와 가위표가 그려진 성적표, 돋보기, 수정 구슬, 축구공이 놓인 수채화."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-grading-the-season-model.webp" alt="밤의 책상 위에 꺾은선 그래프가 뜬 노트북, 빨간 체크와 가위표가 그려진 성적표, 돋보기, 수정 구슬, 축구공이 놓인 수채화." width="1600" height="1073" loading="eager" />
+  <figcaption>60점을 예상했고 61점이 나왔다. 경기별로 보면 훨씬 복잡했다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 서울 이랜드가 일요일 경남 원정에서 2-0으로 이겼다. 대구는 천안 원정에서 1-1로 비겼다. 그래서 서울 이랜드는 **승점 61, 3위**로 정규 라운드를 마쳤다. 대구보다 1점 앞섰고 성적은 18승 7무 7패, 60골을 넣고 39골을 내줬다. 수원 삼성이 승점 70으로 우승했고 수원FC가 승점 64, 2위로 승격한다. 화성은 김포 원정에서 1-0으로 이겨 승점 51로 5위, 부산은 충남아산 원정에서 0-0으로 비겨 승점 50으로 6위가 됐다.
 
 이것으로 대진이 정해졌다. 서울 이랜드는 12월 2일 수요일 목동에서 부산을 상대한다. 비겨도 올라간다.

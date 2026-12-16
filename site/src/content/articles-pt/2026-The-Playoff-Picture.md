@@ -5,7 +5,15 @@ date: 2026-11-26
 series: "Corrida pelo Acesso"
 order: 10
 tags: [seoul-eland, feature, promotion-race, playoffs, predictions, simulation]
+art: "/assets/articles/art/2026-the-playoff-picture.webp"
+artAlt: "Aquarela de um quadro-negro de vestiário com uma chave eliminatória desenhada em círculos e linhas até um troféu de giz, uma bola num banco e uma jaqueta azul-marinho num gancho."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-the-playoff-picture.webp" alt="Aquarela de um quadro-negro de vestiário com uma chave eliminatória desenhada em círculos e linhas até um troféu de giz, uma bola num banco e uma jaqueta azul-marinho num gancho." width="1600" height="1073" loading="eager" />
+  <figcaption>Duas semifinais, uma final, e o empate sempre favorece o mais bem colocado. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 O Suwon Samsung é campeão e o Suwon FC garantiu o acesso. Mais dois clubes da K League 2 ainda podem subir neste ano, e as duas vagas passam por um playoff que começa na quarta-feira, 2 de dezembro. Daegu, Seoul E-Land, Busan e Hwaseong estão nele aconteça o que acontecer no domingo. O domingo decide apenas a ordem, e no formato deste ano a ordem importa muito.
 
 Todos os números aqui vêm do [Previsor da Reta Final](/pt/articles/2026-run-in-predictor), o modelo por trás de [Rumo à K1](/pt/articles/2026-chasing-k1-promotion), rodado de novo sobre a tabela após a 33ª rodada. Nós o ampliamos para jogar a última rodada, levar às semifinais as suspensões que ela produzir e depois jogar as semifinais e a final pelas regras de 2026, 250.000 vezes. Mata-matas de jogo único são onde qualquer modelo é menos confiável, então leia estes números como um retrato da disputa, não como certezas.
@@ -93,6 +101,11 @@ O confronto é em ida e volta, o primeiro jogo no estádio do clube da K League 
 O Previsor da Reta Final só avalia clubes da K League 2, então não tem opinião sobre esse confronto, e não forçamos uma. A história dá uma referência aproximada. Desde 2013, os clubes da K League 1 venceram 9 dos 16 playoffs de acesso e rebaixamento, e os da K League 2, 7. Nos últimos quatro anos, o time da primeira divisão venceu seis de oito. O Seoul esteve do lado perdedor de um deles: em 2024, perdeu os dois jogos para o Jeonbuk, por 1-2 nas duas vezes. Mas aqueles times da K League 1 tinham terminado em 10º ou 11º. O Gwangju foi de longe o pior time da primeira divisão, e nenhum clube da K League 2 teve esse confronto antes. O Gwangju também conhece o confronto do outro lado: subiu por ele em 2014, ao vencer o Gyeongnam.
 
 ## Nossas Previsões
+
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/playoff-bracket-pt.svg" alt="Chave do caminho mais provável dos playoffs (58%), com as chances do nosso modelo: Daegu 74% de chegar à final e 46% de subir; Seoul E-Land 76% e 38%." width="1200" height="640" loading="lazy" />
+  <figcaption>A chave mais provável e as chances do nosso modelo, como publicadas em 26 de novembro.</figcaption>
+</figure>
 
 Para os jogos dos playoffs, apontamos o resultado mais provável, com o placar mais provável para esse resultado. Essas previsões entram no [Rastreador](/pt/tracker) e serão avaliadas lá, como são nossas previsões de julho e setembro.
 

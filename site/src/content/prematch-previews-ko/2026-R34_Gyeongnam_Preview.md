@@ -21,6 +21,11 @@ tags: [seoul-eland, pre-match-preview, scouting]
 
 # 경남FC vs 서울 이랜드 프리뷰
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-r34.webp" alt="새벽 해안 고속도로를 달려 조선소 크레인이 늘어선 항구 도시로 향하는 남색 팀 버스를 그린 수채화." width="1600" height="1073" loading="eager" />
+  <figcaption>정규리그 마지막 원정, 남쪽 창원으로 간다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## 한눈에 보기
 
 | 항목 | 내용 |

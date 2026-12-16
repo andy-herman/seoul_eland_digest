@@ -5,7 +5,15 @@ date: 2026-11-29
 series: "Promotion Race"
 order: 11
 tags: [seoul-eland, feature, promotion-race, predictions, model-accuracy, playoffs]
+art: "/assets/articles/art/2026-grading-the-season-model.webp"
+artAlt: "Watercolour of a desk at night with an open laptop showing a line chart, a report card marked with red ticks and crosses, a magnifying glass, a crystal ball and a football."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-grading-the-season-model.webp" alt="Watercolour of a desk at night with an open laptop showing a line chart, a report card marked with red ticks and crosses, a magnifying glass, a crystal ball and a football." width="1600" height="1073" loading="eager" />
+  <figcaption>Sixty points called, 61 delivered. Match by match it was messier. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 Seoul E-Land won 2-0 at Gyeongnam on Sunday. Daegu drew 1-1 at Cheonan, so Seoul finished the regular season **third, on 61 points**, one ahead of Daegu: 18 wins, 7 draws and 7 losses, 60 goals scored and 39 conceded. Suwon Samsung are champions on 70 and Suwon FC go up second on 64. Hwaseong won 1-0 at Gimpo to finish fifth on 51, and Busan drew 0-0 at Chungnam Asan to finish sixth on 50.
 
 That settles the bracket. On Wednesday December 2 Seoul host Busan at Mokdong, and a draw is enough.

@@ -11,6 +11,11 @@ tags: [k-league-2, seoul-e-land, round-digest]
 
 # 33라운드 리뷰: 서울 이랜드 FC vs 충남아산
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-r33.webp" alt="코너 깃발 옆에서 두 팔을 벌려 골을 기뻐하는 에울레르와 그 뒤 골문 위로 모여드는 작은 비구름을 그린 스티커 일러스트." width="1600" height="1073" loading="eager" />
+  <figcaption>에울레르의 시즌 14호 골. 골문 위에는 벌써 구름이 끼어 있었다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *에울레르의 시즌 14호 골로 서울 이랜드가 종료 16분을 남기고 앞서 갔지만, 종료 4분 전 충남아산의 슈팅이 카이오에게 맞고 굴절돼 들어가며 1-1이 됐다. 이 무승부로 다이렉트 승격의 희망은 사라졌고, 서울 이랜드는 한 라운드를 남기고 대구에 승점 1점 뒤진 4위로 내려앉았다. 김도균 감독은 "매번 이렇게 아쉬워 하면서 경기를 끝내는 부분이 나오는 게 아직까진 우리 팀의 현주소가 아닌가 생각한다"고 말했다.*
 
 ## 한 문단 요약

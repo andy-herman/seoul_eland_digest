@@ -5,7 +5,15 @@ date: 2026-11-26
 series: "Chasing K1"
 order: 0
 tags: [seoul-eland, promotion-race, weekly, playoff-race]
+art: "/assets/articles/art/2026-chasing-k1-promotion.webp"
+artAlt: "구불구불한 산길을 따라 정상의 깃발로 향하는 팀 버스들, 선두 두 대를 뒤쫓는 무리 속 남색 버스를 그린 수채화."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-chasing-k1-promotion.webp" alt="구불구불한 산길을 따라 정상의 깃발로 향하는 팀 버스들, 선두 두 대를 뒤쫓는 무리 속 남색 버스를 그린 수채화." width="1600" height="1073" loading="eager" />
+  <figcaption>K리그1을 향한 경쟁을 라운드마다 따라간다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 매 라운드 뒤 갱신한다. 주변 경쟁 구도가 아니라 서울 이랜드 자체를 보려면 [클럽 리포트](/ko/articles/2026-state-of-the-club-august)를, 7월과 9월 예측의 주간 채점은 [승격 레이스](/ko/tracker)를 보면 된다. 26라운드 뒤 모델 업데이트는 [26라운드 이후 전망](/ko/articles/2026-outlook-after-round-26)에 있다. 아래 숫자는 33라운드 뒤 다시 돌린 값이고, 이제 한 라운드가 남았다. 이 섹션의 [주간 편지](/ko/articles/2026-chasing-k1-weekly-05)는 매주의 결과와, 그 결과가 서울 이랜드의 가능성을 어떻게 움직이는지를 따라간다.
 
 **29라운드부터 이 모델을 쓴다.** 이 페이지의 숫자는 [막판 레이스 예측 모델](/ko/articles/2026-run-in-predictor)에서 나온다. K리그2의 남은 모든 경기를 250,000번 시뮬레이션하는 모델로, 2024년 이후의 모든 결과를 바탕으로 만들었고, 쓰기 전에 올 시즌 경기로 검증했다. 이 페이지가 28라운드까지 쓴 모델보다 최근 흐름을 더 조심스럽게 읽고, 무승부를 더 많이 예상하며, 경고와 출전 정지까지 시뮬레이션한다. 29라운드 이전의 수치는 이 페이지에서도, 주간 편지에서도 옛 모델에서 나왔다. 이 페이지가 지난 주들과 비교할 때는 그때그때의 순위표로 같은 모델을 다시 돌린 값을 쓴다.

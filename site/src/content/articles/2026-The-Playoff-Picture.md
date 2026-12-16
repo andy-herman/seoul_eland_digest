@@ -5,7 +5,15 @@ date: 2026-11-26
 series: "Promotion Race"
 order: 10
 tags: [seoul-eland, feature, promotion-race, playoffs, predictions, simulation]
+art: "/assets/articles/art/2026-the-playoff-picture.webp"
+artAlt: "Watercolour of a dressing-room chalkboard with a knockout bracket drawn as circles and lines leading to a chalk trophy, a football on a bench and a navy jacket on a hook."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-the-playoff-picture.webp" alt="Watercolour of a dressing-room chalkboard with a knockout bracket drawn as circles and lines leading to a chalk trophy, a football on a bench and a navy jacket on a hook." width="1600" height="1073" loading="eager" />
+  <figcaption>Two semi-finals, one final, and a draw always favours the higher-placed club. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 Suwon Samsung are champions and Suwon FC are promoted. Two more K League 2 clubs can still go up this year, and both places run through a playoff that starts on Wednesday December 2. Daegu, Seoul E-Land, Busan and Hwaseong are in it whatever happens on Sunday. Sunday decides only the order, and in this year's format the order matters a great deal.
 
 All the numbers here come from the [Run-In Predictor](/articles/2026-run-in-predictor), the model behind [Chasing K1](/articles/2026-chasing-k1-promotion), rerun on the table after Round 33. We have extended it to play the last round, carry any suspensions it produces into the semi-finals, and then play the semi-finals and the final under the 2026 rules, 250,000 times. Single knockout matches are where any model is least reliable, so read these as the shape of the field, not as certainties.
@@ -93,6 +101,11 @@ The tie is over two legs, the first at the K League 2 club's ground and the seco
 The Run-In Predictor only rates K League 2 clubs, so it has no view of this tie, and we have not forced one. History gives a rough guide. Since 2013, K League 1 clubs have won 9 of the 16 promotion-relegation ties, and K League 2 clubs 7. In the last four years the top-flight side has won six of eight. Seoul were on the wrong end of one of those: in 2024 they lost both legs to Jeonbuk, 1-2 each time. But those K League 1 sides had finished 10th or 11th. Gwangju have been the worst side in the top flight by a distance, and no K League 2 club has had this matchup before. Gwangju know the tie from the other side, too: they came up through it in 2014, beating Gyeongnam.
 
 ## Our Predictions
+
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/playoff-bracket-en.svg" alt="Bracket of the most likely playoff path (58%), with our model's chances: Daegu 74% to reach the final and 46% to be promoted; Seoul E-Land 76% and 38%." width="1200" height="640" loading="lazy" />
+  <figcaption>The most likely bracket and our model's odds, as published on November 26.</figcaption>
+</figure>
 
 For the playoff matches we call the most likely result, with the most likely score for that result. These calls go into the [Tracker](/tracker) and will be graded there, as our July and September calls are.
 

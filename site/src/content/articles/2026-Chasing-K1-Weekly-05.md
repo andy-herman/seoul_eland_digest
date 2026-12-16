@@ -6,7 +6,14 @@ series: "Chasing K1 Weekly"
 part: "No. 5"
 order: 5
 tags: [seoul-eland, promotion-race, weekly, suwon-samsung, suwon-fc, daegu, busan-ipark, hwaseong]
+art: "/assets/articles/art/2026-chasing-k1-weekly-05.webp"
+artAlt: "Watercolour of a player in navy, seen from behind with hands on hips, as automatic glass doors close on two players celebrating in golden light; a smaller side door stands half open."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-chasing-k1-weekly-05.webp" alt="Watercolour of a player in navy, seen from behind with hands on hips, as automatic glass doors close on two players celebrating in golden light; a smaller side door stands half open." width="1600" height="1073" loading="eager" />
+  <figcaption>The automatic door closes. The side door is the playoffs. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
 
 The fifth edition of the weekly letter, and the first written after the automatic places were settled. Suwon Samsung and Suwon FC are going up; Seoul E-Land are going to the playoffs. This letter covers Sunday November 8, the last day of Round 32, and Round 33, and from here it follows the race for third and the playoff draw. The [Chasing K1](/articles/2026-chasing-k1-promotion) page stays as the running summary; this is the diary.
 

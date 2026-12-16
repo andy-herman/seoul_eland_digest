@@ -5,7 +5,14 @@ date: 2026-08-13
 category: "The Club"
 order: 1
 tags: [club-guide, history]
+art: "/assets/articles/art/guide-seoul-e-land-fc-explained.webp"
+artAlt: "Sticker-style illustration of Euller and Park Jae-yong as tour guides in front of a giant fold-out map with a stadium, a subway train, a park, apartment towers, a trophy and a leopard."
 ---
+
+<figure>
+  <img src="/assets/articles/art/guide-seoul-e-land-fc-explained.webp" alt="Sticker-style illustration of Euller and Park Jae-yong as tour guides in front of a giant fold-out map with a stadium, a subway train, a park, apartment towers, a trophy and a leopard." width="1600" height="1073" loading="eager" />
+  <figcaption>Your guides for today. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
 
 New to Seoul E-Land? Here is everything worth knowing about Seoul's other football club, the navy-and-gold Leopards of Mokdong, in one sitting.
 

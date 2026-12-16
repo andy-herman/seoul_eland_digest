@@ -5,7 +5,15 @@ date: 2026-12-15
 series: "Feature"
 order: 15
 tags: [seoul-eland, feature, transfers, offseason, kim-do-gyun, euller, valdivia]
+art: "/assets/articles/art/2026-kim-do-gyun-leaves.webp"
+artAlt: "목동 벤치를 떠나는 김도균 감독 캐리커처. 작전판과 남색·흰색 머플러가 담긴 상자를 들고 있다."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-kim-do-gyun-leaves.webp" alt="목동 벤치를 떠나는 김도균 감독 캐리커처. 작전판과 남색·흰색 머플러가 담긴 상자를 들고 있다." width="1600" height="1073" loading="eager" />
+  <figcaption>세 시즌, 세 번의 플레이오프, 상자 하나. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 이틀 전 이 사이트는 빈 장부로 [이적 트래커](/ko/transfers)를 열었다. 서울 이랜드의 이적을 보도한 매체가 한 곳도 없었다. 월요일에 겨울 이적시장이 본격적으로 움직였다. 감독이 떠났고, K리그2 경쟁 팀의 공격수가 온다는 보도가 나왔고, 팀 최고 선수를 둘러싼 이적설을 일부 팬은 이미 사실로 받아들인다. 세 소식은 성격이 다르고, 같은 무게로 읽어서는 안 된다.
 
 ## 공식: 김도균 감독이 떠났다

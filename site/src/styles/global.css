@@ -235,6 +235,21 @@ a {
   text-align: center;
 }
 
+.digest-body figcaption .fig-credit {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.digest-body figure.diagram img {
+  border-radius: 0.6rem;
+  box-shadow: none;
+  background: #fbf7ef;
+}
+
 .article-play-cta {
   margin: 2.2rem 0 0.75rem;
   border-radius: 1.35rem;

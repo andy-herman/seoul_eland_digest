@@ -12,6 +12,11 @@ tags: [k-league-2, seoul-e-land, round-digest, playoffs, promotion-relegation]
 
 # Playoff de Acesso, Jogo de Ida: Seoul E-Land FC vs Gwangju FC
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-pr-l1.webp" alt="Ilustração em estilo adesivo de Lee Ju-hyeok marcando em Mokdong sob os refletores, com a bola passando pelo goleiro e a torcida da casa vibrando." width="1600" height="1073" loading="eager" />
+  <figcaption>O gol de Lee Ju-hyeok após escanteio. O Gwangju empatou antes do intervalo. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *O Seoul E-Land se fechou atrás, abriu o placar num escanteio e segurou o Gwangju FC no 1 a 1 no Mokdong. Lee Ju-hyeok emendou de primeira aos 20 minutos; uma cabeçada de Bah Loua bateu no travessão e entrou depois de tocar em Baek Ji-woong nos acréscimos do primeiro tempo. O Gwangju teve cerca de dois terços da posse e o dobro de finalizações no alvo, mas não achou o gol da vitória. Tudo igual para sábado em Gwangju, onde quem vencer fica com a última vaga na K League 1. "Não é um resultado ruim", disse Kim Do-gyun. "Não estou nada satisfeito", disse Lee Jung-gyu.*
 
 ## A Rodada em Um Parágrafo

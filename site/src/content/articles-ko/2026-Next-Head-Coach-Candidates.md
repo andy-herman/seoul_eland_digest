@@ -5,7 +5,15 @@ date: 2026-12-15
 series: "Feature"
 order: 16
 tags: [seoul-eland, feature, coaching, offseason, predictions, kim-do-gyun, rumours]
+art: "/assets/articles/art/2026-next-head-coach-candidates.webp"
+artAlt: "밤의 빈 서울 이랜드 벤치를 그린 수채화. 의자에 걸린 패딩, 물음표가 그려진 작전판, 감독 구인 안내문, 그리고 그라운드에 줄지어 선 후보들의 실루엣."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-next-head-coach-candidates.webp" alt="밤의 빈 서울 이랜드 벤치를 그린 수채화. 의자에 걸린 패딩, 물음표가 그려진 작전판, 감독 구인 안내문, 그리고 그라운드에 줄지어 선 후보들의 실루엣." width="1600" height="1073" loading="eager" />
+  <figcaption>벤치는 비었고 줄은 길다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 서울 이랜드는 12월 15일 월요일 김도균 감독과 재계약하지 않는다고 발표했다([뉴스핌](https://newspim.com/news/view/20261215000278), [스타뉴스](https://www.starnewskorea.com/en/sports/2026/12/15/2026121509320789581)). 3시즌 동안 승격 플레이오프에서 세 번 고배를 마신 끝이다. 구단은 후임 선임을 서두르겠다고 밝혔다. 서울 시간으로 점심 무렵 윤곽이 잡혔다. 스포츠조선은 구단이 **외국인 감독을 1순위**로 두고 있다고 전했고, 같은 날 오후에는 **일본인 지도자도 검토 대상**이라고 보도했다. K리그에서 일본인이 감독을 맡은 적은 아직 한 번도 없다.
 
 아직 이름이 나온 후보는 없다. 아래는 언론과 팬 커뮤니티에서 찾은 후보 전원과, 후보마다 다음 감독이 될 확률에 대한 이 사이트의 추정치다. 숫자는 취재 결과가 아니라 근거를 갖춘 추정으로 읽어야 한다.

@@ -5,7 +5,15 @@ date: 2026-11-26
 series: "Chasing K1"
 order: 0
 tags: [seoul-eland, promotion-race, weekly, playoff-race]
+art: "/assets/articles/art/2026-chasing-k1-promotion.webp"
+artAlt: "Watercolour of team coaches climbing a winding mountain road toward a summit flag, a navy coach in the chasing pack behind two leaders."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-chasing-k1-promotion.webp" alt="Watercolour of team coaches climbing a winding mountain road toward a summit flag, a navy coach in the chasing pack behind two leaders." width="1600" height="1073" loading="eager" />
+  <figcaption>The race to K League 1, followed round by round. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 Refreshed after every round. For Seoul E-Land themselves rather than the race around them, see the [State of the Club](/articles/2026-state-of-the-club-august) report, and the [Tracker](/tracker) grades our July and September predictions week by week. The model refresh after Round 26 is in [Outlook After Round 26](/articles/2026-outlook-after-round-26); the numbers below are rerun after Round 33, with one round to play. The [weekly letter](/articles/2026-chasing-k1-weekly-05) in this section tracks each week's results and how they move Seoul's chances.
 
 **The model since Round 29.** The numbers on this page come from the model in [The Run-In Predictor](/articles/2026-run-in-predictor): 250,000 simulations of every remaining K League 2 fixture, built on every result since 2024 and tested against this season before we used it. It reads recent form more cautiously than the model this page used through Round 28, expects more draws, and simulates bookings and suspensions. Figures from before Round 29, here and in the weekly letters, came from the old model. Where this page compares with earlier weeks, it uses the same model rerun on the table at the time.

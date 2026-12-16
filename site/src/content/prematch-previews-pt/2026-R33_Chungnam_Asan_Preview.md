@@ -21,6 +21,11 @@ tags: [seoul-eland, pre-match-preview, scouting]
 
 # Seoul E-Land x Chungnam Asan - Prévia da Partida
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-r33.webp" alt="Aquarela de um estádio vazio ao entardecer, com cadeiras azul-marinho e cachecóis nas grades, refletores acendendo sob um céu violeta e prédios ao fundo, enquanto um funcionário pinta as linhas do gramado." width="1600" height="1073" loading="eager" />
+  <figcaption>O último jogo em casa da fase regular. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## Em Resumo
 
 | Item | Detalhe |

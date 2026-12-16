@@ -5,7 +5,15 @@ date: 2026-12-12
 series: "Promotion Race"
 order: 13
 tags: [seoul-eland, feature, promotion-race, predictions, model-accuracy, playoffs, season-review]
+art: "/assets/articles/art/2026-the-season-closes.webp"
+artAlt: "스탠드 불빛 아래 책상을 그린 수채화. 체크와 엑스 표시로 가득한 '2026 Forecasts' 표, 안경, 계산기, 커피잔, 남색·흰색 머플러."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-the-season-closes.webp" alt="스탠드 불빛 아래 책상을 그린 수채화. 체크와 엑스 표시로 가득한 '2026 Forecasts' 표, 안경, 계산기, 커피잔, 남색·흰색 머플러." width="1600" height="1073" loading="eager" />
+  <figcaption>우리 숙제를 우리가 채점한다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 서울 이랜드의 2026시즌은 토요일 오후 광주에서 끝났다. 연장 전반 3분, 민성준의 킥이 바 루아에게 걸렸고, 여름에 서울 이랜드를 떠난 아이데일이 친정팀 골문을 열었다. 서울 이랜드는 2차전에서 후반 16분부터 후반 추가시간 2분까지 앞서 있었다. 광주FC가 연장 끝에 2-1로 이겼고 합계 3-2로 잔류했다. 서울 이랜드는 K리그2에 남는다. 경기 내용은 [승강 플레이오프 2차전 리뷰](/ko/rounds/2026-pr-l2_seoul_e-land_digest)에 있다.
 
 이 글은 우리 자신에 대한 이야기다. 이 사이트는 7월부터 서울 이랜드에 관한 거의 모든 것을 예측했다. 시즌 승점, 매 경기, 플레이오프 대진, 승강 플레이오프, 시상식까지다. 모든 예측은 발표한 날 고정했다. 2주 전 [예측 모델 성적표](/ko/articles/2026-grading-the-season-model)에서 정규 라운드를 채점했다. 이번에는 같은 기준, 같은 원칙으로 나머지를 마무리한다. 숫자는 발표한 그대로 채점하고, 틀린 곳은 틀렸다고 분명히 적는다.

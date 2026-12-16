@@ -5,7 +5,15 @@ date: 2026-11-26
 series: "Promotion Race"
 order: 10
 tags: [seoul-eland, feature, promotion-race, playoffs, predictions, simulation]
+art: "/assets/articles/art/2026-the-playoff-picture.webp"
+artAlt: "라커룸 칠판에 원과 선으로 그린 토너먼트 대진이 분필 트로피로 이어지고, 벤치 위 축구공과 고리에 걸린 남색 재킷이 있는 수채화."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-the-playoff-picture.webp" alt="라커룸 칠판에 원과 선으로 그린 토너먼트 대진이 분필 트로피로 이어지고, 벤치 위 축구공과 고리에 걸린 남색 재킷이 있는 수채화." width="1600" height="1073" loading="eager" />
+  <figcaption>준결승 두 경기와 결승 한 경기. 비기면 언제나 순위가 높은 팀이 올라간다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 수원 삼성은 우승했고, 수원FC는 승격을 확정했다. 올해 K리그2에서는 아직 두 팀이 더 올라갈 수 있고, 두 자리 모두 12월 2일 수요일에 시작하는 플레이오프를 거쳐야 한다. 대구, 서울 이랜드, 부산, 화성은 일요일 결과와 상관없이 플레이오프에 나간다. 일요일이 정하는 것은 순서뿐이다. 그런데 올해 방식에서는 그 순서가 아주 중요하다.
 
 이 글의 숫자는 모두 [K리그1을 향해](/ko/articles/2026-chasing-k1-promotion)를 움직이는 [막판 레이스 예측 모델](/ko/articles/2026-run-in-predictor)에서 나왔고, 33라운드를 마친 순위표로 다시 돌렸다. 이번에는 모델의 범위를 넓혔다. 마지막 라운드를 치르고, 거기서 나온 출전 정지를 준플레이오프로 넘긴 뒤, 2026년 규정대로 준플레이오프와 승격결정전을 치르는 과정을 250,000번 반복했다. 어떤 모델이든 가장 믿기 어려운 무대가 단판 승부다. 그러니 아래 숫자는 확정된 결과가 아니라 판세의 윤곽으로 읽어야 한다.
@@ -93,6 +101,11 @@ tags: [seoul-eland, feature, promotion-race, playoffs, predictions, simulation]
 막판 레이스 예측 모델은 K리그2 팀만 평가한다. 그래서 이 승부에 대한 전망은 없고, 억지로 만들지도 않았다. 대략의 길잡이는 지난 기록이다. 2013년 이후 승강 플레이오프 16번 가운데 K리그1 팀이 9번, K리그2 팀이 7번 이겼다. 최근 4년 동안에는 1부 팀이 8번 중 6번 이겼다. 서울 이랜드도 그중 한 번은 쓴맛을 본 쪽이었다. 2024년 전북에 두 경기 모두 1-2로 졌다. 다만 그때의 K리그1 팀들은 10위나 11위였다. 광주는 올 시즌 1부리그에서 큰 차이로 가장 약한 팀이었고, K리그2 팀이 이런 대진을 만난 적은 지금까지 없다. 광주는 이 승부를 반대편에서도 겪어 봤다. 2014년 경남을 꺾고 이 관문을 지나 1부리그로 올라왔다.
 
 ## 우리의 예측
+
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/playoff-bracket-ko.svg" alt="가장 가능성이 높은 플레이오프 대진(58%)과 모델 확률. 대구는 결승 진출 74%, 승격 46%, 서울 이랜드는 76%, 38%." width="1200" height="640" loading="lazy" />
+  <figcaption>11월 26일 공개한 가장 유력한 대진과 모델 확률.</figcaption>
+</figure>
 
 플레이오프 경기는 가장 유력한 결과를 고르고, 그 결과 안에서 가장 유력한 스코어를 붙였다. 이 예측은 [승격 레이스](/ko/tracker)에 올라가 채점된다. 7월과 9월 예측도 그곳에서 채점하고 있다.
 

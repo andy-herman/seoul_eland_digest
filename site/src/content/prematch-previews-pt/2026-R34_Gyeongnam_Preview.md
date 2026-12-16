@@ -21,6 +21,11 @@ tags: [seoul-eland, pre-match-preview, scouting]
 
 # Gyeongnam FC x Seoul E-Land - Prévia da Partida
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-r34.webp" alt="Aquarela de um ônibus azul-marinho numa rodovia litorânea ao amanhecer, rumo a uma cidade portuária com guindastes de estaleiro." width="1600" height="1073" loading="eager" />
+  <figcaption>A última viagem da fase regular, rumo ao sul, a Changwon. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## Em Resumo
 
 | Item | Detalhe |

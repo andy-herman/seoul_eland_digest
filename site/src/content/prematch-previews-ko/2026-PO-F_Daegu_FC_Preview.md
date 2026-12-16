@@ -22,6 +22,11 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs]
 
 # 서울 이랜드 FC vs 대구FC 플레이오프 프리뷰
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-po-f.webp" alt="경기장 터널 끝 그라운드 위 받침대에 놓인 금빛 트로피와 터널 벽의 남색, 하늘색 깃발, 머리 위 잿빛 구름을 그린 수채화." width="1600" height="1073" loading="eager" />
+  <figcaption>승격을 건 단판 승부다. 서울 이랜드는 비겨도 된다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## 한눈에 보기
 
 | 항목 | 내용 |

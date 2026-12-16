@@ -22,6 +22,11 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs]
 
 # Seoul E-Land vs Daegu FC - Playoff Final Preview
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-po-f.webp" alt="Watercolour looking down a stadium tunnel toward a golden trophy on a plinth on the pitch, with a navy pennant and a sky-blue pennant on the tunnel walls and grey clouds overhead." width="1600" height="1073" loading="eager" />
+  <figcaption>One match for promotion. A draw is enough for Seoul E-Land. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## At a Glance
 
 | Item | Detail |

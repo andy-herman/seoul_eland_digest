@@ -22,6 +22,11 @@ tags: [seoul-eland, pre-match-preview, scouting, playoffs, promotion-relegation]
 
 # Seoul E-Land vs Gwangju FC - Promotion-Relegation Playoff Preview
 
+<figure>
+  <img src="/assets/articles/art/preview-2026-pr-l1.webp" alt="Watercolour of a brass balance scale on the centre spot of a floodlit pitch at night, a navy scarf on one pan and a yellow scarf on the other, perfectly level, apartment towers behind." width="1600" height="1073" loading="eager" />
+  <figcaption>First leg at home: two matches against Gwangju for a place in K League 1. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 ## At a Glance
 
 | Item | Detail |

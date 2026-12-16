@@ -5,7 +5,15 @@ date: 2026-12-03
 series: "Promotion Race"
 order: 12
 tags: [seoul-eland, feature, promotion-race, playoffs, explainer]
+art: "/assets/articles/art/2026-how-promotion-works.webp"
+artAlt: "Watercolour of a football fan in a navy-and-white scarf, seen from behind, facing four doors at the end of a stadium tunnel: two wide open with golden light, one ajar, one leading down a dark staircase."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-how-promotion-works.webp" alt="Watercolour of a football fan in a navy-and-white scarf, seen from behind, facing four doors at the end of a stadium tunnel: two wide open with golden light, one ajar, one leading down a dark staircase." width="1600" height="1073" loading="eager" />
+  <figcaption>Four doors in 2026: two open automatically, one through the playoff final, one through a tie against K League 1's bottom club. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 The short answer first. If Seoul E-Land and Daegu are level after 90 minutes at Mokdong on Saturday, Seoul E-Land are promoted to K League 1. Not into another playoff, not into a tie against a top-flight club: promoted. There is no extra time and no penalty shootout, and the club that finished higher in the regular season goes up. Seoul finished third on 61 points, Daegu fourth on 60.
 
 That is not our reading of a press release. It is the rule in the K League 2 competition regulations for 2026, which we set out when we first explained the format in [The Long Way Up](/articles/2026-the-playoff-route), and it is how every outlet covering Wednesday's semi-finals described the final. Kyunghyang Sports put it plainly: if this match also ends in a draw, Seoul E-Land, the higher-placed club, are promoted ([Sports Kyunghyang](https://sports.khan.co.kr/article/202612022126003/)). Newsis wrote that Seoul go up if they win or draw, and News1 led with the same line ([Newstong/Newsis](https://www.newstong.co.kr/view3.aspx?seq=14856737); [News1](https://www.news1.kr/sports/soccer/6374095)).
@@ -19,6 +27,11 @@ Two things changed at once. K League 1 grows from 12 clubs to 14 in 2027, and Gi
 The arithmetic is worth doing once, because it explains everything else. Twelve K League 1 clubs minus Gimcheon leaves 11. Add three promoted clubs and you have 14. If the fourth K League 2 club also wins its tie against K League 1's bottom club, one comes in and one goes out, and it is still 14.
 
 ## The Four Doors Into K League 1
+
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/promotion-doors-en.svg" alt="Flowchart of the four doors into K League 1 in 2026: first and second place go up automatically; third to sixth play semi-finals on December 2 and a final on December 5, where a draw favours the higher-placed side; the winner goes up and the loser meets Gwangju, bottom of K League 1, over two legs on December 9 and 12." width="1200" height="760" loading="lazy" />
+  <figcaption>Four doors into K League 1. Seoul E-Land needed the third or the fourth.</figcaption>
+</figure>
 
 | Route | Who | What they had to do | Status |
 |---|---|---|---|

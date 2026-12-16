@@ -5,7 +5,15 @@ date: 2026-12-15
 series: "Feature"
 order: 16
 tags: [seoul-eland, feature, coaching, offseason, predictions, kim-do-gyun, rumours]
+art: "/assets/articles/art/2026-next-head-coach-candidates.webp"
+artAlt: "Watercolour illustration of an empty Seoul E-Land dugout at night: a padded coat on the seat, a tactics board marked with a question mark, a 'Head coach wanted' sign, and a line of silhouetted candidates waiting on the pitch."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-next-head-coach-candidates.webp" alt="Watercolour illustration of an empty Seoul E-Land dugout at night: a padded coat on the seat, a tactics board marked with a question mark, a 'Head coach wanted' sign, and a line of silhouetted candidates waiting on the pitch." width="1600" height="1073" loading="eager" />
+  <figcaption>The dugout is empty and the queue is long. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 Seoul E-Land announced on Monday, December 15, that Kim Do-gyun's contract would not be renewed, ending three seasons and three failed promotion playoffs ([Newspim](https://newspim.com/news/view/20261215000278), [Star News](https://www.starnewskorea.com/en/sports/2026/12/15/2026121509320789581)). The club said it would move quickly on a successor. By lunchtime in Seoul the search had a shape: Sports Chosun reported that the club is putting **foreign coaches first**, and later the same day that it is **also considering Japanese coaches**. No Japanese coach has ever been a head coach in the K League.
 
 Nobody has been named. What follows is every candidate we found in the press and on the fan forums, with our estimate of the chance that each one is the next head coach. Treat the numbers as informed guesses, not reporting.

@@ -82,6 +82,10 @@ const guideSchema = z.object({
   description: z.string(),
   date: z.coerce.date(),
   category: z.string().default("guide"),
+  /** Optional illustration under public/, for cards and the homepage. */
+  art: z.string().optional(),
+  artAlt: z.string().optional(),
+  artCredit: z.string().optional(),
   order: z.number().default(0),
   tags: z.array(z.string()).default([]),
 });
