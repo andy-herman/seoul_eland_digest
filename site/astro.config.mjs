@@ -41,6 +41,7 @@ const playerSlugs = new Set([
   "kim-hyun",
   "kim-hyun-woo",
   "kim-joo-hwan",
+  "kim-min-kyu",
   "kim-oh-kyu",
   "kim-tae-san",
   "kim-woo-bin",

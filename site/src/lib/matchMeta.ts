@@ -109,11 +109,11 @@ export function previewTitle(round: number | string, opponent: string, venue: st
   const line = fixtureLine(opponent, venue, locale);
   const label = stageLabel(stage, locale);
   if (label) {
-    if (locale === "ko") return `${line} 프리뷰 | ${leagueOf(stage, "ko")} ${label}`;
+    if (locale === "ko") return `${line} 프리뷰·예상 라인업 | ${leagueOf(stage, "ko")} ${label}`;
     if (locale === "pt") return `${line}: prévia da ${label} da ${leagueOf(stage, "en")}`;
     return `${line}: ${leagueOf(stage, "en")} ${label} Preview`;
   }
-  if (locale === "ko") return `${line} 프리뷰 | K리그2 ${round}라운드`;
+  if (locale === "ko") return `${line} 프리뷰·예상 라인업 | K리그2 ${round}라운드`;
   if (locale === "pt") return `${line}: prévia da rodada ${round} da K League 2`;
   return `${line}: K League 2 Round ${round} Preview`;
 }

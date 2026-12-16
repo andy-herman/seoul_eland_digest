@@ -186,7 +186,9 @@ export async function GET(context: APIContext) {
   try {
     const roster = await getOfficialRosterWithPhotos();
     for (const prefix of ["", "/pt", "/ko"]) {
-      for (const player of roster) paths.push(`${prefix}/players/${player.slug}`);
+      // A player with no English name mapping slugifies to "", which would
+      // emit the squad index with a trailing slash. Skip those.
+      for (const player of roster) if (player.slug) paths.push(`${prefix}/players/${player.slug}`);
     }
   } catch {
     // Roster unavailable: crawlers still reach player pages through /players.

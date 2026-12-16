@@ -29,7 +29,12 @@ export function playerMeta(player: PlayerLike, position: string, locale: "en" | 
       ? ` ${season} 시즌 K리그2 ${stats.appearances}경기 ${stats.goals ?? 0}골 ${stats.assists ?? 0}도움${stats.minutes ? `, ${stats.minutes.toLocaleString("ko-KR")}분 출전` : ""}.`
       : "";
     return {
-      title: `${name} | 서울 이랜드 FC ${position} 프로필·기록`,
+      // Search Console showed player-name searches with impressions but no
+      // clicks. Putting the season line in the title gives the snippet a reason
+      // to be picked over the club and wiki profiles.
+      title: hasStats
+        ? `${name} ${season} 기록 ${stats.appearances}경기 ${stats.goals ?? 0}골 ${stats.assists ?? 0}도움 | 서울 이랜드 FC ${position}`
+        : `${name} | 서울 이랜드 FC ${position} 프로필·기록`,
       description: `서울 이랜드 FC ${position} ${name}${facts ? `(${facts})` : ""}.${line} 시즌 기록, 경력, 출전 경기 리뷰를 모았다.`,
     };
   }
