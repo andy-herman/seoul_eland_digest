@@ -42,6 +42,22 @@ So the tracker does not mark Euller as gone. It logs the rumour as a fan-forum c
 
 The same forum summary also says Baek Ji-woong and Park Chang-hwan are expected to leave, and that Kim Oh-kyu and Osmar are re-signing. The last of those was already official in October, which tells us the source repeats some known facts alongside its claims. It does not tell us whether the rest are right. All of them are in the [ledger](/transfers#ledger).
 
+## Update, December 16: Lima, and who makes way
+
+A day later Sports Chosun ran a second exclusive: Seoul have signed Lima, Ansan Greeners' Brazilian forward, to form "a formidable attack" with Euller and Valdivia. As with Valdivia, we have seen only the headline. Lima, 28, is a wide forward who can play on either wing or behind the striker. He joined Ansan in January after spells at Corinthians' B team, in Portugal and in Brazil's lower divisions, and in his first K League season scored 10 goals with 3 assists in 29 matches for a side that finished 15th. Best Eleven described him in November as one of the most-watched foreign forwards on the market. Both reports come from the same outlet, so they are not independent confirmation of each other.
+
+The same repost carried the "Euller wants to stay" line that is now going around. Its source is one comment from the user who reposted the headline, saying there is a rumour he stays. That is no stronger than the Daejeon rumour it answers. The better evidence is the framing: two exclusives in two days, both of which read like club-side briefings, both build the new attack around Euller. We have moved his current estimate down from 30 to 25 percent. A "loyal to the soil" story needs Euller or the club to say it on the record, and neither has yet.
+
+**Do Valdivia and Lima replace Gabriel and Cariús?** Partly, and the arithmetic says it is likely to be more than two. Since 2026 there is no limit on how many foreigners a club may register, but a K League 2 club may name only four in a match-day squad. If Valdivia and Lima arrive and Euller and Osmar stay, those four places are full. Cariús, Gabriel Santos and Caio Marcelo would not make the bench, let alone the team.
+
+By role, the pairing is uneven:
+
+- **Lima for Cariús** is close to like for like. Cariús was signed as the right-footed specialist to balance Euller's left foot, and one data site has his contract ending on December 31. Lima is a wide forward who cuts in from the left. Same job, younger player, and possibly a contract that is ending anyway.
+- **Valdivia for Gabriel** is not. Valdivia is a creator, listed as a midfielder, with 10 goals and 7 assists for Jeonnam in 2026. Gabriel is the striker, the one who led the line in Gwangju. Valdivia replaces Gabriel's foreign place, not his position. The man who would take Gabriel's position is Park Jae-yong, the Best XI striker who was benched in both Gwangju legs. That may be the real point of the move.
+- **Caio Marcelo** is the departure that fits best of all. He was already the foreigner left out of both Gwangju line-ups, and with four attacking-minded foreigners plus Osmar there is no route back for him.
+
+So the common fan reading is right about the names and slightly wrong about the logic. If both deals happen, expect three foreign departures, not two, and expect the striker's job to go to a Korean. Our frozen forecast had at least one of the three leaving at about 75 percent. That number now looks low, and it will be graded as published.
+
 ## What to watch
 
 The manager comes first. Every other decision, from which foreigner goes to whether Euller is sold, depends on who is picked and what system he wants. After that, the order to watch is an official Valdivia announcement, then any move involving one of the other Brazilians, then Euller. If the order comes out differently, that will be informative too.

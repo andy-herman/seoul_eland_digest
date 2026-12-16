@@ -42,6 +42,22 @@ Por isso o rastreador não marca Euller como fora. Registra o rumor como afirma�
 
 O mesmo resumo de fórum diz ainda que Baek Ji-woong e Park Chang-hwan devem sair e que Kim Oh-kyu e Osmar renovam. Esta última já era oficial desde outubro, o que mostra que a fonte mistura fatos conhecidos às suas afirmações. Não mostra se o resto está certo. Tudo está no [registro](/pt/transfers#ledger).
 
+## Atualização, 16 de dezembro: Lima, e quem abre espaço
+
+Um dia depois, o Sports Chosun publicou um segundo exclusivo: o Seoul contratou Lima, atacante brasileiro do Ansan Greeners, para formar "um ataque poderoso" com Euller e Valdivia. Como no caso de Valdivia, só vimos a manchete. Lima, de 28 anos, é um atacante de lado que joga nas duas pontas ou atrás do centroavante. Chegou ao Ansan em janeiro, depois de passagens pelo time B do Corinthians, por Portugal e por divisões inferiores no Brasil, e na primeira temporada de K League fez 10 gols e 3 assistências em 29 jogos por um time que terminou em 15º. Em novembro, o Best Eleven o descreveu como um dos atacantes estrangeiros mais observados do mercado. As duas notícias vêm do mesmo veículo, então uma não confirma a outra de forma independente.
+
+A mesma repostagem trouxe a frase de que "Euller quer ficar", que agora circula. A fonte é um comentário do próprio usuário que repostou a manchete, dizendo que há um rumor de que ele fica. Isso não vale mais do que o rumor do Daejeon a que responde. A evidência melhor está no enquadramento: dois exclusivos em dois dias, que parecem informação vinda do clube, e ambos montam o novo ataque em torno de Euller. Baixamos a estimativa atual dele de 30 para 25 por cento. Uma história de lealdade ao clube precisa que Euller ou o clube digam isso publicamente, e nenhum dos dois disse ainda.
+
+**Valdivia e Lima substituem Gabriel e Cariús?** Em parte, e a conta indica que devem ser mais de dois. Desde 2026 não há limite de estrangeiros registrados, mas um clube da K League 2 só pode relacionar quatro por jogo. Se Valdivia e Lima chegarem e Euller e Osmar ficarem, as quatro vagas estão ocupadas. Cariús, Gabriel Santos e Caio Marcelo não entrariam nem no banco.
+
+Por função, a troca é desigual:
+
+- **Lima por Cariús** é quase uma troca direta. Cariús foi contratado como o especialista destro para equilibrar o pé esquerdo de Euller, e um site de dados aponta o fim do contrato dele em 31 de dezembro. Lima é um atacante de lado que corta da esquerda para dentro. Mesma função, jogador mais jovem, e talvez um contrato que já termina.
+- **Valdivia por Gabriel** não é. Valdivia é um criador, listado como meio-campista, com 10 gols e 7 assistências pelo Jeonnam em 2026. Gabriel é o centroavante, a referência no ataque em Gwangju. Valdivia ocupa a vaga de estrangeiro de Gabriel, não a posição. Quem ficaria com a posição é Park Jae-yong, o centroavante da seleção do campeonato que ficou no banco nos dois jogos contra o Gwangju. Talvez esse seja o verdadeiro objetivo.
+- **Caio Marcelo** é a saída que mais se encaixa. Ele já foi o estrangeiro deixado de fora das duas escalações contra o Gwangju, e com quatro estrangeiros de perfil ofensivo mais Osmar não há caminho de volta para ele.
+
+Então a leitura comum entre torcedores acerta os nomes e erra um pouco a lógica. Se os dois negócios saírem, espere três saídas de estrangeiros, não duas, e espere que a vaga de centroavante fique com um coreano. A nossa previsão congelada dava cerca de 75 por cento de chance de pelo menos um dos três sair. Esse número agora parece baixo, e será avaliado como foi publicado.
+
 ## O que observar
 
 O técnico vem primeiro. Todas as outras decisões, de qual estrangeiro sai a se Euller será vendido, dependem de quem for escolhido e do sistema que ele quiser. Depois, a ordem a acompanhar é um anúncio oficial de Valdivia, depois qualquer movimento de um dos outros brasileiros, depois Euller. Se a ordem for outra, isso também dirá alguma coisa.
