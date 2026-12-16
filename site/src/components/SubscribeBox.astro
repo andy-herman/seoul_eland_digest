@@ -1,19 +1,26 @@
 ---
-// Inline email sign-up: one field, no pop-up, no subscriber count. Writes to
-// Supabase through the subscribe_newsletter() function in
-// docs/supabase_newsletter.sql; the table itself is never readable from the site.
+// Inline email sign-up: one field, no pop-up, no subscriber count. Sends the
+// address to the Kit (ConvertKit) form for the page's language. Each Kit form
+// uses double opt-in, so a sign-up only counts once the reader clicks the
+// confirmation email Kit sends in their language.
+//
+// Without JavaScript the form posts straight to Kit and Kit shows its own
+// page. With JavaScript it posts in the background and shows a short message
+// here; vercel.json allows app.kit.com in connect-src and form-action.
 import { withBase } from "../lib/paths";
 import type { Locale } from "../lib/i18n";
 
 interface Props {
   locale?: Locale;
-  /** Where the form sits, stored with the sign-up ("home", "digest", "preview"). */
+  /** Where the form sits ("home", "digest", "preview"); used for the field id. */
   source?: string;
   compact?: boolean;
 }
 const { locale = "en", source = "site", compact = false } = Astro.props;
-const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
-const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
+
+/** Kit form per language (Kit dashboard, Grow > Landing Pages & Forms). */
+const KIT_FORMS: Record<Locale, string> = { en: "10342705", pt: "10342708", ko: "10342711" };
+const kitAction = `https://app.kit.com/forms/${KIT_FORMS[locale]}/subscriptions`;
 const privacyHref = withBase(locale === "en" ? "/privacy" : `/${locale}/privacy`);
 
 const T = {
@@ -24,7 +31,7 @@ const T = {
     label: "Email address",
     button: "Subscribe",
     sending: "Signing you up...",
-    ok: "You're on the list. The next match report will reach your inbox.",
+    ok: "Almost done. Check your inbox and click the link in the confirmation email from Kit.",
     err: "Could not sign you up just now. Try again later, or email hello@seoulelanddigest.com.",
     invalid: "Please enter a valid email address.",
     privacy: "How we handle your email",
@@ -32,25 +39,25 @@ const T = {
   pt: {
     kicker: "E-mail",
     head: "Receba os relatórios por e-mail",
-    promise: "Cada novo relatório e prévia, no máximo alguns e-mails por mês. Cancele com um clique.",
+    promise: "Cada novo relatório e prévia, no máximo alguns e-mails por mês. O cancelamento é feito com um clique.",
     label: "Endereço de e-mail",
     button: "Inscrever",
     sending: "Inscrevendo...",
-    ok: "Inscrição feita. O próximo relatório chega na sua caixa de entrada.",
-    err: "Não foi possível fazer a inscrição agora. Tente mais tarde ou escreva para hello@seoulelanddigest.com.",
-    invalid: "Digite um endereço de e-mail válido.",
+    ok: "Falta pouco. Verifique sua caixa de entrada e clique no link do e-mail de confirmação.",
+    err: "Não foi possível concluir a inscrição agora. Por favor, tente novamente mais tarde ou escreva para hello@seoulelanddigest.com.",
+    invalid: "Por favor, informe um endereço de e-mail válido.",
     privacy: "Como tratamos seu e-mail",
   },
   ko: {
     kicker: "이메일 구독",
-    head: "경기 리뷰를 이메일로 받기",
-    promise: "새 경기 리뷰와 프리뷰가 나올 때마다 보낸다. 많아야 한 달에 몇 통이고, 클릭 한 번으로 해지할 수 있다.",
+    head: "경기 리뷰를 이메일로 받아 보십시오",
+    promise: "새 경기 리뷰와 프리뷰가 나올 때마다 보내 드립니다. 많아야 한 달에 몇 통이며, 클릭 한 번으로 해지하실 수 있습니다.",
     label: "이메일 주소",
     button: "구독하기",
-    sending: "신청하는 중...",
-    ok: "구독 신청이 끝났다. 다음 경기 리뷰부터 메일로 받는다.",
-    err: "지금은 신청하지 못했다. 잠시 뒤 다시 시도하거나 hello@seoulelanddigest.com으로 메일을 보내 달라.",
-    invalid: "올바른 이메일 주소를 입력해 달라.",
+    sending: "신청하고 있습니다...",
+    ok: "거의 다 됐습니다. 받은편지함에서 확인 메일을 열고 링크를 눌러 주십시오.",
+    err: "지금은 신청을 처리하지 못했습니다. 잠시 뒤 다시 시도하시거나 hello@seoulelanddigest.com으로 메일을 보내 주십시오.",
+    invalid: "올바른 이메일 주소를 입력해 주십시오.",
     privacy: "이메일 처리 방침",
   },
 }[locale];
@@ -62,10 +69,8 @@ const T = {
   <p class="sb-promise">{T.promise}</p>
   <form
     class="sb-form"
-    data-sb-url={supabaseUrl}
-    data-sb-key={supabaseAnonKey}
-    data-locale={locale}
-    data-source={source}
+    action={kitAction}
+    method="post"
     data-msg-sending={T.sending}
     data-msg-ok={T.ok}
     data-msg-err={T.err}
@@ -73,7 +78,7 @@ const T = {
     novalidate
   >
     <label class="sr-only" for={`sb-email-${source}`}>{T.label}</label>
-    <input id={`sb-email-${source}`} name="email" type="email" inputmode="email" autocomplete="email" required placeholder={T.label} />
+    <input id={`sb-email-${source}`} name="email_address" type="email" inputmode="email" autocomplete="email" required placeholder={T.label} />
     <input class="sb-trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <button type="submit">{T.button}</button>
   </form>
@@ -88,26 +93,37 @@ const T = {
       const box = form.closest(".subscribe-box");
       const status = box?.querySelector<HTMLElement>(".sb-status");
       const button = form.querySelector<HTMLButtonElement>("button");
-      const email = (form.elements.namedItem("email") as HTMLInputElement | null)?.value.trim() ?? "";
+      const emailInput = form.elements.namedItem("email_address") as HTMLInputElement | null;
+      const email = emailInput?.value.trim() ?? "";
       const trap = (form.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "";
       const say = (text: string) => { if (status) status.textContent = text; };
       if (trap) return;
       if (!/^[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+$/.test(email)) { say(form.dataset.msgInvalid || ""); return; }
-      const url = form.dataset.sbUrl;
-      const key = form.dataset.sbKey;
-      if (!url || !key) { say(form.dataset.msgErr || ""); return; }
       if (button) button.disabled = true;
       say(form.dataset.msgSending || "");
+      const body = new FormData(form);
+      body.delete("website");
+      body.set("email_address", email);
       try {
-        const res = await fetch(`${url.replace(/\/$/, "")}/rest/v1/rpc/subscribe_newsletter`, {
-          method: "POST",
-          headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ p_email: email, p_locale: form.dataset.locale, p_source: form.dataset.source }),
-        });
-        if (!res.ok) throw new Error(String(res.status));
+        // Kit answers its own embed script with JSON; a FormData POST with
+        // Accept: application/json needs no CORS preflight.
+        const res = await fetch(form.action, { method: "POST", body, headers: { Accept: "application/json" } });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || (data && data.status && data.status !== "success")) throw new Error(String(res.status));
         form.reset();
         say(form.dataset.msgOk || "");
-      } catch {
+      } catch (error) {
+        if (error instanceof TypeError) {
+          // The response could not be read (network or CORS). Send it again
+          // without reading the answer; Kit ignores a repeat for the same
+          // address and its confirmation email does the rest.
+          try {
+            await fetch(form.action, { method: "POST", body, mode: "no-cors" });
+            form.reset();
+            say(form.dataset.msgOk || "");
+            return;
+          } catch {}
+        }
         say(form.dataset.msgErr || "");
       } finally {
         if (button) button.disabled = false;
