@@ -12,6 +12,11 @@ Quatro semanas depois, acabou. O Suwon FC garantiu o acesso. O Seoul é quarto, 
 
 ## De Segundo a Quarto
 
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/points-race-r25-r33-pt.svg" alt="Gráfico de linhas com os pontos da 25ª à 33ª rodada de Seoul E-Land, Suwon FC e Daegu. Seoul e Suwon FC empatam com 54 em 25 de outubro; na 33ª rodada o Suwon FC tem 63, o Daegu 59 e o Seoul 58." width="1200" height="680" loading="lazy" />
+  <figcaption>Empatados com 54 em 25 de outubro, cinco pontos atrás quatro rodadas depois.</figcaption>
+</figure>
+
 | Após | Seoul E-Land | Suwon FC | Daegu | Posição do Seoul |
 |---|---|---|---|---|
 | 25ª rodada | 45 | 44 | 43 | 2º |

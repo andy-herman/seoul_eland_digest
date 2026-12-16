@@ -12,6 +12,11 @@ Four weeks later it is gone. Suwon FC are promoted. Seoul are fourth, a point be
 
 ## From Second to Fourth
 
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/points-race-r25-r33-en.svg" alt="Line chart of points from round 25 to round 33 for Seoul E-Land, Suwon FC and Daegu. Seoul and Suwon FC are level on 54 on October 25; by round 33 Suwon FC has 63, Daegu 59 and Seoul 58." width="1200" height="680" loading="lazy" />
+  <figcaption>Level on 54 on October 25, five points behind four rounds later.</figcaption>
+</figure>
+
 | After | Seoul E-Land | Suwon FC | Daegu | Seoul's place |
 |---|---|---|---|---|
 | Round 25 | 45 | 44 | 43 | 2nd |

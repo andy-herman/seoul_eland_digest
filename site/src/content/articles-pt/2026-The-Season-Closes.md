@@ -5,7 +5,15 @@ date: 2026-12-12
 series: "Corrida pelo Acesso"
 order: 13
 tags: [seoul-eland, feature, promotion-race, predictions, model-accuracy, playoffs, season-review]
+art: "/assets/articles/art/2026-the-season-closes.webp"
+artAlt: "Aquarela de uma mesa sob a luz de um abajur: uma folha '2026 Forecasts' cheia de certos e errados, óculos, uma calculadora, uma caneca de café e um cachecol azul-marinho e branco."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-the-season-closes.webp" alt="Aquarela de uma mesa sob a luz de um abajur: uma folha '2026 Forecasts' cheia de certos e errados, óculos, uma calculadora, uma caneca de café e um cachecol azul-marinho e branco." width="1600" height="1073" loading="eager" />
+  <figcaption>Corrigindo a própria lição de casa. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 A temporada de 2026 do Seoul E-Land terminou no sábado à tarde em Gwangju, aos três minutos da prorrogação, quando o chutão de Min Sung-jun foi parar em Bah Loua e John Iredale marcou contra o clube que o vendeu no meio do ano. O Seoul vencia o jogo de volta desde os 61 minutos até o segundo minuto dos acréscimos. O Gwangju FC ganhou por 2 a 1 na prorrogação e por 3 a 2 no agregado, e o Seoul fica na K League 2. O [relato do jogo de volta](/pt/rounds/2026-pr-l2_seoul_e-land_digest) traz a partida.
 
 Este texto é sobre nós. Desde julho, este blog publicou uma previsão para quase tudo o que o Seoul fez: o total da temporada, cada jogo, a chave dos playoffs, o duelo de acesso e descenso, os prêmios. Cada uma foi congelada no dia em que saiu. Há duas semanas, [O Boletim do Modelo](/pt/articles/2026-grading-the-season-model) avaliou a fase de pontos. Aqui terminamos o trabalho, com os mesmos critérios e a mesma regra: um número é avaliado como foi publicado, e dizemos com clareza onde errou.

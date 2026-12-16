@@ -12,6 +12,11 @@ tags: [k-league-2, seoul-e-land, round-digest, playoffs]
 
 # Playoff Semi-Final Digest: Seoul E-Land FC vs Busan IPark
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-po-sf.webp" alt="Sticker-style illustration of Park Jae-yong heading the ball past the Busan goalkeeper from Euller's free kick." width="1600" height="1073" loading="eager" />
+  <figcaption>Euller's free kick, Park Jae-yong's head: 1-1, and through to the final. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *Busan scored first, Park Jae-yong headed Seoul level twelve minutes later, and Seoul spent the second half defending a draw that was worth as much as a win. A 1-1 at Mokdong sends Seoul E-Land into Saturday's playoff final against Daegu, one home match from the first promotion in the club's history. "I did not know a match we only had to draw could be this hard," said Kim Do-gyun.*
 
 ## The Round in One Paragraph

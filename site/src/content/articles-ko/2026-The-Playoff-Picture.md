@@ -94,6 +94,11 @@ tags: [seoul-eland, feature, promotion-race, playoffs, predictions, simulation]
 
 ## 우리의 예측
 
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/playoff-bracket-ko.svg" alt="가장 가능성이 높은 플레이오프 대진(58%)과 모델 확률. 대구는 결승 진출 74%, 승격 46%, 서울 이랜드는 76%, 38%." width="1200" height="640" loading="lazy" />
+  <figcaption>11월 26일 공개한 가장 유력한 대진과 모델 확률.</figcaption>
+</figure>
+
 플레이오프 경기는 가장 유력한 결과를 고르고, 그 결과 안에서 가장 유력한 스코어를 붙였다. 이 예측은 [승격 레이스](/ko/tracker)에 올라가 채점된다. 7월과 9월 예측도 그곳에서 채점하고 있다.
 
 - **일요일, 경남 1-1 서울 이랜드.** 모델이 가장 유력한 결과로 보는 것은 서울 이랜드의 승리(46%)지만, 프리뷰에서 고른 모델의 가장 유력한 스코어를 그대로 유지한다. 대구가 천안 원정에서 이겨 3위로 마치고, 서울 이랜드는 4위로 마친다. (자세한 근거는 [경남전 프리뷰](/ko/previews/2026-r34-gyeongnam-preview)에 있다.)

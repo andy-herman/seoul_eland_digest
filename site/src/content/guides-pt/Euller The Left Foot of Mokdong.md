@@ -5,7 +5,14 @@ date: 2026-08-13
 category: "Jogadores"
 order: 5
 tags: [player-profile, euller, brazil]
+art: "/assets/articles/art/guide-euller-the-left-foot-of-mokdong.webp"
+artAlt: "Caricatura de Euller finalizando de pé esquerdo, com efeito, rumo ao ângulo sob os refletores de Mokdong."
 ---
+
+<figure>
+  <img src="/assets/articles/art/guide-euller-the-left-foot-of-mokdong.webp" alt="Caricatura de Euller finalizando de pé esquerdo, com efeito, rumo ao ângulo sob os refletores de Mokdong." width="1600" height="1073" loading="eager" />
+  <figcaption>O pé esquerdo em questão. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
 
 Toda campanha de acesso tem um rosto. O do Seoul E-Land veste a camisa 7, atende por [[Euller]] e balança o melhor pé esquerdo da K League 2.
 

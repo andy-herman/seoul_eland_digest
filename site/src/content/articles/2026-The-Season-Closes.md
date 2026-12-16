@@ -5,7 +5,15 @@ date: 2026-12-12
 series: "Promotion Race"
 order: 13
 tags: [seoul-eland, feature, promotion-race, predictions, model-accuracy, playoffs, season-review]
+art: "/assets/articles/art/2026-the-season-closes.webp"
+artAlt: "Watercolour of a desk under a lamp: a '2026 Forecasts' sheet covered in ticks and crosses, reading glasses, a calculator, a coffee mug and a navy-and-white scarf."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-the-season-closes.webp" alt="Watercolour of a desk under a lamp: a '2026 Forecasts' sheet covered in ticks and crosses, reading glasses, a calculator, a coffee mug and a navy-and-white scarf." width="1600" height="1073" loading="eager" />
+  <figcaption>Grading our own homework. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 Seoul E-Land's 2026 season ended on Saturday afternoon in Gwangju, three minutes into extra time, when Min Sung-jun's kick went to Bah Loua and John Iredale scored against the club that sold him in the summer. Seoul had led the second leg from the 61st minute until the second minute of stoppage time. Gwangju FC won 2-1 after extra time and 3-2 on aggregate, and Seoul stay in K League 2. The [leg-2 digest](/rounds/2026-pr-l2_seoul_e-land_digest) has the match.
 
 This piece is about us. Since July this blog has published a forecast for almost everything Seoul did: the season total, each match, the playoff bracket, the promotion-relegation tie, the awards. Each was frozen on the day it went out. Two weeks ago, [Grading the Season Model](/articles/2026-grading-the-season-model) scored the regular season. Here we finish the job, with the same measures and the same rule: a number is graded as it was published, and we say plainly where it was wrong.

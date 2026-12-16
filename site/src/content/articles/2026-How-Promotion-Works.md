@@ -20,6 +20,11 @@ The arithmetic is worth doing once, because it explains everything else. Twelve 
 
 ## The Four Doors Into K League 1
 
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/promotion-doors-en.svg" alt="Flowchart of the four doors into K League 1 in 2026: first and second place go up automatically; third to sixth play semi-finals on December 2 and a final on December 5, where a draw favours the higher-placed side; the winner goes up and the loser meets Gwangju, bottom of K League 1, over two legs on December 9 and 12." width="1200" height="760" loading="lazy" />
+  <figcaption>Four doors into K League 1. Seoul E-Land needed the third or the fourth.</figcaption>
+</figure>
+
 | Route | Who | What they had to do | Status |
 |---|---|---|---|
 | 1st in K League 2 | Suwon Samsung | Finish top | Promoted as champions |

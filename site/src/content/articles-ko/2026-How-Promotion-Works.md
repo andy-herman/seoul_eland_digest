@@ -20,6 +20,11 @@ tags: [seoul-eland, feature, promotion-race, playoffs, explainer]
 
 ## K리그1로 가는 네 개의 문
 
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/promotion-doors-ko.svg" alt="2026년 K리그1로 가는 네 개의 문 흐름도. 1위와 2위는 자동 승격, 3위부터 6위는 12월 2일 준플레이오프와 12월 5일 플레이오프를 치르며 무승부면 순위가 높은 팀이 올라간다. 승자는 승격, 패자는 12월 9일과 12일 K리그1 최하위 광주와 승강 플레이오프를 치른다." width="1200" height="760" loading="lazy" />
+  <figcaption>K리그1로 가는 네 개의 문. 서울 이랜드에게 남은 것은 세 번째나 네 번째 문이었다.</figcaption>
+</figure>
+
 | 경로 | 팀 | 조건 | 현황 |
 |---|---|---|---|
 | K리그2 1위 | 수원 삼성 | 정규리그 1위 | 우승, 승격 확정 |

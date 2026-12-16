@@ -5,7 +5,15 @@ date: 2026-12-15
 series: "Feature"
 order: 15
 tags: [seoul-eland, feature, transfers, offseason, kim-do-gyun, euller, valdivia]
+art: "/assets/articles/art/2026-kim-do-gyun-leaves.webp"
+artAlt: "Caricature of Kim Do-gyun walking away from the Mokdong dugout carrying a cardboard box with a clipboard and a navy-and-white scarf."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-kim-do-gyun-leaves.webp" alt="Caricature of Kim Do-gyun walking away from the Mokdong dugout carrying a cardboard box with a clipboard and a navy-and-white scarf." width="1600" height="1073" loading="eager" />
+  <figcaption>Three seasons, three playoff campaigns, one cardboard box. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 Two days ago this blog launched the [Transfer Tracker](/transfers) with an empty ledger: no outlet had reported a single Seoul E-Land move. On Monday the winter started properly. The manager is gone, an attacker from a rival K League 2 club is reported to be coming, and the club's best player is the subject of a rumour that some fans are already treating as fact. These are three different kinds of news, and they should not be read with the same confidence.
 
 ## Official: Kim Do-gyun is gone

@@ -12,6 +12,11 @@ tags: [k-league-2, seoul-e-land, round-digest, playoffs]
 
 # 준플레이오프 리뷰: 서울 이랜드 FC vs 부산 아이파크
 
+<figure>
+  <img src="/assets/articles/art/digest-2026-po-sf.webp" alt="에울레르의 프리킥을 머리로 받아 부산 골키퍼를 넘기는 박재용 스티커 일러스트." width="1600" height="1073" loading="eager" />
+  <figcaption>에울레르의 프리킥, 박재용의 헤더. 1-1, 결승 진출. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 > *부산이 먼저 골을 넣었고, 박재용이 12분 뒤 헤더로 균형을 맞췄다. 서울 이랜드는 후반 내내 승리만큼 값진 무승부를 지켰다. 목동에서 1-1로 비긴 서울 이랜드는 토요일 플레이오프에서 대구와 맞붙는다. 구단 창단 첫 승격까지 홈 경기 하나가 남았다. 김도균 감독은 "비겨도 되는 경기가 이렇게 힘든가 싶었다"고 털어놓았다.*
 
 ## 한 문단 요약

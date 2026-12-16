@@ -5,7 +5,15 @@ date: 2026-12-07
 series: "Especial"
 order: 13
 tags: [seoul-eland, feature, euller, park-jae-yong, attack, promotion-playoff, gwangju-fc]
+art: "/assets/articles/art/2026-mokdongs-twin-cannons.webp"
+artAlt: "Caricatura de Euller e Park Jae-yong com as mãos sobre um canhão azul-marinho e dourado que acabou de disparar uma bola no céu noturno sobre um estádio lotado."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-mokdongs-twin-cannons.webp" alt="Caricatura de Euller e Park Jae-yong com as mãos sobre um canhão azul-marinho e dourado que acabou de disparar uma bola no céu noturno sobre um estádio lotado." width="1600" height="1073" loading="eager" />
+  <figcaption>Os canhões gêmeos de Mokdong, carregados. <span class="fig-credit">Ilustração: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 A K League anunciou nesta manhã a Seleção do Campeonato (Best XI) da K League 2 de 2026, e o Seoul E-Land tem dois nomes nela: [[Euller]] pela direita do meio-campo e [[Park Jae-yong]] no ataque. Para Euller é a segunda Seleção em duas temporadas. Para Park, cujos 12 gols foram o maior número de um jogador coreano na divisão, é a primeira. Na cerimônia desta tarde, Euller também foi eleito o MVP da K League 2, superando o goleiro Kim Jun-hong, do Suwon Samsung, por 43,91 a 40,72 na votação ponderada: técnicos e capitães garantiram a vitória dele, enquanto a imprensa preferiu Kim (MAXPORTS News). Tratamos dos prêmios, com a nota das nossas apostas, em [outro texto](/pt/articles/2026-awards-nominees).
 
 Este aqui é sobre os dois juntos. A temporada do Seoul ainda não acabou: o Gwangju FC vem a Mokdong na quarta-feira para o jogo de ida do playoff de acesso e rebaixamento. Antes disso, vale ser preciso sobre o que esses dois jogadores são, porque a descrição óbvia, "dupla dinâmica", erra justamente no que eles têm de mais interessante.

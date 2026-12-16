@@ -5,7 +5,15 @@ date: 2026-12-07
 series: "Feature"
 order: 13
 tags: [seoul-eland, feature, euller, park-jae-yong, attack, promotion-playoff, gwangju-fc]
+art: "/assets/articles/art/2026-mokdongs-twin-cannons.webp"
+artAlt: "Caricature of Euller and Park Jae-yong resting their hands on a navy-and-gold cannon that has just fired a football into the night sky above a packed stadium."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-mokdongs-twin-cannons.webp" alt="Caricature of Euller and Park Jae-yong resting their hands on a navy-and-gold cannon that has just fired a football into the night sky above a packed stadium." width="1600" height="1073" loading="eager" />
+  <figcaption>Mokdong's twin cannons, loaded. <span class="fig-credit">Illustration: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 The K League named its 2026 K League 2 Best XI this morning, and Seoul E-Land have two players in it: [[Euller]] on the right of midfield and [[Park Jae-yong]] up front. For Euller it is a second Best XI in two seasons. For Park, whose 12 goals were the most by a Korean player in the division, it is the first. At the ceremony this afternoon Euller was also named the K League 2 MVP, edging Suwon Samsung goalkeeper Kim Jun-hong 43.91 to 40.72 on the weighted vote: the managers and captains carried him, while the media preferred Kim (MAXPORTS News). We cover the awards, and grade our calls, in [a separate piece](/articles/2026-awards-nominees).
 
 This one is about the two of them together. Seoul's season is not over: Gwangju FC come to Mokdong on Wednesday for the first leg of the promotion-relegation tie. Before that tie, it is worth being precise about what these two players are, because the obvious description, a "dynamic duo," gets the most interesting thing about them wrong.

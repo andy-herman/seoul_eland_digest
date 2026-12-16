@@ -20,6 +20,11 @@ Vale fazer a conta uma vez, porque ela explica todo o resto. Doze clubes da K Le
 
 ## As Quatro Portas para a K League 1
 
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/promotion-doors-pt.svg" alt="Fluxograma das quatro portas para a K League 1 em 2026: primeiro e segundo colocados sobem direto; do terceiro ao sexto jogam semifinais em 2 de dezembro e a final em 5 de dezembro, em que o empate favorece o mais bem colocado; o vencedor sobe e o perdedor enfrenta o Gwangju, lanterna da K League 1, em dois jogos, em 9 e 12 de dezembro." width="1200" height="760" loading="lazy" />
+  <figcaption>Quatro portas para a K League 1. O Seoul E-Land precisava da terceira ou da quarta.</figcaption>
+</figure>
+
 | Caminho | Quem | O que precisou fazer | Situação |
 |---|---|---|---|
 | 1º na K League 2 | Suwon Samsung | Terminar em primeiro | Promovido como campeão |

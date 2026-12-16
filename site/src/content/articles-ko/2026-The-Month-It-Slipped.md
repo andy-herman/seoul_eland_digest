@@ -12,6 +12,11 @@ tags: [seoul-eland, feature, promotion-race, opinion]
 
 ## 2위에서 4위로
 
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/points-race-r25-r33-ko.svg" alt="25라운드부터 33라운드까지 서울 이랜드, 수원FC, 대구의 승점 추이 선 그래프. 10월 25일 서울과 수원FC는 54점으로 같았고, 33라운드에는 수원FC 63점, 대구 59점, 서울 58점이다." width="1200" height="680" loading="lazy" />
+  <figcaption>10월 25일 54점 동률, 네 라운드 뒤 5점 차.</figcaption>
+</figure>
+
 | 기준 | 서울 이랜드 | 수원FC | 대구 | 서울 이랜드 순위 |
 |---|---|---|---|---|
 | 25라운드 뒤 | 45 | 44 | 43 | 2위 |

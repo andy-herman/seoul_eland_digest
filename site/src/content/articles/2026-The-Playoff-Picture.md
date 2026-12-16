@@ -94,6 +94,11 @@ The Run-In Predictor only rates K League 2 clubs, so it has no view of this tie,
 
 ## Our Predictions
 
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/playoff-bracket-en.svg" alt="Bracket of the most likely playoff path (58%), with our model's chances: Daegu 74% to reach the final and 46% to be promoted; Seoul E-Land 76% and 38%." width="1200" height="640" loading="lazy" />
+  <figcaption>The most likely bracket and our model's odds, as published on November 26.</figcaption>
+</figure>
+
 For the playoff matches we call the most likely result, with the most likely score for that result. These calls go into the [Tracker](/tracker) and will be graded there, as our July and September calls are.
 
 - **Sunday, Gyeongnam 1-1 Seoul E-Land.** We keep our preview's call, the model's likeliest single score, although a Seoul win (46 percent) is its most likely result. Daegu win at Cheonan and finish third; Seoul finish fourth. (Our [Gyeongnam preview](/previews/2026-r34-gyeongnam-preview) has the full case.)

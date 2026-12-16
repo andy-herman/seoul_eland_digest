@@ -5,7 +5,15 @@ date: 2026-12-13
 series: "Feature"
 order: 14
 tags: [seoul-eland, feature, transfers, offseason, predictions, kim-do-gyun, euller, park-jae-yong]
+art: "/assets/articles/art/2026-offseason-transfer-tracker.webp"
+artAlt: "'Staying or going?' 현수막 아래 코르크 게시판에 꽂힌 에울레르, 박재용, 카이오, 오스마르 스티커 일러스트. 주변에 신문 스크랩, 물음표, 탑승권이 붙어 있다."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-offseason-transfer-tracker.webp" alt="'Staying or going?' 현수막 아래 코르크 게시판에 꽂힌 에울레르, 박재용, 카이오, 오스마르 스티커 일러스트. 주변에 신문 스크랩, 물음표, 탑승권이 붙어 있다." width="1600" height="1073" loading="eager" />
+  <figcaption>겨울 이적설은 모두 핀으로 꽂는다. 판정은 공식 발표만 받는다. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 서울 이랜드 FC의 시즌은 토요일 광주에서 끝났다. 일요일이 되자 물음이 바뀌었다. 승격할 수 있느냐가 아니라, 다시 도전할 때 누가 남아 있느냐다. 이 글은 그 물음을 겨울 내내 따라갈 [이적 트래커](/ko/transfers)를 소개한다. 선수 전원, 선수마다 나온 이적설, 각 이적설의 출처, 그리고 선수마다 팀을 떠날 확률에 대한 이 사이트의 추정치를 한 페이지에 모았다.
 
 ## 첫날의 기록

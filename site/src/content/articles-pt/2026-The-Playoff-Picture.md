@@ -94,6 +94,11 @@ O Previsor da Reta Final só avalia clubes da K League 2, então não tem opini�
 
 ## Nossas Previsões
 
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/playoff-bracket-pt.svg" alt="Chave do caminho mais provável dos playoffs (58%), com as chances do nosso modelo: Daegu 74% de chegar à final e 46% de subir; Seoul E-Land 76% e 38%." width="1200" height="640" loading="lazy" />
+  <figcaption>A chave mais provável e as chances do nosso modelo, como publicadas em 26 de novembro.</figcaption>
+</figure>
+
 Para os jogos dos playoffs, apontamos o resultado mais provável, com o placar mais provável para esse resultado. Essas previsões entram no [Rastreador](/pt/tracker) e serão avaliadas lá, como são nossas previsões de julho e setembro.
 
 - **Domingo, Gyeongnam 1-1 Seoul E-Land.** Mantemos a previsão da nossa prévia, o placar isolado mais provável do modelo, embora uma vitória do Seoul (46 por cento) seja o resultado mais provável para ele. O Daegu vence em Cheonan e termina em terceiro; o Seoul termina em quarto. (Nossa [prévia do jogo contra o Gyeongnam](/pt/previews/2026-r34-gyeongnam-preview) traz o argumento completo.)

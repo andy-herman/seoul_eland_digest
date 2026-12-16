@@ -5,7 +5,14 @@ date: 2026-08-13
 category: "Players"
 order: 5
 tags: [player-profile, euller, brazil]
+art: "/assets/articles/art/guide-euller-the-left-foot-of-mokdong.webp"
+artAlt: "목동 조명 아래 왼발로 감아 차 골문 구석을 노리는 에울레르 캐리커처."
 ---
+
+<figure>
+  <img src="/assets/articles/art/guide-euller-the-left-foot-of-mokdong.webp" alt="목동 조명 아래 왼발로 감아 차 골문 구석을 노리는 에울레르 캐리커처." width="1600" height="1073" loading="eager" />
+  <figcaption>바로 그 왼발. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
 
 승격을 향해 달리는 팀에는 얼굴이 필요하다. 서울 이랜드의 그 얼굴은 등번호 7번, [[Euller|에울레르]]다. K리그2 최고의 왼발을 가진 선수다.
 

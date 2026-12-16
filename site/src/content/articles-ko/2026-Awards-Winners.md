@@ -5,7 +5,15 @@ date: 2026-12-07
 series: "Feature"
 order: 12
 tags: [seoul-eland, feature, awards, euller, park-jae-yong, gwangju, promotion-relegation]
+art: "/assets/articles/art/2026-awards-winners.webp"
+artAlt: "조명 아래 금빛 트로피를 든 에울레르 캐리커처. 꽃가루가 흩날리고 뒤로 동료들의 실루엣이 보인다."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-awards-winners.webp" alt="조명 아래 금빛 트로피를 든 에울레르 캐리커처. 꽃가루가 흩날리고 뒤로 동료들의 실루엣이 보인다." width="1600" height="1073" loading="eager" />
+  <figcaption>2026 K리그2 MVP 에울레르. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
+
 서울 이랜드 FC는 2026 K리그2 베스트11에 2명을 올렸다. 12월 7일 오전, 그랜드 워커힐 서울에서 열린 K리그 대상 시상식에 앞서 발표된 명단에 오른쪽 미드필더 [[Euller|에울레르]]와 공격수 [[Park Jae-yong|박재용]]이 이름을 올렸다. 구단이 배출한 후보 5명 가운데 2명이다. [[Baek Ji-woong|백지웅]], [[Oh In-pyo|오인표]], [[Park Chang-hwan|박창환]]은 수상하지 못했다. 이어진 시상식에서 에울레르는 수원 삼성 골키퍼 김준홍, 수원FC 프리조를 제치고 K리그2 최우수선수(MVP)에 뽑혔다. 서울 이랜드는 상 3개를 챙겼고, 구단 첫 MVP를 배출했다.
 
 이 글은 결과를 정리하고, [후보 분석 기사](/ko/articles/2026-awards-nominees)에 남긴 예측을 채점한다. 이어 수요일 밤에 더 중요한 물음을 다룬다. 이 결과가 광주와의 승강 플레이오프에 무엇을 바꾸는가. 짧게 답하면 거의 바꾸지 않는다. 긴 답은 아래에 있다.

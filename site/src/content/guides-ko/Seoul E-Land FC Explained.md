@@ -5,7 +5,14 @@ date: 2026-08-13
 category: "The Club"
 order: 1
 tags: [club-guide, history]
+art: "/assets/articles/art/guide-seoul-e-land-fc-explained.webp"
+artAlt: "경기장, 지하철, 공원, 아파트, 트로피, 표범이 그려진 커다란 지도 앞에서 안내를 맡은 에울레르와 박재용 스티커 일러스트."
 ---
+
+<figure>
+  <img src="/assets/articles/art/guide-seoul-e-land-fc-explained.webp" alt="경기장, 지하철, 공원, 아파트, 트로피, 표범이 그려진 커다란 지도 앞에서 안내를 맡은 에울레르와 박재용 스티커 일러스트." width="1600" height="1073" loading="eager" />
+  <figcaption>오늘의 가이드. <span class="fig-credit">일러스트: Seoul E-Land Digest</span></figcaption>
+</figure>
 
 서울 이랜드를 처음 따라가려는 사람이라면 여기서 시작하면 된다. 서울의 또 다른 프로축구단, 목동의 네이비와 골드 표범들을 한 번에 이해하기 위한 안내서다.
 
