@@ -1,4 +1,5 @@
 ---
+import PageArt from "../../../components/PageArt.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
 import { getOfficialRosterWithPhotos } from "../../../lib/officialRoster";
@@ -26,6 +27,8 @@ const rosterWithPhotos = await getOfficialRosterWithPhotos();
       </div>
     </div>
   </header>
+
+  <PageArt src="/assets/articles/art/page-players.webp" lang="ko" alt="목동 조명 아래 단체 사진처럼 선 서울 이랜드 선수 여덟 명의 캐리커처. 골키퍼 민성준, 오스마르, 김오규, 까리우스, 카이오, 백지웅, 김현, 서진석과 Meet the Squad라는 제목." />
 
   <section class="grid gap-5 sm:grid-cols-2">
     {rosterWithPhotos.map((player) => (

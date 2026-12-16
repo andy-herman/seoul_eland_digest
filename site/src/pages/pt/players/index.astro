@@ -1,4 +1,5 @@
 ---
+import PageArt from "../../../components/PageArt.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
 import KoreanButton from "../../../components/KoreanButton.astro";
@@ -27,6 +28,8 @@ const rosterWithPhotos = await getOfficialRosterWithPhotos();
       </div>
     </div>
   </header>
+
+  <PageArt src="/assets/articles/art/page-players.webp" lang="pt" alt="Caricatura de oito jogadores do Seoul E-Land alinhados como numa foto oficial sob os refletores de Mokdong: o goleiro Min Sung-jun, Osmar, Kim Oh-kyu, Carius, Caio, Baek Ji-woong, Kim Hyun e Seo Jin-seok, com o título Meet the Squad." />
 
   <section class="grid gap-5 sm:grid-cols-2">
     {rosterWithPhotos.map((player) => (

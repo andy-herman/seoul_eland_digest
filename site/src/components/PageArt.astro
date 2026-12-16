@@ -1,0 +1,17 @@
+---
+import { withBase } from "../lib/paths";
+
+interface Props {
+  src: string;
+  alt: string;
+  lang?: "en" | "pt" | "ko";
+}
+
+const { src, alt, lang = "en" } = Astro.props;
+const credit = { en: "Illustration: Seoul E-Land Digest", pt: "Ilustração: Seoul E-Land Digest", ko: "일러스트: 서울 이랜드 다이제스트" }[lang];
+---
+
+<figure class="page-art mb-8 overflow-hidden rounded-2xl border sm:mb-10" style="border-color: var(--color-rule); background-color: var(--color-surface);">
+  <img src={withBase(src)} alt={alt} width="1600" height="1073" loading="eager" decoding="async" class="block h-auto w-full" />
+  <figcaption class="px-4 py-2 text-xs" style="color: var(--color-muted);">{credit}</figcaption>
+</figure>
