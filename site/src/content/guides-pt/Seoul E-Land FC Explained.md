@@ -17,8 +17,6 @@ artAlt: "Ilustração em estilo adesivo de Euller e Park Jae-yong como guias dia
 
 Novo por aqui? Este é tudo o que vale saber sobre o outro clube de futebol de Seul, os Leopardos de azul-marinho e dourado de Mokdong, em uma sentada.
 
-> **Atualizado em 16 de dezembro de 2026.** A temporada de 2026 acabou, e este guia agora conta como ela terminou: 3º lugar, o primeiro MVP da liga na história do clube e um confronto de acesso e rebaixamento perdido na prorrogação. Também trata da saída de Kim Do-gyun, do que esperar da pré-temporada, da sequência de prêmios de clube mais amigo do torcedor e de onde comprar a camisa. A versão de agosto defendia que 2026 talvez fosse enfim o ano. Mantivemos esse argumento, resumido, ao lado do que de fato aconteceu.
-
 ## Um clube nascido de um império do varejo
 
 O Seoul E-Land FC foi fundado em 14 de abril de 2014, quando o E-Land Group anunciou que traria o futebol profissional de volta à sua marca. A K League aprovou o clube em agosto daquele ano, e os Leopardos estrearam na segunda divisão em 2015.

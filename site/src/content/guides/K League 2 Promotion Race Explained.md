@@ -10,8 +10,6 @@ tags: [league-guide, promotion]
 
 If you are following Seoul E-Land's season, you need to know exactly what the team is playing for. The 2026 promotion rules are a one-season special, they are unusually generous, and they make this the best year in the club's history to be 2nd in the table. Here is the whole system.
 
-> **Updated December 16, 2026.** The 2026 race is over. Suwon Samsung (champions) and Suwon FC went up automatically, Daegu won the playoff, and Seoul E-Land lost the promotion-relegation tie to Gwangju FC after extra time. The rules below are as they applied in 2026, with the dates corrected to the ones actually played, and a new section at the end says how it all turned out. The 2027 rules will be different, because the extra doors were opened for one season only, and we will cover them when the league publishes them.
-
 ## The league in one paragraph
 
 K League 2 runs 17 teams in 2026 after a three-club expansion (Gimhae, Paju Frontier, and new club Yongin joined, while Suwon FC and Daegu came down from the top flight). The season spans 34 rounds from late February to November 29, and because 17 is an odd number, one club sits out each round; every team plays 32 matches. The odd wrinkle newcomers notice first: when teams are level on points, K League ranks them by **goals scored before goal difference**, a rule Korea has used since 2016 and, reportedly, no other league in the world uses. Attacking football is literally a tiebreaker.

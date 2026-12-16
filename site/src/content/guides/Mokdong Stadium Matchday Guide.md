@@ -10,8 +10,6 @@ tags: [matchday-guide, mokdong]
 
 Seoul E-Land home matches are one of the most accessible football experiences in Seoul: a compact ground ten minutes from a subway station, tickets that rarely sell out, and a club that has spent 2026 actively making the place nicer. Here is everything you need for a first visit to [[Mokdong Stadium]], which the club brands as Leoul Park.
 
-> **Updated December 16, 2026.** The 2026 season is over and there are no home matches until the 2027 K League 2 season begins; the league usually starts in late February or early March, and the fixture list has not been published yet. We have updated the attendance record, added the club shop, and noted what changed during 2026. The practical advice below still applies.
-
 ## The ground
 
 Mokdong Stadium's main stadium sits inside the Mokdong sports complex in Yangcheon-gu, southwest Seoul, alongside a baseball stadium and an ice rink, on the bank of the Anyangcheon stream. It opened in 1989 and holds 15,511 seats in its full configuration; for football the club concentrates fans into a smaller setup with movable seating brought closer to the pitch, since a running track circles the field. Expect an open-air experience: roof coverage is minimal, so dress for the weather, and the main (west) stand is the best-protected side.
@@ -49,6 +47,7 @@ If you want to turn up in navy and gold, the club's online store, the [Leoul Sho
 
 ## Practical notes
 
+- The 2027 K League 2 season usually starts in late February or early March; check the fixture list once the league publishes it.
 - Gate opening times vary by match; check the club's app or social channels rather than assuming.
 - Weekend kickoffs are typically 14:00, 16:30, or 19:30 KST depending on the season; midsummer matches are evening kickoffs.
 - The stadium is fully walkable from Omokgyo with no hills, and the complex has step-free routes.

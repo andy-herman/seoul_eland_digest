@@ -17,8 +17,6 @@ artAlt: "Sticker-style illustration of Euller and Park Jae-yong as tour guides i
 
 New to Seoul E-Land? Here is everything worth knowing about Seoul's other football club, the navy-and-gold Leopards of Mokdong, in one sitting.
 
-> **Updated December 16, 2026.** The 2026 season is over, and this guide now says how it ended: third place, the club's first league MVP, and a promotion-relegation tie lost in extra time. It also covers Kim Do-gyun's departure, what the off-season looks like, the club's run of fan-friendly awards, and where to buy the shirt. The August version argued that 2026 might finally be the year. We have kept that argument, in summary, beside what actually happened.
-
 ## A club born from a department store empire
 
 Seoul E-Land FC was founded on April 14, 2014, when E-Land Group announced it was bringing professional football back to its brand. The K League approved the club that August, and the Leopards kicked off in the second division in 2015.

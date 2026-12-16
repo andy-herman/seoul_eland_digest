@@ -17,8 +17,6 @@ artAlt: "Caricatura de Euller finalizando de pé esquerdo, com efeito, rumo ao �
 
 Toda campanha de acesso tem um rosto. O do Seoul E-Land veste a camisa 7, atende por [[Euller]] e balança o melhor pé esquerdo da K League 2.
 
-> **Atualizado em 16 de dezembro de 2026.** Euller terminou 2026 como MVP da K League 2, o primeiro da história do clube, e a temporada do Seoul acabou na prorrogação em Gwangju. A seção sobre este outono foi reescrita para contar o que aconteceu.
-
 ## Da Paraíba, passando por todo lugar
 
 Elosman Euller Silva Cavalcanti nasceu em 4 de janeiro de 1995 em São José de Piranhas, no sertão da Paraíba. Sua formação passou pelo Nordeste: futebol de base na Paraíba e depois as categorias de base de Bahia e Vitória, em Salvador, onde cresceu não como ponta, mas como lateral-esquerdo. Foram quase cem jogos pelo Vitória, três títulos do Campeonato Baiano, e as camisas das seleções de base do Brasil, incluindo o bronze nos Jogos Pan-Americanos de 2015.

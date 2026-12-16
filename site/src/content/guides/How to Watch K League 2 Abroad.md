@@ -10,8 +10,6 @@ tags: [watch-guide, streaming]
 
 The good news up front: unlike most second divisions anywhere in the world, every K League 2 match is legally watchable from almost anywhere, for free. Here is the full picture as of August 2026.
 
-> **Updated December 16, 2026.** The 2026 season, playoffs included, is over, and Seoul E-Land stay in K League 2 for 2027. International rights for 2027 have not been announced yet, so the country-by-country notes below describe 2026. We will revise this guide once the 2027 fixtures and broadcast deals are out. In the meantime, the off-season is the time to catch up on highlights and on our [transfer tracker](/transfers).
-
 ## The main answer: K League TV
 
 **K League TV ([tv.kleague.com](https://tv.kleague.com/en-int/page/home))** is the league's official streaming platform, launched with Sportradar in 2021, and it carries live and on-demand broadcasts of every K League 1 AND K League 2 match for international viewers, free of charge. The site runs in English and Korean, and Seoul E-Land's matches (listed as "Seoul E") appear on the K League 2 schedule page with direct watch links.
@@ -24,6 +22,8 @@ A few caveats worth knowing:
 - **Geo-availability can vary.** The league has never published a full list of restricted territories. If the player refuses to load in your country, it is likely a rights conflict; check whether a local broadcaster carries K League.
 
 ## Region by region
+
+These notes describe the 2026 season; international rights for 2027 had not been announced as of mid-December 2026.
 
 - **United States and Canada:** No dedicated broadcaster carries K League 2. K League TV is the route.
 - **UK and Europe:** In past seasons OneFootball (UK, France, Italy, Spain) and Sportdigital (Germany, Austria, Switzerland) have carried K League matches, but those deals have not been confirmed for 2026, and they focused on K League 1. Assume K League TV.

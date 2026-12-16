@@ -17,8 +17,6 @@ artAlt: "Caricature of Euller striking a curling left-footed shot toward the top
 
 Every promotion push has a face. Seoul E-Land's wears the number 7, answers to [[Euller]], and swings the best left foot in K League 2.
 
-> **Updated December 16, 2026.** Euller finished 2026 as the K League 2 MVP, the first in the club's history, and Seoul's season ended in extra time in Gwangju. The section on this autumn has been rewritten to say what happened, and we have corrected an error: his Assist King title was for 2025, not 2026.
-
 ## From Paraiba, via everywhere
 
 Elosman Euller Silva Cavalcanti was born on January 4, 1995 in São José de Piranhas, a small town in the Brazilian state of Paraíba. His football education ran through the northeast: youth football in Paraíba, then the academies of Bahia and Vitória in Salvador, where he came up not as a winger but as a left-back. He played nearly a hundred matches for Vitória and won three Campeonato Baiano state titles, and along the way wore Brazil's youth shirts, taking bronze at the 2015 Pan American Games.
