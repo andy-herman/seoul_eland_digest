@@ -94,6 +94,8 @@ const finalTable = /final/i.test(STANDINGS_AS_OF);
 const today = new Date();
 const edition = formatDate(today, locale, { weekday: "long" });
 const leadArt = lead?.data.art ? withBase(lead.data.art) : undefined;
+const art = (entry: any) => (entry?.data.art ? withBase(entry.data.art) : undefined);
+const defaultCredit = { en: "Illustration: Seoul E-Land Digest", pt: "Ilustração: Seoul E-Land Digest", ko: "일러스트: 서울 이랜드 다이제스트" }[locale];
 
 const T = {
   en: {
@@ -252,8 +254,8 @@ const readingOrder = [
     return entry ? { href: link.href, title: entry.data.title, dek: clip(entry.data.description), fallback: link.fallback, stickers: false } : undefined;
   }
   const entry = find(articles, t.id);
-  return entry ? { href: href(`/articles/${t.id}`), title: entry.data.title, dek: clip(entry.data.description), fallback: false, stickers: Boolean(t.stickers) } : undefined;
-}).filter(Boolean) as { href: string; title: string; dek: string; fallback: boolean; stickers: boolean }[];
+  return entry ? { href: href(`/articles/${t.id}`), title: entry.data.title, dek: clip(entry.data.description), fallback: false, stickers: Boolean(t.stickers) && !entry.data.art, art: art(entry), artAlt: entry.data.artAlt } : undefined;
+}).filter(Boolean) as { href: string; title: string; dek: string; fallback: boolean; stickers: boolean; art?: string; artAlt?: string }[];
 ---
 
 <div class="fp" lang={locale}>
@@ -278,9 +280,14 @@ const readingOrder = [
   {lead && (
     <section class="fp-front">
       <article class="fp-lead">
+        {leadArt && (
+          <figure class="fp-lead-fig">
+            <a href={href(`/articles/${slug(lead)}`)} tabindex="-1" aria-hidden="true"><img src={leadArt} alt={lead.data.artAlt ?? ""} loading="eager" decoding="async" /></a>
+            <figcaption>{lead.data.artCredit ?? defaultCredit}</figcaption>
+          </figure>
+        )}
         <p class="fp-meta">{series(lead.data.series)}, {shortDate(lead.data.date)}</p>
-        <h2 class="fp-lead-title"><a href={href(`/articles/${slug(lead)}`)}>{lead.data.title}</a></h2>
-        {leadArt && <img class="fp-lead-art" src={leadArt} alt={lead.data.artAlt ?? ""} loading="eager" decoding="async" />}
+        <h2 class="fp-lead-title" class:list={[leadArt && "fp-lead-title-pic"]}><a href={href(`/articles/${slug(lead)}`)}>{lead.data.title}</a></h2>
         <p class="fp-lead-dek">{lead.data.description}</p>
         <a class="fp-link" href={href(`/articles/${slug(lead)}`)}>{T.readLead}</a>
       </article>
@@ -288,10 +295,12 @@ const readingOrder = [
         <h2 id={`fp-recent-${locale}`} class="fp-col-head">{T.recently}</h2>
         <ol>
           {latest.map((a: any, i: number) => (
-            <li class:list={[i === 0 && "fp-river-first"]}>
-              {i === 0 && a.data.art && <img src={withBase(a.data.art)} alt={a.data.artAlt ?? ""} loading="lazy" decoding="async" />}
-              <a href={href(`/articles/${slug(a)}`)}>{a.data.title}</a>
-              <span class="fp-meta">{series(a.data.series)}, {shortDate(a.data.date)}</span>
+            <li class:list={[i === 0 && "fp-river-first", art(a) && "fp-has-thumb"]}>
+              <div>
+                <a href={href(`/articles/${slug(a)}`)}>{a.data.title}</a>
+                <span class="fp-meta">{series(a.data.series)}, {shortDate(a.data.date)}</span>
+              </div>
+              {art(a) && <img class="fp-thumb" src={art(a)} alt={a.data.artAlt ?? ""} loading="lazy" decoding="async" />}
             </li>
           ))}
         </ol>
@@ -320,7 +329,8 @@ const readingOrder = [
       <p class="fp-section-lede">{T.readLede}</p>
       <ol>
         {readingOrder.map((item) => (
-          <li class:list={[item.stickers && "fp-has-stickers"]}>
+          <li class:list={[item.stickers && "fp-has-stickers", item.art && "fp-has-thumb"]}>
+            {item.art && <img class="fp-thumb" src={item.art} alt={item.artAlt ?? ""} loading="lazy" decoding="async" />}
             <a href={item.href}>{item.title}</a>{item.fallback && <span class="fp-lang-note"> ({T.inEnglish})</span>}
             <p>{item.dek}</p>
             {item.stickers && (
@@ -478,7 +488,10 @@ const readingOrder = [
   }
   .fp-lead-title a { text-decoration: none; }
   .fp-lead-title a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--color-gold); }
-  .fp-lead-art { margin-top: 1.5rem; width: 100%; max-height: 26rem; object-fit: cover; border-radius: 2px; }
+  .fp-lead-fig { margin: 0 0 1rem; }
+  .fp-lead-fig img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-surface-raised); }
+  .fp-lead-fig figcaption { margin-top: 0.35rem; text-align: right; font-size: 0.75rem; font-style: italic; color: var(--color-muted); }
+  .fp-lead-title-pic { font-size: clamp(1.8rem, 3.6vw, 2.9rem); }
   .fp-lead-dek { margin-top: 1.25rem; max-width: 38rem; font-size: 1.12rem; line-height: 1.7; color: var(--color-link); }
 
   .fp-river ol { list-style: none; margin: 0.5rem 0 0; padding: 0; }
@@ -487,7 +500,15 @@ const readingOrder = [
   .fp-river li a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .fp-river .fp-meta { margin-top: 0.3rem; }
   .fp-river-first a { font-size: 1.2rem; font-weight: 800; }
-  .fp-river-first img { width: 100%; margin-bottom: 0.6rem; border-radius: 2px; }
+  /* Every story slot takes a picture when the article has one: a thumbnail
+     beside the headline, or above it for the top item in the column. */
+  .fp-thumb { display: block; object-fit: cover; background: var(--color-surface-raised); }
+  .fp-river li.fp-has-thumb { display: grid; grid-template-columns: minmax(0, 1fr) 5.5rem; gap: 0.9rem; align-items: start; }
+  .fp-river li.fp-has-thumb .fp-thumb { width: 5.5rem; aspect-ratio: 1; }
+  .fp-river li.fp-river-first.fp-has-thumb { display: flex; flex-direction: column-reverse; gap: 0.7rem; }
+  .fp-river li.fp-river-first.fp-has-thumb .fp-thumb { width: 100%; aspect-ratio: 16 / 9; }
+  .fp-reading li.fp-has-thumb { padding-right: 7rem; min-height: 7rem; }
+  .fp-reading li.fp-has-thumb .fp-thumb { position: absolute; right: 0; top: 1rem; width: 6rem; aspect-ratio: 1; }
 
   /* The arcade band: the one loud thing on the page. */
   .fp-play {
