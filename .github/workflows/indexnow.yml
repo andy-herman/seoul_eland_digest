@@ -1,0 +1,46 @@
+name: Notify search engines (IndexNow)
+
+# After a push to main that adds or edits site content, wait for the Vercel
+# deploy to show the pages in the live sitemap, then tell Bing, Naver, Yandex
+# and Seznam about them through IndexNow. Google does not use IndexNow; it
+# reads the sitemap submitted in Search Console.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/src/content/**"
+  workflow_dispatch:
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Submit changed pages
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            # Manual run: submit every URL in the live sitemap.
+            python3 scripts/indexnow.py
+            exit 0
+          fi
+          mapfile -t files < <(git diff --name-only --diff-filter=AMR "$BEFORE" "$AFTER" -- site/src/content)
+          echo "Changed content files: ${#files[@]}"
+          python3 scripts/indexnow.py --files "${files[@]}"
