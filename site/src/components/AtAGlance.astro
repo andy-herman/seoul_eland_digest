@@ -9,7 +9,8 @@
 import { withBase } from "../lib/paths";
 import type { Locale } from "../lib/i18n";
 import { allFixtures } from "../data/matches";
-import { ledgerRowForRound, wholePercents, BRIER_BASELINE } from "../lib/forecastLedger";
+import { ledgerRowForRound, wholePercents } from "../lib/forecastLedger";
+import { koTeam } from "../lib/teamNamesKo";
 import { fixtures as leagueFixtures } from "../data/matches";
 
 interface Props {
@@ -29,78 +30,62 @@ const prefix = locale === "en" ? "" : `/${locale}`;
 const fixture = allFixtures.find((f) => f.round === round);
 const row = ledgerRowForRound(round);
 const pct = row ? wholePercents(row.probs) : undefined;
-const num = (n: number) => (locale === "pt" ? n.toFixed(2).replace(".", ",") : n.toFixed(2));
 const sections = headings.filter((h) => h.depth === 2);
 
 type O = "W" | "D" | "L";
 const T = {
   en: {
     title: "At a glance",
-    said: "What we said before kick-off",
+    said: "Our pre-match forecast",
+    happened: "What happened",
     out: { W: "Seoul win", D: "Draw", L: "Seoul loss" } as Record<O, string>,
     letter: { W: "W", D: "D", L: "L" } as Record<O, string>,
-    happened: "What happened",
-    hit: "The outcome we rated most likely.",
-    miss: (fav: string) => `Not the outcome we rated most likely (${fav}).`,
     seg: { W: "Win", D: "Draw", L: "Loss" } as Record<O, string>,
-    happenedTag: "Happened",
     wdl: (w: number, d: number, l: number) => `${w}-${d}-${l}`,
     pts: (p: number) => `${p} pts`,
-    ninety: "Graded on the 90-minute score.",
-    score: (b: string) => `Forecast score ${b}. Guessing scores ${num(BRIER_BASELINE)}; lower is better.`,
+    ninety: "90-minute score",
     ledger: "Every forecast, scored",
     form: "Last five",
     formAria: "Last five results, oldest first",
-    record: "League record after this match",
+    record: "League record",
     finalRecord: "League season",
-    rec: (w: number, d: number, l: number, pts: number) => `${w}-${d}-${l}, ${pts} pts`,
-    recSub: (n: number) => `Won, drawn, lost in ${n} league matches`,
+    recSub: (n: number) => `${n} matches`,
     jump: "Jump to",
   },
   pt: {
     title: "Em resumo",
-    said: "O que dissemos antes do jogo",
+    said: "Nossa previsão antes do jogo",
+    happened: "O que aconteceu",
     out: { W: "Vitória do Seoul", D: "Empate", L: "Derrota do Seoul" } as Record<O, string>,
     letter: { W: "V", D: "E", L: "D" } as Record<O, string>,
-    happened: "O que aconteceu",
-    hit: "Deu o resultado que achávamos mais provável.",
-    miss: (fav: string) => `Não foi o resultado que achávamos mais provável (${fav}).`,
     seg: { W: "Vitória", D: "Empate", L: "Derrota" } as Record<O, string>,
-    happenedTag: "Aconteceu",
     wdl: (w: number, d: number, l: number) => `${w}V ${d}E ${l}D`,
     pts: (p: number) => `${p} pontos`,
-    ninety: "Avaliado pelo placar dos 90 minutos.",
-    score: (b: string) => `Pontuação da previsão ${b}. O chute dá ${num(BRIER_BASELINE)}; quanto menor, melhor.`,
+    ninety: "Placar dos 90 minutos",
     ledger: "Todas as previsões, pontuadas",
     form: "Últimos cinco",
     formAria: "Últimos cinco resultados, do mais antigo ao mais recente",
-    record: "Campanha na liga após o jogo",
+    record: "Campanha na liga",
     finalRecord: "Campanha na liga",
-    rec: (w: number, d: number, l: number, pts: number) => `${w}V ${d}E ${l}D, ${pts} pontos`,
-    recSub: (n: number) => `Vitórias, empates e derrotas em ${n} jogos da liga`,
+    recSub: (n: number) => `${n} jogos`,
     jump: "Ir para",
   },
   ko: {
     title: "한눈에 보기",
     said: "경기 전 예측",
+    happened: "실제 결과",
     out: { W: "서울 이랜드 승", D: "무승부", L: "서울 이랜드 패" } as Record<O, string>,
     letter: { W: "승", D: "무", L: "패" } as Record<O, string>,
-    happened: "실제 결과",
-    hit: "가장 높게 본 결과가 나왔다.",
-    miss: (fav: string) => `가장 높게 본 결과(${fav})는 나오지 않았다.`,
     seg: { W: "승", D: "무", L: "패" } as Record<O, string>,
-    happenedTag: "실제 결과",
     wdl: (w: number, d: number, l: number) => `${w}승 ${d}무 ${l}패`,
     pts: (p: number) => `승점 ${p}`,
-    ninety: "90분 스코어 기준으로 채점했다.",
-    score: (b: string) => `예측 점수 ${b}. 찍기는 ${num(BRIER_BASELINE)}, 낮을수록 정확하다.`,
+    ninety: "90분 스코어 기준",
     ledger: "전체 예측 성적표",
     form: "최근 5경기",
     formAria: "최근 5경기 결과, 오래된 순",
-    record: "이 경기 후 리그 성적",
+    record: "리그 성적",
     finalRecord: "정규리그 최종 성적",
-    rec: (w: number, d: number, l: number, pts: number) => `${w}승 ${d}무 ${l}패, 승점 ${pts}`,
-    recSub: (n: number) => `정규리그 ${n}경기`,
+    recSub: (n: number) => `${n}경기`,
     jump: "바로 가기",
   },
 }[locale];
@@ -147,18 +132,19 @@ const arcs = pct
     })
   : [];
 // Graded on 90 minutes when a match went to extra time, so show that score here.
-const seoulScore = row?.score ?? String(result).trim().split(/\s+/)[1] ?? "";
+const teamShort = (name: string) => (locale === "ko" ? koTeam(name, "short") : name.replace(/\s+(FC|IPark|Bluewings|Samsung)$/i, (m) => (/samsung|bluewings/i.test(m) ? " Samsung" : "")).trim());
 ---
 
 <aside class="glance" aria-labelledby="glance-title">
   <h2 id="glance-title" class="sr-only">{T.title}</h2>
 
   <div class="glance-panel">
-    <span class="glance-spots" aria-hidden="true"></span>
-
     {pct && actual && (
       <section class="glance-forecast">
-        <p class="glance-head">{T.said}</p>
+        <p class="glance-head">
+          {T.said}
+          {row?.afterNinety && <span class="fc-ninety">{T.ninety}</span>}
+        </p>
         <div class="fc-wrap">
           <svg class="fc-ring" viewBox="0 0 140 140" role="img" aria-label={`${order.map((o) => `${T.out[o]} ${pct[o]}%`).join(", ")}. ${T.happened}: ${T.out[actual]}.`}>
             <circle cx="70" cy="70" r={R} class="fc-track" />
@@ -167,59 +153,46 @@ const seoulScore = row?.score ?? String(result).trim().split(/\s+/)[1] ?? "";
                 <circle cx="70" cy="70" r={R} class={`fc-arc fc-${a.o.toLowerCase()}${a.o === actual ? " is-actual" : ""}`} stroke-dasharray={a.dash} stroke-dashoffset={a.offset} />
               ))}
             </g>
-            <text x="70" y="70" class="fc-center-score" text-anchor="middle">{seoulScore}</text>
-            <text x="70" y="92" class="fc-center-label" text-anchor="middle">{T.seg[actual]}</text>
+            <image href={withBase("/assets/crest.png")} x="44" y="44" width="52" height="52" />
           </svg>
           <ul class="fc-legend">
             {order.map((o) => (
               <li class={`fc-${o.toLowerCase()}${o === actual ? " is-actual" : ""}`}>
-                <span class="fc-swatch" aria-hidden="true"></span>
-                <span class="fc-pct">{pct[o]}%</span>
+                <span class="fc-pct">{pct[o]}<small>%</small></span>
                 <span class="fc-name">{T.seg[o]}</span>
-                {o === actual && <span class="fc-tag">{T.happenedTag}</span>}
               </li>
             ))}
           </ul>
         </div>
-        <p class="fc-verdict">
-          {row?.favourite === actual ? T.hit : T.miss(T.out[row?.favourite ?? "W"])}
-          {row?.afterNinety && <> {T.ninety}</>}
-        </p>
-        <p class="fc-score">
-          {row?.brier !== undefined && <>{T.score(num(row.brier))} </>}
-          <a href={withBase(`${prefix}/forecasts`)}>{T.ledger}</a>
-        </p>
+        <a class="fc-ledger" href={withBase(`${prefix}/forecasts`)}>{T.ledger}</a>
       </section>
     )}
 
-    <section class="glance-season">
-      {lastFive.length > 0 && (
-        <>
-          <p class="glance-head">{T.form}</p>
-          <ol class="form-trail" aria-label={T.formAria}>
-            {lastFive.map((f) => {
-              const o = outcomeOf(f.result) ?? "D";
-              return (
-                <li class={`form-dot form-${o.toLowerCase()}${f.round === round ? " is-this" : ""}`} title={`${f.opponent} ${f.result}`}>
-                  <span aria-hidden="true">{T.letter[o]}</span>
-                  <span class="sr-only">{T.out[o]}, {f.opponent} {f.result}</span>
-                </li>
-              );
-            })}
-          </ol>
-        </>
-      )}
-      {league.length > 0 && (
-        <div class="season-block">
-          <p class="glance-head">{isLeague ? T.record : T.finalRecord}</p>
-          <p class="season-rec">
-            <span class="season-wdl">{T.wdl(tally.W, tally.D, tally.L)}</span>
-            <span class="season-pts">{T.pts(points)}</span>
-          </p>
-          <p class="season-sub">{T.recSub(league.length)}</p>
-        </div>
-      )}
-    </section>
+    {league.length > 0 && (
+      <section class="glance-record">
+        <p class="glance-head">{isLeague ? T.record : T.finalRecord}</p>
+        <p class="season-wdl">{T.wdl(tally.W, tally.D, tally.L)}</p>
+        <p class="season-sub"><strong>{T.pts(points)}</strong> · {T.recSub(league.length)}</p>
+      </section>
+    )}
+
+    {lastFive.length > 0 && (
+      <section class="glance-form">
+        <p class="glance-head">{T.form}</p>
+        <ol class="form-trail" aria-label={T.formAria}>
+          {lastFive.map((f) => {
+            const o = outcomeOf(f.result) ?? "D";
+            return (
+              <li class={`form-step${f.round === round ? " is-this" : ""}`}>
+                <span class={`form-dot form-${o.toLowerCase()}`} aria-hidden="true">{T.letter[o]}</span>
+                <span class="form-opp" aria-hidden="true">{teamShort(f.opponent)}</span>
+                <span class="sr-only">{T.out[o]}, {f.opponent} {f.result}</span>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    )}
   </div>
 
   {summary.length > 0 && (
@@ -239,146 +212,80 @@ const seoulScore = row?.score ?? String(result).trim().split(/\s+/)[1] ?? "";
 </aside>
 
 <style>
-  .glance {
-    max-width: 46rem;
-    margin: 0 auto 2.5rem;
-    font-family: var(--font-sans);
-  }
+  .glance { max-width: 40rem; margin: 0 auto 2.5rem; font-family: var(--font-sans); }
 
-  /* The panel: navy like the site around the paper, a gold rule on top, a few
-     faint leopard rosettes in the corner. The one dark object on the page. */
+  /* One dark plate on the paper: navy, gold rule on top, three blocks. */
   .glance-panel {
-    position: relative;
-    overflow: hidden;
     display: grid;
-    gap: 1.75rem;
-    padding: 1.6rem 1.5rem 1.5rem;
+    grid-template-columns: minmax(0, 1fr);
     background:
-      radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--color-blue) 45%, transparent) 0, transparent 22rem),
+      radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--color-blue) 40%, transparent) 0, transparent 20rem),
       var(--color-navy-deep);
     border-top: 3px solid var(--color-gold);
     color: #eef0fa;
   }
-  @media (min-width: 720px) {
-    .glance-panel { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0; padding: 1.9rem 2rem 1.75rem; }
-    .glance-forecast { padding-right: 2rem; }
-    .glance-season { padding-left: 2rem; border-left: 1px solid color-mix(in srgb, var(--color-gold) 30%, transparent); }
+  .glance-panel > section { padding: 1.35rem 1.4rem; }
+  .glance-panel > section + section { border-top: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
+  @media (min-width: 620px) {
+    .glance-panel { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+    .glance-record { border-top: 0 !important; border-left: 1px solid color-mix(in srgb, var(--color-gold) 22%, transparent); }
+    .glance-form { grid-column: 1 / -1; }
   }
-  .glance-spots {
-    position: absolute;
-    right: -2.5rem;
-    bottom: -2.5rem;
-    width: 13rem;
-    height: 13rem;
-    pointer-events: none;
-    opacity: 0.11;
-    background:
-      radial-gradient(circle at 20% 30%, transparent 0 9px, var(--color-gold-light) 10px 14px, transparent 15px),
-      radial-gradient(circle at 62% 18%, transparent 0 7px, var(--color-gold-light) 8px 11px, transparent 12px),
-      radial-gradient(circle at 75% 58%, transparent 0 10px, var(--color-gold-light) 11px 15px, transparent 16px),
-      radial-gradient(circle at 35% 72%, transparent 0 8px, var(--color-gold-light) 9px 12px, transparent 13px),
-      radial-gradient(circle at 88% 88%, transparent 0 6px, var(--color-gold-light) 7px 10px, transparent 11px),
-      radial-gradient(circle at 12% 90%, transparent 0 5px, var(--color-gold-light) 6px 9px, transparent 10px);
-  }
-  .glance-forecast, .glance-season { position: relative; }
-  .glance-head { font-size: 0.8rem; font-weight: 700; color: var(--color-gold-light); }
+  .glance-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; font-size: 0.78rem; font-weight: 700; color: var(--color-gold-light); }
 
-  /* Forecast ring and legend. */
-  .fc-wrap { display: flex; align-items: center; gap: 1.25rem; margin-top: 0.85rem; }
-  .fc-ring { flex: none; width: 8.5rem; height: 8.5rem; overflow: visible; }
-  .fc-track { fill: none; stroke: color-mix(in srgb, white 7%, transparent); stroke-width: 14; }
-  .fc-arc { fill: none; stroke-width: 12; opacity: 0.32; }
-  .fc-arc.is-actual { stroke-width: 18; opacity: 1; }
+  /* Forecast: a ring with the crest in it; the outcome that happened is the solid arc. */
+  .fc-wrap { display: flex; align-items: center; gap: 1.4rem; margin-top: 0.9rem; }
+  .fc-ring { flex: none; width: 7.5rem; height: 7.5rem; }
+  .fc-track { fill: none; stroke: color-mix(in srgb, white 6%, transparent); stroke-width: 14; }
+  .fc-arc { fill: none; stroke: var(--c); stroke-width: 10; opacity: 0.28; }
+  .fc-arc.is-actual { stroke-width: 16; opacity: 1; }
   .fc-w { --c: #d4a872; }
   .fc-d { --c: #9aa3c7; }
   .fc-l { --c: #ef7f8f; }
-  .fc-arc { stroke: var(--c); }
-  .fc-center-score { fill: #fff; font-family: var(--font-news); font-size: 34px; font-weight: 600; font-variant-numeric: lining-nums; }
-  .fc-center-label { fill: var(--color-gold-light); font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
-  .fc-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; min-width: 0; }
-  .fc-legend li { display: flex; align-items: baseline; gap: 0.5rem; color: color-mix(in srgb, #eef0fa 60%, transparent); }
-  .fc-legend li.is-actual { color: #fff; }
-  .fc-swatch { align-self: center; flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--c); opacity: 0.45; }
-  .fc-legend li.is-actual .fc-swatch { opacity: 1; box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 30%, transparent); }
-  .fc-pct { min-width: 3.2ch; font-family: var(--font-news); font-size: 1.35rem; font-weight: 600; line-height: 1; font-variant-numeric: lining-nums tabular-nums; text-align: right; }
-  .fc-name { font-size: 0.86rem; font-weight: 600; }
-  .fc-tag {
-    margin-left: 0.15rem;
-    padding: 0.08rem 0.4rem;
-    background: var(--color-gold);
-    color: var(--color-navy-deep);
-    font-size: 0.68rem;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-  .fc-verdict { margin-top: 1rem; font-size: 0.95rem; line-height: 1.5; color: #fff; }
-  .fc-score { margin-top: 0.35rem; font-size: 0.78rem; line-height: 1.45; color: #a8aec9; }
-  .fc-score a { color: var(--color-gold-light); font-weight: 700; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--color-gold) 60%, transparent); }
+  .fc-legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+  .fc-legend li { display: flex; align-items: baseline; gap: 0.55rem; color: color-mix(in srgb, #eef0fa 42%, transparent); }
+  .fc-legend li.is-actual { color: var(--c); }
+  .fc-pct { min-width: 2.6ch; font-family: var(--font-news); font-size: 1.5rem; font-weight: 600; line-height: 1.1; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
+  .fc-pct small { font-size: 0.6em; margin-left: 0.05em; }
+  .is-actual .fc-pct { font-size: 2.1rem; }
+  .fc-name { font-size: 0.82rem; font-weight: 700; }
+  .is-actual .fc-name { color: #fff; }
+  .fc-ninety { padding: 0 0.35rem; border: 1px solid color-mix(in srgb, #fff 30%, transparent); color: #c9cfe6; font-size: 0.68rem; }
+  .fc-ledger { display: inline-block; margin-top: 1rem; font-size: 0.78rem; font-weight: 700; color: #c9cfe6; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--color-gold) 55%, transparent); text-underline-offset: 3px; }
+  .fc-ledger:hover { color: #fff; }
 
-  /* Form trail: five stones on a thread, this match the large one. */
-  .form-trail {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 15rem;
-    margin: 0.9rem 0 0;
-    padding: 0;
-    list-style: none;
-  }
-  .form-trail::before {
-    content: "";
-    position: absolute;
-    left: 0.5rem;
-    right: 0.5rem;
-    top: 50%;
-    border-top: 1px dashed color-mix(in srgb, var(--color-gold) 55%, transparent);
-  }
-  .form-dot {
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: 1.9rem;
-    height: 1.9rem;
-    border-radius: 50%;
-    font-size: 0.78rem;
-    font-weight: 800;
-    border: 1.5px solid transparent;
-  }
-  .form-w { background: #d4a872; color: var(--color-navy-deep); }
-  .form-d { background: var(--color-navy-deep); color: #c9cfe6; border-color: #9aa3c7; }
-  .form-l { background: var(--color-navy-deep); color: #ef7f8f; border-color: #ef7f8f; }
-  .form-dot.is-this { width: 2.6rem; height: 2.6rem; font-size: 1rem; box-shadow: 0 0 0 3px var(--color-navy-deep), 0 0 0 4.5px var(--color-gold-light); }
-
-  .season-block { margin-top: 1.5rem; }
-  .season-rec { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; margin-top: 0.3rem; }
+  /* Record: the number is the design. */
+  .glance-record { display: flex; flex-direction: column; justify-content: center; }
   .season-wdl {
+    margin-top: 0.4rem;
     font-family: var(--font-news);
-    font-size: 2.4rem;
+    font-size: clamp(2.6rem, 7vw, 3.2rem);
     font-weight: 600;
     line-height: 1;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     color: #fff;
     font-variant-numeric: lining-nums tabular-nums;
   }
-  .season-pts { font-size: 1rem; font-weight: 800; color: var(--color-gold-light); }
-  :global(:lang(ko)) .season-wdl { font-family: var(--font-sans); font-size: 1.9rem; font-weight: 800; }
-  .season-sub { margin-top: 0.3rem; font-size: 0.78rem; color: #a8aec9; }
+  :global(:lang(ko)) .season-wdl { font-family: var(--font-sans); font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+  .season-sub { margin-top: 0.5rem; font-size: 0.82rem; color: #a8aec9; }
+  .season-sub strong { color: var(--color-gold-light); font-weight: 800; }
+
+  /* Form: five stones on a thread, each with the opponent under it; this match the big one. */
+  .form-trail { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0.9rem 0 0; padding: 0; list-style: none; }
+  .form-trail::before { content: ""; position: absolute; left: 10%; right: 10%; top: 1.3rem; border-top: 1px dashed color-mix(in srgb, var(--color-gold) 50%, transparent); }
+  .form-step { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; min-width: 0; }
+  .form-dot { display: grid; place-items: center; width: 2rem; height: 2rem; margin-top: 0.3rem; border-radius: 50%; font-size: 0.78rem; font-weight: 800; border: 1.5px solid transparent; }
+  .form-w { background: #d4a872; color: var(--color-navy-deep); }
+  .form-d { background: var(--color-navy-deep); color: #c9cfe6; border-color: #9aa3c7; }
+  .form-l { background: var(--color-navy-deep); color: #ef7f8f; border-color: #ef7f8f; }
+  .is-this .form-dot { width: 2.6rem; height: 2.6rem; margin-top: 0; font-size: 1rem; box-shadow: 0 0 0 3px var(--color-navy-deep), 0 0 0 4.5px var(--color-gold-light); }
+  .form-opp { max-width: 100%; font-size: 0.68rem; line-height: 1.2; text-align: center; color: #a8aec9; overflow-wrap: anywhere; }
+  .is-this .form-opp { color: #fff; font-weight: 700; }
 
   .glance-summary { margin-top: 1rem; padding-left: 1.1rem; list-style: disc; display: grid; gap: 0.3rem; font-size: 0.95rem; color: var(--ed-ink, #16181f); }
 
   /* Jump links: one quiet line on the paper, scrolls sideways on a phone. */
-  .glance-jump {
-    display: flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding: 0.65rem 0;
-    border-bottom: 1px solid var(--ed-hair, #d9cfbe);
-    font-size: 0.84rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    white-space: nowrap;
-  }
+  .glance-jump { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--ed-hair, #d9cfbe); font-size: 0.84rem; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
   .glance-jump::-webkit-scrollbar { display: none; }
   .glance-jump-label { flex: none; font-weight: 700; color: var(--ed-muted, #5f6472); }
   .glance-jump ul { display: flex; list-style: none; margin: 0; padding: 0; }
@@ -386,9 +293,8 @@ const seoulScore = row?.score ?? String(result).trim().split(/\s+/)[1] ?? "";
   .glance-jump a { color: var(--ed-link, #0b1752); text-decoration: none; }
   .glance-jump a:hover { text-decoration: underline; text-decoration-color: var(--color-gold); text-underline-offset: 3px; }
 
-  @media (max-width: 719px) {
+  @media (max-width: 619px) {
     .glance { margin-inline: -1.15rem; }
     .glance-jump { padding-inline: 1.15rem; }
-    .fc-ring { width: 7.5rem; height: 7.5rem; }
   }
 </style>
