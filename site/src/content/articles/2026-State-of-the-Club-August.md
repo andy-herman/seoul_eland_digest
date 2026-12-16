@@ -2,10 +2,13 @@
 title: "State of the Club: Seoul E-Land After Twenty Matches"
 description: "Seoul E-Land FC have 37 points from 20 matches, they are unbeaten in five, and they are second in K League 2 in August. They are also a team that has lost more matches at home than away, cannot break down a side that sits in,..."
 date: 2026-08-09
+updated: 2026-12-16
 series: "Feature"
 order: 1
 tags: [seoul-eland, club-report, season-review, playoff-race]
 ---
+> **Postscript, December 16, 2026.** This report describes the club as it stood after 20 matches, and we have left it as written. What followed: Seoul finished 3rd on 61 points, one more than the projection quoted below; Euller was named K League 2 MVP; the playoffs brought a draw with Busan, a 0-2 home defeat to Daegu in the final, and a 3-2 aggregate loss to Gwangju FC after extra time in the promotion-relegation tie. Seoul stay in K League 2, and Kim Do-gyun left the club on December 15. [The Season Closes](/articles/2026-the-season-closes) grades every forecast, and the [club guide](/guides/seoul-e-land-fc-explained) has the updated picture.
+
 ## The Short Version
 
 Seoul E-Land FC have 37 points from 20 matches, they are unbeaten in five, and they are second in K League 2 in August. They are also a team that has lost more matches at home than away, cannot break down a side that sits in, and just spent ninety minutes at Hwaseong being rescued by their goalkeeper. They took second place, incidentally, in a match where they did not score.

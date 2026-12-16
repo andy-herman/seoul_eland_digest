@@ -2,6 +2,7 @@
 title: "How to Watch K League 2 From Abroad (2026)"
 description: "Every legal way to watch Seoul E-Land and K League 2 outside Korea: the free official K League TV stream, regional TV options, highlights channels, and kickoff times in your time zone."
 date: 2026-08-13
+updated: 2026-12-16
 category: "Watching"
 order: 2
 tags: [watch-guide, streaming]
@@ -21,6 +22,8 @@ A few caveats worth knowing:
 - **Geo-availability can vary.** The league has never published a full list of restricted territories. If the player refuses to load in your country, it is likely a rights conflict; check whether a local broadcaster carries K League.
 
 ## Region by region
+
+These notes describe the 2026 season; international rights for 2027 had not been announced as of mid-December 2026.
 
 - **United States and Canada:** No dedicated broadcaster carries K League 2. K League TV is the route.
 - **UK and Europe:** In past seasons OneFootball (UK, France, Italy, Spain) and Sportdigital (Germany, Austria, Switzerland) have carried K League matches, but those deals have not been confirmed for 2026, and they focused on K League 1. Assume K League TV.
@@ -55,7 +58,7 @@ Weekend afternoon kickoffs in Korea land in the middle of the night for the Amer
 
 ## The short version
 
-Bookmark [tv.kleague.com](https://tv.kleague.com/en-int/page/home), check [LiveSoccerTV](https://www.livesoccertv.com/) once in case your country has a TV deal, and subscribe to this site's [RSS feed](/rss.xml) so every match report lands the morning after. Nobody following from abroad needs to miss a minute of the promotion race.
+Bookmark [tv.kleague.com](https://tv.kleague.com/en-int/page/home), check [LiveSoccerTV](https://www.livesoccertv.com/) once in case your country has a TV deal, and subscribe to this site's [RSS feed](/rss.xml) so every match report lands the morning after. Nobody following from abroad needs to miss a minute of the 2027 season. And if you want the shirt to watch it in, the club's online [Leoul Shop](https://leoulshop.seoulelandfc.com/) is in Korean; we could not confirm that it ships abroad, so a Korean parcel-forwarding service may be the practical route.
 
 ## Sources and further reading
 

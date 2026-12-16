@@ -21,6 +21,8 @@ interface Props {
   ogType?: "website" | "article";
   /** ISO date for article JSON-LD and og:article:published_time. */
   publishedDate?: string;
+  /** ISO date of the last substantive revision, for dateModified and article:modified_time. */
+  modifiedDate?: string;
   /** Site-relative 1200x630 share image; article pages default to a generated card, others to the site-wide card. */
   ogImage?: string;
   /** Optional robots directive (e.g. "noindex, nofollow" for /admin and /unsubscribe). */
@@ -28,7 +30,7 @@ interface Props {
   alternates?: AlternateLink[];
 }
 
-const { title, description, lang = "en", ogType = "website", publishedDate, ogImage: ogImageProp, robots, alternates } = Astro.props;
+const { title, description, lang = "en", ogType = "website", publishedDate, modifiedDate, ogImage: ogImageProp, robots, alternates } = Astro.props;
 // Article pages without an image of their own get a share card drawn for them
 // after the build (src/integrations/shareCards.mjs writes /og/<page path>.png).
 const articlePath = stripBase(Astro.url.pathname).replace(/\/+$/, "");
@@ -70,6 +72,7 @@ const jsonLd =
         headline: title,
         description: description || undefined,
         datePublished: publishedDate || undefined,
+        dateModified: modifiedDate || undefined,
         inLanguage: locale === "pt" ? "pt-BR" : htmlLang[locale],
         image: [ogImageUrl],
         author: { "@type": "Organization", name: siteName },
@@ -118,6 +121,7 @@ const jsonLd =
       .filter((item): item is AlternateLink & { lang: Locale } => item.lang !== "x-default" && item.lang !== locale)
       .map((item) => <meta property="og:locale:alternate" content={ogLocale[item.lang]} />)}
     {ogType === "article" && publishedDate && <meta property="article:published_time" content={publishedDate} />}
+    {ogType === "article" && modifiedDate && <meta property="article:modified_time" content={modifiedDate} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     {description && <meta name="twitter:description" content={description} />}

@@ -82,6 +82,8 @@ const guideSchema = z.object({
   description: z.string(),
   date: z.coerce.date(),
   category: z.string().default("guide"),
+  /** Date of the last substantive revision; shown as "Updated" beside the first-published date. */
+  updated: z.coerce.date().optional(),
   /** Optional illustration under public/, for cards and the homepage. */
   art: z.string().optional(),
   artAlt: z.string().optional(),
@@ -111,6 +113,8 @@ const articleSchema = z.object({
   date: z.coerce.date(),
   /** Series the piece belongs to, e.g. "Season Review" or "Chasing K1 Weekly". */
   series: z.string().default("Feature"),
+  /** Date of the last substantive revision of an evergreen piece; shown beside the publish date. */
+  updated: z.coerce.date().optional(),
   /** Roster slug of the featured player; renders the squad card at the top. */
   player: z.string().optional(),
   /** Short label shown on the card and list, e.g. "Part 1". */

@@ -151,27 +151,27 @@ export async function GET(context: APIContext) {
 
   const guides = await getCollection("guides");
   for (const guide of guides) {
-    add(`/guides/${guide.id.replace(/\.md$/, "")}`, guide.data.date);
+    add(`/guides/${guide.id.replace(/\.md$/, "")}`, guide.data.updated ?? guide.data.date);
   }
   const guidesPt = await getCollection("guidesPt");
   for (const guide of guidesPt) {
-    add(`/pt/guides/${guide.id.replace(/\.md$/, "")}`, guide.data.date);
+    add(`/pt/guides/${guide.id.replace(/\.md$/, "")}`, guide.data.updated ?? guide.data.date);
   }
   const guidesKo = await safeGetCollection("guidesKo");
   for (const guide of guidesKo) {
-    add(`/ko/guides/${guide.id.replace(/\.md$/, "")}`, guide.data.date);
+    add(`/ko/guides/${guide.id.replace(/\.md$/, "")}`, guide.data.updated ?? guide.data.date);
   }
   const articles = await getCollection("articles");
   for (const article of articles) {
-    add(`/articles/${article.id.replace(/\.md$/, "")}`, article.data.date);
+    add(`/articles/${article.id.replace(/\.md$/, "")}`, article.data.updated ?? article.data.date);
   }
   const articlesPt = await getCollection("articlesPt");
   for (const article of articlesPt) {
-    add(`/pt/articles/${article.id.replace(/\.md$/, "")}`, article.data.date);
+    add(`/pt/articles/${article.id.replace(/\.md$/, "")}`, article.data.updated ?? article.data.date);
   }
   const articlesKo = await safeGetCollection("articlesKo");
   for (const article of articlesKo) {
-    add(`/ko/articles/${article.id.replace(/\.md$/, "")}`, article.data.date);
+    add(`/ko/articles/${article.id.replace(/\.md$/, "")}`, article.data.updated ?? article.data.date);
   }
 
   const koreanCup = await getCollection("koreanCup");

@@ -43,6 +43,13 @@ const dateStr = entry.data.date.toLocaleDateString("pt-BR", {
   day: "numeric",
   timeZone: "UTC",
 });
+const updated = entry.data.updated;
+const updatedStr = updated?.toLocaleDateString("pt-BR", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
 ---
 
 <BaseLayout
@@ -51,6 +58,7 @@ const dateStr = entry.data.date.toLocaleDateString("pt-BR", {
   ogType="article"
   ogImage={entry.data.ogImage}
   publishedDate={entry.data.date.toISOString()}
+  modifiedDate={updated?.toISOString()}
   lang="pt"
 >
   <article class="editorial-shell preview-article mx-auto">
@@ -66,6 +74,9 @@ const dateStr = entry.data.date.toLocaleDateString("pt-BR", {
       </p>
       <div class="mt-5 flex flex-wrap items-center gap-2">
         <span class="metadata-chip" style="background: #fff; color: var(--color-navy);">{dateStr}</span>
+        {updated && (
+          <span class="metadata-chip" style="background: var(--color-gold); color: var(--color-navy);">Atualizado em {updatedStr}</span>
+        )}
         {hasEnglish && (
           <TranslateButton
             href={`/articles/${slug}`}
