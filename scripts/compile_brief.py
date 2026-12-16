@@ -15,7 +15,6 @@ Usage:
 """
 
 import json
-import os
 import re
 import sys
 from pathlib import Path
@@ -126,8 +125,6 @@ def build_fixture_context():
 
 
 def compile_brief(sources, fixture_context):
-    deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
-
     system_prompt = (
         "Senior football researcher compiling a 2026 K League 2 brief for "
         "Seoul E-Land FC. Sources tagged with round; user-supplied YouTube "
@@ -161,8 +158,8 @@ Format: Markdown. Source-grounded. Note disagreements between sources when they 
         )
 
     print(f"Sources: {len(sources)} | Prompt: {len(user_prompt):,} chars")
-    print("Calling Azure OpenAI...")
-    client = LLMClient(deployment=deployment, max_tokens=16000, timeout=400)
+    print("Calling Claude...")
+    client = LLMClient(timeout=900)
     return client.complete(system_prompt=system_prompt, user_prompt=user_prompt)
 
 
