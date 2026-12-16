@@ -26,8 +26,11 @@ const { locale = "en" } = Astro.props;
 const prefix = locale === "en" ? "" : `/${locale}`;
 const nameOf = (slug: string) => {
   const p = PEOPLE.find((x) => x.slug === slug);
-  return p ? (locale === "ko" ? p.name.ko : p.name.en) : slug;
+  if (p) return locale === "ko" ? p.name.ko : p.name.en;
+  const n = RUMOURS.find((r) => r.subject === slug && r.subjectName)?.subjectName;
+  return n ? n[locale] : slug;
 };
+const inSquad = (slug: string) => PEOPLE.some((x) => x.slug === slug);
 const playerHref = (slug: string) => (slug in PLAYER_PROFILES ? withBase(`${prefix}/players/${slug}`) : undefined);
 const shortDate = (date: string) => {
   const [y, m, d] = date.split("-");
@@ -201,7 +204,7 @@ const ledger = [...RUMOURS].sort((a, b) => b.date.localeCompare(a.date) || a.id.
       {ledger.map((r) => (
         <tr id={r.id} class={`status-${r.status}`}>
           <td class="nowrap" data-label={T.ledgerCols[0]}>{shortDate(r.date)}</td>
-          <td data-label={T.ledgerCols[1]}><a href={`#p-${r.subject}`}>{nameOf(r.subject)}</a></td>
+          <td data-label={T.ledgerCols[1]}>{inSquad(r.subject) ? <a href={`#p-${r.subject}`}>{nameOf(r.subject)}</a> : nameOf(r.subject)}</td>
           <td data-label={T.ledgerCols[2]}>
             {r.status === "debunked" ? <s>{r.claim[locale]}</s> : r.claim[locale]}
             {r.resolution && (
@@ -213,7 +216,7 @@ const ledger = [...RUMOURS].sort((a, b) => b.date.localeCompare(a.date) || a.id.
           </td>
           <td data-label={T.ledgerCols[3]}>
             <span class={`tt-tier tier-${r.tier}`}>{T.tiers[r.tier]}</span>{" "}
-            <a href={r.url} rel="noopener nofollow" target="_blank">{r.source}</a>
+            {r.url ? <a href={r.url} rel="noopener nofollow" target="_blank">{r.source}</a> : r.source}
           </td>
           <td class={`tt-status status-${r.status}`} data-label={T.ledgerCols[4]}>{T.status[r.status]}</td>
         </tr>
