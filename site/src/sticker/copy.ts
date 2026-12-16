@@ -1,10 +1,14 @@
 import type { Locale } from "../lib/i18n";
+import { entries } from "../crew/copy";
+import { games as crewGames } from "../crew/rounds";
 
-export const games = ["bank-shot", "squad-drop"] as const;
-export type Game = typeof games[number];
+const originals = ["bank-shot", "squad-drop"] as const;
+export type Game = typeof originals[number];
+export const games = [...crewGames, ...originals];
 
 export const catalog = {
   en: {
+    ...entries.en,
     "bank-shot": {
       title: "Bank Shot FC",
       desc: "Bounce a pass through every teammate, then beat the keeper. Can you earn all 36 stars?",
@@ -23,6 +27,7 @@ export const catalog = {
     },
   },
   pt: {
+    ...entries.pt,
     "bank-shot": {
       title: "Tabela FC",
       desc: "Faça a bola passar por todos os companheiros e vença o goleiro. Consegue as 36 estrelas?",
@@ -41,6 +46,7 @@ export const catalog = {
     },
   },
   ko: {
+    ...entries.ko,
     "bank-shot": {
       title: "뱅크샷 FC",
       desc: "동료 전원에게 공을 연결한 뒤 골키퍼를 제치세요. 별 36개를 모두 모을 수 있을까요?",

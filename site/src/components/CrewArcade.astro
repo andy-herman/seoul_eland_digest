@@ -1,0 +1,212 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { localePrefix, type Locale } from "../lib/i18n";
+import { withBase } from "../lib/paths";
+import { text } from "../sticker/copy";
+import { entries, words } from "../crew/copy";
+import { games, reward, stages, type Game } from "../crew/rounds";
+import squad from "../h2h/squad.json";
+
+interface Props { game: Game; locale: Locale }
+const { game, locale } = Astro.props;
+const g = entries[locale][game], shared = text(locale), t = words(locale);
+const idx = games.indexOf(game);
+const play = `${localePrefix[locale]}/play`;
+const base = withBase("/play/sticker/");
+const color = ["#ffc770", "#6defce", "#ff937b", "#aec2ff"][idx];
+const stats = [
+  [t.orders, t.timer, t.score], [t.riders, t.turns, t.par],
+  [t.level, t.timer, t.score], [t.seats, t.timer, t.rewind],
+][idx];
+const gallery = Array.from({ length: stages * 2 }, (_, i) => {
+  const key = reward(game, i);
+  const player = squad.find(p => p.num === Number(key.split("-").at(-1)))!;
+  return { url: `${base}crew/${key}.webp`, name: `#${player.num} ${locale === "ko" ? player.ko : player.en}` };
+});
+---
+<BaseLayout lang={locale} title={`${g.title} | ${shared.arcade} | Seoul E-Land Digest`} description={g.desc} ogImage={`/play/sticker/${game}.webp`}>
+  <div class="crew" data-crew={game} data-base={base} data-title={g.title} data-locale={locale} style={{"--tint":color}}>
+    <nav aria-label={shared.arcade}>
+      <a href={withBase(play)}>← {shared.arcade}</a>
+      <div>
+        {(["en", "pt", "ko"] as const).map(l => (
+          <a href={withBase(`${localePrefix[l]}/play/${game}`)} lang={l} hreflang={l} aria-current={locale === l ? "page" : undefined}>
+            {l === "ko" ? "한국어" : l.toUpperCase()}
+          </a>
+        ))}
+      </div>
+    </nav>
+    <section class="cabinet" aria-label={g.title} style={{backgroundImage:`url(${base}night.webp)`}}>
+      <header>
+        <span class="brand">★ {t.album} · 0{idx + 1}</span>
+        <h1>{g.title}</h1>
+        <img data-hero src={gallery[0].url} alt={gallery[0].name} />
+        <strong data-name>{gallery[0].name}</strong>
+      </header>
+      <div class="machine" data-machine>
+        <div class="stats">
+          {stats.map(stat => <div>{stat}<b data-stat>·</b></div>)}
+        </div>
+        <div class="stage">
+          <canvas width="960" height="1072" tabindex="0" aria-label={`${g.title}. ${g.keys}`} aria-describedby="crew-rules">{g.desc}</canvas>
+          <div data-overlay class="veil">
+            <div class="finish">
+              <img data-award alt="" src={gallery[0].url} />
+              <h2 data-result aria-live="polite">{shared.loading}</h2>
+              <span data-earned hidden></span>
+              <p data-summary></p>
+              <button class="primary" data-primary hidden></button>
+              <button data-retry hidden></button>
+              <button data-save hidden>{t.save}</button>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button class="primary" data-play disabled>{t.start}</button>
+          <button data-undo hidden={game !== "scarf-relay"} disabled>{t.undo}</button>
+          <button data-restart disabled>{shared.restart}</button>
+        </div>
+        <p class="prompt">{t.prompt[idx]}</p>
+      </div>
+      <aside>
+        <div class="guide">
+          <div class="eyeline"><h2>{shared.help}</h2><span data-stage></span></div>
+          <p id="crew-rules">{g.rules}</p>
+          <p>{g.tip}</p>
+        </div>
+        <div class="tickets">
+          <div class="eyeline"><h2>{t.pick}</h2><span data-total>0 / 12</span></div>
+          {[t.normal,t.hard].map((label, row) => (
+            <div>
+              <h3>{label}</h3>
+              <div class="choices">
+                {gallery.slice(row * stages, row * stages + stages).map((player,i) => (
+                  <button data-round={row * stages + i} title={player.name}>
+                    <img src={player.url} alt=""/>
+                    <b>{i + 1}</b><small>···</small>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </aside>
+    </section>
+    <p data-storage role="status" hidden>{shared.notSaved}</p>
+    <div class="foot">
+      <span>{g.keys} · P {shared.pause}</span>
+      <div>{games.filter(id => id !== game).map(id => <a href={withBase(`${play}/${id}`)}>{entries[locale][id].title} ↗</a>)}</div>
+    </div>
+  </div>
+  <script>
+    import { mount } from "../crew/main";
+    for (const root of document.querySelectorAll<HTMLElement>("[data-crew]")) mount(root);
+  </script>
+</BaseLayout>
+<style>
+  .crew { --ink:#0b1534; color:#fff; margin-top:-1rem; }
+  .crew nav,.foot,.foot div,.crew nav div,.eyeline,.controls,.stats { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+  .crew nav { margin:0 0 .75rem; font-weight:900; }
+  .crew a { text-decoration:none; color:#c8dbff; }
+  .crew a:hover { text-decoration:underline; color:white; }
+  .crew nav div { border-radius:2rem; padding:3px; border:1px solid #ffffff45; gap:0; }
+  .crew nav div a { border-radius:2rem; padding:.4rem .75rem; font-size:.8rem; }
+  .crew a[aria-current] { color:var(--ink); background:white; }
+  .cabinet {
+    position:relative; isolation:isolate; border:1px solid #8b99ea; border-radius:1.6rem; overflow:clip;
+    background:#322455 center/100% 100%; display:grid; grid-template-areas:"title machine side";
+    grid-template-columns:minmax(0,1fr) minmax(355px,min(44%,62svh)) minmax(270px,1.12fr);
+    gap:clamp(.8rem,1.7vw,1.5rem); padding:clamp(.8rem,1.8vw,1.4rem);
+  }
+  .cabinet::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(#040b2b77,transparent 55%,#090c31dc); }
+  .crew header { grid-area:title; display:flex; flex-direction:column; align-items:center; text-align:center; padding:2rem 0; }
+  .brand { color:var(--tint); text-transform:uppercase; font-size:.78rem; font-weight:950; letter-spacing:.12em; }
+  h1 { font-size:clamp(2rem,3.8vw,3rem); font-weight:950; line-height:.98; letter-spacing:-.045em; transform:rotate(-6deg) skewX(-8deg); text-transform:uppercase; margin:1.1rem -.2rem auto; text-wrap:balance; word-break:keep-all; text-shadow:0 .11em var(--ink), 0 .18em .18em #13204f99; -webkit-text-stroke:.115em var(--ink); paint-order:stroke fill; }
+  [data-locale="pt"] h1 { font-size:clamp(1.7rem,3.15vw,2.45rem); }
+  .crew header img { height:clamp(11rem,24vw,17rem); max-width:100%; object-fit:contain; filter:drop-shadow(0 9px #0e103a77) drop-shadow(0 0 1.1rem #ffffff60); }
+  .crew header strong { transform:rotate(-4deg); font-size:1.02rem; font-weight:950; background:var(--tint); color:var(--ink); padding:.35rem .8rem; border:3px solid var(--ink); border-radius:.65rem; box-shadow:0 4px var(--ink); }
+  .machine { grid-area:machine; width:100%; min-width:0; align-self:center; justify-self:center; border:2px solid var(--tint); border-radius:1.2rem; scroll-margin-top:5.3rem; padding:0 .4rem .55rem; background:linear-gradient(130deg,#223366,#0a112a); box-shadow:0 6px #060c28, 0 13px 24px #0b113577; }
+  .stats { text-align:center; padding:.65rem 0; }
+  .stats div { flex:1; font-size:.67rem; color:#c6d6fc; text-transform:uppercase; font-weight:900; letter-spacing:.09em; }
+  .stats div+div { border-left:1px solid #ffffff40; }
+  .stats b { display:block; font-size:1.38rem; color:white; letter-spacing:0; line-height:1.12; font-variant-numeric:tabular-nums; }
+  .stats div:first-child b { color:var(--tint); }
+  .stage { position:relative; }
+  canvas { display:block; width:100%; height:auto; border-radius:.75rem; outline:1px solid #b5c4ff5c; touch-action:none; cursor:pointer; user-select:none; -webkit-user-select:none; }
+  [data-crew="twelfth-frame"] canvas { cursor:crosshair; }
+  .controls { justify-content:center; margin-top:.6rem; }
+  .crew button { font-weight:900; line-height:1.05; color:#fff; background:#25376d; border:1px solid #819de6; box-shadow:0 3px #060921; border-radius:.65rem; padding:.53rem .8rem; font-size:.89rem; min-height:44px; cursor:pointer; touch-action:manipulation; }
+  .crew button:enabled:hover { filter:brightness(1.16); border-color:white; }
+  .crew button:active { transform:translateY(2px); }
+  .crew button:disabled { opacity:.55; cursor:default; }
+  .crew :focus-visible { outline:3px solid #ffdf6b; outline-offset:2px; }
+  .crew button.primary { background:var(--tint); color:var(--ink); border-color:#fff8; }
+  .controls .primary { flex:1; }
+  .prompt { color:#e5edff; font-size:.82rem; font-weight:700; text-align:center; margin:.55rem 0 0; }
+  .veil:not([hidden]) { display:grid; place-items:center; }
+  .veil { position:absolute; inset:0; background:#030c2fad; backdrop-filter:blur(3px); border-radius:.75rem; }
+  .finish,.tickets,.guide { background:linear-gradient(150deg,#162961fa,#0a1133f5); border:1px solid #afbcf992; border-radius:1.1rem; box-shadow:0 5px #090d3466; padding:1rem; }
+  .finish { width:85%; text-align:center; padding:1rem .6rem; }
+  .finish img { height:clamp(62px,17vh,140px); margin:-2rem auto .3rem; filter:drop-shadow(0 4px 3px #0004); }
+  .finish h2 { font-size:1.5rem; }
+  .finish span { font-size:.84rem; font-weight:850; }
+  .finish p { color:var(--tint); font-size:1.1rem; font-weight:900; margin:.3rem 0; }
+  .finish button { margin:.3rem .2rem; }
+  .crew aside { grid-area:side; display:flex; flex-direction:column; justify-content:center; gap:.8rem; min-width:0; }
+  .eyeline span { font-size:.75rem; color:var(--tint); font-weight:900; }
+  h2 { font-weight:950; letter-spacing:-.02em; line-height:1.2; font-size:1.09rem; }
+  .guide p { font-size:.9rem; line-height:1.38; margin:.55rem 0 0; color:#e3e9ff; }
+  .guide p+p { color:var(--tint); }
+  .tickets h3 { color:#ccd8ff; font-size:.7rem; font-weight:900; text-transform:uppercase; letter-spacing:.11em; margin:.8rem 0 .3rem; }
+  .choices { display:grid; grid-template-columns:repeat(3,1fr); gap:.35rem; }
+  .choices button { display:grid; grid-template-columns:1fr 1fr; place-items:center; padding:.15rem; min-height:3.25rem; }
+  .choices button[aria-pressed=true] { border-color:var(--tint); background:#4261a9; box-shadow:inset 0 0 0 1px var(--tint); }
+  .choices img { grid-row:span 2; width:100%; height:42px; object-fit:contain; }
+  .choices [data-earned="false"]:not([aria-pressed=true]) img { filter:saturate(.18); opacity:.75; }
+  .choices b { font-size:1rem; }
+  .choices small { font-size:.59rem; color:#ffdf77; }
+  .foot { margin-top:1rem; font-size:.85rem; color:#acbade; flex-wrap:wrap; }
+  .foot div { gap:1rem; flex-wrap:wrap; font-weight:800; }
+  @media(max-width:970px) {
+    .cabinet { grid-template-columns:minmax(260px,1fr) minmax(0,1.3fr); grid-template-areas:"title machine" "side machine"; grid-template-rows:auto 1fr; }
+    .crew header { padding:0; flex-direction:row; justify-content:center; gap:.75rem; }
+    .crew header img { order:-1; height:4.5rem; max-width:23%; }
+    .brand,.crew header strong { display:none; }
+    h1,[data-locale="pt"] h1 { margin:0; font-size:1.6rem; }
+    .guide,.tickets { padding:.8rem; }
+    .guide p { font-size:.82rem; }
+  }
+  @media(max-width:700px) {
+    .crew { margin:-.7rem -.6rem 0; }
+    .crew nav { font-size:.85rem; margin:0 .25rem .45rem; }
+    .cabinet { grid-template-columns:1fr; grid-template-rows:auto auto auto; grid-template-areas:"title" "machine" "side"; padding:.5rem; gap:.6rem; border-radius:1rem; background-size:auto 680px; background-position:top center; background-repeat:no-repeat; }
+    .crew header img { height:3.4rem; }
+    h1,[data-locale="pt"] h1 { font-size:clamp(1.1rem,5.5vw,1.55rem); transform:skewX(-6deg); }
+    .machine { max-width:min(27rem,max(17.5rem,(100svh - 17rem) * .896)); padding:0 .25rem .4rem; }
+    .stats { padding:.36rem 0; }
+    .stats b { font-size:1.1rem; }
+    .stats div { font-size:.6rem; letter-spacing:.045em; }
+    .controls { margin-top:.4rem; }
+    .controls button { padding:.42rem .53rem; font-size:.8rem; }
+    .prompt { font-size:.76rem; margin:.35rem 0 0; }
+    .crew aside { width:100%; max-width:27rem; justify-self:center; }
+    .guide p { font-size:.91rem; }
+    .choices { grid-template-columns:repeat(6,1fr); }
+    .choices button { display:flex; flex-direction:column; gap:.2rem; padding:.2rem .1rem; }
+    .choices img { height:36px; }
+    .finish img { height:min(21vw,100px); }
+    .foot { padding:0 .4rem; }
+  }
+  @media(orientation:landscape) and (max-height:610px) {
+    .cabinet { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"title machine" "side machine"; grid-template-rows:auto 1fr; }
+    .machine { position:sticky; top:5rem; align-self:start; width:clamp(200px,(100svh - 10.5rem) * .896,22rem); }
+    .prompt,.finish img { display:none; }
+    .stats { padding:.3rem 0; }
+    .stats div { font-size:.56rem; }
+    .stats b { font-size:.95rem; }
+    .controls,.finish { gap:.3rem; margin-top:.28rem; }
+    .controls button,.finish button { font-size:.7rem; padding:.25rem; min-height:32px; }
+    .crew header img { height:3rem; }
+    .crew aside { justify-content:flex-start; }
+  }
+</style>

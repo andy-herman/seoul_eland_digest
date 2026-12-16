@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { localePrefix, type Locale } from "../lib/i18n";
 import { withBase } from "../lib/paths";
-import { catalog, games, text, type Game } from "../sticker/copy";
+import { catalog, text, type Game } from "../sticker/copy";
 import { pitches, KICKS } from "../sticker/bank";
 import { capacity, tiers } from "../sticker/drop";
 import squad from "../h2h/squad.json";
@@ -17,7 +17,7 @@ const bank = game === "bank-shot";
 const t = text(locale);
 const g = catalog[locale][game];
 const split = g.title.lastIndexOf(" ");
-const other = bank ? games[1] : games[0];
+const other = bank ? "squad-drop" : "bank-shot";
 const play = `${localePrefix[locale]}/play`;
 const src = (path: string) => withBase(`/play/${path}.webp`);
 const playerName = (num: number) => {

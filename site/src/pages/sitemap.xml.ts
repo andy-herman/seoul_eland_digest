@@ -4,6 +4,7 @@ import { getPreMatchPreviews } from "../lib/prematchPreviews";
 import { safeGetCollection } from "../lib/safeContent";
 import { getOfficialRosterWithPhotos } from "../lib/officialRoster";
 import { getTeamProfiles } from "../lib/teamProfiles";
+import { games as crewGames } from "../crew/rounds";
 
 // Hand-rolled sitemap (no @astrojs/sitemap; see rss.xml.ts for why). Covers
 // every content-driven route plus the section pages, team pages and player
@@ -12,6 +13,7 @@ import { getTeamProfiles } from "../lib/teamProfiles";
 // sitemap simply leaves them out rather than failing the build.
 
 const STATIC_PATHS = [
+  ...["", "/ko", "/pt"].flatMap(prefix => crewGames.map(game => `${prefix}/play/${game}`)),
   "/",
   "/matches",
   "/previews",
