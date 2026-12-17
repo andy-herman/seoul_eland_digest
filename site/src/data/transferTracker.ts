@@ -614,6 +614,91 @@ export const RUMOURS: Rumour[] = [
     tier: "press",
     status: "open",
   },
+  {
+    id: "r25",
+    subject: "kim-do-gyun",
+    date: "2026-12-17",
+    claim: {
+      en: "Successor: a riddle naming no one, with three clues: promotion experience, 2002, and Japan. Readers solved it as Lee Min-sung (2002 World Cup squad, took Daejeon up in 2022, beat Japan in the 2026 Asian Games final). He has been out of work since that final, but no outlet links him to Seoul E-Land, and the poster gives no source.",
+      pt: "Sucessor: um enigma sem nomes, com três pistas: experiência de acesso, 2002 e Japão. Os leitores concluíram que é Lee Min-sung (elenco da Copa de 2002, levou o Daejeon à elite em 2022, venceu o Japão na final dos Jogos Asiáticos de 2026). Ele está sem clube desde essa final, mas nenhum veículo o liga ao Seoul E-Land, e o autor não cita fonte.",
+      ko: "후임: 이름 없이 '승격 경험, 2002, 일본' 세 가지 힌트만 단 글. 독자들은 이민성(2002 월드컵 멤버, 2022년 대전 승격, 2026 아시안게임 결승 일본전 승리)으로 풀었다. 그는 그 결승 이후 무직이지만 서울 이랜드와 연결한 보도는 없고, 글쓴이도 출처를 밝히지 않았다.",
+    },
+    source: "FM Korea, domestic football rumour tab (anonymous post)",
+    url: "https://www.fmkorea.com/10664742679",
+    tier: "forum",
+    status: "open",
+  },
+  {
+    id: "r26",
+    subject: "gabriel-santos",
+    date: "2026-12-16",
+    claim: {
+      en: "The club wants to move him on and has put him on the transfer list, but no club wants to buy him.",
+      pt: "O clube quer negociá-lo e o colocou na lista de transferências, mas nenhum clube quer comprá-lo.",
+      ko: "구단은 이적시키고 싶어 이적 명단에 올렸지만 사려는 구단이 없다는 글.",
+    },
+    source: "FM Korea, domestic football rumour tab (poster cites \"a friend of a friend at E-Land Sports\")",
+    url: "https://www.fmkorea.com/10663573130",
+    tier: "forum",
+    status: "open",
+  },
+  {
+    id: "r27",
+    subject: "valdivia",
+    subjectName: { en: "Valdivia (incoming, from Jeonnam)", pt: "Valdivia (possível reforço, do Jeonnam)", ko: "발디비아 (영입 대상, 전남)" },
+    date: "2026-12-17",
+    claim: {
+      en: "A second outlet writes that Seoul E-Land \"succeeded in signing\" Valdivia on a free transfer after his Jeonnam contract expired (52 goals and 36 assists in four seasons there). Still no club announcement.",
+      pt: "Um segundo veículo escreve que o Seoul E-Land \"conseguiu contratar\" Valdivia sem custo após o fim do contrato com o Jeonnam (52 gols e 36 assistências em quatro temporadas). Ainda sem anúncio do clube.",
+      ko: "두 번째 매체가 서울 이랜드가 전남과 계약이 끝난 발디비아(네 시즌 52골 36도움)를 이적료 없이 영입하는 데 성공했다고 썼다. 구단 공식 발표는 아직 없다.",
+    },
+    source: "Sports Seoul (Park Jun-beom), via Daum",
+    url: "https://v.daum.net/v/20261217072853235",
+    tier: "press",
+    status: "open",
+  },
+  {
+    id: "r28",
+    subject: "euller",
+    date: "2026-12-17",
+    claim: {
+      en: "Euller is drawing interest from K League 1 clubs. No club is named.",
+      pt: "Euller desperta interesse de clubes da K League 1. Nenhum clube é citado.",
+      ko: "에울레르가 K리그1 팀들의 관심을 받고 있다. 구단 이름은 나오지 않았다.",
+    },
+    source: "Sports Seoul (Park Jun-beom), via Daum",
+    url: "https://v.daum.net/v/20261217072853235",
+    tier: "press",
+    status: "open",
+  },
+  {
+    id: "r29",
+    subject: "kim-do-gyun",
+    date: "2026-12-16",
+    claim: {
+      en: "Successor: Seoul E-Land want a foreign coach but do not seem to have a shortlist yet. Kim Do-gyun's contract had an extension option that only promotion would have triggered.",
+      pt: "Sucessor: o Seoul E-Land quer um técnico estrangeiro, mas não parece ter uma lista de nomes ainda. O contrato de Kim Do-gyun tinha opção de renovação que só o acesso acionaria.",
+      ko: "후임: 서울 이랜드는 외국인 감독을 원하지만 아직 후보 리스트가 있는 것 같지는 않다. 김도균 감독 계약에는 승격 시에만 발동되는 연장 옵션이 있었다.",
+    },
+    source: "FourFourTwo Korea reporter Jung Ji-hoon on the 브버지 VAR channel, relayed by an FM Korea post",
+    url: "https://www.fmkorea.com/10660931237",
+    tier: "insider",
+    status: "open",
+  },
+  {
+    id: "r30",
+    subject: "kim-do-gyun",
+    date: "2026-12-15",
+    claim: {
+      en: "Successor: the candidate is a \"promotion specialist\". The post names no one; readers guessed Nam Ki-il, and two days later some re-read it as Lee Min-sung.",
+      pt: "Sucessor: o candidato é um \"especialista em acesso\". O post não cita nomes; os leitores apostaram em Nam Ki-il, e dois dias depois alguns o releram como Lee Min-sung.",
+      ko: "후임: 후보는 '승격 청부사'라는 글. 이름은 없다. 독자들은 남기일로 짐작했고, 이틀 뒤 일부는 이민성으로 다시 읽었다.",
+    },
+    source: "FM Korea, domestic football rumour tab (poster cites \"a friend of a friend at E-Land Sports\")",
+    url: "https://www.fmkorea.com/10657864731",
+    tier: "forum",
+    status: "open",
+  },
 ];
 
 /** Current estimate: the latest dated update, else the frozen number. */
@@ -631,4 +716,4 @@ export function expectedDepartures() {
   return PEOPLE.filter((p) => p.group !== "staff" && p.group !== "away").reduce((sum, p) => sum + (FROZEN_FORECAST[p.slug] ?? 0) / 100, 0);
 }
 
-export const LAST_CHECKED = "2026-12-16";
+export const LAST_CHECKED = "2026-12-17";
