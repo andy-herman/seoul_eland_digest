@@ -6,7 +6,7 @@ export const entries = {
       title: "Mokdong Night Market", tags: ["7 stalls", "90 seconds"],
       desc: "Run the halftime food stalls. Finish three orders at once before the fans head back to their seats.",
       rules: "Choose a ticket, then tap its snacks from left to right. Switch tickets whenever you like. A wrong snack or an expired order costs one heart.",
-      tip: "The shortest timer gets picked after each order. Serve the quota with all three hearts for gold.",
+      tip: "The most urgent ticket is selected after each order. Meet the target with all five hearts for gold.",
       keys: "1–7 serve · Q / W / E pick a ticket",
     },
     "last-train": {
@@ -36,7 +36,7 @@ export const entries = {
       title: "Feira Noturna de Mokdong", tags: ["7 barracas", "90 segundos"],
       desc: "Assuma as barracas no intervalo e atenda três pedidos de uma vez antes de a torcida voltar para a arquibancada.",
       rules: "Escolha um pedido e toque nos lanches da esquerda para a direita. Pode trocar de pedido à vontade. Um erro ou pedido vencido custa um coração.",
-      tip: "Ao entregar, você passa para o pedido mais urgente. Cumpra a meta com os três corações para ganhar ouro.",
+      tip: "Ao entregar, você passa para o pedido mais urgente. Cumpra a meta com os cinco corações para ganhar ouro.",
       keys: "1–7 servem · Q / W / E escolhem o pedido",
     },
     "last-train": {
@@ -66,7 +66,7 @@ export const entries = {
       title: "목동 야시장", tags: ["포장마차 7곳", "90초"],
       desc: "하프타임에 야시장을 열어 팬들이 관중석으로 돌아가기 전에 밀려드는 주문을 처리하세요.",
       rules: "주문서를 고르고 왼쪽부터 순서대로 간식을 누르세요. 다른 주문서로 바꿔도 됩니다. 잘못 누르거나 시간이 지나면 하트가 하나 줄어듭니다.",
-      tip: "주문 완료 후 남은 시간이 가장 짧은 주문이 선택됩니다. 하트 3개를 모두 지키고 목표를 달성하면 금메달입니다.",
+      tip: "주문 완료 후 남은 시간이 가장 짧은 주문이 선택됩니다. 하트 5개를 모두 지키고 목표를 달성하면 금메달입니다.",
       keys: "1~7 간식 선택 · Q / W / E 주문 선택",
     },
     "last-train": {

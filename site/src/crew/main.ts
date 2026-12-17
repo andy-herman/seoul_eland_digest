@@ -94,7 +94,7 @@ export function mount(root: HTMLElement) {
     if (state === "end") {
       const win = round.stars > 0;
       title.textContent = round instanceof Train ? win ? t.train : t.out
-        : round instanceof Market ? win ? t.sold : round.mistakes >= 3 ? t.lives : t.closed
+        : round instanceof Market ? win ? t.sold : round.hearts <= 0 ? t.lives : t.closed
         : round instanceof Scarf ? win ? t.scarf : t.closed
         : win ? t.photo : t.missed;
       const summary = round instanceof Train ? `${round.turns} / ${round.budget}`

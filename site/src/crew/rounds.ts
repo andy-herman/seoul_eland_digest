@@ -158,6 +158,7 @@ interface Order {
 }
 
 export class Market {
+  static readonly maxHearts = 5;
   readonly orders: Order[];
   readonly target: number;
   readonly limit = 90;
@@ -184,8 +185,9 @@ export class Market {
   }
 
   get won() { return this.served >= this.target; }
-  get done() { return this.won || this.mistakes >= 3 || this.elapsed >= this.limit; }
-  get stars() { return this.won ? 3 - this.mistakes : 0; }
+  get hearts() { return Market.maxHearts - this.mistakes; }
+  get done() { return this.won || this.hearts <= 0 || this.elapsed >= this.limit; }
+  get stars() { return this.won ? Math.max(1, 3 - this.mistakes) : 0; }
 
   private replace(index: number) {
     this.orders[index] = this.ticket();

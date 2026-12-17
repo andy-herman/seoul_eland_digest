@@ -125,7 +125,11 @@ export class Board {
       this.text(i + 1, x - 36, y - 38, 17, navy);
       this.text(this.t.dishes[i], x, y + 35, 14, navy, 95);
     });
-    this.text("♥".repeat(3 - m.mistakes), 37, 474, 18, "#ffadb3", 64);
+    // Two centered rows keep the hearts clear of the fifth snack on narrow screens.
+    for (let i = 0; i < Market.maxHearts; i++) {
+      const x = i < 3 ? 18 + 19 * i : 27.5 + 19 * (i - 3);
+      this.text("♥", x, i < 3 ? 453 : 475, 20, i < m.hearts ? "#ffadb3" : "#492132");
+    }
     this.text(`×${Math.min(5, m.streak)}`, 443, 474, 24, peach);
   }
 

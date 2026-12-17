@@ -74,11 +74,25 @@ assert.ok(late.done && !late.won);
 
 const slow = new Market(11);
 for (let i = 0; i < 60 && !slow.done; i++) slow.tick(.5);
-assert.ok(slow.done && !slow.won && slow.mistakes === 3);
+assert.ok(slow.done && !slow.won && slow.mistakes === 5);
 const wrong = new Market(0);
 const ticket = wrong.orders[0];
-wrong.serve((ticket.items[0] + 1) % 7);
+const wrongDish = (ticket.items[0] + 1) % 7;
+for (let i = 0; i < 4; i++) wrong.serve(wrongDish);
 assert.equal(ticket.served, 0);
-assert.equal(wrong.mistakes, 1);
+assert.equal(wrong.hearts, 1);
+assert.equal(wrong.done, false);
+wrong.serve(wrongDish);
+assert.ok(wrong.done && !wrong.won);
+assert.equal(wrong.hearts, 0);
+
+const comeback = new Market(0);
+for (let i = 0; i < 4; i++) comeback.serve(wrongDish);
+while (!comeback.done) {
+  comeback.tick(.5);
+  const order = comeback.orders[comeback.selected];
+  comeback.serve(order.items[order.served]);
+}
+assert.equal(comeback.stars, 1, "A win on the last heart must still award bronze");
 
 console.log(`Completed ${games.length * stages * 2} stages with gold and ${earned.size} distinct rewards.`);
