@@ -5,7 +5,14 @@ date: 2026-12-20
 series: "Feature"
 order: 25
 tags: [k-league, finances, citizen-clubs, gwangju, paju, gimpo, governance, offseason, season-2027]
+art: "/assets/articles/art/2026-who-pays-for-k-league-football.webp"
+artAlt: "광주월드컵경기장 사진을 참고해 AI로 생성한 사실적인 이미지. 비 내린 12월 흐린 아침, 경기장의 칠이 바랜 콘크리트 계단 아래에 흰 국화와 흰 리본을 단 근조화환이 줄지어 서 있다. 맨 앞 화환에는 빛바랜 노란 머플러가 걸려 있고, 젖은 붉은 벽돌 광장을 어두운 외투 차림의 한 사람이 홀로 걸어간다."
 ---
+
+<figure>
+  <img src="/assets/articles/art/2026-who-pays-for-k-league-football.webp" alt="광주월드컵경기장 사진을 참고해 AI로 생성한 사실적인 이미지. 비 내린 12월 흐린 아침, 경기장의 칠이 바랜 콘크리트 계단 아래에 흰 국화와 흰 리본을 단 근조화환이 줄지어 서 있다. 맨 앞 화환에는 빛바랜 노란 머플러가 걸려 있고, 젖은 붉은 벽돌 광장을 어두운 외투 차림의 한 사람이 홀로 걸어간다." width="1600" height="1073" loading="eager" />
+  <figcaption>12월 18일 보도로 전해진 광주월드컵경기장의 근조화환. 경기장 사진을 참고해 AI로 생성한 이미지이며 실제 사진이 아니다. <span class="fig-credit">이미지: Seoul E-Land Digest를 위해 AI로 생성</span></figcaption>
+</figure>
 
 12월 12일 승강 플레이오프에서 서울 이랜드를 꺾은 광주FC([서울경제](https://en.sedaily.com/sports/2026/12/12/gwangju-fc-survives-relegation-with-extra-time-comeback))가 돈을 내지 않으면 몰수패를 당하고 강등까지 될 수 있다는 이야기가 돌고 있다. 정확한 이야기는 아니다. 2025년에 있었던 광주의 서로 다른 두 사건과 지금 진행 중인 세 번째 사건이 뒤섞였다. 하나씩 풀어 볼 만하다. 사실대로 보면 광주 이야기는 덜 극적이고, 리그 이야기는 더 걱정스럽다.
 
