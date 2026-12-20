@@ -1,0 +1,84 @@
+---
+title: "Giro pela K2: o orçamento zerado do Paju, o teto de vidro do Sangmu e uma liga de técnicos novos"
+description: "O subsídio do Paju para 2027 foi cortado a zero, o Sangmu vai jogar a K League 2 sem direito ao acesso, mais da metade da divisão está trocando de técnico e o formato de 2027 ainda depende de um número de clubes que ninguém consegue dar. O que mudou na K League 2 neste mês e o que isso significa para o Seoul E-Land."
+date: 2026-12-20
+series: "Giro pela K2"
+order: 24
+tags: [k-league-2, around-the-k2, news, offseason, season-2027, paju, sangmu, coaches, format]
+art: "/assets/articles/art/2026-around-the-k2-december.webp"
+artAlt: "Imagem fotorrealista gerada por IA a partir de fotos do Paju Stadium: o estádio vazio no crepúsculo de inverno visto de dentro de um banco de reservas de vidro na pista, com a arquibancada principal azul, sua cobertura e o morro arborizado ao fundo, um refletor aceso e, no banco, uma bolsa verde-oliva de estilo militar, uma jaqueta verde-oliva dobrada, uma caixa de envelopes fechados e uma prancheta com uma súmula em branco."
+---
+
+<figure>
+  <img src="/assets/articles/art/2026-around-the-k2-december.webp" alt="Imagem fotorrealista gerada por IA a partir de fotos do Paju Stadium: o estádio vazio no crepúsculo de inverno visto de dentro de um banco de reservas de vidro na pista, com a arquibancada principal azul, sua cobertura e o morro arborizado ao fundo, um refletor aceso e, no banco, uma bolsa verde-oliva de estilo militar, uma jaqueta verde-oliva dobrada, uma caixa de envelopes fechados e uma prancheta com uma súmula em branco." width="1600" height="1073" loading="eager" />
+  <figcaption>Uma liga entre temporadas: contas não pagas, a bolsa de um soldado e uma escalação em branco. Ilustração gerada por IA a partir de fotos jornalísticas do Paju Stadium, não uma foto real. <span class="fig-credit">Imagem: gerada por IA para o Seoul E-Land Digest</span></figcaption>
+</figure>
+
+O Seoul E-Land está em silêncio desde a saída de Kim Do-gyun, em 15 de dezembro. O resto da K League 2, não. Em duas semanas, um clube perdeu todo o seu subsídio público, o clube militar foi informado de que nunca poderá subir e seis ou mais clubes trocaram ou começaram a trocar de técnico. Cada uma dessas histórias muda a liga da qual o Seoul tentará sair em 2027, por isso este é o primeiro de uma série ocasional de resumos sobre o que acontece pela divisão.
+
+A regra é a mesma do [Monitor de Transferências](/pt/transfers): oficial, noticiado e boato são coisas diferentes, e dizemos qual é qual. Várias das páginas coreanas por trás deste texto só puderam ser lidas como resumos de busca, e avisamos onde isso importa.
+
+## Paju: um subsídio cortado a zero
+
+A maior notícia vem de Paju. Em 18 de dezembro, a sessão plenária da Câmara Municipal de Paju cortou todo o subsídio do clube para 2027, cerca de 4,87 bilhões de wons, formado por aproximadamente 3,56 bilhões em apoio operacional e 1,31 bilhão para um programa de modernização do clube ([News1](https://www.news1.kr/sports/soccer/6392351); [Kyeonggi Ilbo](https://www.kyeonggi.com/article/20261218580292)). A Câmara também rejeitou o último orçamento suplementar deste ano, que serviria para quitar os salários atrasados dos jogadores.
+
+Os números por trás disso são duros. Segundo a News1, os salários atrasados chegaram perto de 800 milhões de wons depois que a folha de dezembro se somou às de outubro e novembro, e com cerca de 700 milhões de wons em outras contas em aberto o clube está com um rombo de aproximadamente 1,5 bilhão de wons só em 2026. O diretor-geral Hwangbo Kwan anunciou sua saída no mesmo dia ([JKN](https://news.jkn.co.kr/post/1176519)), e a torcida publicou um apelo para manter o clube vivo ([SPOTV News](https://www.spotvnews.co.kr/news/articleView.html?idxno=1025720)).
+
+A resposta da liga tem duas partes. Seu conselho aprovou um empréstimo ao clube para pagar os salários devidos, segundo a SPOTV, que também faz a pergunta óbvia: quem paga um empréstimo feito a um clube cuja cidade acabou de cortar o financiamento ([SPOTV News](https://www.spotvnews.co.kr/news/articleView.html?idxno=1025856)). E a liga suspendeu a análise da licença do Paju para a temporada 2027, pedindo um plano para pagar os salários de novembro e dezembro e para financiar o próximo ano ([News1](https://www.news1.kr/sports/soccer/6392351)). A Câmara, por sua vez, mandou o clube reavaliar do zero se deve continuar na K League 2 ou voltar à K3.
+
+**Nossa leitura.** Um empréstimo para salários mantém os jogadores pagos; não cria um orçamento para 2027. A menos que a cidade encontre dinheiro num orçamento posterior ou apareça um patrocinador, é difícil ver como o Paju passa por uma análise de licença que a liga vinculou explicitamente ao financiamento do ano que vem. Ainda não damos um número, porque a cidade não tomou uma decisão final sobre o futuro do clube e a liga não decidiu. O Paju terminou em 11º de 17 na sua primeira temporada profissional.
+
+## Sangmu: dentro da liga, fora da corrida
+
+A segunda mudança foi decidida em 7 de dezembro e é permanente. Sem nenhuma cidade disposta a receber o clube militar depois que o acordo com Gimcheon termina neste ano, o conselho da liga votou para administrar o Sangmu diretamente a partir de 2027, colocá-lo na K League 2 e retirar seu direito ao acesso, independentemente de qualquer futura cidade-sede ([Wikitree](https://www.wikitree.co.kr/articles/1181514); [Nate/Sports Seoul](https://sports.news.nate.com/view/20261208n17879); [JKN](https://news.jkn.co.kr/post/1151459)). Onde, ou mesmo se, o Sangmu vai mandar jogos ainda não foi decidido.
+
+Isso deixa desatualizadas as descrições anteriores de 2027, incluindo a nossa [Prévia Superantecipada](/pt/articles/2027-super-early-preview): não se trata do "Gimcheon Sangmu entrando na K League 2", mas de um time administrado pela liga, sem casa e sem acesso. Também levanta uma pergunta que ninguém respondeu por escrito. O Sangmu foi campeão da K League 2 em 2021 e 2023. Se terminar numa posição de acesso em 2027, a vaga passa para o clube seguinte, e uma vaga nos playoffs também? A resposta sensata é sim, mas a liga não publicou a regra, e um time que pode tirar pontos dos candidatos sem disputar o prêmio é um fator real numa corrida pelo acesso. Vamos acrescentar a regra ao nosso [guia do acesso](/guides/k-league-2-promotion-explained) (em inglês) quando ela existir.
+
+## Quantos clubes, e qual formato?
+
+A K League 2 teve 17 clubes em 2026. Suwon Samsung, Suwon FC e Daegu subiram, o Sangmu desceu, e nenhum clube da K3 tem licença para entrar, porque a liga recusou todos os cinco candidatos em junho ([Nate](https://m.news.nate.com/view/20260623n27636)). Isso deixa **15 clubes para 2027, ou 14 se o Paju sair**. O conselho decidiu em janeiro que só definiria o formato da K League 2 de 2027 quando o número de clubes fosse conhecido ([Xports News](https://www.xportsnews.com/article/2101562)), e não encontramos nenhum anúncio desde então.
+
+A aritmética mostra por que o número importa.
+
+| Clubes | Turno e returno | Três turnos | Rodadas de folga |
+|---|---|---|---|
+| 15 | 28 rodadas | 42 rodadas | Sim, um clube folga em cada rodada |
+| 14 | 26 rodadas | 39 rodadas | Não |
+
+A temporada 2026 teve 34 rodadas, que não se encaixam em nenhum dos dois números. Um detalhe merece atenção: a K League 1 terá 39 rodadas com 14 clubes e sem divisão em grupos em 2027 ([News1](https://www.news1.kr/sports/soccer/6384860)). Uma K League 2 com 14 clubes poderia copiar essa estrutura exatamente; uma com 15, não. Nada disso nos diz quantas vagas de acesso haverá, o número que mais importa para o Seoul e que a liga ainda não anunciou.
+
+## A dança dos técnicos
+
+Mais da metade da K League 2 está trocando de técnico neste inverno ([OhmyStar](https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0003294680)). Eis a situação de cada mudança, até onde conseguimos confirmar.
+
+| Clube | Situação | Detalhe |
+|---|---|---|
+| Ansan | **Oficial**, 10/12 | Volta Lim Wan-seop, que levou o Ansan ao quinto lugar em 2019 ([Newspim](https://www.newspim.com/news/view/20261210000840)) |
+| Chungnam Asan | **Oficial**, 11/12 | Byun Seong-hwan, ex-Suwon Samsung ([Nocut News](https://www.nocutnews.co.kr/news/6620647)) |
+| Jeonnam | **Oficial**, 14/12 | O brasileiro Júnior Rocha, contratado pelo histórico de acessos ([Newspim](https://www.newspim.com/news/view/20261214001239)) |
+| Gimhae | **Oficial**, 28/10 | Seol Ki-hyeon, contratado durante a temporada ([Sports Kyunghyang](https://sports.khan.co.kr/article/202610281515003/)) |
+| Seoul E-Land | **Vago** desde 15/12 | Contrato de Kim Do-gyun não renovado; nenhum candidato citado pela imprensa ([News1](https://www.news1.kr/sports/soccer/6386908)) |
+| Gyeongnam | **Vago** desde 3/12 | Separou-se de Bae Seong-jae ([Supple](https://supple.kr/news/cmx88ylov2iwaqv7inhsuwg9k)) |
+| Gimpo | **Noticiado** | Kim Jin-kyu escolhido, mas o processo é contestado e não foi anunciado, num clube que já lida com um caso de desvio de 8,3 bilhões de wons ([Kyeonggi Ilbo](https://www.kyeonggi.com/article/20261208580600)) |
+| Chungbuk Cheongju | **Noticiado** | Separou-se do seu técnico português ([OhmyStar](https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0003294680)) |
+| Busan | **Incerto** | Jo Sung-hwan disse em 2 de dezembro que não pediria demissão ([Sports Kyunghyang](https://sports.khan.co.kr/article/202612022135003/)); uma reportagem posterior disse que o clube havia se separado dele. Não encontramos comunicado oficial em nenhum sentido. |
+
+Duas coisas chamam a atenção. Primeiro, dos quatro técnicos confirmados neste mês, três são coreanos e um, Rocha, é estrangeiro. A busca do Seoul foi descrita como prioritariamente estrangeira, mas o mercado até aqui foi na direção oposta. Segundo, o Seoul agora disputa técnicos com pelo menos o Gyeongnam e possivelmente o Chungbuk e o Busan, e quanto antes um clube contratar, mais da pré-temporada de janeiro o técnico terá. Nossas [probabilidades de candidatos](/pt/articles/2026-next-head-coach-candidates), congeladas em 15 de dezembro em 65% estrangeiro e 35% coreano, continuam como publicadas.
+
+## Seoul E-Land: ainda esperando
+
+Nada oficial mudou em Mokdong desde 15 de dezembro: nenhum técnico, nenhuma contratação, nenhuma saída. A imprensa, porém, está à frente do clube. Valdivia, capitão e criador do Jeonnam, já foi dado como contratado por dois veículos: o exclusivo do Sports Chosun em 15 de dezembro e um texto do Sports Seoul em 17 de dezembro que diz que a transferência gratuita já está fechada ([Sports Seoul via Nate](https://sports.news.nate.com/view/20261217n03594)). Lima, atacante de lado do Ansan, tem uma reportagem, do Sports Chosun, em 16 de dezembro. O clube não anunciou nenhum dos dois, e a explicação mais provável, que é inferência nossa e não notícia, é que as contratações estão sendo seguradas até a chegada do novo técnico. Nossas previsões congeladas da [prévia](/pt/articles/2027-super-early-preview) (Valdivia oficializado antes da 1ª rodada, 85%; Lima, 80%) continuam valendo.
+
+## Em outras frentes
+
+- **A Copa da Ásia mudou de data.** O torneio de 2027 agora vai de 23 de dezembro de 2027 a 21 de janeiro de 2028, pendente de aprovação da FIFA, e por isso não interrompe mais o início da temporada da K League ([Sports Kyunghyang](https://sports.khan.co.kr/article/202611031543003/)).
+- **Vem aí um limite de elenco.** A partir de 2028, os elencos da K League 2 terão no máximo 25 jogadores, com os sub-22 coreanos isentos ([My Daily](https://www.mydaily.co.kr/page/view/2026120813514958777)). Falta um ano, mas isso já molda os contratos que os clubes oferecem neste inverno.
+
+## O que acompanhar
+
+1. **O técnico do Seoul.** A contratação que provavelmente destrava todo o resto, incluindo os anúncios de Valdivia e Lima.
+2. **A licença do Paju.** Se a liga aprova o Paju para 2027, e se a cidade reverte alguma parte do corte.
+3. **A reunião do conselho em janeiro.** A assembleia geral da temporada passada foi em 16 de janeiro. A lista de clubes, o formato e as vagas de acesso de 2027 devem ser definidos por volta dessa data.
+4. **A casa e o elenco do Sangmu.** Onde vai jogar e quais jogadores da K League serão aceitos para o serviço militar. Um jogador do E-Land indo para o Sangmu significaria agora reforçar um rival direto na K League 2.
+
+Vamos atualizar este resumo conforme as decisões saírem e registrar tudo o que envolver o Seoul no [Monitor de Transferências](/pt/transfers).

@@ -61,6 +61,7 @@ export const SERIES_KO: Record<string, string> = {
   "Season Preview": "시즌 프리뷰",
   "Chasing K1": "K리그1을 향해",
   "Chasing K1 Weekly": "K리그1을 향해 · 주간",
+  "Around the K2": "K리그2 한 바퀴",
 };
 
 export function seriesKo(value: string) {
