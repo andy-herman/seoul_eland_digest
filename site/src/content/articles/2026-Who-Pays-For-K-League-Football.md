@@ -5,12 +5,12 @@ date: 2026-12-20
 series: "Feature"
 order: 25
 tags: [k-league, finances, citizen-clubs, gwangju, paju, gimpo, governance, offseason, season-2027]
-art: "/assets/articles/art/2026-who-pays-for-k-league-football.webp"
-artAlt: "AI-generated photorealistic image modelled on photographs of Gwangju World Cup Stadium: on a grey, rainy December morning, a row of tall white chrysanthemum funeral wreaths with white ribbons stands at the foot of the stadium's painted concrete staircase, a faded yellow scarf draped over the nearest one, while a lone figure in a dark coat walks across the wet red-brick plaza."
+art: "/assets/articles/art/2026-who-pays-for-k-league-football-painted.webp"
+artAlt: "AI-generated painted illustration modelled on photographs of Gwangju World Cup Stadium: on a grey, rainy December morning, a row of tall white chrysanthemum funeral wreaths with white ribbons stands at the foot of the stadium's concrete staircase, a faded yellow scarf draped over the nearest one, while a lone figure in a dark coat walks across the wet red-brick plaza."
 ---
 
 <figure>
-  <img src="/assets/articles/art/2026-who-pays-for-k-league-football.webp" alt="AI-generated photorealistic image modelled on photographs of Gwangju World Cup Stadium: on a grey, rainy December morning, a row of tall white chrysanthemum funeral wreaths with white ribbons stands at the foot of the stadium's painted concrete staircase, a faded yellow scarf draped over the nearest one, while a lone figure in a dark coat walks across the wet red-brick plaza." width="1600" height="1073" loading="eager" />
+  <img src="/assets/articles/art/2026-who-pays-for-k-league-football-painted.webp" alt="AI-generated painted illustration modelled on photographs of Gwangju World Cup Stadium: on a grey, rainy December morning, a row of tall white chrysanthemum funeral wreaths with white ribbons stands at the foot of the stadium's concrete staircase, a faded yellow scarf draped over the nearest one, while a lone figure in a dark coat walks across the wet red-brick plaza." width="1600" height="1073" loading="eager" />
   <figcaption>The wreaths at Gwangju World Cup Stadium, as described in press reports of December 18. An AI-generated illustration modelled on photographs of the stadium, not a real photograph. <span class="fig-credit">Image: AI-generated for Seoul E-Land Digest</span></figcaption>
 </figure>
 
