@@ -1,0 +1,90 @@
+---
+title: "Who Pays for K League Football? Gwangju, Paju, Gimpo and the Citizen-Club Problem"
+description: "Is Gwangju really facing forfeits and relegation over unpaid money? Not quite, but the real story is bigger. Three city-owned clubs failed in three different ways in 2026, and the league's fix targets only one of them. Why K League's finances are a problem for Korean football, and what would actually help."
+date: 2026-12-20
+series: "Feature"
+order: 25
+tags: [k-league, finances, citizen-clubs, gwangju, paju, gimpo, governance, offseason, season-2027]
+art: "/assets/articles/art/2026-who-pays-for-k-league-football.webp"
+artAlt: "AI-generated photorealistic image modelled on photographs of Gwangju World Cup Stadium: on a grey, rainy December morning, a row of tall white chrysanthemum funeral wreaths with white ribbons stands at the foot of the stadium's painted concrete staircase, a faded yellow scarf draped over the nearest one, while a lone figure in a dark coat walks across the wet red-brick plaza."
+---
+
+<figure>
+  <img src="/assets/articles/art/2026-who-pays-for-k-league-football.webp" alt="AI-generated photorealistic image modelled on photographs of Gwangju World Cup Stadium: on a grey, rainy December morning, a row of tall white chrysanthemum funeral wreaths with white ribbons stands at the foot of the stadium's painted concrete staircase, a faded yellow scarf draped over the nearest one, while a lone figure in a dark coat walks across the wet red-brick plaza." width="1600" height="1073" loading="eager" />
+  <figcaption>The wreaths at Gwangju World Cup Stadium, as described in press reports of December 18. An AI-generated illustration modelled on photographs of the stadium, not a real photograph. <span class="fig-credit">Image: AI-generated for Seoul E-Land Digest</span></figcaption>
+</figure>
+
+A story has been going around that Gwangju FC, the club that beat Seoul E-Land in the promotion-relegation playoff on December 12 ([Seoul Economic Daily](https://en.sedaily.com/sports/2026/12/12/gwangju-fc-survives-relegation-with-extra-time-comeback)), must pay up or risk forfeited matches and even relegation. That is not quite right. It runs together two separate Gwangju cases from 2025 and a third, current one. Untangling them is worth doing, because the true version is less dramatic about Gwangju and more worrying about the league.
+
+## First, the Gwangju claim
+
+**What happened in 2025.** Gwangju failed to pay a FIFA solidarity contribution of about 3,000 US dollars, roughly 4.2 million won, owed from the 2023 signing of Jasir Asani. FIFA banned the club from registering players in December 2024. Nobody at the club noticed, reportedly because the staff member responsible went on leave without a proper handover, and Gwangju registered more than ten players that winter anyway ([Sports Chunchu](http://www.spochoo.com/news/articleView.html?idxno=111411); [Football Asian](https://www.football-asian.com/news/articleView.html?idxno=5564)). Once this came out, Pohang and Gangwon asked for the matches those players appeared in to be scored as forfeits ([Nate](https://sports.news.nate.com/view/20250526n26962)). That is where the "forfeit" part of the story comes from. The Korea Football Association let the results stand, and FIFA accepted that eligibility in domestic competition was the KFA's call, while keeping open the option of further sanctions ([Korea Times US](http://www.koreatimesus.com/fifa-respects-s-korean-decision-on-clubs-mishap-leaves-door-open-for-penalty/)). No match was forfeited.
+
+**The suspended sanction.** Separately, in June 2025 the league fined Gwangju 10 million won and banned it from signing players for a year, for breaking its financial-soundness rules in 2023 and 2024. The ban is suspended for three years. It takes effect if Gwangju has not cleared its capital impairment, meaning debts larger than its assets, by the end of the 2027 financial year, or if it fails to carry out an improvement plan the league approved ([Star News](https://www.starnewskorea.com/sports/2025/06/12/2025061220094555829)). The same rules list points deductions and relegation to a lower division among the sanctions available. That is where the "relegation" part comes from. Relegation is in the rulebook, but it is not the sanction Gwangju received. What Gwangju is actually facing is a transfer ban.
+
+**What is new this month.** The numbers behind that sanction are large. Gwangju reported operating losses of 11.7 billion won in 2023, 13.4 billion in 2024 and 10.0 billion in 2025, 35.1 billion over three years, on top of a city subsidy of about 10 billion a year. Its equity stood at minus 2.63 billion won at the end of 2025, even though player sales produced an accounting profit ([Kuki News](https://www.kukinews.com/article/view/kuk202604100056)). Six days after the tie, on December 18, supporters lined the steps of Gwangju World Cup Stadium with ten funeral wreaths reading "transparent finances" and "a transfer ban and now free-agent departures too." The city-province council has questioned how the 10 billion won subsidy is calculated and supervised, and refused the club's request for extra money in next year's budget. The club says its 2027 target for reducing the capital deficit is 1.9 billion won, more than a tenth of the money it has available, and that the Board of Audit and Inspection has just examined it ([Yonhap via Nate](https://sports.news.nate.com/view/20261218n12063)).
+
+**Verdict.** Gwangju is not about to forfeit games, and relegation for financial reasons is a theoretical maximum, not a live threat. The realistic risk is that the suspended transfer ban is enforced because the club cannot find 1.9 billion won in a single year. That would hurt Gwangju on the pitch in 2028. But Gwangju is the least alarming of this year's three cases.
+
+## Three clubs, three ways to fail
+
+Gwangju is one of 17 citizen clubs in the 29-club K League of 2026: clubs owned by a city or province rather than by a company ([SPOTV News](https://www.spotvnews.co.kr/news/articleView.html?idxno=1023076)). This year, three of them got into serious trouble in three different ways.
+
+<figure class="diagram">
+  <img src="/assets/articles/diagrams/citizen-club-subsidies-2025-en.svg" alt="Horizontal bar chart of 2025 local-government budgets for the 14 K League citizen clubs, totalling 121.6 billion won: Suwon FC 16.1 billion, Gangwon 12.0, Gwangju 11.0 (highlighted), Incheon United 10.0, Gyeongnam 10.0, Daegu 9.8, Gimpo 8.9, Cheonan City 8.0, Chungnam Asan 7.0, FC Anyang 7.0, Seongnam 6.0, Hwaseong 5.8, Bucheon 1995 4.9 and Ansan Greeners 4.8." width="1200" height="726" loading="lazy" />
+  <figcaption>What the cities budgeted for their clubs in 2025, before Paju and the other 2026 newcomers joined. Gwangju is in red.</figcaption>
+</figure>
+
+**Paju: money that never existed.** Paju Frontier joined K League 2 this season on a 9 billion won budget: 6 billion from the city, 0.5 billion from Gyeonggi Province, 1 billion of its own income and 1.5 billion from a local corporate sponsor. The sponsorship never arrived. The club says the previous mayor had promised to cover any gap. The administration elected on June 3 says no such decision was made ([Korea Daily](https://www.koreadaily.com/article/20261016211045767)). Wages went partly unpaid from October, and the players' union filed a complaint with the labour office. On December 18 the city council cut the club's whole 2027 subsidy, the league agreed to lend it the unpaid wages, and the general manager resigned ([Star News](https://www.starnewskorea.com/en/sports/2026/12/18/2026121817412862331)). The detail that matters most for the league: Paju was granted its 2027 licence without conditions on October 12, a day before the club admitted publicly that 1.5 billion won was missing. The league told SPOTV it had accepted the sponsorship figure because the club's business plan said the city could cover it ([SPOTV News](https://www.spotvnews.co.kr/news/articleView.html?idxno=1023586)). We covered what this means for the 2027 K League 2 format in [Around the K2](/articles/2026-around-the-k2-december).
+
+**Gimpo: money that walked out of the door.** One accounting employee at Gimpo FC is charged with moving 8.31 billion won out of club accounts in 52 transfers between 2023 and 2026, using forged bank statements and payments hidden in the payroll. About 2.57 billion was paid back in along the way, so the net loss is about 5.74 billion won, and the headline figure of 8.3 billion overstates it ([Kyunghyang](https://www.khan.co.kr/en/article/202611201122017/); [Korea JoongAng Daily](https://www.koreajoongangdaily.com/korea/gimpo-fc-employee-who-embezzled-at-least-83-billion-won-forged-bank-seals-to-cover-tracks/12991674); [Newsis via FN News](https://www.fnnews.com/news/202611291620334033)). The club's cash fell from about 0.98 billion won in 2024 to about 2 million won at the end of 2025, and three years of external audits did not flag it ([Sports World](https://www.sportsworldi.com/newsView/20261121504665)). Gimpo received only a conditional 2027 licence ([Seoul Economic Daily](https://en.sedaily.com/sports/2026/10/14/embezzlement-hit-gimpo-wins-conditional-k-league-licence)), and the city cut its 2027 contribution from 11.9 billion won to 2.775 billion, which covers six months.
+
+**Chungnam Asan and Gwangju: costs that ran away.** In 2025 Chungnam Asan also stopped paying wages. The league stresses that the cause was different: Asan's income arrived, but its spending outgrew it, and the city topped up the budget ([SPOTV News](https://www.spotvnews.co.kr/news/articleView.html?idxno=1023586)). Gwangju belongs in this group too. A club official has blamed higher squad costs and match operating costs after its AFC Champions League Elite run ([Nate](https://news.nate.com/view/20260213n28999)).
+
+That is two years running in which professional footballers in Korea have not been paid on time, and a third club where public money was stolen for three years without anyone noticing.
+
+## Why this is a problem for Korean football, not just for three clubs
+
+### 1. The owner is a politician, and the budget lasts one year
+
+A citizen club's main funder is a council that votes on its subsidy every year, and its chair is a mayor who faces election every four years. The scale is not small. Fourteen clubs were budgeted 121.6 billion won in 2025 ([Kyunghyang](https://www.khan.co.kr/article/202507082023005)). Counting all 17 clubs, subsidies reached 151.7 billion won last year ([Kyunghyang](https://www.khan.co.kr/article/202611241708001)), more than 60 percent of these clubs' income ([SPOTV News](https://www.spotvnews.co.kr/news/articleView.html?idxno=1023076)).
+
+The structural flaw is a mismatch of time horizons. A player signs a two- or three-year contract, but the money to pay it is guaranteed for twelve months at most. Paju shows what happens when a new administration does not honour the old one's promises. Gimpo shows the other side of political ownership: the mayor refused the chief executive's resignation in July and later signed off on the new head coach, even though club rules give that decision to the chief executive. When the owner is also the regulator, the paymaster and a candidate for re-election, it becomes unclear who is accountable for what.
+
+### 2. Licensing checks paperwork, not risk
+
+K League's club licence is supposed to confirm that a club can finish the season it is admitted to. In 2026 it passed a budget with 17 percent unfunded, and it relied on audit reports that missed three years of theft. The league is not a police force, and no licensing system catches every fraud. But a club whose cash balance has fallen from almost a billion won to two million won does not need a forensic accountant. The licence currently asks whether the club's plan is plausible. It should ask whether the money is actually there.
+
+### 3. The competition itself is affected
+
+The 2027 K League 2 format still depends on whether Paju exist: 15 clubs means a bye every round, 14 does not. A club that folds or is expelled in mid-season would make the table a mix of results against a side that no longer exists. And transfer bans, suspended or active, now shape squads at the top of the pyramid as well as the bottom. Seoul E-Land lost a K League 1 place this month to a club whose own city council will not raise its funding. That does not make Gwangju's win any less legitimate. It does show that football results and council budgets are now closely tied.
+
+### 4. Players carry the risk, and fans pay for it twice
+
+When the money runs out, the first people to miss out are the players, then the office staff, then the youth teams. Supporters pay twice: once as taxpayers and again as fans, when a club sells its best players to balance the books, which is exactly what Gwangju's wreaths were protesting about. The bigger long-term risk is political. If councils conclude that professional football is a bad use of public money, the easy answer is not reform but withdrawal. Paju's council has already told the club to reconsider whether it belongs in K League 2 at all. That would shrink a league whose demand is at a record level: the 2026 opening round drew 152,645 spectators, the most ever ([Daum](https://v.daum.net/v/20260303104828360)).
+
+## Is the league's fix the right one?
+
+On November 23 the league apologised and announced two measures. Squads will be capped at 25 players, with under-22s exempt. Wage spending, now including coaching staff, will be capped at 60 percent of a club's budget, down from 70 percent. Both apply from 2028, and to K League 2 first ([Star News](https://www.starnewskorea.com/en/sports/2026/11/23/2026112310054270450)). The players' union called it an attempt to make players pay for embezzlement and wage arrears with their jobs and salaries, and threatened legal action. Kyunghyang's comparison with Europe is fair to the league: UEFA's 70 percent squad-cost rule also counts transfer amortisation and agents' fees, so a 60 percent cap on wages alone is not harsher, and Deloitte treats 60 percent as a sustainable level ([Kyunghyang](https://www.khan.co.kr/article/202611241708001)).
+
+The problem is not that the cap is too strict. It is aimed at the wrong failure. Of the three cases above, the cap addresses only one, Chungnam Asan's overspending. It does nothing about Gimpo, where the money was stolen rather than overspent. And it can make Paju's problem worse. A cap set as a percentage of the budget rises when the budget is inflated by income that never arrives. Paju's phantom 1.5 billion won sponsorship would have raised its permitted wage bill by 900 million won under the new 60 percent rule. A cap that is easy to meet on paper is not much of a safeguard.
+
+## What would actually help
+
+None of these ideas is new, and none is free. But each one is aimed at a failure that actually happened this year.
+
+1. **License on money that exists.** Count only secured income in the licence budget: signed sponsorship contracts and council-approved subsidies. Anything else should come with a guarantee or not be counted. Then set the wage cap against that secured figure, not against the plan.
+2. **Check the cash during the season.** Quarterly bank-confirmed cash statements, sent straight from the bank to the league, would have exposed Gimpo long before July 2026. The league already says it has the power to audit. It needs a routine, not a scandal, to use it.
+3. **Publish the books.** The J.League has published club-by-club financial statements since 2005, in a standard format that fans can compare ([SPOTV News](https://www.spotvnews.co.kr/news/articleView.html?idxno=1023076)). Korean taxpayers fund most of a citizen club's income but cannot easily see how it is spent. Disclosure would not stop fraud, but it would make it harder to hide and easier for councils to defend the spending they approve.
+4. **Fund clubs on the same horizon as their contracts.** A council that wants a professional club should approve multi-year funding agreements, so that a new mayor inherits a commitment rather than a line in next year's budget.
+5. **Replace emergency loans with a wage-protection fund.** The league is lending Paju the unpaid wages on an ad hoc basis, and SPOTV has already asked who repays a loan to a club with no subsidy. A standing fund, paid for from a small share of league distributions, would protect players and staff without the league deciding case by case. It needs rules against moral hazard: clubs that draw on it should face automatic restrictions, such as a transfer ban, until they repay.
+
+One idea we would push back on is that the answer is to hand citizen clubs to corporations, which a Gwangju councillor suggested in the Kyunghyang piece. Corporate ownership replaces a council vote with a board decision, but the club still depends on a single funder. Seoul E-Land's supporters know better than most that a club backed by one company is only as secure as that company's commitment. The problem is not public or private ownership. It is relying on a single source of money, with no transparency and no guarantee beyond the current year.
+
+## What it means for Seoul E-Land
+
+- **The 2027 league is still not fixed.** Paju's licence decides whether K League 2 has 15 clubs or 14, and with it the schedule.
+- **The squad cap will probably apply to Seoul.** If Seoul are still in K League 2 in 2028, they will be limited to 25 players over 22. The contracts the club offers this winter run into that season.
+- **Rivals are under pressure.** Gimpo enter 2027 with six months of city money, Paju with none, and the league is still deciding how to act on both. Clubs in this position tend to sell good players in winter. That is an opportunity for a corporate club with a settled budget, as long as Seoul have a coach in time to use it.
+
+We will update this piece when the league rules on Paju's licence, and when Gwangju's 2027 accounts show whether the suspended ban comes into force.
