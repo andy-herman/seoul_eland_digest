@@ -18,6 +18,12 @@ Seoul E-Land have been quiet since Kim Do-gyun left on December 15. The rest of 
 
 The rule is the one we use on the [Transfer Tracker](/transfers): official, reported and rumoured are different things, and we say which is which. Several of the Korean pages behind this piece could only be read as search summaries, and we flag where that matters.
 
+## Update, December 21 (KST)
+
+- **Paju's licence will be decided this year.** A league official said on December 20 that the club licensing committee will meet before the end of the year to decide whether Paju get a 2027 licence. Paju still hold one, but it can be withdrawn, and a club without one cannot play in the K League next season ([Nate/SPOTV](https://sports.news.nate.com/view/20261220n11916)). The league's wage loan is now confirmed as official ([FourFourTwo](https://www.fourfourtwo.co.kr/news/articleView.html?idxno=102492)). One precedent points the other way: Chungnam Asan, also behind on wages last year, received a conditional approval.
+- **Busan are looking too.** Kukmin Ilbo reports that Busan are weighing a change from Jo Sung-hwan and sounding out foreign coaches, though general manager Kim Hong-seop said nothing has been officially decided. The same piece lists Seoul E-Land, Gyeongnam and Chungbuk Cheongju as searching ([Kukmin Ilbo](https://www.kmib.co.kr/article/20261220501273)).
+- **The foreign-coach market is getting crowded.** In K League 1, Jeonbuk appointed Paulo Bento on December 10, Pohang are reported to be close to Melvin Boel, and Ulsan say they are interviewing foreign candidates by video and aim to announce before the year ends ([Kukmin Ilbo](https://www.kmib.co.kr/article/20261220501273)). Kukmin also repeats that Seoul are considering a foreign coach. If so, Seoul are fishing in the same pool as better-funded K League 1 clubs, in the same fortnight.
+
 ## Paju: a subsidy cut to zero
 
 The biggest story is in Paju. On December 18 the Paju City Council's plenary session cut the club's whole 2027 subsidy, about 4.87 billion won, made up of roughly 3.56 billion in operating support and 1.31 billion for a programme to upgrade the club ([News1](https://www.news1.kr/sports/soccer/6392351); [Kyeonggi Ilbo](https://www.kyeonggi.com/article/20261218580292)). The council also rejected this year's last supplementary budget, which was meant to clear the players' unpaid wages.
@@ -61,7 +67,7 @@ More than half of K League 2 is changing coaches this winter ([OhmyStar](https:/
 | Gyeongnam | **Vacant** since Dec 3 | Parted with Bae Seong-jae ([Supple](https://supple.kr/news/cmx88ylov2iwaqv7inhsuwg9k)) |
 | Gimpo | **Reported** | Kim Jin-kyu chosen, but the process is disputed and unannounced, at a club already dealing with an 8.3 billion won embezzlement case ([Kyeonggi Ilbo](https://www.kyeonggi.com/article/20261208580600)) |
 | Chungbuk Cheongju | **Reported** | Parted with its Portuguese head coach ([OhmyStar](https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0003294680)) |
-| Busan | **Unclear** | Jo Sung-hwan said on December 2 he would not resign ([Sports Kyunghyang](https://sports.khan.co.kr/article/202612022135003/)); a later press report said the club had parted with him. We have found no official statement either way. |
+| Busan | **Unclear** | Jo Sung-hwan said on December 2 he would not resign ([Sports Kyunghyang](https://sports.khan.co.kr/article/202612022135003/)). On December 20 Kukmin Ilbo reported the club weighing a change and looking at foreign coaches; the general manager says nothing is official ([Kukmin Ilbo](https://www.kmib.co.kr/article/20261220501273)). |
 
 Two things stand out. First, of the four coaches confirmed this month, three are Korean and one, Rocha, is foreign. Seoul's search has been reported as foreign-first, but the market so far has moved the other way. Second, Seoul are now competing for coaches with at least Gyeongnam and possibly Chungbuk and Busan, and the earlier a club appoints, the more of the January camp its coach gets. Our [candidate odds](/articles/2026-next-head-coach-candidates), frozen on December 15 at 65 percent foreign and 35 percent Korean, stay as published.
 
