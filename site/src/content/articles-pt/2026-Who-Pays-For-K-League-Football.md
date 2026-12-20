@@ -5,12 +5,12 @@ date: 2026-12-20
 series: "Especial"
 order: 25
 tags: [k-league, finances, citizen-clubs, gwangju, paju, gimpo, governance, offseason, season-2027]
-art: "/assets/articles/art/2026-who-pays-for-k-league-football.webp"
-artAlt: "Imagem fotorrealista gerada por IA a partir de fotos do Estádio da Copa do Mundo de Gwangju: numa manhã cinzenta e chuvosa de dezembro, uma fileira de altas coroas fúnebres de crisântemos brancos com faixas brancas está ao pé da escadaria de concreto pintada do estádio, com um cachecol amarelo desbotado sobre a primeira delas, enquanto uma pessoa solitária de casaco escuro atravessa a praça de tijolos vermelhos molhados."
+art: "/assets/articles/art/2026-who-pays-for-k-league-football-painted.webp"
+artAlt: "Ilustração em estilo de pintura gerada por IA a partir de fotos do Estádio da Copa do Mundo de Gwangju: numa manhã cinzenta e chuvosa de dezembro, uma fileira de altas coroas fúnebres de crisântemos brancos com faixas brancas está ao pé da escadaria de concreto do estádio, com um cachecol amarelo desbotado sobre a primeira delas, enquanto uma pessoa solitária de casaco escuro atravessa a praça de tijolos vermelhos molhados."
 ---
 
 <figure>
-  <img src="/assets/articles/art/2026-who-pays-for-k-league-football.webp" alt="Imagem fotorrealista gerada por IA a partir de fotos do Estádio da Copa do Mundo de Gwangju: numa manhã cinzenta e chuvosa de dezembro, uma fileira de altas coroas fúnebres de crisântemos brancos com faixas brancas está ao pé da escadaria de concreto pintada do estádio, com um cachecol amarelo desbotado sobre a primeira delas, enquanto uma pessoa solitária de casaco escuro atravessa a praça de tijolos vermelhos molhados." width="1600" height="1073" loading="eager" />
+  <img src="/assets/articles/art/2026-who-pays-for-k-league-football-painted.webp" alt="Ilustração em estilo de pintura gerada por IA a partir de fotos do Estádio da Copa do Mundo de Gwangju: numa manhã cinzenta e chuvosa de dezembro, uma fileira de altas coroas fúnebres de crisântemos brancos com faixas brancas está ao pé da escadaria de concreto do estádio, com um cachecol amarelo desbotado sobre a primeira delas, enquanto uma pessoa solitária de casaco escuro atravessa a praça de tijolos vermelhos molhados." width="1600" height="1073" loading="eager" />
   <figcaption>As coroas no Estádio da Copa do Mundo de Gwangju, como descritas pela imprensa em 18 de dezembro. Ilustração gerada por IA a partir de fotos do estádio, não uma fotografia real. <span class="fig-credit">Imagem: gerada por IA para o Seoul E-Land Digest</span></figcaption>
 </figure>
 
