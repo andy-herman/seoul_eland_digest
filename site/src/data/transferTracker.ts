@@ -177,7 +177,7 @@ export const PEOPLE: TrackedPerson[] = [
   { slug: "kim-joo-hwan", name: { en: "Kim Joo-hwan", ko: "김주환" }, group: "df", contract: UNKNOWN, contractTier: "unknown" },
   { slug: "park-jae-hwan", name: { en: "Park Jae-hwan", ko: "박재환" }, group: "df", contract: { en: "Joined February 2026. A data site lists December 2027.", pt: "Chegou em fevereiro de 2026. Um site de dados aponta dezembro de 2027.", ko: "2026년 2월 합류했다. 데이터 사이트는 2027년 12월 만료로 적었다." }, contractTier: "database" },
   { slug: "park-jin-young", name: { en: "Park Jin-young", ko: "박진영" }, group: "df", contract: { en: "On loan at Chungbuk Cheongju since the August 2026 Geraldes trade. Due back, but nothing says he stays.", pt: "Emprestado ao Chungbuk Cheongju desde a troca com Geraldes em agosto de 2026. Deve voltar, mas nada indica que fica.", ko: "2026년 8월 제랄데스 트레이드 때 충북청주로 임대됐다. 복귀 예정이지만 잔류한다는 근거는 없다." }, contractTier: "press" },
-  { slug: "son-hyuk-chan", name: { en: "Son Hyuk-chan", ko: "손혁찬" }, group: "df", contract: UNKNOWN, contractTier: "unknown" },
+  { slug: "son-hyuk-chan", name: { en: "Son Hyuk-chan", ko: "손혁찬" }, group: "df", contract: { en: "Re-signed December 24, 2026. Length not public.", pt: "Renovou em 24 de dezembro de 2026. Duração não divulgada.", ko: "2026년 12월 24일 재계약했다. 계약 기간은 비공개다." }, contractTier: "official", outcome: { result: "stayed", date: "2026-12-24", note: { en: "Re-signed. An academy product since the under-12s; started all four playoff games.", pt: "Renovou. Formado no clube desde o sub-12; foi titular nos quatro jogos dos playoffs.", ko: "재계약했다. U-12부터 거친 구단 유스 출신으로 플레이오프 4경기에 모두 선발 출전했다." }, url: "https://v.daum.net/v/20261226005106576" } },
   { slug: "kim-hyun-woo", name: { en: "Kim Hyun-woo", ko: "김현우" }, group: "df", contract: UNKNOWN, contractTier: "unknown" },
   { slug: "choi-rang", name: { en: "Choi Rang", ko: "최랑" }, group: "df", contract: UNKNOWN, contractTier: "unknown" },
   { slug: "kang-min-jae", name: { en: "Kang Min-jae", ko: "강민재" }, group: "df", contract: UNKNOWN, contractTier: "unknown" },
@@ -185,7 +185,7 @@ export const PEOPLE: TrackedPerson[] = [
   { slug: "caio-marcelo", name: { en: "Caio Marcelo", ko: "카이오" }, group: "df", contract: { en: "Joined August 18, 2026 after leaving Vila Nova by mutual consent. Length not public. The foreigner left out of both Gwangju line-ups.", pt: "Chegou em 18 de agosto de 2026 após rescindir com o Vila Nova. Duração não divulgada. Foi o estrangeiro que ficou fora das duas escalações contra o Gwangju.", ko: "2026년 8월 18일 빌라 노바와 합의 해지 후 합류했다. 계약 기간은 비공개다. 광주와 승강 플레이오프 두 경기 모두 명단에서 빠진 외국인 선수다." }, contractTier: "official" },
 
   // ---- Midfielders ----
-  { slug: "park-chang-hwan", name: { en: "Park Chang-hwan", ko: "박창환" }, group: "mf", contract: { en: "Three-year deal signed before 2026, to 2028. Vice-captain.", pt: "Contrato de três anos assinado antes de 2026, até 2028. Vice-capitão.", ko: "2026시즌 전 3년 계약, 2028년까지. 부주장." }, contractTier: "official" },
+  { slug: "park-chang-hwan", name: { en: "Park Chang-hwan", ko: "박창환" }, group: "mf", contract: { en: "Three-year deal signed before 2026, to 2028. Vice-captain.", pt: "Contrato de três anos assinado antes de 2026, até 2028. Vice-capitão.", ko: "2026시즌 전 3년 계약, 2028년까지. 부주장." }, contractTier: "official", updates: [{ date: "2026-12-23", probability: 25, note: { en: "Up from 10. A second rumour show, nine days after the first, now names a buyer (Jeju) and says a fee is involved. Both are forum relays of YouTube shows, with no press report, and he is under contract to 2028, so a fee or a player swap is needed.", pt: "Sobe de 10. Um segundo programa de rumores, nove dias depois do primeiro, agora cita um comprador (Jeju) e diz que haveria taxa. Os dois chegam por fóruns que resumem programas do YouTube, sem nenhuma notícia na imprensa, e ele tem contrato até 2028, então seria preciso pagar ou trocar.", ko: "10%에서 올렸다. 첫 이적설 9일 뒤 두 번째 유튜브 방송이 구매 구단(제주)을 지목했고 이적료도 언급했다. 둘 다 커뮤니티가 옮긴 유튜브 방송일 뿐 언론 보도는 없고, 2028년까지 계약이 있어 이적료나 트레이드가 필요하다." } }] },
   { slug: "yoon-seok-ju", name: { en: "Yoon Seok-ju", ko: "윤석주" }, group: "mf", contract: UNKNOWN, contractTier: "unknown" },
   { slug: "cho-jun-hyun", name: { en: "Cho Jun-hyun", ko: "조준현" }, group: "mf", contract: { en: "Joined December 2025. Length not public.", pt: "Chegou em dezembro de 2025. Duração não divulgada.", ko: "2025년 12월 합류했다. 계약 기간은 비공개다." }, contractTier: "press" },
   { slug: "seo-jin-seok", name: { en: "Seo Jin-seok", ko: "서진석" }, group: "mf", contract: UNKNOWN, contractTier: "unknown" },
@@ -219,6 +219,15 @@ export const PEOPLE: TrackedPerson[] = [
           en: "Down from 30. A second Sports Chosun exclusive in two days (Lima) again builds the new attack around Euller, which reads like the club's own plan. The \"he wants to stay\" talk is still only a forum comment, and the Daejeon likes are still there, so not back to 20.",
           pt: "Cai de 30. Um segundo exclusivo do Sports Chosun em dois dias (Lima) de novo monta o novo ataque em torno de Euller, o que parece o plano do próprio clube. A conversa de que \"ele quer ficar\" ainda é só um comentário de fórum, e as curtidas no Daejeon continuam, então não volta a 20.",
           ko: "30%에서 내렸다. 이틀 사이 두 번째 스포츠조선 단독(리마) 역시 에울레르를 중심으로 새 공격진을 그렸고, 구단의 계획으로 읽힌다. 잔류를 원한다는 이야기는 아직 커뮤니티 댓글뿐이고 대전 게시물 '좋아요'도 그대로라 20%까지 되돌리지는 않았다.",
+        },
+      },
+      {
+        date: "2026-12-23",
+        probability: 15,
+        note: {
+          en: "Down from 25, below the frozen 20. On December 23 a YouTube rumour show was relayed on FM Korea as saying Euller will stay, and Daejeon fans wrote that their club's pursuit had failed and it was looking for a replacement. The two claims point the same way and come from opposite sides, but neither is in the press and the club has said nothing, so not lower.",
+          pt: "Cai de 25, abaixo dos 20 congelados. Em 23 de dezembro um programa de rumores no YouTube foi reproduzido no FM Korea dizendo que Euller fica, e torcedores do Daejeon escreveram que o clube desistiu e procura um substituto. As duas versões apontam na mesma direção e vêm de lados opostos, mas nenhuma saiu na imprensa e o clube não disse nada, então não cai mais.",
+          ko: "25%에서 내려 동결 수치 20%보다 낮췄다. 12월 23일 FM코리아에 에울레르가 잔류한다는 유튜브 이적설 방송 내용이 올라왔고, 대전 팬들은 구단이 영입에 실패해 대체 선수를 찾는다고 적었다. 서로 다른 쪽에서 같은 방향을 가리키지만 언론 보도도 구단 발표도 없어 더 내리지는 않았다.",
         },
       },
     ],
@@ -699,6 +708,78 @@ export const RUMOURS: Rumour[] = [
     tier: "forum",
     status: "open",
   },
+  {
+    id: "r31",
+    subject: "valdivia",
+    subjectName: { en: "Valdivia (incoming, from Jeonnam)", pt: "Valdivia (possível reforço, do Jeonnam)", ko: "발디비아 (영입 대상, 전남)" },
+    date: "2026-12-24",
+    claim: {
+      en: "In an interview with the Brazilian outlet E&N, Valdivia says he has a two-year deal with a K League club and wants to play about five more years. He does not name the club.",
+      pt: "Em entrevista ao veículo brasileiro E&N, Valdivia diz ter um contrato de dois anos com um clube da K League e quer jogar mais uns cinco anos. Ele não cita o clube.",
+      ko: "발디비아가 브라질 매체 E&N 인터뷰에서 K리그 클럽과 2년 계약을 맺었고 5년 정도 더 뛰고 싶다고 말했다. 구단 이름은 밝히지 않았다.",
+    },
+    source: "E&N (Brazil), as reported in Korean press via Nate",
+    url: "https://sports.news.nate.com/view/20261224n06767",
+    tier: "press",
+    status: "open",
+  },
+  {
+    id: "r32",
+    subject: "valdivia",
+    subjectName: { en: "Valdivia (incoming, from Jeonnam)", pt: "Valdivia (possível reforço, do Jeonnam)", ko: "발디비아 (영입 대상, 전남)" },
+    date: "2026-12-25",
+    claim: {
+      en: "ge (Globo) reports the contract terms: one year with Seoul E-Land, plus a second year if targets written into the contract are met. Still no club announcement.",
+      pt: "O ge (Globo) informa os termos: um ano com o Seoul E-Land, mais um segundo ano se metas previstas em contrato forem cumpridas. Ainda sem anúncio do clube.",
+      ko: "글로부 에스포르치(ge)가 계약 조건을 전했다. 서울 이랜드와 1년 계약에 계약서에 적힌 조건을 채우면 1년 연장된다. 구단 발표는 아직 없다.",
+    },
+    source: "ge (Globo Esporte), as reported by Best Eleven via Daum",
+    url: "https://v.daum.net/v/20261225133230432",
+    tier: "press",
+    status: "open",
+  },
+  {
+    id: "r33",
+    subject: "euller",
+    date: "2026-12-23",
+    claim: {
+      en: "Euller will stay at Seoul E-Land, per a YouTube rumour show relayed on FM Korea. The same day Daejeon fans wrote that their club had failed to sign him and was looking for a replacement.",
+      pt: "Euller vai ficar no Seoul E-Land, segundo um programa de rumores no YouTube reproduzido no FM Korea. No mesmo dia torcedores do Daejeon escreveram que o clube não conseguiu contratá-lo e procura um substituto.",
+      ko: "FM코리아에 올라온 유튜브 이적설 방송 내용에 따르면 에울레르는 서울 이랜드에 잔류한다. 같은 날 대전 팬들은 구단이 영입에 실패해 대체 선수를 찾고 있다고 적었다.",
+    },
+    source: "FM Korea domestic football board, relaying a YouTube rumour show",
+    url: "https://www.fmkorea.com/10684751577",
+    tier: "forum",
+    status: "open",
+  },
+  {
+    id: "r34",
+    subject: "park-chang-hwan",
+    date: "2026-12-23",
+    claim: {
+      en: "Park Chang-hwan is heading to Jeju SK, per a YouTube rumour show (the 썰호정 segment) relayed on FM Korea. Jeju fans in the thread link the fee to an expected sale of one of their own players.",
+      pt: "Park Chang-hwan vai para o Jeju SK, segundo um programa de rumores no YouTube (o quadro 썰호정) reproduzido no FM Korea. Torcedores do Jeju no tópico ligam a taxa à venda esperada de um jogador do próprio clube.",
+      ko: "FM코리아에 올라온 유튜브 이적설 방송(썰호정) 내용에 따르면 박창환이 제주 SK로 향한다. 댓글의 제주 팬들은 이적료를 자기 팀 선수 판매 대금과 연결했다.",
+    },
+    source: "FM Korea domestic football rumour tab, relaying a YouTube rumour show",
+    url: "https://www.fmkorea.com/10684879709",
+    tier: "forum",
+    status: "open",
+  },
+  {
+    id: "r35",
+    subject: "kim-do-gyun",
+    date: "2026-12-23",
+    claim: {
+      en: "Successor: Seoul E-Land and Busan are both said to be looking for a foreign coach. Separately, Goal Korea reports on December 24 that Busan are negotiating with Rui Quinta, one of the names on our list.",
+      pt: "Sucessor: Seoul E-Land e Busan estariam procurando um técnico estrangeiro. À parte, o Goal Coreia informa em 24 de dezembro que o Busan negocia com Rui Quinta, um dos nomes da nossa lista.",
+      ko: "후임: 서울 이랜드와 부산 아이파크 모두 외국인 감독을 물색 중이라고 전해졌다. 별도로 골닷컴은 12월 24일 부산이 우리 후보 명단에 있는 루이 퀸타 감독과 협상 중이라고 보도했다.",
+    },
+    source: "Seoul Economic Daily (Dec 26) and other press round-ups; Goal Korea (Dec 24) on Busan",
+    url: "https://v.daum.net/v/20261226063203493",
+    tier: "press",
+    status: "open",
+  },
 ];
 
 /** Current estimate: the latest dated update, else the frozen number. */
@@ -716,4 +797,4 @@ export function expectedDepartures() {
   return PEOPLE.filter((p) => p.group !== "staff" && p.group !== "away").reduce((sum, p) => sum + (FROZEN_FORECAST[p.slug] ?? 0) / 100, 0);
 }
 
-export const LAST_CHECKED = "2026-12-17";
+export const LAST_CHECKED = "2026-12-26";
