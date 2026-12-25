@@ -18,6 +18,12 @@ O Seoul E-Land está em silêncio desde a saída de Kim Do-gyun, em 15 de dezemb
 
 A regra é a mesma do [Monitor de Transferências](/pt/transfers): oficial, noticiado e boato são coisas diferentes, e dizemos qual é qual. Várias das páginas coreanas por trás deste texto só puderam ser lidas como resumos de busca, e avisamos onde isso importa.
 
+## Atualização, 22 de dezembro (horário coreano)
+
+- **O Chungbuk Cheongju contrata um australiano.** Em 21 de dezembro, o Chungbuk anunciou Arthur Diles, de 44 anos, que levou um time à Grande Final da A-League, como técnico para 2027. Ele é o segundo técnico estrangeiro do clube e o primeiro australiano a comandar um time da K League. O antecessor, Rui Quinta, havia dito que queria ficar, mas não teve o contrato renovado. O clube descreve Diles como um técnico de posse de bola que busca superioridade no meio-campo ([Star News](https://www.starnewskorea.com/sports/2026/12/21/2026122114162083350); [News1](https://www.news1.kr/sports/soccer/6393858)). É uma vaga a menos competindo com a do Seoul, e a segunda contratação estrangeira na K League 2 neste inverno.
+- **Paju: nenhuma decisão ainda.** Um funcionário da prefeitura de Paju disse que nada foi decidido sobre dissolver o clube ou abrir mão da vaga na K League ([Segye Ilbo](https://segye.com/newsView/20261220509531)). A análise da licença pela liga continua prevista para antes do fim do ano.
+- **Nada de novo no Seoul E-Land.** Nenhum técnico e nenhum anúncio oficial sobre Valdivia ou Lima.
+
 ## Atualização, 21 de dezembro (horário coreano)
 
 - **A licença do Paju será decidida ainda este ano.** Um dirigente da liga disse em 20 de dezembro que a comissão de licenciamento de clubes vai se reunir antes do fim do ano para decidir se o Paju recebe a licença de 2027. O Paju ainda tem uma, mas ela pode ser retirada, e um clube sem licença não pode jogar a K League na próxima temporada ([Nate/SPOTV](https://sports.news.nate.com/view/20261220n11916)). O empréstimo da liga para os salários agora está confirmado oficialmente ([FourFourTwo](https://www.fourfourtwo.co.kr/news/articleView.html?idxno=102492)). Um precedente aponta no sentido contrário: o Chungnam Asan, também com salários atrasados no ano passado, recebeu uma aprovação condicional.
@@ -66,10 +72,10 @@ Mais da metade da K League 2 está trocando de técnico neste inverno ([OhmyStar
 | Seoul E-Land | **Vago** desde 15/12 | Contrato de Kim Do-gyun não renovado; nenhum candidato citado pela imprensa ([News1](https://www.news1.kr/sports/soccer/6386908)) |
 | Gyeongnam | **Vago** desde 3/12 | Separou-se de Bae Seong-jae ([Supple](https://supple.kr/news/cmx88ylov2iwaqv7inhsuwg9k)) |
 | Gimpo | **Noticiado** | Kim Jin-kyu escolhido, mas o processo é contestado e não foi anunciado, num clube que já lida com um caso de desvio de 8,3 bilhões de wons ([Kyeonggi Ilbo](https://www.kyeonggi.com/article/20261208580600)) |
-| Chungbuk Cheongju | **Noticiado** | Separou-se do seu técnico português ([OhmyStar](https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0003294680)) |
+| Chungbuk Cheongju | **Oficial**, 21/12 | O australiano Arthur Diles, depois que Rui Quinta não teve o contrato renovado ([Star News](https://www.starnewskorea.com/sports/2026/12/21/2026122114162083350)) |
 | Busan | **Incerto** | Jo Sung-hwan disse em 2 de dezembro que não pediria demissão ([Sports Kyunghyang](https://sports.khan.co.kr/article/202612022135003/)). Em 20 de dezembro, o Kukmin Ilbo informou que o clube avalia uma troca e sonda técnicos estrangeiros; o diretor-geral diz que nada é oficial ([Kukmin Ilbo](https://www.kmib.co.kr/article/20261220501273)). |
 
-Duas coisas chamam a atenção. Primeiro, dos quatro técnicos confirmados neste mês, três são coreanos e um, Rocha, é estrangeiro. A busca do Seoul foi descrita como prioritariamente estrangeira, mas o mercado até aqui foi na direção oposta. Segundo, o Seoul agora disputa técnicos com pelo menos o Gyeongnam e possivelmente o Chungbuk e o Busan, e quanto antes um clube contratar, mais da pré-temporada de janeiro o técnico terá. Nossas [probabilidades de candidatos](/pt/articles/2026-next-head-coach-candidates), congeladas em 15 de dezembro em 65% estrangeiro e 35% coreano, continuam como publicadas.
+Duas coisas chamam a atenção. Primeiro, das cinco contratações confirmadas até agora (quatro neste mês e a do Gimhae em outubro), três são de coreanos e duas, Rocha e Diles, de estrangeiros. A busca do Seoul foi descrita como prioritariamente estrangeira, e só agora o mercado começa a ir nessa direção. Segundo, o Seoul agora disputa técnicos com pelo menos o Gyeongnam e possivelmente o Busan, e quanto antes um clube contratar, mais da pré-temporada de janeiro o técnico terá. Nossas [probabilidades de candidatos](/pt/articles/2026-next-head-coach-candidates), congeladas em 15 de dezembro em 65% estrangeiro e 35% coreano, continuam como publicadas.
 
 ## Seoul E-Land: ainda esperando
 

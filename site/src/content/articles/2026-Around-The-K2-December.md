@@ -18,6 +18,12 @@ Seoul E-Land have been quiet since Kim Do-gyun left on December 15. The rest of 
 
 The rule is the one we use on the [Transfer Tracker](/transfers): official, reported and rumoured are different things, and we say which is which. Several of the Korean pages behind this piece could only be read as search summaries, and we flag where that matters.
 
+## Update, December 22 (KST)
+
+- **Chungbuk Cheongju appoint an Australian.** On December 21 Chungbuk named Arthur Diles, 44, who took a side to an A-League Grand Final, as head coach for 2027. He is the club's second foreign coach and the first Australian to coach in the K League. His predecessor, Rui Quinta, had said he wanted to stay but was not renewed. The club describes Diles as a possession coach who wants numbers in midfield ([Star News](https://www.starnewskorea.com/sports/2026/12/21/2026122114162083350); [News1](https://www.news1.kr/sports/soccer/6393858)). That is one fewer vacancy competing with Seoul's, and a second foreign appointment in K League 2 this winter.
+- **Paju: no decision yet.** A Paju city official said nothing has been decided about dissolving the club or giving up its K League place ([Segye Ilbo](https://segye.com/newsView/20261220509531)). The league's licensing hearing is still due before the end of the year.
+- **Nothing new at Seoul E-Land.** No coach, and no official announcement on Valdivia or Lima.
+
 ## Update, December 21 (KST)
 
 - **Paju's licence will be decided this year.** A league official said on December 20 that the club licensing committee will meet before the end of the year to decide whether Paju get a 2027 licence. Paju still hold one, but it can be withdrawn, and a club without one cannot play in the K League next season ([Nate/SPOTV](https://sports.news.nate.com/view/20261220n11916)). The league's wage loan is now confirmed as official ([FourFourTwo](https://www.fourfourtwo.co.kr/news/articleView.html?idxno=102492)). One precedent points the other way: Chungnam Asan, also behind on wages last year, received a conditional approval.
@@ -66,10 +72,10 @@ More than half of K League 2 is changing coaches this winter ([OhmyStar](https:/
 | Seoul E-Land | **Vacant** since Dec 15 | Kim Do-gyun not renewed; no candidate named in the press ([News1](https://www.news1.kr/sports/soccer/6386908)) |
 | Gyeongnam | **Vacant** since Dec 3 | Parted with Bae Seong-jae ([Supple](https://supple.kr/news/cmx88ylov2iwaqv7inhsuwg9k)) |
 | Gimpo | **Reported** | Kim Jin-kyu chosen, but the process is disputed and unannounced, at a club already dealing with an 8.3 billion won embezzlement case ([Kyeonggi Ilbo](https://www.kyeonggi.com/article/20261208580600)) |
-| Chungbuk Cheongju | **Reported** | Parted with its Portuguese head coach ([OhmyStar](https://star.ohmynews.com/NWS_Web/OhmyStar/at_pg.aspx?CNTN_CD=A0003294680)) |
+| Chungbuk Cheongju | **Official**, Dec 21 | Arthur Diles of Australia, after Rui Quinta was not renewed ([Star News](https://www.starnewskorea.com/sports/2026/12/21/2026122114162083350)) |
 | Busan | **Unclear** | Jo Sung-hwan said on December 2 he would not resign ([Sports Kyunghyang](https://sports.khan.co.kr/article/202612022135003/)). On December 20 Kukmin Ilbo reported the club weighing a change and looking at foreign coaches; the general manager says nothing is official ([Kukmin Ilbo](https://www.kmib.co.kr/article/20261220501273)). |
 
-Two things stand out. First, of the four coaches confirmed this month, three are Korean and one, Rocha, is foreign. Seoul's search has been reported as foreign-first, but the market so far has moved the other way. Second, Seoul are now competing for coaches with at least Gyeongnam and possibly Chungbuk and Busan, and the earlier a club appoints, the more of the January camp its coach gets. Our [candidate odds](/articles/2026-next-head-coach-candidates), frozen on December 15 at 65 percent foreign and 35 percent Korean, stay as published.
+Two things stand out. First, of the five appointments confirmed so far (four this month and Gimhae's in October), three are Korean and two, Rocha and Diles, are foreign. Seoul's search has been reported as foreign-first, and the market is only now starting to move that way. Second, Seoul are now competing for coaches with at least Gyeongnam and possibly Busan, and the earlier a club appoints, the more of the January camp its coach gets. Our [candidate odds](/articles/2026-next-head-coach-candidates), frozen on December 15 at 65 percent foreign and 35 percent Korean, stay as published.
 
 ## Seoul E-Land: still waiting
 
