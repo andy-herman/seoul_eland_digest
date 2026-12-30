@@ -19,8 +19,9 @@ interface Props {
 const { locale = "en", source = "site", compact = false } = Astro.props;
 
 /** Kit form per language (Kit dashboard, Grow > Landing Pages & Forms). */
-// No Japanese Kit form exists yet, so Japanese sign-ups use the English list.
-const KIT_FORMS: Record<Locale, string> = { en: "10342705", pt: "10342708", ko: "10342711", ja: "10342705" };
+// Japanese sign-ups have their own list, but no Japanese issue exists yet: until
+// one does, send the English issue to the ja form too, and keep the note below.
+const KIT_FORMS: Record<Locale, string> = { en: "10342705", pt: "10342708", ko: "10342711", ja: "10407238" };
 const kitAction = `https://app.kit.com/forms/${KIT_FORMS[locale]}/subscriptions`;
 const privacyHref = withBase(locale === "en" ? "/privacy" : `/${locale}/privacy`);
 
@@ -64,11 +65,11 @@ const T = {
   ja: {
     kicker: "メール配信",
     head: "試合レビューをメールで受け取る",
-    promise: "新しい試合レビューとプレビューを公開するたびにお届けします。多くても月に数通です。配信停止はワンクリックでできます。",
+    promise: "新しい試合レビューとプレビューを公開するたびにお届けします。多くても月に数通です。配信停止はワンクリックでできます。現在の配信は英語版です。",
     label: "メールアドレス",
     button: "登録する",
     sending: "登録しています...",
-    ok: "あと少しです。受信トレイに届くKitからの確認メールを開き、リンクをクリックしてください。確認メールは英語で届きます。",
+    ok: "あと少しです。受信トレイに届くKitからの確認メールを開き、リンクをクリックしてください。",
     err: "現在登録できませんでした。時間をおいて再度お試しいただくか、hello@seoulelanddigest.com までご連絡ください。",
     invalid: "正しいメールアドレスを入力してください。",
     privacy: "メールアドレスの取り扱い",
