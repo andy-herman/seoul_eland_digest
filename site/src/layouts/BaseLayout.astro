@@ -59,12 +59,14 @@ const canonicalUrl = withoutTrailingSlash(
 const ogImageUrl = new URL(withBase(ogImage), Astro.site).href;
 // hreflang: only languages that really have this page (see lib/localizedRoutes.ts).
 const languageAlternates = alternates ?? (await alternatesFor(stripBase(Astro.url.pathname)));
-const alternateHrefLang: Record<Locale | "x-default", string> = { en: "en", pt: "pt-BR", ko: "ko", "x-default": "x-default" };
-const koRounds =
-  locale === "ko"
-    ? (await safeGetCollection("digestsKo")).map((entry) => entry.id.replace(/\.md$/, "").toLowerCase())
-    : [];
-const koPreviews = locale === "ko" ? getPreMatchPreviews("ko").map((preview) => preview.slug) : [];
+const alternateHrefLang: Record<Locale | "x-default", string> = { en: "en", pt: "pt-BR", ko: "ko", ja: "ja", "x-default": "x-default" };
+// Korean and Japanese pages send in-page links to their own edition where it
+// has the page (players always; rounds and previews once translated).
+const editionRewrite = locale === "ko" || locale === "ja" ? locale : undefined;
+const koRounds = editionRewrite
+  ? (await safeGetCollection(editionRewrite === "ja" ? "digestsJa" : "digestsKo")).map((entry) => entry.id.replace(/\.md$/, "").toLowerCase())
+  : [];
+const koPreviews = editionRewrite ? getPreMatchPreviews(editionRewrite).map((preview) => preview.slug) : [];
 const basePath = withBase("/").replace(/\/$/, "");
 const jsonLd =
   ogType === "article"
@@ -86,15 +88,15 @@ const jsonLd =
 // round, a preview, a player). Rounds have no index page (/rounds redirects
 // home), so their trail is Home > page.
 const SECTION_NAMES: Record<string, Record<Locale, string>> = {
-  previews: { en: "Previews", pt: "Prévias", ko: "프리뷰" },
-  articles: { en: "Articles", pt: "Artigos", ko: "기사" },
-  guides: { en: "Guides", pt: "Guias", ko: "가이드" },
-  players: { en: "Players", pt: "Jogadores", ko: "선수단" },
-  play: { en: "Play", pt: "Jogos", ko: "게임" },
+  previews: { en: "Previews", pt: "Prévias", ko: "프리뷰", ja: "プレビュー" },
+  articles: { en: "Articles", pt: "Artigos", ko: "기사", ja: "記事" },
+  guides: { en: "Guides", pt: "Guias", ko: "가이드", ja: "ガイド" },
+  players: { en: "Players", pt: "Jogadores", ko: "선수단", ja: "選手一覧" },
+  play: { en: "Play", pt: "Jogos", ko: "게임", ja: "ゲーム" },
 };
-const HOME_NAMES: Record<Locale, string> = { en: "Home", pt: "Início", ko: "홈" };
+const HOME_NAMES: Record<Locale, string> = { en: "Home", pt: "Início", ko: "홈", ja: "ホーム" };
 const crumbSegments = stripBase(Astro.url.pathname).split("/").filter(Boolean);
-const crumbPrefix = crumbSegments[0] === "pt" || crumbSegments[0] === "ko" ? `/${crumbSegments.shift()}` : "";
+const crumbPrefix = crumbSegments[0] === "pt" || crumbSegments[0] === "ko" || crumbSegments[0] === "ja" ? `/${crumbSegments.shift()}` : "";
 const absolute = (path: string) => withoutTrailingSlash(new URL(withBase(path || "/"), Astro.site).href);
 const breadcrumbLd =
   crumbSegments.length === 2 && (crumbSegments[0] === "rounds" || SECTION_NAMES[crumbSegments[0]]) && !robots
@@ -136,7 +138,7 @@ const breadcrumbLd =
     <link rel="icon" type="image/png" sizes="32x32" href={withBase("/assets/brand/leopard-favicon-32.png")} />
     <link rel="icon" type="image/png" sizes="192x192" href={withBase("/assets/brand/leopard-icon-192.png")} />
     <link rel="apple-touch-icon" href={withBase("/assets/brand/leopard-apple-touch.png")} />
-    <link rel="alternate" type="application/rss+xml" title={siteName} href={new URL(withBase(locale === "ko" ? "/ko/rss.xml" : "/rss.xml"), Astro.site).href} />
+    <link rel="alternate" type="application/rss+xml" title={siteName} href={new URL(withBase(locale === "ko" ? "/ko/rss.xml" : locale === "ja" ? "/ja/rss.xml" : "/rss.xml"), Astro.site).href} />
     <link rel="sitemap" href={withBase("/sitemap.xml")} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:type" content={ogType} />
@@ -226,11 +228,12 @@ const breadcrumbLd =
     </main>
     <Footer locale={locale} />
     {locale !== "ko" && <PawPrints />}
-    {locale === "ko" && (
+    {editionRewrite && (
       <script
         is:inline
         set:html={`(() => {
   const base = ${JSON.stringify(basePath)};
+  const edition = ${JSON.stringify(editionRewrite)};
   const koRounds = new Set(${JSON.stringify(koRounds)});
   const koPreviews = new Set(${JSON.stringify(koPreviews)});
   const stripBase = (path) => base && path.startsWith(base + "/") ? path.slice(base.length) : path;
@@ -246,9 +249,9 @@ const breadcrumbLd =
     const player = path.match(/^\\/players\\/([^/]+)$/);
     const round = path.match(/^\\/rounds\\/([^/]+)$/);
     const preview = path.match(/^\\/previews\\/([^/]+)$/);
-    if (player) target = "/ko/players/" + player[1];
-    else if (round && koRounds.has(round[1])) target = "/ko/rounds/" + round[1];
-    else if (preview && koPreviews.has(preview[1])) target = "/ko/previews/" + preview[1];
+    if (player) target = "/" + edition + "/players/" + player[1];
+    else if (round && koRounds.has(round[1])) target = "/" + edition + "/rounds/" + round[1];
+    else if (preview && koPreviews.has(preview[1])) target = "/" + edition + "/previews/" + preview[1];
     if (target) anchor.setAttribute("href", addBase(target) + url.search + url.hash);
   }
 })();`}

@@ -1,0 +1,204 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { TIP_JAR, adsOn } from "../../lib/monetization";
+import TranslateButton from "../../components/TranslateButton.astro";
+import InquiryForm from "../../components/InquiryForm.astro";
+import { withBase } from "../../lib/paths";
+import { safeGetCollection } from "../../lib/safeContent";
+import { getPreMatchPreviews } from "../../lib/prematchPreviews";
+import { catalog, games as stickerGames } from "../../sticker/copy";
+
+const CONTACT_EMAIL = "hello@seoulelanddigest.com";
+const coffeeUrl = TIP_JAR.url;
+
+const rounds = (await safeGetCollection("digestsJa")).length;
+const articles = (await safeGetCollection("articlesJa")).length;
+const previews = getPreMatchPreviews("ja").length;
+
+// The games have no Japanese version, so they open in English; the
+// descriptions here are Japanese.
+const stickerDescJa: Record<string, string> = {
+  "night-market": "ハーフタイムの屋台を切り盛りする。サポーターが席に戻る前に、3つの注文を同時にさばこう。",
+  "last-train": "終電を11人の選手の駅すべてに通すよう線路をつなぎ替えるパズル。1手ごとの回転が勝負を分ける。",
+  "twelfth-frame": "カメラ1台で3枚だけ。アシスト、ゴール、ゴールパフォーマンスを撮って、自分だけのフォトストリップを残そう。",
+  "scarf-relay": "選手を背番号順に回りながら、マフラーが交差しないようにスタンド全体に通していくロジックパズル。",
+  "bank-shot": "味方全員にパスを通してから、GKを破ってゴールを決める。36個の星をすべて集められるか。",
+  "squad-drop": "同じ選手のステッカーを合わせて連鎖を起こそう。背番号16、パク・ジェヨンまでたどり着けるか。",
+};
+
+const games = [
+  ...stickerGames.map((slug) => ({ slug, title: catalog.en[slug].title, desc: stickerDescJa[slug] ?? catalog.en[slug].desc })),
+  { slug: "k-league-clash", title: "K League Clash TCG", desc: "看板タイトルの112枚トレーディングカードゲーム。ミステリーパックを開けて2026年のホーム・アウェイの選手たち、各時代のレジェンド10人(2015-2024)、キム・ドギュン監督、ソウルイーランドのリポーター、サポーター、リーダー、応援太鼓、キャプテンマーク、レウルショップ、クラシックユニフォームを集め、90分の対戦で得点を競う。" },
+  { slug: "head-to-head", title: "Head-to-Head League", desc: "実際の2026年の選手で組んだ5人制チームを率い、リアルタイムの順位表とともに16試合のシーズンを戦う。" },
+  { slug: "defend-mokdong", title: "Defend Mokdong", desc: "2026年の選手の実際の能力値を使い、ライバルクラブのマスコットの大群と巨大ボスを食い止めるピッチ上のタワーディフェンス。" },
+  { slug: "mascot-kart", title: "Leoul Racing", desc: "ほかのKリーグ2のマスコットと競うカートレース。2つのカップ戦に8つのコース。" },
+  { slug: "quiz-night", title: "E-Land Quiz Night", desc: "毎日10問のチャレンジと、2026シーズン、背番号、シルエット、ライバルクラブに関する100問以上の確認済みクイズ。" },
+  { slug: "seoul-song", title: "Seoul Song Rhythm", desc: "レウル、レニャン、木洞のサポーター席と一緒に、クラブの応援歌2曲に合わせて太鼓をたたくリズムゲーム。難易度はやさしい、ふつう、むずかしいの3段階。" },
+  { slug: "keepy-uppy", title: "Leoul Keepy-Uppy", desc: "木洞総合運動場で、突風やフィーバー5倍コンボ、飛びかかるライバルのマスコットをかわしながら片手でリフティングを続けるゲーム。" },
+];
+
+const sections = [
+  ["who", "運営者"],
+  ["structure", "サイトの構成"],
+  ["digest", "試合レビューの中身"],
+  ["editions", "4つの言語版"],
+  ["games", "ゲーム"],
+  ["sources", "情報源、AI、予測モデル"],
+  ["standards", "編集方針と訂正"],
+  ["support", "支援"],
+  ["contact", "お問い合わせ"],
+];
+---
+
+<BaseLayout
+  title="当サイトについて: Seoul E-Land Digest"
+  description="Seoul E-Land Digestの運営者、サイトの構成、試合レビュー、プレビュー、昇格レース、マスコットゲームの仕組み、情報源と連絡先を紹介する。"
+  lang="ja"
+>
+  <article class="mx-auto max-w-4xl">
+    <header class="supporter-panel rounded-[2rem]">
+      <div class="relative p-6 sm:p-8 lg:p-10">
+        <p class="eyebrow">当サイトについて</p>
+        <h1 class="mt-4 text-4xl font-black tracking-tight sm:text-5xl">世界のどこからでもソウルイーランドを追うためのガイド</h1>
+        <p class="mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+          Seoul E-Land Digestは、ソウルイーランドFCを1試合ずつ、英語、ポルトガル語、韓国語、日本語で追いかけるサイトだ。どこにいてもレパーズを応援するサポーターのために作っている。
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <TranslateButton href="/about" code="EN" label="英語" ariaLabel="Read the About page in English" hreflang="en" />
+          <TranslateButton href="/pt/about" code="PT" label="ポルトガル語" ariaLabel="Ler a página Sobre em português" hreflang="pt-BR" />
+          <TranslateButton href="/ko/about" code="KO" label="韓国語" ariaLabel="소개 페이지 한국어로 보기" hreflang="ko" />
+        </div>
+      </div>
+    </header>
+
+    <section class="editorial-shell mx-auto mt-8">
+      <div class="prose-eland digest-body mx-auto">
+        <p>
+          <strong>独立した非公式サイト。</strong>Seoul E-Land Digestはサポーターが作ったサイトで、ソウルイーランドFC、イーランドグループ、韓国プロサッカー連盟(Kリーグ)とは提携しておらず、承認も受けておらず、関係もない。クラブ名、エンブレム、マスコットはそれぞれの権利者に帰属する。詳しくは<a href={withBase("/ja/credits")}>クレジットと免責事項</a>を参照してほしい。
+        </p>
+
+        <nav aria-label="このページの目次">
+          <p><strong>目次:</strong> {sections.map(([id, label], i) => (<>{i > 0 && "・"}<a href={`#${id}`}>{label}</a></>))}</p>
+        </nav>
+
+        <h2 id="who">運営者</h2>
+        <p>
+          当サイトは、シアトルに住むソウルイーランドのサポーター、アンディ・ハーマン(Andy Herman)が執筆と運営をしている。1人で続けているプロジェクトで、取材、編集、サイトとゲームの制作と管理まで、すべて自分の時間を使って手がけている。
+        </p>
+        <p>
+          ソウルイーランドFC(서울 이랜드 FC)はKリーグ2のクラブで、ソウル南西部の陽川区にある木洞総合運動場をホームにしている。韓国の外からこのクラブを追うのは簡単ではない。試合記事、インタビュー、クラブのニュースはほぼすべて韓国語で、リーグの英語報道もスコア以上に踏み込むことはめったにない。当サイトはその溝を埋めるために生まれた。シアトルでもサンパウロでもソウルでも、結果だけでなく、なぜそうなったのか、シーズンにとって何を意味するのかまで理解できるようにすることが目標だ。
+        </p>
+        <p>
+          サイトは2026年5月、2月の開幕戦からの全節を英語とポルトガル語で載せて公開した。7月にコリアカップのページ、8月に昇格レースのページができ、9月には「シーズン総括」と「K1への道」を載せた特集・コラムのコーナー、最初のマスコットゲーム、韓国語版が登場した。10月には当サイト独自のレパードのロゴを作った。
+        </p>
+        <p>
+          日本語版は、ソウルイーランドを率いる戸田光洋監督と迫井深也コーチの戦いを日本語で追いたい読者のために始めた。今シーズン、日本語版にはこれまでに試合レビュー{rounds}本、プレビュー{previews}本、特集・コラム{articles}本を掲載している。
+        </p>
+
+        <h2 id="structure">サイトの構成</h2>
+        <p>各ページ上部のメニューは4つに分かれている。</p>
+        <h3>試合</h3>
+        <ul>
+          <li><a href={withBase("/ja/rounds")}>試合レビュー</a>: リーグ戦の各節、試合終了後に掲載するレビュー。</li>
+          <li><a href={withBase("/ja/previews")}>プレビュー</a>: 試合前に掲載し、対戦相手の調子、注目点、結果によって順位表がどう動くかを扱う。</li>
+          <li><a href={withBase("/ja/matches")}>日程・結果</a>: 2026年の全試合の日程と結果を1つのリストにまとめ、各試合のレビューにリンクしている。</li>
+          <li><a href={withBase("/ja/korean-cup")}>コリアカップ</a>: 国内カップ戦でのソウルイーランドの試合。</li>
+        </ul>
+        <h3>シーズン</h3>
+        <ul>
+          <li><a href={withBase("/ja/tracker")}>昇格レース</a>: 7月に公開した節ごとの予測と実際のシーズンを比べる。予測は固定したまま結果が出るたびに採点し、昇格争いの見通しと「もしも」を試せるツールも並べている。</li>
+          <li><a href={withBase("/ja/articles/season-review")}>シーズン総括</a>: 所属選手全員と監督を1回ずつ評価していくシリーズ。</li>
+          <li><a href={withBase("/ja/articles")}>特集・コラム</a>: 昇格の確率を定期的に追う「K1への道」、終盤戦とプレーオフを扱う「昇格レース」シリーズなどの特集記事。</li>
+          <li><a href={withBase("/ja/guides")}>ガイド</a>: 木洞総合運動場の観戦ガイドのような実用的な記事。</li>
+        </ul>
+        <h3>選手</h3>
+        <p>
+          <a href={withBase("/ja/players")}>選手一覧</a>のページには現在のトップチームの選手と各選手のプロフィールがあり、多くの選手にはプレースタイルを分析したスカウティングノートも付いている。背番号、ポジション、写真はクラブの公式サイトから取得し、サイトを更新するたびに反映している。
+        </p>
+        <h3>ゲーム</h3>
+        <p>
+          <a href={withBase("/play")}>ゲーム</a>のページはマスコットゲームをまとめた場所で、<a href="#games">下</a>で紹介している。
+        </p>
+        <p>
+          記事中の対戦相手の名前は、各クラブがどんなチームで、ソウルイーランドにとってなぜ重要な一戦なのかを説明するチームページ(英語)にリンクしている。新着記事はRSSでも受け取れる(<a href={withBase("/ja/rss.xml")}>日本語</a>、<a href={withBase("/rss.xml")}>英語</a>)。
+        </p>
+        <p>
+          当サイトで扱わないものもある。ベッティングの予想、事実のように書いた移籍のうわさ、ライブスコア、試合のフル映像だ。ライブスコアとハイライトはKリーグの公式サイトと公式チャンネルで見てほしい。
+        </p>
+
+        <h2 id="digest">試合レビューの中身</h2>
+        <p>試合レビューは、どこを読めばいいか分かるよう毎回同じ構成で書いている。</p>
+        <ul>
+          <li><strong>この節のまとめ</strong>と<strong>試合レポート</strong>: どう勝ち、負け、引き分けたのか、試合の流れを変えた場面。リーグ公式の試合データにあるシュート数やボール支配率などの数字と、韓国メディアが伝えた監督や選手のコメントも、元の記事へのリンクとともに載せる。</li>
+          <li><strong>選手評価</strong>: 良くも悪くも試合を左右した選手たち。</li>
+          <li><strong>戦術ポイント</strong>、<strong>順位表</strong>、<strong>次節に向けて</strong>: 試合の構図、結果が順位に与える影響、次の試合への見通し。</li>
+          <li><strong>総評</strong>: 結果が本当に意味するものについての締めくくりの意見。ここは筆者の意見であり、ほかの報道部分とは分けている。</li>
+        </ul>
+
+        <h2 id="editions">4つの言語版</h2>
+        <p>
+          記事はすべて英語で書いてから翻訳している。<a href={withBase("/pt")}>ポルトガル語版</a>はブラジルなどポルトガル語圏のサポーター向け、<a href={withBase("/ko")}>韓国語版</a>は韓国のファンと韓国語で読みたい人向け、<a href={withBase("/ja")}>日本語版</a>は日本語で読みたい人向けだ。試合レビュー、プレビュー、特集・コラムは基本的に各言語で掲載するが、言語によっては対応していないページもある。各ページ上部の言語ボタンで、翻訳がある版に切り替えられる。
+        </p>
+        <p>
+          翻訳では共通の用語集を使い、選手名とクラブ名を各言語で一般的な表記にそろえている。ポルトガル語、韓国語、日本語の表現に不自然なところがあれば<a href="#contact">知らせてほしい</a>。翻訳の修正もほかの訂正と同じように扱う。
+        </p>
+
+        <h2 id="games">ゲーム</h2>
+        <p>
+          ゲームのページには、ソウルイーランドのレパードのマスコット、レウルとレニャン、実際の2026年の選手たち、ほかのKリーグ2クラブのマスコットが登場する無料ゲームが{games.length}本ある。スマートフォン、タブレット、パソコンのブラウザで動き、ダウンロードも購入もアカウント作成も必要ない。ゲームは日本語に対応していないため、英語版が開く。ポルトガル語版はすべてそろっている。
+        </p>
+        <ul>
+          {games.map((game) => (
+            <li><a href={withBase(`/play/${game.slug}`)} hreflang="en"><strong>{game.title}</strong></a>: {game.desc}</li>
+          ))}
+        </ul>
+        <p>
+          <strong>ゲームのデータについて。</strong>スコア、獲得したカード、設定、進行状況は利用者の端末のブラウザにだけ保存され、サーバーには送られない。<a href={withBase("/ja/privacy#browser-storage")}>プライバシーポリシー</a>のページからいつでも消去できる。Clap for Seoulは試合が進んでいる間だけマイクを使い、音は端末の中で解析され、録音も送信もされない。
+        </p>
+        <p>
+          レウル、レニャン、ゲームで使っているクラブの応援歌「서울의 노래」(2024年バージョン)と「사랑하는 나의 서울 이랜드」(2022年バージョン)はソウルイーランドFCに帰属する。ほかのKリーグ2のマスコットは各クラブに帰属する。いずれも許可を得て使用している。
+        </p>
+
+        <h2 id="sources">情報源、AI、予測モデル</h2>
+        <p>当サイトは次の情報をもとに作っている。</p>
+        <ul>
+          <li>Kリーグ公式の結果、順位、試合データ(kleague.com)</li>
+          <li>選手、選手情報、クラブの発表についてはソウルイーランドFCの公式サイト</li>
+          <li>試合中継</li>
+          <li>韓国の新聞とスポーツメディア。引用する際は媒体名を明記し、元の記事にリンクする。</li>
+        </ul>
+        <p>
+          <strong>AIの活用。</strong>調べもの、下書き、ポルトガル語、韓国語、日本語への翻訳にAIツールを使っている。すべての記事は上記の情報源と照らし合わせ、筆者が自ら編集してから公開しており、確認を経ずに掲載される記事はない。意見はすべて筆者のものだ。
+        </p>
+        <p>
+          <strong>予測モデル。</strong>昇格レースのページの見通しと「K1への道」の昇格確率は、現在の順位、最近の調子、残りの日程をもとに当サイトのために作ったモデルから出している。「K1への道」では残りのシーズンを2万回シミュレーションする。数字は起こりうることの推定であって約束ではなく、ベッティングの助言でもない。
+        </p>
+        <p>
+          <strong>画像。</strong>選手の写真とクラブのエンブレムは各クラブに帰属し、<a href={withBase("/ja/credits")}>クレジット</a>のページに出典を記している。当サイトのレパードのロゴはこのサイトのために作ったもので、クラブのエンブレムではない。
+        </p>
+
+        <h2 id="standards">編集方針と訂正</h2>
+        <ul>
+          <li>事実、引用、統計は、名前を挙げられる情報源までたどれるようにする。韓国語の情報源にはリンクを付け、自分で確認できるようにしている。</li>
+          <li>意見は意見と明示し、総評のようにはっきり区切った部分にだけ書く。</li>
+          <li>うわさを事実として報じない。確認できていないことは、確認できていないと書く。</li>
+          <li>誤りは直す。見つけたら<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>に知らせてほしい。記事の意味が変わる訂正は、日付とともに記事の最後に記す。</li>
+        </ul>
+
+        <h2 id="support">支援</h2>
+        <p>
+          {adsOn ? "当サイトにはスポンサー記事や有料掲載はなく、クラブから報酬も受け取っていない。試合レビューとプレビューの最後にGoogle広告が1つ表示される。" : "当サイトには広告、スポンサー記事、有料掲載はなく、クラブから報酬も受け取っていない。"}運営は読者の支援で成り立っている。レパーズを応援するのに役立っているなら、<a href={coffeeUrl} target="_blank" rel="noopener noreferrer">コーヒー1杯</a>で支えてもらえるとうれしい。支援は任意で、サーバー、ドメイン、サイト運営のツールの費用に充てる。詳しくは<a href={withBase("/ja/support")}>支援のページ</a>にある。サイトの記事とゲームはこれからもすべて無料だ。
+        </p>
+
+        <h2 id="contact">お問い合わせ</h2>
+        <p>
+          訂正、情報提供、翻訳の修正、プライバシーに関する質問、権利関係や削除の依頼は、下のフォームか<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>まで送ってほしい。すべて目を通し、数日以内の返信を心がけている。
+        </p>
+        <InquiryForm locale="ja" />
+        <p>
+          規約など: <a href={withBase("/ja/privacy")}>プライバシーポリシー</a>・<a href={withBase("/ja/terms")}>利用規約</a>・<a href={withBase("/ja/credits")}>クレジットと免責事項</a>
+        </p>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

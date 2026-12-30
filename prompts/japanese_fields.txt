@@ -1,0 +1,6 @@
+Localize these frontmatter fields of a Seoul E-Land Digest article into Japanese, following the house style. Rules: title = a Japanese web-news headline (result or development first, no final 。, no 【】); description = one or two natural Japanese sentences in 常体, about 80 to 120 characters; forecast_labels = the same JSON object with Japanese values ("ソウルイーランド勝利", "引き分け", "<相手>勝利"); predicted_lineup_label = "ソウルイーランド予想スタメン"; predicted_lineup_team = "ソウルイーランド"; notes in natural Japanese. Keep JSON objects valid. Reply with one JSON object that has the same keys; values must be the complete field values (strings keep their surrounding quotes only if the input had them).
+
+{style}
+
+FIELDS
+{fields_json}

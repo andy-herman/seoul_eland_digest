@@ -45,33 +45,41 @@ const SRC = {
   digests: join(VAULT_BASE, "Digests"),
   digestsPt: join(VAULT_BASE, "Digests-PT"),
   digestsKo: join(VAULT_BASE, "Digests-KO"),
+  digestsJa: join(VAULT_BASE, "Digests-JA"),
   players: join(VAULT_BASE, "Players"),
   prematchPreviews: join(VAULT_BASE, "Scouting Report", "K League 2 2026", "Pre-Match Previews"),
   prematchPreviewsPt: join(VAULT_BASE, "Scouting Report", "K League 2 2026", "Pre-Match Previews-PT"),
   prematchPreviewsKo: join(VAULT_BASE, "Scouting Report", "K League 2 2026", "Pre-Match Previews-KO"),
+  prematchPreviewsJa: join(VAULT_BASE, "Scouting Report", "K League 2 2026", "Pre-Match Previews-JA"),
   guides: join(VAULT_BASE, "Guides"),
   guidesPt: join(VAULT_BASE, "Guides-PT"),
   guidesKo: join(VAULT_BASE, "Guides-KO"),
+  guidesJa: join(VAULT_BASE, "Guides-JA"),
   articles: join(VAULT_BASE, "Articles"),
   articlesPt: join(VAULT_BASE, "Articles-PT"),
   articlesKo: join(VAULT_BASE, "Articles-KO"),
+  articlesJa: join(VAULT_BASE, "Articles-JA"),
 };
 
 const DEST = {
   digests: join(SITE_BASE, "digests"),
   digestsPt: join(SITE_BASE, "digests-pt"),
   digestsKo: join(SITE_BASE, "digests-ko"),
+  digestsJa: join(SITE_BASE, "digests-ja"),
   players: join(SITE_BASE, "players"),
   places: join(SITE_BASE, "places"),
   prematchPreviews: join(SITE_BASE, "prematch-previews"),
   prematchPreviewsPt: join(SITE_BASE, "prematch-previews-pt"),
   prematchPreviewsKo: join(SITE_BASE, "prematch-previews-ko"),
+  prematchPreviewsJa: join(SITE_BASE, "prematch-previews-ja"),
   guides: join(SITE_BASE, "guides"),
   guidesPt: join(SITE_BASE, "guides-pt"),
   guidesKo: join(SITE_BASE, "guides-ko"),
+  guidesJa: join(SITE_BASE, "guides-ja"),
   articles: join(SITE_BASE, "articles"),
   articlesPt: join(SITE_BASE, "articles-pt"),
   articlesKo: join(SITE_BASE, "articles-ko"),
+  articlesJa: join(SITE_BASE, "articles-ja"),
 };
 
 function polishFanFacingCopy(content) {
@@ -165,6 +173,14 @@ async function main() {
   );
   console.log(`[sync] copied ${digestKoCount} Korean digest(s)`);
 
+  const digestJaCount = await syncTree(
+    SRC.digestsJa,
+    DEST.digestsJa,
+    (name) => /^\d{4}-R\d+_Seoul_E-Land_Digest\.md$/i.test(name),
+    scrubDigestForSite,
+  );
+  console.log(`[sync] copied ${digestJaCount} Japanese digest(s)`);
+
   // Place names: file name ends with a venue noun. Don't match the Korean
   // surname "Park" — players named "Park Chang-hwan" must stay players.
   const placeRegex = /\b(Stadium|Arena|Field|Park)\.md$|\b(Stadium|Arena|Field)\b/i;
@@ -187,6 +203,9 @@ async function main() {
   const previewKoCount = await syncTree(SRC.prematchPreviewsKo, DEST.prematchPreviewsKo, undefined, scrubPreviewForSite);
   console.log(`[sync] copied ${previewKoCount} Korean pre-match preview(s)`);
 
+  const previewJaCount = await syncTree(SRC.prematchPreviewsJa, DEST.prematchPreviewsJa, undefined, scrubPreviewForSite);
+  console.log(`[sync] copied ${previewJaCount} Japanese pre-match preview(s)`);
+
   const guideCount = await syncTree(SRC.guides, DEST.guides, undefined, polishFanFacingCopy);
   console.log(`[sync] copied ${guideCount} guide(s)`);
 
@@ -196,6 +215,9 @@ async function main() {
   const guideKoCount = await syncTree(SRC.guidesKo, DEST.guidesKo, undefined, polishFanFacingCopy);
   console.log(`[sync] copied ${guideKoCount} Korean guide(s)`);
 
+  const guideJaCount = await syncTree(SRC.guidesJa, DEST.guidesJa, undefined, polishFanFacingCopy);
+  console.log(`[sync] copied ${guideJaCount} Japanese guide(s)`);
+
   const articleCount = await syncTree(SRC.articles, DEST.articles, undefined, polishFanFacingCopy);
   console.log(`[sync] copied ${articleCount} article(s)`);
 
@@ -204,6 +226,9 @@ async function main() {
 
   const articleKoCount = await syncTree(SRC.articlesKo, DEST.articlesKo, undefined, polishFanFacingCopy);
   console.log(`[sync] copied ${articleKoCount} Korean article(s)`);
+
+  const articleJaCount = await syncTree(SRC.articlesJa, DEST.articlesJa, undefined, polishFanFacingCopy);
+  console.log(`[sync] copied ${articleJaCount} Japanese article(s)`);
 
   if (held.length) {
     console.warn(`[sync] kept ${held.length} repo file(s) that differ from the vault (SEOUL_ELAND_SYNC_OVERWRITE=1 takes the vault's version):`);

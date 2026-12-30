@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
+import JapaneseButton from "../../../components/JapaneseButton.astro";
 import PlayoffPredictor from "../../../components/PlayoffPredictor.astro";
 ---
 
@@ -21,6 +22,7 @@ import PlayoffPredictor from "../../../components/PlayoffPredictor.astro";
       <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
         <TranslateButton href="/playoffs" code="EN" label="영어" ariaLabel="플레이오프 예측기 영어판 보기" />
         <TranslateButton href="/pt/playoffs" code="PT" label="포르투갈어" ariaLabel="플레이오프 예측기 포르투갈어판 보기" />
+        <JapaneseButton ariaLabel="일본어판 보기" />
       </div>
     </div>
   </section>

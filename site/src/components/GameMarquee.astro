@@ -19,17 +19,20 @@ const labels = {
   en: ["Mokdong Arcade", "Game guide"],
   pt: ["Fliperama de Mokdong", "Como jogar"],
   ko: ["목동 아케이드", "게임 안내"],
+  ja: ["木洞アーケード", "遊び方"],
 }[locale];
+// There is no Japanese arcade, so the back link from a Japanese page goes to the English /play.
+const playHome = locale === "ja" ? "/play" : `${localePrefix[locale]}/play`;
 const languages: Locale[] = game === "k-league-clash" ? ["en", "pt", "ko"] : ["en", "pt"];
 ---
 <header class="marquee" style={{ "--accent": colors[game] }}>
   <nav aria-label={labels[0]}>
-    <a href={withBase(`${localePrefix[locale]}/play`)}>← {labels[0]}</a>
+    <a href={withBase(playHome)}>← {labels[0]}</a>
     <div>
       {languages.map(lang => (
         <a lang={lang} hreflang={lang} href={withBase(`${localePrefix[lang]}/play/${game}`)}
           aria-current={lang === locale ? "page" : undefined}
-          aria-label={{ en: "English", pt: "Português", ko: "한국어" }[lang]}>
+          aria-label={{ en: "English", pt: "Português", ko: "한국어", ja: "日本語" }[lang]}>
           {lang === "ko" ? "한국어" : lang.toUpperCase()}
         </a>
       ))}

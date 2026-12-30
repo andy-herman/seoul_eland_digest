@@ -52,6 +52,11 @@
       "permanent": true
     },
     {
+      "source": "/ja/rounds",
+      "destination": "/ja",
+      "permanent": true
+    },
+    {
       "source": "/articles/2026-the-left-foot-and-the-lighthouse",
       "destination": "/articles/2026-mokdongs-twin-cannons",
       "permanent": true

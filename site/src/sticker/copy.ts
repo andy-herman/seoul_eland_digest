@@ -103,5 +103,5 @@ const labels = {
 };
 
 export function text(locale: Locale) {
-  return labels[locale];
+  return labels[locale === "ja" ? "en" : locale];
 }

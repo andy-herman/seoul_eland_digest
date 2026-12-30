@@ -4,10 +4,11 @@ import { withBase } from "../lib/paths";
 import { catalog, games as stickerGames } from "../sticker/copy";
 
 interface Props {
-  locale?: "en" | "pt" | "ko";
+  locale?: "en" | "pt" | "ko" | "ja";
 }
 
-const { locale = "en" } = Astro.props;
+// There is no Japanese arcade (/ja/play), so a Japanese caller gets the English hub and links.
+const locale = Astro.props.locale === "ja" ? "en" : (Astro.props.locale ?? "en");
 const isPortuguese = locale === "pt";
 const isKorean = locale === "ko";
 const prefix = isKorean ? "/ko" : isPortuguese ? "/pt" : "";

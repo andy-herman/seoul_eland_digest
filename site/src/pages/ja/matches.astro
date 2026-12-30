@@ -1,0 +1,296 @@
+---
+import { safeGetCollection } from "../../lib/safeContent";
+import ResultBadge from "../../components/ResultBadge.astro";
+import TranslateButton from "../../components/TranslateButton.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { allFixtures, byeRounds, fixtures, scheduleSections, season, sourceUrl, team, type MatchFixture } from "../../data/matches";
+import { getTeamInitials, getTeamLogo } from "../../lib/teamLogos";
+import { jaTeam, stadiumJa } from "../../lib/teamNamesJa";
+import { withBase } from "../../lib/paths";
+import { clip, fixtureLine, roundText, matchDate } from "../../lib/matchMeta";
+import { getPreMatchPreviewForRound } from "../../lib/prematchPreviews";
+
+const digests = await safeGetCollection("digestsJa");
+const reportByRound = new Map(
+  digests.map((digest) => [
+    digest.data.round,
+    `/ja/rounds/${digest.id.replace(/\.md$/, "")}`,
+  ]),
+);
+
+const schedule = [...fixtures].sort((a, b) => a.round - b.round);
+const playedMatches = schedule.filter((match) => match.result !== "TBD");
+const fullSchedule = [...allFixtures].sort((a, b) => a.round - b.round);
+const upcomingMatches = fullSchedule.filter((match) => match.result === "TBD");
+const nextMatch = upcomingMatches[0];
+const nextMatchPreview = nextMatch ? getPreMatchPreviewForRound(nextMatch.round, "ja") : undefined;
+const wins = playedMatches.filter((match) => match.result.startsWith("W")).length;
+const draws = playedMatches.filter((match) => match.result.startsWith("D")).length;
+const losses = playedMatches.filter((match) => match.result.startsWith("L")).length;
+const nextLine = nextMatch ? `次の試合: ${matchDate(nextMatch.date, "ja", true)} ${nextMatch.time} ${fixtureLine(nextMatch.opponent, nextMatch.venue, "ja")}(${stadiumJa(nextMatch.stadium)})。` : "";
+const pageDescription = clip(`${nextLine ? `${nextLine} ` : ""}${season}シーズンのソウルイーランドFCの日程と結果、${wins}勝${draws}分${losses}敗。全試合の日本語レビューとプレビュー。`, 150);
+const publishedSections = scheduleSections.map((section) => ({
+  ...section,
+  matches: fullSchedule.filter(
+    (match) => match.round >= section.rounds[0] && match.round <= section.rounds[1],
+  ),
+}));
+
+const dateFormatter = new Intl.DateTimeFormat("ja-JP", {
+  weekday: "short",
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+function formatDate(date: string) {
+  return dateFormatter.format(new Date(`${date}T00:00:00Z`));
+}
+
+function formatKickoff(time: string) {
+  return time === "TBD" || time === "00:00" ? "時間未定" : `${time}(韓国時間)`;
+}
+
+function venueLabel(venue: MatchFixture["venue"]) {
+  return venue === "home" ? "ホーム" : venue === "away" ? "アウェイ" : "中立地";
+}
+
+function getSectionByeRounds(rounds: readonly [number, number]) {
+  return byeRounds.filter((round) => round >= rounds[0] && round <= rounds[1]);
+}
+
+function sectionLabel(label: string) {
+  return label === "Round robin 1" ? "1巡目" : label === "Round robin 2" ? "2巡目" : label === "Playoffs" ? "プレーオフ" : label;
+}
+
+function getMatchTeams(match: MatchFixture) {
+  const seoul = {
+    name: team,
+    score: match.venue === "away" ? match.awayScore : match.homeScore,
+  };
+  const opponent = {
+    name: match.opponent,
+    score: match.venue === "away" ? match.homeScore : match.awayScore,
+  };
+
+  return match.venue === "away"
+    ? { home: opponent, away: seoul }
+    : { home: seoul, away: opponent };
+}
+
+function getLogo(teamName: string) {
+  return getTeamLogo(teamName);
+}
+
+function getScore(score?: number) {
+  return typeof score === "number" ? String(score) : "-";
+}
+---
+
+<BaseLayout
+  title={`ソウルイーランドFC 日程・結果・試合レビュー | ${season} Kリーグ2`}
+  description={pageDescription}
+  lang="ja"
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative grid gap-6 p-5 sm:gap-8 sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:p-10">
+      <div>
+        <p class="eyebrow">Seoul E-Land FC</p>
+        <h1 class="mt-3 text-[2.35rem] font-black uppercase leading-none tracking-tight sm:text-6xl">
+          日程・結果
+        </h1>
+        <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+          ソウルイーランドの結果、次の試合、キックオフ時間、プレビューを1ページで確認できる。
+        </p>
+        <p class="hero-meta-line mt-4 text-sm font-black uppercase tracking-[0.14em]" style="color: var(--color-gold-light);">
+          {season}シーズン・リーグ戦{schedule.length}試合・{wins}勝{draws}分{losses}敗
+        </p>
+        <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+          <TranslateButton href="/matches" code="EN" label="英語" ariaLabel="日程・結果の英語版を読む" hreflang="en" />
+          <TranslateButton href="/pt/matches" code="PT" label="ポルトガル語" ariaLabel="日程・結果のポルトガル語版を読む" hreflang="pt" />
+          <TranslateButton href="/ko/matches" code="KO" label="韓国語" ariaLabel="日程・結果の韓国語版を読む" hreflang="ko" />
+        </div>
+      </div>
+
+      <aside class="rounded-[1.25rem] border p-5" style="background: color-mix(in srgb, white 8%, transparent); border-color: color-mix(in srgb, var(--color-gold) 26%, var(--color-rule));">
+        <p class="eyebrow">次の試合</p>
+        {nextMatch ? (
+          <>
+            <p class="mt-3 text-sm font-black uppercase tracking-[0.14em]" style="color: var(--color-muted);">
+              第{nextMatch.round}節・{formatDate(nextMatch.date)}・{venueLabel(nextMatch.venue)}
+            </p>
+            <div class="mt-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3">
+              {(() => {
+                const teams = getMatchTeams(nextMatch);
+                const homeLogo = getLogo(teams.home.name);
+                const awayLogo = getLogo(teams.away.name);
+                return (
+                  <>
+                    <div class="min-w-0 text-center">
+                      {homeLogo ? (
+                        <img src={homeLogo} alt={`${jaTeam(teams.home.name)}のエンブレム`} class="mx-auto h-14 w-14 rounded-xl bg-white object-contain p-2" loading="lazy" />
+                      ) : (
+                        <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-white text-sm font-black" style="color: var(--color-navy);">
+                          {getTeamInitials(teams.home.name)}
+                        </span>
+                      )}
+                      <p class="mt-2 text-sm font-black leading-tight">{jaTeam(teams.home.name)}</p>
+                    </div>
+                    <span class="text-xs font-black uppercase tracking-[0.18em]" style="color: var(--color-gold-light);">vs</span>
+                    <div class="min-w-0 text-center">
+                      {awayLogo ? (
+                        <img src={awayLogo} alt={`${jaTeam(teams.away.name)}のエンブレム`} class="mx-auto h-14 w-14 rounded-xl bg-white object-contain p-2" loading="lazy" />
+                      ) : (
+                        <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-xl bg-white text-sm font-black" style="color: var(--color-navy);">
+                          {getTeamInitials(teams.away.name)}
+                        </span>
+                      )}
+                      <p class="mt-2 text-sm font-black leading-tight">{jaTeam(teams.away.name)}</p>
+                    </div>
+                  </>
+                );
+              })()}
+            </div>
+            {nextMatchPreview && (
+              <a
+                href={withBase(`/ja/previews/${nextMatchPreview.slug}`)}
+                class="mt-5 block rounded-2xl border p-4 no-underline transition hover:-translate-y-0.5"
+                style="background: color-mix(in srgb, var(--color-gold) 14%, transparent); border-color: color-mix(in srgb, var(--color-gold) 34%, var(--color-rule));"
+              >
+                <p class="text-xs font-black uppercase tracking-[0.16em]" style="color: var(--color-gold-light);">
+                  試合プレビュー
+                </p>
+                <h2 class="mt-2 text-lg font-black leading-tight">{nextMatchPreview.title}</h2>
+                <p class="mt-2 text-sm font-bold leading-6" style="color: var(--color-link);">
+                  対戦相手の分析、最近の対戦成績、戦術のポイント、予測モデルの見立て。
+                </p>
+                <p class="mt-3 text-sm font-black uppercase tracking-[0.14em]" style="color: var(--color-gold-light);">
+                  プレビューを読む →
+                </p>
+              </a>
+            )}
+          </>
+        ) : (
+          <p class="mt-3 text-lg font-black">予定されている試合はない。</p>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="full-schedule">
+    <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="eyebrow">日程</p>
+        <h2 id="full-schedule" class="mt-2 text-3xl font-black tracking-tight">公式日程</h2>
+      </div>
+      <p class="text-sm font-bold uppercase tracking-[0.14em]" style="color: var(--color-muted);">
+        消化{playedMatches.length}試合・残り{upcomingMatches.length}試合
+      </p>
+    </div>
+
+    <p class="mb-6 max-w-3xl rounded-2xl border px-4 py-3 text-sm font-bold leading-6" style="background: color-mix(in srgb, white 5%, transparent); border-color: color-mix(in srgb, var(--color-gold) 14%, var(--color-rule)); color: var(--color-link);">
+      <span class="sm:hidden">32試合・ホーム&アウェイ・第17節と第30節は試合なし。</span>
+      <span class="hidden sm:inline">Kリーグが発表した公式日程をもとにまとめた。17クラブ制のため、ソウルイーランドは第1節から第34節までに32試合を戦い、第17節と第30節は試合がない。</span>
+      <a href={sourceUrl} class="font-black underline underline-offset-2" style="color: var(--color-gold-light);" target="_blank" rel="noopener noreferrer">Kリーグの日程を見る</a>。
+    </p>
+
+    <div class="grid gap-8">
+      {publishedSections.map((section) => (
+        <section id={`ja-${section.id}`} class="scroll-mt-24 sm:scroll-mt-28" aria-labelledby={`ja-${section.id}-heading`}>
+          <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="eyebrow">{sectionLabel(section.label)}</p>
+              <h3 id={`ja-${section.id}-heading`} class="mt-2 text-2xl font-black tracking-tight">
+                {section.id === "playoffs" ? "昇格プレーオフ" : <>第{section.rounds[0]}節〜第{section.rounds[1]}節</>}
+              </h3>
+            </div>
+            <p class="text-sm font-bold uppercase tracking-[0.14em]" style="color: var(--color-muted);">
+              {section.matches.length}試合
+              {getSectionByeRounds(section.rounds).length > 0 && `・試合なし 第${getSectionByeRounds(section.rounds).join("節、第")}節`}
+            </p>
+          </div>
+
+          <ol class="grid gap-3">
+            {section.matches.map((match) => {
+              const teams = getMatchTeams(match);
+              const homeLogo = getLogo(teams.home.name);
+              const awayLogo = getLogo(teams.away.name);
+              const reportHref = reportByRound.get(match.round);
+              const isUpcoming = match.result === "TBD";
+
+              return (
+                <li
+                  class="overflow-hidden rounded-2xl border"
+                  style={`background: ${isUpcoming ? "color-mix(in srgb, var(--color-blue) 18%, var(--color-surface))" : "color-mix(in srgb, white 6%, transparent)"}; border-color: color-mix(in srgb, var(--color-gold) 16%, var(--color-rule));`}
+                >
+                  <div class="grid gap-4 p-4 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto] sm:items-center">
+                    <div>
+                      <p class="text-xs font-black uppercase tracking-[0.16em]" style="color: var(--color-gold-light);">
+                        {roundText(match.round, match.stage, "ja")}
+                      </p>
+                      <p class="mt-1 text-sm font-bold leading-5" style="color: var(--color-link);">
+                        {formatDate(match.date)}・{formatKickoff(match.time)}
+                      </p>
+                      <p class="mt-1 hidden text-xs font-bold leading-5 min-[380px]:block" style="color: var(--color-muted);">{stadiumJa(match.stadium)}</p>
+                      <span class="metadata-chip mt-3">{venueLabel(match.venue)}</span>
+                    </div>
+
+                    <div class="grid gap-2">
+                      <div class="grid grid-cols-[minmax(0,1fr)_2.25rem] items-center gap-3">
+                        <div class="flex min-w-0 items-center gap-3">
+                          {homeLogo ? (
+                            <img src={homeLogo} alt={`${jaTeam(teams.home.name)}のエンブレム`} class="h-10 w-10 shrink-0 rounded-xl bg-white object-contain p-1.5" loading="lazy" />
+                          ) : (
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-xs font-black" style="color: var(--color-navy);">
+                              {getTeamInitials(teams.home.name)}
+                            </span>
+                          )}
+                          <p class="min-w-0 truncate text-sm font-black">{jaTeam(teams.home.name)}</p>
+                        </div>
+                        <p class="text-right text-xl font-black tabular-nums">{getScore(teams.home.score)}</p>
+                      </div>
+
+                      <div class="grid grid-cols-[minmax(0,1fr)_2.25rem] items-center gap-3">
+                        <div class="flex min-w-0 items-center gap-3">
+                          {awayLogo ? (
+                            <img src={awayLogo} alt={`${jaTeam(teams.away.name)}のエンブレム`} class="h-10 w-10 shrink-0 rounded-xl bg-white object-contain p-1.5" loading="lazy" />
+                          ) : (
+                            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-xs font-black" style="color: var(--color-navy);">
+                              {getTeamInitials(teams.away.name)}
+                            </span>
+                          )}
+                          <p class="min-w-0 truncate text-sm font-black">{jaTeam(teams.away.name)}</p>
+                        </div>
+                        <p class="text-right text-xl font-black tabular-nums">{getScore(teams.away.score)}</p>
+                      </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 sm:flex-col sm:items-end">
+                      {isUpcoming ? (
+                        <span class="inline-flex rounded-full border px-3 py-1.5 text-sm font-black uppercase tracking-[0.12em]" style="border-color: color-mix(in srgb, var(--color-gold) 34%, var(--color-rule)); color: var(--color-gold-light);">
+                          次戦
+                        </span>
+                      ) : (
+                        <ResultBadge result={match.result} size="sm" locale="ja" />
+                      )}
+                      {reportHref ? (
+                        <a href={withBase(reportHref)} class="text-sm font-black no-underline transition-colors hover:text-white" style="color: var(--color-gold-light);">
+                          レビューを読む
+                        </a>
+                      ) : (
+                        <span class="text-sm font-bold" style="color: var(--color-muted);">
+                          準備中
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

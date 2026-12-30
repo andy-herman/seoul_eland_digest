@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import { showDek } from "../../lib/articleDek";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TranslateButton from "../../components/TranslateButton.astro";
+import JapaneseButton from "../../components/JapaneseButton.astro";
 import { localizedHref } from "../../lib/localizedRoutes";
 import KoreanButton from "../../components/KoreanButton.astro";
 import KoreanCupBracket from "../../components/KoreanCupBracket.astro";
@@ -48,6 +49,7 @@ const koHref = await localizedHref(stripBase(Astro.url.pathname), "ko");
             />
           )}
           <KoreanButton />
+          <JapaneseButton />
         </div>
       )}
     </header>

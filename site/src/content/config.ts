@@ -32,6 +32,11 @@ const digestsKo = defineCollection({
   schema: digestSchema,
 });
 
+const digestsJa = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/digests-ja" }),
+  schema: digestSchema,
+});
+
 const players = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/players" }),
   schema: z
@@ -77,6 +82,11 @@ const koreanCupKo = defineCollection({
   schema: koreanCupSchema,
 });
 
+const koreanCupJa = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/korean-cup-ja" }),
+  schema: koreanCupSchema,
+});
+
 const guideSchema = z.object({
   title: z.string(),
   description: z.string(),
@@ -104,6 +114,11 @@ const guidesPt = defineCollection({
 
 const guidesKo = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/guides-ko" }),
+  schema: guideSchema,
+});
+
+const guidesJa = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/guides-ja" }),
   schema: guideSchema,
 });
 
@@ -145,19 +160,28 @@ const articlesKo = defineCollection({
   schema: articleSchema,
 });
 
+const articlesJa = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/articles-ja" }),
+  schema: articleSchema,
+});
+
 export const collections = {
   digests,
   digestsPt,
   digestsKo,
+  digestsJa,
   players,
   places,
   koreanCup,
   koreanCupPt,
   koreanCupKo,
+  koreanCupJa,
   guides,
   guidesPt,
   guidesKo,
+  guidesJa,
   articles,
   articlesPt,
   articlesKo,
+  articlesJa,
 };

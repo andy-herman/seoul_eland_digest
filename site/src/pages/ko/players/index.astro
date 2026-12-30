@@ -2,6 +2,7 @@
 import PageArt from "../../../components/PageArt.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
+import JapaneseButton from "../../../components/JapaneseButton.astro";
 import { getOfficialRosterWithPhotos } from "../../../lib/officialRoster";
 import { getKoreanNationality, getKoreanPosition } from "../../../lib/playerLocalisation";
 import { withBase } from "../../../lib/paths";
@@ -24,6 +25,7 @@ const rosterWithPhotos = await getOfficialRosterWithPhotos();
       <div class="mt-5">
         <TranslateButton href="/players" code="EN" label="영어" ariaLabel="선수단 영어판 보기" />
         <TranslateButton href="/pt/players" code="PT" label="포르투갈어" ariaLabel="선수단 포르투갈어판 보기" />
+        <JapaneseButton ariaLabel="일본어판 보기" />
       </div>
     </div>
   </header>

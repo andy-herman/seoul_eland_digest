@@ -1,0 +1,103 @@
+---
+import { matchCrests } from "../../../lib/teamLogos";
+import { showDek } from "../../../lib/articleDek";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import { withBase } from "../../../lib/paths";
+import MatchLinks from "../../../components/MatchLinks.astro";
+import ArticleEnd from "../../../components/ArticleEnd.astro";
+import { previewDescription, previewTitle, roundText } from "../../../lib/matchMeta";
+import { jaTeam } from "../../../lib/teamNamesJa";
+import { formatDate } from "../../../lib/i18n";
+import {
+  getPreMatchPreviews,
+  renderPreviewMarkdown,
+  type PreMatchPreview,
+} from "../../../lib/prematchPreviews";
+
+export async function getStaticPaths() {
+  const previews = getPreMatchPreviews("ja");
+  const enSlugs = new Set(getPreMatchPreviews("en").map((preview) => preview.slug));
+  const ptSlugs = new Set(getPreMatchPreviews("pt").map((preview) => preview.slug));
+  const koSlugs = new Set(getPreMatchPreviews("ko").map((preview) => preview.slug));
+
+  return previews.map((preview) => ({
+    params: { slug: preview.slug },
+    props: { preview, hasEnglish: enSlugs.has(preview.slug), hasPortuguese: ptSlugs.has(preview.slug), hasKorean: koSlugs.has(preview.slug) },
+  }));
+}
+
+interface Props {
+  preview: PreMatchPreview;
+  hasEnglish: boolean;
+  hasPortuguese: boolean;
+  hasKorean: boolean;
+}
+
+const { preview, hasEnglish, hasPortuguese, hasKorean } = Astro.props;
+const previewHtml = renderPreviewMarkdown(preview.body, preview);
+const isSeason = preview.data.kind === "season";
+// The h1 keeps the editorial title; the search title names both clubs and the round.
+const matchPreview = !isSeason && preview.data.round && preview.data.opponent;
+const pageTitle = matchPreview ? previewTitle(preview.data.round, preview.data.opponent, preview.data.venue_for_seoul, "ja", preview.data.stage) : preview.title;
+const pageDescription = matchPreview ? previewDescription(preview.data, preview.description, "ja") : preview.description;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  lang="ja"
+  ogType="article"
+  shareCrests={matchCrests(preview.data.opponent, preview.data.venue_for_seoul)}
+  publishedDate={preview.data.date ? `${preview.data.date}T00:00:00Z` : undefined}
+>
+  <article class="editorial-shell preview-article mx-auto">
+    <header class="article-head">
+      <p class="article-kicker">
+        {isSeason ? `シーズンプレビュー・${preview.data.label || "2巡目"}` : `試合プレビュー・${roundText(preview.data.round, preview.data.stage, "ja")}`}
+      </p>
+      <h1 class="article-title">
+        {preview.title}
+      </h1>
+      {showDek(preview.description, preview.body) && <p class="article-dek">{preview.description}</p>}
+      <div class="article-byline">
+        {isSeason ? (
+          <span class="byline-item">第{preview.data.round_range || "18-34"}節</span>
+        ) : (
+          <>
+            <span class="byline-item">対戦相手: {preview.data.opponent ? jaTeam(preview.data.opponent) : "未定"}</span>
+            <span class="byline-item">{preview.data.date ? formatDate(preview.data.date, "ja", { weekday: "short" }) : "日程未定"}</span>
+          </>
+        )}
+        {hasEnglish && (
+          <TranslateButton
+            href={`/previews/${preview.slug}`}
+            code="EN"
+            label="英語"
+            ariaLabel="英語で読む"
+            hreflang="en"
+          />
+        )}
+        {hasPortuguese && (
+          <TranslateButton href={`/pt/previews/${preview.slug}`} code="PT" label="ポルトガル語" ariaLabel="ポルトガル語で読む" hreflang="pt" />
+        )}
+        {hasKorean && (
+          <TranslateButton href={`/ko/previews/${preview.slug}`} code="KO" label="韓国語" ariaLabel="韓国語で読む" hreflang="ko" />
+        )}
+      </div>
+    </header>
+
+    <div class="prose-eland digest-body preview-body" set:html={previewHtml} />
+  </article>
+
+  <ArticleEnd locale="ja" source="preview" />
+
+  {!isSeason && preview.data.round && preview.data.opponent && (
+    <MatchLinks locale="ja" round={preview.data.round} opponent={preview.data.opponent} current="preview" />
+  )}
+
+  <nav class="article-back">
+    <a href={withBase("/ja/previews")}>プレビュー一覧
+    </a>
+  </nav>
+</BaseLayout>

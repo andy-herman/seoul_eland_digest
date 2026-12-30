@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { TIP_JAR, adsOn } from "../../lib/monetization";
 import TranslateButton from "../../components/TranslateButton.astro";
+import JapaneseButton from "../../components/JapaneseButton.astro";
 import InquiryForm from "../../components/InquiryForm.astro";
 import { withBase } from "../../lib/paths";
 import { safeGetCollection } from "../../lib/safeContent";
@@ -55,6 +56,7 @@ const sections = [
         <div class="mt-6 flex flex-wrap gap-2">
           <TranslateButton href="/about" code="EN" label="Inglês" ariaLabel="Read the About page in English" hreflang="en" />
           <TranslateButton href="/ko/about" code="KO" label="한국어" ariaLabel="소개 페이지 한국어로 보기" hreflang="ko" />
+          <JapaneseButton />
         </div>
       </div>
     </header>

@@ -5,6 +5,7 @@ import { TIP_JAR, adsOn } from "../../lib/monetization";
 import { withBase } from "../../lib/paths";
 import PrivacyControls from "../../components/PrivacyControls.astro";
 import TranslateButton from "../../components/TranslateButton.astro";
+import JapaneseButton from "../../components/JapaneseButton.astro";
 
 const CONTACT_EMAIL = "hello@seoulelanddigest.com";
 const UPDATED = "2026년 11월 29일";
@@ -26,6 +27,7 @@ const UPDATED = "2026년 11월 29일";
         <div class="mt-6 flex flex-wrap gap-2">
           <TranslateButton href="/privacy" code="EN" label="영어" ariaLabel="Read the privacy policy in English" hreflang="en" />
           <TranslateButton href="/pt/privacy" code="PT" label="포르투갈어" ariaLabel="Ler a política de privacidade em português" hreflang="pt-BR" />
+          <JapaneseButton />
         </div>
       </div>
     </header>

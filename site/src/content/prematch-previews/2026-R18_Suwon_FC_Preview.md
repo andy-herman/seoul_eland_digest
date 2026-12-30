@@ -85,7 +85,7 @@ The new 4-2-3-1 actually fits this away assignment well. Against a team that sur
 - Score first, for once with intent. Suwon FC's whole identity is the second-half surge; the way to neutralize it is to make them chase from behind in the first hour, when they are at their most passive.
 - Attack the first half. Their slow starts (zero first-half shots in the derby) are an invitation for Seoul's best patterns, the Euller and Park Chang-hwan left side and Oh In-pyo's overlaps, to land early damage.
 - Defend the box on repeat deliveries. Babi's aerial presence plus Seoul's season-long second-ball fragility is the single most dangerous combination on the board. Clear the first ball AND the second.
-- Keep the final thirty minutes boring. Cheonan needed a 96th-minute goal to draw with them and still conceded a 100th-minute equalizer. Game management, fouls taken high, tempo control, substitutions that add legs, matters more here than against anyone yet.
+- Keep the final thirty minutes boring. Cheonan scored in the 96th minute against them and still conceded a 100th-minute equalizer. Game management, fouls taken high, tempo control, substitutions that add legs, matters more here than against anyone yet.
 - Use the schedule edge. Seoul arrive off a bye with two weeks of training; Suwon FC play July 10 and wait. Fresher legs should show late, exactly when Suwon FC usually own matches.
 
 ## Keys to a Seoul E-Land Win

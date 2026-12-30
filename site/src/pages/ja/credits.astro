@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import TranslateButton from "../../components/TranslateButton.astro";
+import { withBase } from "../../lib/paths";
+
+const CONTACT_EMAIL = "hello@seoulelanddigest.com";
+const UPDATED = "2026年10月13日";
+---
+
+<BaseLayout
+  title="クレジットと免責事項: Seoul E-Land Digest"
+  description="Seoul E-Land Digestは非公式のファンサイトです。サイトで使用しているクラブ名、エンブレム、マスコット、楽曲、写真、データの権利者と、修正の依頼方法を案内します。"
+  lang="ja"
+>
+  <article class="mx-auto max-w-4xl">
+    <header class="supporter-panel rounded-[2rem]">
+      <div class="relative p-6 sm:p-8 lg:p-10">
+        <p class="eyebrow">規約・ポリシー</p>
+        <h1 class="mt-4 text-4xl font-black tracking-tight sm:text-5xl">クレジットと免責事項</h1>
+        <p class="mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+          最終更新日: {UPDATED}
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <TranslateButton href="/credits" code="EN" label="英語" ariaLabel="Read the credits and disclaimer in English" hreflang="en" />
+          <TranslateButton href="/pt/credits" code="PT" label="ポルトガル語" ariaLabel="Ler os créditos e o aviso legal em português" hreflang="pt-BR" />
+          <TranslateButton href="/ko/credits" code="KO" label="韓国語" ariaLabel="출처 및 고지 한국어로 보기" hreflang="ko" />
+        </div>
+      </div>
+    </header>
+
+    <section class="editorial-shell mx-auto mt-8">
+      <div class="prose-eland digest-body mx-auto">
+        <h2 id="disclaimer">免責事項</h2>
+        <p>
+          Seoul E-Land Digestは独立した非公式のファンサイトです。ソウルイーランドFC、イーランドグループ、韓国プロサッカー連盟(Kリーグ)、その他いかなるクラブとも提携しておらず、承認、後援を受けておらず、関係もありません。サイト上の意見は筆者個人のものであり、いかなるクラブやリーグの立場を代表するものでもありません。
+        </p>
+
+        <h2 id="marks">名称、エンブレム、マスコット</h2>
+        <p>
+          「ソウルイーランドFC」、そのエンブレム、マスコットのレウルとレニャンはソウルイーランドFCに帰属します。ほかのクラブの名称、エンブレム、マスコットは各クラブに、「Kリーグ」とその標章は韓国プロサッカー連盟に帰属します。これらは、クラブと大会を識別し、それについて報道、論評する目的でのみ当サイトに掲載しています。いかなる承認関係も示すものではありません。
+        </p>
+        <p>
+          当サイトのレパードのロゴはこのサイトのために制作したものです。クラブのエンブレムではなく、エンブレムと誤認させる意図もありません。
+        </p>
+
+        <h2 id="photos">写真とエンブレム</h2>
+        <ul>
+          <li><strong>選手の写真</strong>の著作権はソウルイーランドFCにあり、クラブ公式サイト(seoulelandfc.com)から表示しています。</li>
+          <li><strong>クラブのエンブレム</strong>は各クラブに帰属します。ページの読み込みを速くするため、多くは当サイトに保存していますが、コリアカップのトーナメント表ではKリーグ公式サイト(kleague.com)のエンブレムを直接表示しています。</li>
+        </ul>
+
+        <h2 id="games">ゲーム</h2>
+        <ul>
+          <li>Bank Shot FC、Squad Drop、Matchday Crewの4つのゲームでは、2026年のソウルイーランドの選手ステッカーを使用しています。夜のスタジアムはUnreal Engineで制作し、Blenderでレンダリングしました。</li>
+          <li>レウルとレニャン、楽曲「서울의 노래」(2024年バージョン)と「사랑하는 나의 서울 이랜드」(2022年バージョン)はソウルイーランドFCに帰属し、許可を得て使用しています。</li>
+          <li>ほかのKリーグ2のマスコットは各クラブに帰属し、許可を得て使用しています。</li>
+          <li>Seoul Song Rhythmの木洞のスタンド、太鼓、ノーツはゲームのためにBlenderで制作し、譜面は各楽曲のビートとメロディーの解析をもとに作成しました。</li>
+        </ul>
+
+        <h2 id="data">データと報道</h2>
+        <ul>
+          <li>試合結果、順位、試合の統計はKリーグ公式データ(kleague.com)によるものです。</li>
+          <li>選手一覧、選手情報、クラブの発表はソウルイーランドFCの公式サイトによるものです。</li>
+          <li>韓国の新聞やスポーツメディアからの引用は短い抜粋で、媒体名を明記し、元の記事にリンクしています。それらの記事の権利は各発行元に帰属します。</li>
+        </ul>
+
+        <h2 id="type">書体</h2>
+        <p>
+          当サイトの書体はキル・ヒョンジン(Kil Hyung-jin)によるPretendardで、SIL Open Font License 1.1に基づいて使用しています(<a href={withBase("/fonts/Pretendard-OFL.txt")}>ライセンス全文</a>)。
+        </p>
+
+        <h2 id="requests">訂正と権利に関する依頼</h2>
+        <p>
+          当サイトに掲載されているものの権利をお持ちで、削除、クレジット表記の変更、リンクの追加を希望される場合や、ここにあるクレジットに誤りがある場合は、<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>までメールでご連絡ください。記載していただきたい内容は<a href={withBase("/ja/terms#rights")}>権利と削除の依頼</a>をご覧ください。
+        </p>
+        <p>
+          関連ページ: <a href={withBase("/ja/privacy")}>プライバシーポリシー</a>・<a href={withBase("/ja/terms")}>利用規約</a>・<a href={withBase("/ja/about")}>当サイトについて</a>
+        </p>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

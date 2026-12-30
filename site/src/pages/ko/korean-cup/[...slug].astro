@@ -4,6 +4,7 @@ import { safeGetCollection } from "../../../lib/safeContent";
 import { showDek } from "../../../lib/articleDek";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
+import JapaneseButton from "../../../components/JapaneseButton.astro";
 import KoreanCupBracket from "../../../components/KoreanCupBracket.astro";
 import { withBase } from "../../../lib/paths";
 
@@ -50,6 +51,7 @@ const slug = entry.id.replace(/\.md$/, "");
         {hasPortuguese && (
           <TranslateButton href={`/pt/korean-cup/${slug}`} code="PT" label="포르투갈어" ariaLabel="포르투갈어로 읽기" />
         )}
+        <JapaneseButton ariaLabel="일본어판 보기" />
       </div>
     </header>
 

@@ -1,0 +1,74 @@
+---
+import { matchCrests } from "../../../lib/teamLogos";
+import { render } from "astro:content";
+import { safeGetCollection } from "../../../lib/safeContent";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import MatchArticleHeader from "../../../components/MatchArticleHeader.astro";
+import { withBase } from "../../../lib/paths";
+import MatchLinks from "../../../components/MatchLinks.astro";
+import AtAGlance from "../../../components/AtAGlance.astro";
+import ArticleEnd from "../../../components/ArticleEnd.astro";
+import { jaDigestMeta } from "../../../lib/koDigestMeta";
+
+export async function getStaticPaths() {
+  const digests = await safeGetCollection("digestsJa");
+  return digests.map((entry) => ({
+    params: { slug: entry.id.replace(/\.md$/, "") },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const slug = entry.id.replace(/\.md$/, "");
+
+const { title: pageTitle, description: pageDescription } = jaDigestMeta(entry);
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  lang="ja"
+  ogType="article"
+  shareCrests={matchCrests(entry.data.opponent, entry.data.venue)}
+  publishedDate={entry.data.date.toISOString()}
+>
+  <article class="editorial-shell preview-article match-article mx-auto">
+    <MatchArticleHeader
+      slug={slug}
+      season={entry.data.season}
+      round={entry.data.round}
+      stage={entry.data.stage}
+      date={entry.data.date}
+      opponent={entry.data.opponent}
+      venue={entry.data.venue}
+      result={entry.data.result}
+      locale="ja"
+    />
+
+    <AtAGlance
+      locale="ja"
+      round={entry.data.round}
+      stage={entry.data.stage}
+      date={entry.data.date}
+      opponent={entry.data.opponent}
+      venue={entry.data.venue}
+      result={entry.data.result}
+      headings={headings}
+      summary={entry.data.summary}
+    />
+
+    <div class="prose-eland digest-body">
+      <Content />
+    </div>
+  </article>
+
+  <ArticleEnd locale="ja" source="digest" round={entry.data.round} />
+
+  <MatchLinks locale="ja" round={entry.data.round} opponent={entry.data.opponent} current="review" />
+
+  <nav class="article-back">
+    <a href={withBase("/ja/rounds")}>試合レビュー一覧
+    </a>
+  </nav>
+</BaseLayout>

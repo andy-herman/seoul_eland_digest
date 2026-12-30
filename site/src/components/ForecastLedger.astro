@@ -5,6 +5,7 @@ import { withBase } from "../lib/paths";
 import type { Locale } from "../lib/i18n";
 import { getForecastLedger, summarizeLedger, wholePercents, type Outcome } from "../lib/forecastLedger";
 import { koTeam } from "../lib/teamNamesKo";
+import { jaTeam } from "../lib/teamNamesJa";
 import { enTeam, roundText, scoreLine } from "../lib/matchMeta";
 import { getPreMatchPreviewForRound } from "../lib/prematchPreviews";
 
@@ -18,9 +19,9 @@ const s = summarizeLedger();
 const fmt = (n?: number) => (n === undefined ? "-" : locale === "pt" ? n.toFixed(2).replace(".", ",") : n.toFixed(2));
 const shortDate = (date: string) => {
   const [y, m, d] = date.split("-");
-  return locale === "ko" ? `${y}.${m}.${d}` : locale === "pt" ? `${d}/${m}/${y}` : new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  return locale === "ko" ? `${y}.${m}.${d}` : locale === "ja" ? `${y}年${Number(m)}月${Number(d)}日` : locale === "pt" ? `${d}/${m}/${y}` : new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 };
-const team = (name: string) => (locale === "ko" ? koTeam(name, "short") : enTeam(name));
+const team = (name: string) => (locale === "ko" ? koTeam(name, "short") : locale === "ja" ? jaTeam(name, "short") : enTeam(name));
 
 const T = {
   en: {
@@ -47,6 +48,14 @@ const T = {
     summary: `예측 ${s.graded}건 채점. 평균 브라이어 점수는 ${fmt(s.meanBrier)}이고, 세 결과에 3분의 1씩 거는 기준선은 ${fmt(s.baseline)}이다. 가장 유력하다고 본 결과가 ${s.graded}경기 중 ${s.favouriteHits}경기에서 나왔다.`,
     caveat: `${s.graded}경기는 표본이 작다. 이변 한두 번에 평균이 크게 움직이니 모델이 맞는다는 증거가 아니라 대략의 참고로 읽어야 한다.`,
   },
+      ja: {
+        cols: ["日付", "試合", "ソウル勝 / 分 / 相手勝", "結果", "スコア"],
+        outcome: { W: "ソウルイーランド勝利", D: "引き分け", L: "ソウルイーランド敗戦" } as Record<Outcome, string>,
+        pending: "試合前",
+        after90: "90分時点で採点",
+        summary: `採点済みの予測は${s.graded}件。平均ブライアスコアは${fmt(s.meanBrier)}で、3つの結果に3分の1ずつ振る基準値は${fmt(s.baseline)}。最も可能性が高いと見た結果は${s.graded}試合中${s.favouriteHits}試合で的中した。`,
+        caveat: `${s.graded}試合はサンプルとして小さい。番狂わせが1つ2つあるだけで平均は大きく動くため、予測モデルが正しい証拠ではなく、おおよその目安として見てほしい。`,
+      },
 }[locale];
 ---
 

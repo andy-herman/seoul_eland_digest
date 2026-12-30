@@ -14,7 +14,8 @@ function dailyGame(date: string) {
 }
 
 export async function mount(root: HTMLElement) {
-  const locale = asLocale(root.dataset.locale);
+  const asked = asLocale(root.dataset.locale);
+  const locale = asked === "ja" ? "en" : asked;
   const bank = root.dataset.game === "bank-shot";
   const t = text(locale);
   const instructions = catalog[locale][bank ? "bank-shot" : "squad-drop"];

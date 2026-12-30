@@ -57,3 +57,18 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
     </ul>
   </>
 )}
+
+{adsOn && locale === "ja" && (
+  <>
+    <h2 id="advertising">広告</h2>
+    <p>
+      試合レビューとプレビューの末尾には、Google AdSense（Google LLC、米国）が配信する広告が1つ表示されます。広告の選択と効果測定のため、Googleとそのパートナーは、Cookieや類似の技術を使用し、お使いのIPアドレス、ブラウザの情報、閲覧中のページを受け取ることがあります。また、これを他のサイトへの訪問と組み合わせることがあります。この処理はGoogleが自社のポリシーに基づいて行うものです。詳しくは<a href={partner} {...ext}>Googleによるパートナーサイトの情報の使用方法</a>をご覧ください。
+    </p>
+    <ul>
+      <li><strong>同意：</strong>EU、英国、スイスの読者には、パーソナライズ広告のためにCookieが使われる前にGoogleの同意メッセージが表示されます。この選択は、メッセージがページに残す「プライバシーとCookieの設定」リンクからいつでも変更できます。</li>
+      <li><strong>パーソナライズされていない広告：</strong>お使いのブラウザがGlobal Privacy Controlの信号を送信している場合、または上記でアクセス解析をオフにした場合、当サイトはGoogleにパーソナライズされていない広告のみを要求します。</li>
+      <li><strong>ご自身での設定：</strong>Googleアカウントの広告のパーソナライズは<a href={settings} {...ext}>adssettings.google.com</a>でオフにできます。</li>
+      <li><strong>共有しない情報：</strong>メールアドレス、アカウント情報、コメント、メール配信の登録情報を、Googleやその他の広告ネットワークに送ることは一切ありません。</li>
+    </ul>
+  </>
+)}
