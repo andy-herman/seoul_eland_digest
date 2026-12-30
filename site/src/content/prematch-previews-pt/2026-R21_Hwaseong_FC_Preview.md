@@ -123,7 +123,7 @@ Depois observe a marca da hora de jogo e as substituições. O banco do Seoul pr
 
 ## Projeção vs o Mercado
 
-A leitura do modelo é honesta quanto ao mando e à fase do adversário: 29% de vitória do Seoul, 27% de empate, 44% de vitória do Hwaseong, com um centro de gols esperados em torno de Hwaseong 1,5 e Seoul 1,2. O Hwaseong venceu três seguidas, acabou de marcar cinco, está um ponto à frente do Seoul e bateu este adversário no primeiro turno com um sistema feito para frustrar exatamente este tipo de time.
+A leitura do modelo é honesta quanto ao mando e à fase do adversário: 29% de vitória do Seoul, 27% de empate, 44% de vitória do Hwaseong, com um centro de gols esperados em torno de Hwaseong 1,5 e Seoul 1,2. O Hwaseong venceu três seguidas, acabou de marcar cinco, está apenas dois pontos atrás do Seoul e bateu este adversário no primeiro turno com um sistema feito para frustrar exatamente este tipo de time.
 
 O argumento a favor do Seoul é um tipo diferente de embalo. Acabaram de vencer no estádio em que o líder da K League 1 foi batido, não têm jogo no meio de semana enquanto o Hwaseong segue jogando, e o 4-2-3-1 usado em Busan encaixa materialmente melhor contra times de contra-ataque do que o desenho que perdeu em abril. Um empate seria um trabalho razoável somando duas viagens ao segundo e ao terceiro colocados; uma vitória seria realmente significativa.
 
