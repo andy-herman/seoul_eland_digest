@@ -27,6 +27,13 @@ artAlt: "Jogadores e comissão técnica do Kawasaki Frontale, com camisas e cach
 
 Nossa leitura de 28 de dezembro, cerca de 90% de que Toda ficaria com o cargo, estava certa. Já [avaliamos as previsões congeladas de 15 de dezembro](/pt/articles/2026-next-head-coach-candidates). Os 65% para um técnico estrangeiro acertaram. Mas Toda estava na nossa faixa de 27% para "estrangeiro não citado", e nenhum dos onze técnicos que citamos ficou com o cargo. No [rastreador de transferências](/pt/transfers), as duas notícias sobre Toda e as notícias anteriores sobre um técnico estrangeiro agora aparecem como confirmadas. Os palpites em Rui Quinta, Watanabe Susumu, Lee Min-sung e no "especialista em acesso" foram riscados.
 
+## Atualização, 30 de dezembro, à tarde (licenças)
+
+**O Paju perde a licença; o Gimpo mantém a sua.** O comitê de licenciamento de clubes da liga se reuniu por cerca de uma hora a partir das 15h (horário da Coreia) e cancelou a licença do Paju Frontier para 2027 ([Footballist via Daum](https://v.daum.net/v/20261230162906526)). O presidente do comitê, Lee Seok-myung, deu três motivos: cerca de 840 milhões de wons em salários e bonificações não pagos de outubro a dezembro; planos de pagamento que o clube não cumpriu; e um orçamento de 6,6 bilhões de wons para 2027 que dependia de 4,8 bilhões da prefeitura, cerca de 73%, depois que a câmara municipal cortou todo esse dinheiro em 18 de dezembro. O comitê disse também que queria os jogadores do Paju livres para procurar novos clubes e os outros clubes em condições de planejar a temporada. O Gimpo manteve a licença depois de prometer medidas contra a repetição do caso de desvio de dinheiro, com outras providências possíveis conforme a Justiça e a auditoria.
+
+- **O que isso significa.** A K League 2 cai de 15 para 14 clubes em 2027, e a liga terá de refazer um formato que ainda não tinha anunciado.
+- **Para o Seoul.** Um adversário a menos, e um elenco do Paju que agora precisa de clubes. O Paju terminou 2026 em 11º, então poucos jogadores são reforços óbvios, mas o ponto do comitê sobre a liberdade dos jogadores significa que eles podem assinar com outros clubes antes da pré-temporada.
+
 O texto abaixo é o publicado na manhã de 30 de dezembro, exceto a tabela de técnicos.
 
 Duas semanas depois da saída de Kim Do-gyun, a busca do Seoul E-Land tem um nome. Em 28 de dezembro o Sports Chosun informou que o clube escolheu **Toda Mitsuhiro**, 49 anos, auxiliar da equipe principal do Kyoto Sanga, e está acertando os detalhes. "A contratação é provável", disse uma fonte ao jornal ([Sports Chosun via Daum](https://v.daum.net/v/20261228150027548)). No dia seguinte o japonês Sponichi foi além: Toda vai assumir o cargo, e o Kyoto, com quem ele ainda tinha contrato, concordou em liberá-lo ([Sponichi via Yahoo Japão](https://news.yahoo.co.jp/articles/e6b7d3d95d7e2a0fd6456e7eb14dbafcaccebb9b)).
@@ -102,7 +109,7 @@ A contratação, se vier, merece uma recepção crítica, não só animada.
 | Busan | **Rui Quinta (oficial, 29 dez)**, após a saída de Jo Sung-hwan ([via Daum](https://v.daum.net/v/20261229190922102)) |
 | Seoul E-Land | **Toda Mitsuhiro (oficial, 30 dez)**, com o auxiliar Sakoi Shinya |
 | Gyeongnam | Vago; seleção pública terminando, com orçamento menor |
-| Paju | Nus mantido |
+| Paju | Licença cancelada para 2027 (30 dez) |
 
 - **Dia de licenciamento para Paju e Gimpo.** O comitê de licenciamento da liga se reúne hoje, 30 de dezembro, às 15h (horário coreano), para decidir se o Paju (salários atrasados) e o Gimpo (uma auditoria externa que omitiu um caso de desvio de dinheiro) podem jogar em 2027. Um clube sem licença não pode disputar a próxima temporada, embora isso não signifique a dissolução do clube ([News1 via Daum](https://v.daum.net/v/20261230062221629)). O programa de rumores diz que o Paju pediu um empréstimo à liga na semana passada para pagar os salários. Se algum dos dois for barrado, a K League 2 terá menos de 15 clubes, e o formato de 2027, ainda indefinido, muda junto.
 - **O Gwangju demite o técnico que eliminou o Seoul.** Dezessete dias depois de vencer o Seoul por 3 a 2 no agregado e permanecer na K League 1, o Gwangju demitiu o técnico Lee Jung-kyu e o diretor técnico em 29 de dezembro, um dia após o prefeito da cidade falar em dissolver o clube. Lee foi o principal auxiliar do Seoul E-Land antes de ir para o Gwangju ([via Daum](https://v.daum.net/v/20261229191523186)).
