@@ -1,6 +1,6 @@
 ---
-title: "Toda Mitsuhiro e a aposta japonesa: a busca do Seoul E-Land por um técnico chega ao fim"
-description: "O Sports Chosun diz que o Seoul E-Land está perto de contratar Toda Mitsuhiro, auxiliar do Kyoto Sanga, que seria o primeiro técnico japonês da história da K League. Quem ele é, quão sólida é a notícia, o que isso significa para nossas previsões congeladas e o resto da semana na K League 2."
+title: "Toda Mitsuhiro e a aposta japonesa: Seoul E-Land contrata o primeiro técnico japonês da história da K League"
+description: "O Seoul E-Land contratou Toda Mitsuhiro, o primeiro técnico japonês da história da K League, com Sakoi Shinya como auxiliar. Quem são eles, como a notícia se confirmou, como foram nossas previsões congeladas e o resto da semana na K League 2."
 date: 2026-12-30
 series: "Especial"
 order: 26
@@ -13,6 +13,21 @@ artAlt: "Jogadores e comissão técnica do Kawasaki Frontale, com camisas e cach
   <img src="/assets/articles/art/2026-toda-mitsuhiro-seoul-e-land-coach.webp" alt="Jogadores e comissão técnica do Kawasaki Frontale, com camisas e cachecóis azul-claros de campeão, reunidos no gramado após a final da Copa do Imperador de 2023; um jogador está enrolado numa bandeira do Brasil." width="1600" height="1067" loading="eager" />
   <figcaption>O Kawasaki Frontale comemora a Copa do Imperador de 2023 no Estádio Nacional do Japão. Toda Mitsuhiro era um dos auxiliares do clube naquela temporada. <span class="fig-credit">Foto: RuinDig/Yuki Uchida, <a href="https://commons.wikimedia.org/wiki/File:JFA-Japan-Football-Emperorscup-Final--2023-12-09_6686.jpg">Wikimedia Commons</a>, CC BY 4.0, recortada</span></figcaption>
 </figure>
+
+## Atualização, 30 de dezembro (oficial)
+
+**Agora é oficial, e os dois cargos estão preenchidos.** O Seoul E-Land anunciou em 30 de dezembro que Toda Mitsuhiro é o nono técnico da história do clube. Ele é o primeiro técnico japonês da história da K League e o segundo estrangeiro do Seoul, depois de Martin Rennie, o primeiro técnico do clube em 2015. Um auxiliar chega com ele: **Sakoi Shinya**, ex-zagueiro que jogou com Toda no FC Tokyo ([SPOTV News via Daum](https://v.daum.net/v/20261230121253365), [Sports Chosun via Daum](https://v.daum.net/v/20261230120906260)).
+
+- **Quem é Sakoi.** Foi auxiliar e depois "head coach" (no Japão, o auxiliar principal) do Sanfrecce Hiroshima de 2018 a 2025. Nesse período o Hiroshima foi vice-campeão da J1 duas vezes e ganhou a Copa da Liga duas vezes. Em 2026 trabalhou na comissão do Yokohama F. Marinos. O clube o apresenta como o especialista defensivo ao lado da missão ofensiva de Toda. Alguns veículos dizem que ele foi auxiliar principal do Yokohama, mas o texto do clube diz apenas que trabalhou lá.
+- **O resto da comissão.** O clube diz que os auxiliares atuais, entre eles An Seong-nam, continuam. Isso responde a uma das nossas perguntas abaixo. É um auxiliar japonês, não uma comissão inteira, então o custo sob o teto de 2028 fica pequeno.
+- **O que o clube destacou.** Jogo ofensivo e trabalho com atacantes. O Kawasaki marcou 88 gols na liga na primeira temporada de Toda no clube (2020), e Yamada Shin passou de 4 gols na J1 em 2023 para 19 em 2024 com o treino individual de Toda. Dirigentes entrevistaram candidatos no Japão antes de escolhê-lo.
+- **O que Toda disse.** Na nota do clube, ele chamou a mudança de uma honra e de um novo desafio empolgante, e disse que vai respeitar a filosofia do clube.
+- **O que ainda falta.** O anúncio não trouxe a duração do contrato, o detalhe que apontamos abaixo como o sinal mais importante.
+- **Próximo passo.** A pré-temporada começa em Chiang Mai, na Tailândia, em 6 de janeiro.
+
+Nossa leitura de 28 de dezembro, cerca de 90% de que Toda ficaria com o cargo, estava certa. Já [avaliamos as previsões congeladas de 15 de dezembro](/pt/articles/2026-next-head-coach-candidates). Os 65% para um técnico estrangeiro acertaram. Mas Toda estava na nossa faixa de 27% para "estrangeiro não citado", e nenhum dos onze técnicos que citamos ficou com o cargo. No [rastreador de transferências](/pt/transfers), as duas notícias sobre Toda e as notícias anteriores sobre um técnico estrangeiro agora aparecem como confirmadas. Os palpites em Rui Quinta, Watanabe Susumu, Lee Min-sung e no "especialista em acesso" foram riscados.
+
+O texto abaixo é o publicado na manhã de 30 de dezembro, exceto a tabela de técnicos.
 
 Duas semanas depois da saída de Kim Do-gyun, a busca do Seoul E-Land tem um nome. Em 28 de dezembro o Sports Chosun informou que o clube escolheu **Toda Mitsuhiro**, 49 anos, auxiliar da equipe principal do Kyoto Sanga, e está acertando os detalhes. "A contratação é provável", disse uma fonte ao jornal ([Sports Chosun via Daum](https://v.daum.net/v/20261228150027548)). No dia seguinte o japonês Sponichi foi além: Toda vai assumir o cargo, e o Kyoto, com quem ele ainda tinha contrato, concordou em liberá-lo ([Sponichi via Yahoo Japão](https://news.yahoo.co.jp/articles/e6b7d3d95d7e2a0fd6456e7eb14dbafcaccebb9b)).
 
@@ -85,7 +100,7 @@ A contratação, se vier, merece uma recepção crítica, não só animada.
 | Jeonnam | Júnior Rocha (oficial, 14 dez) |
 | Chungbuk Cheongju | Arthur Diles (oficial, 21 dez) |
 | Busan | **Rui Quinta (oficial, 29 dez)**, após a saída de Jo Sung-hwan ([via Daum](https://v.daum.net/v/20261229190922102)) |
-| Seoul E-Land | **Toda Mitsuhiro (noticiado, provável)** |
+| Seoul E-Land | **Toda Mitsuhiro (oficial, 30 dez)**, com o auxiliar Sakoi Shinya |
 | Gyeongnam | Vago; seleção pública terminando, com orçamento menor |
 | Paju | Nus mantido |
 

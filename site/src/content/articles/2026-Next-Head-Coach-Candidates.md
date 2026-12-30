@@ -76,3 +76,13 @@ The one structural argument for going abroad is a new registration rule. From 20
 ## How we will grade this
 
 These odds are frozen as of December 15 and will be graded on the [Transfer Tracker](/transfers) when the club makes its announcement. New names will be added to the rumour ledger with their source and date, and struck out when they prove false.
+
+## Graded, December 30
+
+Seoul E-Land appointed **Toda Mitsuhiro**, Kyoto Sanga's first-team coach, on December 30, with Sakoi Shinya as his assistant ([our report](/articles/2026-toda-mitsuhiro-seoul-e-land-coach)). He was not on this list. Against the frozen numbers above:
+
+- **Foreign or Korean: right.** We gave a foreign coach 65%. Brier score 0.12, where 0 is perfect and 0.25 is a coin flip.
+- **The name: missed.** None of the eleven named coaches got the job. Rui Quinta went to Busan, and no outlet ever linked Nam Ki-il to Seoul after December 15.
+- **The bucket: right, but cheaply.** Toda fell in our 27% for "a foreign coach outside this list", which mentioned another Japanese coach and was the largest single figure we published. Scored across all thirteen outcomes, the forecast earns a Brier score of 0.60, better than the 0.92 for giving every outcome equal odds. A broad bucket is easy to be right about, though, so we count this as a partial credit, not a hit.
+
+The lesson for next time: we read the club's signals correctly (foreign first, Japanese considered) but searched for names among coaches already known in Korea. The club went to Japan and interviewed people nobody here was discussing.
