@@ -185,7 +185,7 @@ export const PEOPLE: TrackedPerson[] = [
   { slug: "caio-marcelo", name: { en: "Caio Marcelo", ko: "카이오" }, group: "df", contract: { en: "Joined August 18, 2026 after leaving Vila Nova by mutual consent. Length not public. The foreigner left out of both Gwangju line-ups.", pt: "Chegou em 18 de agosto de 2026 após rescindir com o Vila Nova. Duração não divulgada. Foi o estrangeiro que ficou fora das duas escalações contra o Gwangju.", ko: "2026년 8월 18일 빌라 노바와 합의 해지 후 합류했다. 계약 기간은 비공개다. 광주와 승강 플레이오프 두 경기 모두 명단에서 빠진 외국인 선수다." }, contractTier: "official" },
 
   // ---- Midfielders ----
-  { slug: "park-chang-hwan", name: { en: "Park Chang-hwan", ko: "박창환" }, group: "mf", contract: { en: "Three-year deal signed before 2026, to 2028. Vice-captain.", pt: "Contrato de três anos assinado antes de 2026, até 2028. Vice-capitão.", ko: "2026시즌 전 3년 계약, 2028년까지. 부주장." }, contractTier: "official", updates: [{ date: "2026-12-23", probability: 25, note: { en: "Up from 10. A second rumour show, nine days after the first, now names a buyer (Jeju) and says a fee is involved. Both are forum relays of YouTube shows, with no press report, and he is under contract to 2028, so a fee or a player swap is needed.", pt: "Sobe de 10. Um segundo programa de rumores, nove dias depois do primeiro, agora cita um comprador (Jeju) e diz que haveria taxa. Os dois chegam por fóruns que resumem programas do YouTube, sem nenhuma notícia na imprensa, e ele tem contrato até 2028, então seria preciso pagar ou trocar.", ko: "10%에서 올렸다. 첫 이적설 9일 뒤 두 번째 유튜브 방송이 구매 구단(제주)을 지목했고 이적료도 언급했다. 둘 다 커뮤니티가 옮긴 유튜브 방송일 뿐 언론 보도는 없고, 2028년까지 계약이 있어 이적료나 트레이드가 필요하다." } }] },
+  { slug: "park-chang-hwan", name: { en: "Park Chang-hwan", ko: "박창환" }, group: "mf", contract: { en: "Three-year deal signed before 2026, to 2028. Vice-captain.", pt: "Contrato de três anos assinado antes de 2026, até 2028. Vice-capitão.", ko: "2026시즌 전 3년 계약, 2028년까지. 부주장." }, contractTier: "official", updates: [{ date: "2026-12-23", probability: 25, note: { en: "Up from 10. A second rumour show, nine days after the first, now names a buyer (Jeju) and says a fee is involved. Both are forum relays of YouTube shows, with no press report, and he is under contract to 2028, so a fee or a player swap is needed.", pt: "Sobe de 10. Um segundo programa de rumores, nove dias depois do primeiro, agora cita um comprador (Jeju) e diz que haveria taxa. Os dois chegam por fóruns que resumem programas do YouTube, sem nenhuma notícia na imprensa, e ele tem contrato até 2028, então seria preciso pagar ou trocar.", ko: "10%에서 올렸다. 첫 이적설 9일 뒤 두 번째 유튜브 방송이 구매 구단(제주)을 지목했고 이적료도 언급했다. 둘 다 커뮤니티가 옮긴 유튜브 방송일 뿐 언론 보도는 없고, 2028년까지 계약이 있어 이적료나 트레이드가 필요하다." } }, { date: "2026-12-28", probability: 40, note: { en: "Up from 25. A rumour show summarised on FM Korea says Jeju are about to trigger his release clause and personal terms are done. The same show called Kim Joo-sung's signing a day early. Still no press report.", pt: "Sobe de 25. Um programa de rumores resumido no FM Korea diz que o Jeju está prestes a pagar a multa rescisória e que os termos pessoais estão acertados. O mesmo programa antecipou em um dia a contratação de Kim Joo-sung. Ainda sem notícia na imprensa.", ko: "25%에서 올렸다. FM코리아에 정리된 이적설 방송은 제주가 바이아웃 조항 발동을 앞두고 있고 개인 협상도 끝났다고 전했다. 같은 방송은 김주성 영입을 하루 먼저 맞혔다. 언론 보도는 아직 없다." } }] },
   { slug: "yoon-seok-ju", name: { en: "Yoon Seok-ju", ko: "윤석주" }, group: "mf", contract: UNKNOWN, contractTier: "unknown" },
   { slug: "cho-jun-hyun", name: { en: "Cho Jun-hyun", ko: "조준현" }, group: "mf", contract: { en: "Joined December 2025. Length not public.", pt: "Chegou em dezembro de 2025. Duração não divulgada.", ko: "2025년 12월 합류했다. 계약 기간은 비공개다." }, contractTier: "press" },
   { slug: "seo-jin-seok", name: { en: "Seo Jin-seok", ko: "서진석" }, group: "mf", contract: UNKNOWN, contractTier: "unknown" },
@@ -228,6 +228,15 @@ export const PEOPLE: TrackedPerson[] = [
           en: "Down from 25, below the frozen 20. On December 23 a YouTube rumour show was relayed on FM Korea as saying Euller will stay, and Daejeon fans wrote that their club's pursuit had failed and it was looking for a replacement. The two claims point the same way and come from opposite sides, but neither is in the press and the club has said nothing, so not lower.",
           pt: "Cai de 25, abaixo dos 20 congelados. Em 23 de dezembro um programa de rumores no YouTube foi reproduzido no FM Korea dizendo que Euller fica, e torcedores do Daejeon escreveram que o clube desistiu e procura um substituto. As duas versões apontam na mesma direção e vêm de lados opostos, mas nenhuma saiu na imprensa e o clube não disse nada, então não cai mais.",
           ko: "25%에서 내려 동결 수치 20%보다 낮췄다. 12월 23일 FM코리아에 에울레르가 잔류한다는 유튜브 이적설 방송 내용이 올라왔고, 대전 팬들은 구단이 영입에 실패해 대체 선수를 찾는다고 적었다. 서로 다른 쪽에서 같은 방향을 가리키지만 언론 보도도 구단 발표도 없어 더 내리지는 않았다.",
+        },
+      },
+      {
+        date: "2026-12-28",
+        probability: 12,
+        note: {
+          en: "Down from 15. A second rumour show (summarised on FM Korea, December 28) says Seoul will keep him and he will stay, and that Daejeon have given up. The same show correctly called Kim Joo-sung's move a day before it was announced. Still no press report, so not lower.",
+          pt: "Cai de 15. Um segundo programa de rumores (resumido no FM Korea em 28 de dezembro) diz que o Seoul vai mantê-lo, que ele fica e que o Daejeon desistiu. O mesmo programa acertou a chegada de Kim Joo-sung um dia antes do anúncio. Ainda sem notícia na imprensa, então não cai mais.",
+          ko: "15%에서 내렸다. 두 번째 이적설 방송(12월 28일 FM코리아 정리)이 서울 이랜드는 그를 잡고 선수도 남으며 대전은 포기했다고 전했다. 같은 방송은 김주성 영입을 발표 하루 전에 맞혔다. 언론 보도는 아직 없어 더 내리지는 않았다.",
         },
       },
     ],
@@ -780,6 +789,62 @@ export const RUMOURS: Rumour[] = [
     tier: "press",
     status: "open",
   },
+  {
+    id: "r36",
+    subject: "kim-do-gyun",
+    date: "2026-12-28",
+    claim: {
+      en: "Successor: Seoul E-Land have chosen Kyoto Sanga coach Toda Mitsuhiro, 49, and are settling details; \"appointment is likely\". He would be the first Japanese head coach in K League history. Club staff interviewed several Japanese candidates in Japan.",
+      pt: "Sucessor: o Seoul E-Land escolheu Toda Mitsuhiro, 49 anos, auxiliar do Kyoto Sanga, e acerta os detalhes; \"a contratação é provável\". Seria o primeiro técnico japonês da história da K League. Dirigentes entrevistaram vários candidatos japoneses no Japão.",
+      ko: "후임: 서울 이랜드가 교토 상가 코치 도다 미츠히로(49)를 낙점하고 세부 사항을 조율 중이며 선임이 유력하다. K리그 최초의 일본인 감독이 된다. 구단 관계자들이 일본에서 일본인 후보 여러 명을 면접했다.",
+    },
+    source: "Sports Chosun (Park Chan-jun, Lee Hyun-seok), exclusive, via Daum",
+    url: "https://v.daum.net/v/20261228150027548",
+    tier: "press",
+    status: "open",
+  },
+  {
+    id: "r37",
+    subject: "kim-do-gyun",
+    date: "2026-12-29",
+    claim: {
+      en: "Successor: Toda Mitsuhiro will take the Seoul E-Land job; Kyoto, who still had him under contract, agreed to release him. His first job as a manager.",
+      pt: "Sucessor: Toda Mitsuhiro vai assumir o Seoul E-Land; o Kyoto, com quem ainda tinha contrato, concordou em liberá-lo. Seu primeiro trabalho como técnico principal.",
+      ko: "후임: 도다 미츠히로가 서울 이랜드 감독을 맡는다. 계약이 남아 있던 교토도 합의해 그를 보내기로 했다. 그의 첫 감독직이다.",
+    },
+    source: "Sponichi (Japan), via Yahoo Japan",
+    url: "https://news.yahoo.co.jp/articles/e6b7d3d95d7e2a0fd6456e7eb14dbafcaccebb9b",
+    tier: "press",
+    status: "open",
+  },
+  {
+    id: "r38",
+    subject: "euller",
+    date: "2026-12-28",
+    claim: {
+      en: "Seoul E-Land intend to keep Euller and he intends to stay; Daejeon tried hard but have given up.",
+      pt: "O Seoul E-Land quer manter Euller e ele quer ficar; o Daejeon se esforçou, mas desistiu.",
+      ko: "서울 이랜드는 에울레르를 잡으려 하고 선수도 남으려 한다. 대전은 공을 들였지만 포기했다.",
+    },
+    source: "FM Korea, summary of the 뽈리K YouTube rumour show",
+    url: "https://www.fmkorea.com/10698293659",
+    tier: "forum",
+    status: "open",
+  },
+  {
+    id: "r39",
+    subject: "park-chang-hwan",
+    date: "2026-12-28",
+    claim: {
+      en: "Jeju's signing of Park Chang-hwan is imminent via his release clause; personal terms are agreed.",
+      pt: "A contratação de Park Chang-hwan pelo Jeju é iminente, via multa rescisória; os termos pessoais estão acertados.",
+      ko: "제주의 박창환 영입이 임박했다. 바이아웃 조항을 통한 이적이고 개인 협상은 끝났다.",
+    },
+    source: "FM Korea, summary of the 뽈리K YouTube rumour show",
+    url: "https://www.fmkorea.com/10698293659",
+    tier: "forum",
+    status: "open",
+  },
 ];
 
 /** Current estimate: the latest dated update, else the frozen number. */
@@ -797,4 +862,4 @@ export function expectedDepartures() {
   return PEOPLE.filter((p) => p.group !== "staff" && p.group !== "away").reduce((sum, p) => sum + (FROZEN_FORECAST[p.slug] ?? 0) / 100, 0);
 }
 
-export const LAST_CHECKED = "2026-12-26";
+export const LAST_CHECKED = "2026-12-30";
