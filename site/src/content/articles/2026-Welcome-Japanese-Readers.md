@@ -3,7 +3,7 @@ title: "Welcome to Our Japanese Readers: What the Digest Is and How to Read It"
 description: "Many readers in Japan are meeting Seoul E-Land for the first time through Toda Mitsuhiro's appointment. What this site offers, what to read first, how to treat our forecasts and rumors, and how to watch from Japan."
 date: 2026-12-30
 series: "Feature"
-order: 27
+order: 25
 tags: [seoul-eland, feature, welcome, japan, how-to-read, toda-mitsuhiro]
 art: "/assets/articles/art/guide-seoul-e-land-fc-explained.webp"
 artAlt: "Sticker-style illustration of Euller and Park Jae-yong as tour guides in front of a giant fold-out map with a stadium, a subway train, a park, apartment towers, a trophy and a leopard."
@@ -66,11 +66,11 @@ South Korea and Japan share a time zone. When a page says 19:30 KST, kickoff is 
 
 The calendars differ. The J.League moved to an autumn-to-spring season in 2026, while the K League starts in spring and ends in autumn. When the J.League is nearing its finish, K League 2 is in its early rounds.
 
-For live matches, start with [K LEAGUE TV](https://tv.kleague.com/en-int/page/home), the league's official international stream. According to [an August 2025 report by Sports Seoul's Japanese edition](https://sportsseoulweb.jp/sports_topic/id=80621), every K League 1 and K League 2 match can be watched live and free in Japan, and the league's international rights partnership has been extended through 2027. Terms can change, so check the official site before the season starts. Our [guide to watching from abroad](/guides/how-to-watch-k-league-2-abroad) has more.
+For live matches, start with [K LEAGUE TV](https://tv.kleague.com/en-int/page/home), the league's official international stream. [Sports Seoul's Japanese edition](https://sportsseoulweb.jp/sports_topic/id=80621) reported in August 2023 that the league had extended its international rights partnership through 2027, and that every K League 1 and K League 2 match can be watched live and free in Japan. Terms can change, so check the official site before the season starts. Our [guide to watching from abroad](/guides/how-to-watch-k-league-2-abroad) has more.
 
 ## What is not in Japanese yet
 
-The email newsletter is available only in English, Portuguese and Korean for now. Some of the games cannot be played in Japanese.
+The newsletter sign-up form is in Japanese, but the confirmation email and the newsletter itself arrive in English. The games are not available in Japanese, so those links open the English versions.
 
 ## If you find a mistake
 

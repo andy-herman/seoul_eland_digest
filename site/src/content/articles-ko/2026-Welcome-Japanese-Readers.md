@@ -3,7 +3,7 @@ title: "일본 독자 여러분, 환영합니다: 서울 이랜드 다이제스�
 description: "도다 미츠히로 감독 선임으로 서울 이랜드를 처음 알게 된 일본 독자를 위한 안내입니다. 이 사이트에서 읽을 수 있는 것, 먼저 읽을 기사, 예측과 이적설을 보는 법, 일본에서 경기를 보는 법을 정리했습니다."
 date: 2026-12-30
 series: "Feature"
-order: 27
+order: 25
 tags: [seoul-eland, feature, welcome, japan, how-to-read, toda-mitsuhiro]
 art: "/assets/articles/art/guide-seoul-e-land-fc-explained.webp"
 artAlt: "커다란 접이식 지도 앞에서 안내원으로 나선 에울레르와 박재용의 스티커풍 일러스트. 지도에는 경기장, 지하철, 공원, 아파트 단지, 트로피, 표범이 그려져 있다."
@@ -66,11 +66,11 @@ Seoul E-Land Digest는 K리그2 서울 이랜드 FC를 한 경기씩 따라가�
 
 시즌 시기는 다릅니다. J리그는 2026년 추춘제로 바뀌었고 K리그는 봄에 개막해 가을에 끝납니다. J리그가 막바지에 접어들 때 K리그2는 시즌 초반입니다.
 
-중계는 K리그의 해외 팬용 공식 플랫폼 [K LEAGUE TV](https://tv.kleague.com/en-int/page/home)를 먼저 확인해 주십시오. [스포츠서울 일본어판의 2025년 8월 기사](https://sportsseoulweb.jp/sports_topic/id=80621)에 따르면 일본에서는 K리그1과 K리그2 전 경기를 무료 생중계로 볼 수 있고, 해외 중계권 계약은 2027년까지 연장됐습니다. 조건은 바뀔 수 있으니 개막 전에 공식 사이트에서 다시 확인해 주십시오. 자세한 내용은 [해외 시청 가이드](/ko/guides/how-to-watch-k-league-2-abroad)에 있습니다.
+중계는 K리그의 해외 팬용 공식 플랫폼 [K LEAGUE TV](https://tv.kleague.com/en-int/page/home)를 먼저 확인해 주십시오. [스포츠서울 일본어판](https://sportsseoulweb.jp/sports_topic/id=80621)은 2023년 8월 K리그가 해외 중계권 계약을 2027년까지 연장했으며, 일본에서는 K리그1과 K리그2 전 경기를 무료 생중계로 볼 수 있다고 전했습니다. 조건은 바뀔 수 있으니 개막 전에 공식 사이트에서 다시 확인해 주십시오. 자세한 내용은 [해외 시청 가이드](/ko/guides/how-to-watch-k-league-2-abroad)에 있습니다.
 
 ## 아직 일본어로 이용할 수 없는 것
 
-이메일 구독은 현재 영어, 포르투갈어, 한국어로만 제공합니다. 게임 가운데도 일본어로 할 수 없는 것이 있습니다.
+구독 신청 양식은 일본어로 되어 있지만 확인 메일과 뉴스레터는 영어로 발송됩니다. 게임은 일본어를 지원하지 않아 영어판으로 연결됩니다.
 
 ## 잘못된 곳을 찾으셨다면
 

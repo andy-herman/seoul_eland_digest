@@ -3,7 +3,7 @@ title: "Bem-vindos, leitores do Japão: o que é o Digest e como lê-lo"
 description: "Muitos leitores no Japão estão conhecendo o Seoul E-Land agora, com a chegada de Toda Mitsuhiro. O que o site oferece, por onde começar, como interpretar nossas previsões e os rumores, e como assistir aos jogos no Japão."
 date: 2026-12-30
 series: "Especial"
-order: 27
+order: 25
 tags: [seoul-eland, feature, welcome, japan, how-to-read, toda-mitsuhiro]
 art: "/assets/articles/art/guide-seoul-e-land-fc-explained.webp"
 artAlt: "Ilustração em estilo de figurinha de Euller e Park Jae-yong como guias turísticos diante de um mapa gigante com estádio, metrô, parque, prédios, um troféu e um leopardo."
@@ -66,11 +66,11 @@ A Coreia do Sul e o Japão têm o mesmo fuso horário. Quando uma página diz 19
 
 Os calendários são diferentes. A J.League passou em 2026 a jogar do outono à primavera do hemisfério norte, enquanto a K League começa na primavera e termina no outono. Quando a J.League se aproxima do fim, a K League 2 está nas primeiras rodadas.
 
-Para ver os jogos ao vivo, comece pela [K LEAGUE TV](https://tv.kleague.com/en-int/page/home), a transmissão internacional oficial da liga. Segundo [reportagem de agosto de 2025 da edição japonesa do Sports Seoul](https://sportsseoulweb.jp/sports_topic/id=80621), todos os jogos da K League 1 e da K League 2 podem ser vistos ao vivo e de graça no Japão, e a parceria de direitos internacionais da liga foi estendida até 2027. As condições podem mudar, por isso confira o site oficial antes do início da temporada. Há mais detalhes no nosso [guia para assistir de fora da Coreia](/guides/how-to-watch-k-league-2-abroad) (em inglês).
+Para ver os jogos ao vivo, comece pela [K LEAGUE TV](https://tv.kleague.com/en-int/page/home), a transmissão internacional oficial da liga. A [edição japonesa do Sports Seoul](https://sportsseoulweb.jp/sports_topic/id=80621) informou em agosto de 2023 que a liga estendeu até 2027 sua parceria de direitos internacionais e que todos os jogos da K League 1 e da K League 2 podem ser vistos ao vivo e de graça no Japão. As condições podem mudar, por isso confira o site oficial antes do início da temporada. Há mais detalhes no nosso [guia para assistir de fora da Coreia](/guides/how-to-watch-k-league-2-abroad) (em inglês).
 
 ## O que ainda não está em japonês
 
-Por enquanto, a newsletter por e-mail existe apenas em inglês, português e coreano. Alguns dos jogos também não podem ser jogados em japonês.
+O formulário da newsletter está em japonês, mas o e-mail de confirmação e a própria newsletter chegam em inglês. Os jogos não têm versão em japonês, e os links abrem a versão em inglês.
 
 ## Se você encontrar um erro
 
