@@ -76,3 +76,13 @@ O único argumento estrutural para buscar fora é uma nova regra de registro. A 
 ## Como vamos avaliar
 
 Estas probabilidades estão congeladas em 15 de dezembro e serão avaliadas no [Rastreador de Transferências](/pt/transfers) quando o clube anunciar o nome. Novos nomes entram no registro de rumores com fonte e data, e são riscados quando se provarem falsos.
+
+## Avaliação, 30 de dezembro
+
+O Seoul E-Land contratou **Toda Mitsuhiro**, auxiliar do Kyoto Sanga, em 30 de dezembro, com Sakoi Shinya como auxiliar ([nossa matéria](/pt/articles/2026-toda-mitsuhiro-seoul-e-land-coach)). Ele não estava nesta lista. Comparado com os números congelados acima:
+
+- **Estrangeiro ou coreano: acertamos.** Demos 65% a um técnico estrangeiro. Pontuação de Brier de 0,12, em que 0 é perfeito e 0,25 equivale a cara ou coroa.
+- **O nome: erramos.** Nenhum dos onze técnicos citados ficou com o cargo. Rui Quinta foi para o Busan, e nenhum veículo voltou a ligar Nam Ki-il ao Seoul depois de 15 de dezembro.
+- **A faixa: acertamos, mas sem mérito especial.** Toda caiu nos nossos 27% para "um técnico estrangeiro fora desta lista", que mencionava outro japonês e era o maior número individual que publicamos. Considerando os treze resultados possíveis, a previsão tem pontuação de Brier de 0,60, melhor que os 0,92 de dar a mesma chance a todos. Mas acertar uma faixa ampla é fácil, então contamos isso como acerto parcial, não como acerto.
+
+A lição para a próxima vez: lemos bem os sinais do clube (estrangeiro primeiro, japonês em consideração), mas procuramos nomes entre técnicos já conhecidos na Coreia. O clube foi ao Japão e entrevistou gente de quem ninguém aqui falava.

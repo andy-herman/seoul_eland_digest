@@ -133,9 +133,9 @@ export const PEOPLE: TrackedPerson[] = [
       result: "left",
       date: "2026-12-15",
       note: {
-        en: "Contract, which ran to the end of 2026, not renewed by mutual agreement. The club is looking for a successor.",
-        pt: "Contrato, que ia até o fim de 2026, não renovado em comum acordo. O clube procura um sucessor.",
-        ko: "2026시즌 종료로 만료된 계약을 상호 합의로 연장하지 않았다. 구단은 후임 감독을 찾고 있다.",
+        en: "Contract, which ran to the end of 2026, not renewed by mutual agreement. Succeeded by Toda Mitsuhiro on December 30.",
+        pt: "Contrato, que ia até o fim de 2026, não renovado em comum acordo. Sucedido por Toda Mitsuhiro em 30 de dezembro.",
+        ko: "2026시즌 종료로 만료된 계약을 상호 합의로 연장하지 않았다. 12월 30일 도다 미츠히로가 후임으로 선임됐다.",
       },
       url: "http://www.hansbiz.co.kr/news/articleView.html?idxno=894141",
     },
@@ -545,7 +545,16 @@ export const RUMOURS: Rumour[] = [
     source: "Sports Chosun (via FM Korea)",
     url: "https://www.fmkorea.com/10658669597",
     tier: "press",
-    status: "open",
+    status: "confirmed",
+    resolution: {
+      date: "2026-12-30",
+      note: {
+        en: "Seoul E-Land appointed a foreign coach, Japan's Toda Mitsuhiro, on December 30.",
+        pt: "O Seoul E-Land contratou um técnico estrangeiro, o japonês Toda Mitsuhiro, em 30 de dezembro.",
+        ko: "서울 이랜드는 12월 30일 외국인 감독인 일본의 도다 미츠히로를 선임했다.",
+      },
+      url: "https://v.daum.net/v/20261230121253365",
+    },
   },
   {
     id: "r18",
@@ -559,7 +568,16 @@ export const RUMOURS: Rumour[] = [
     source: "Sports Chosun (via FM Korea)",
     url: "https://www.fmkorea.com/10659013152",
     tier: "press",
-    status: "open",
+    status: "confirmed",
+    resolution: {
+      date: "2026-12-30",
+      note: {
+        en: "Both halves came true: the club appointed Japan's Toda Mitsuhiro on December 30, before the January 6 camp.",
+        pt: "As duas partes se confirmaram: o clube contratou o japonês Toda Mitsuhiro em 30 de dezembro, antes da pré-temporada de 6 de janeiro.",
+        ko: "두 내용 모두 맞았다. 구단은 1월 6일 전지훈련 전인 12월 30일 일본인 도다 미츠히로를 선임했다.",
+      },
+      url: "https://v.daum.net/v/20261230121253365",
+    },
   },
   {
     id: "r19",
@@ -573,7 +591,16 @@ export const RUMOURS: Rumour[] = [
     source: "FM Korea, domestic football board (fan post)",
     url: "https://www.fmkorea.com/10658698206",
     tier: "forum",
-    status: "open",
+    status: "debunked",
+    resolution: {
+      date: "2026-12-30",
+      note: {
+        en: "Quinta was appointed by Busan on December 29; Seoul E-Land chose Toda Mitsuhiro.",
+        pt: "Quinta foi contratado pelo Busan em 29 de dezembro; o Seoul E-Land escolheu Toda Mitsuhiro.",
+        ko: "퀸타는 12월 29일 부산 감독이 됐고, 서울 이랜드는 도다 미츠히로를 택했다.",
+      },
+      url: "https://v.daum.net/v/20261230121253365",
+    },
   },
   {
     id: "r20",
@@ -587,7 +614,16 @@ export const RUMOURS: Rumour[] = [
     source: "FM Korea, domestic football board (fan comment)",
     url: "https://www.fmkorea.com/10659030158",
     tier: "forum",
-    status: "open",
+    status: "debunked",
+    resolution: {
+      date: "2026-12-30",
+      note: {
+        en: "The Japanese coach was Toda Mitsuhiro, not Watanabe.",
+        pt: "O técnico japonês foi Toda Mitsuhiro, não Watanabe.",
+        ko: "일본인 감독은 와타나베가 아니라 도다 미츠히로였다.",
+      },
+      url: "https://v.daum.net/v/20261230121253365",
+    },
   },
   {
     id: "r21",
@@ -644,7 +680,16 @@ export const RUMOURS: Rumour[] = [
     source: "FM Korea, domestic football rumour tab (anonymous post)",
     url: "https://www.fmkorea.com/10664742679",
     tier: "forum",
-    status: "open",
+    status: "debunked",
+    resolution: {
+      date: "2026-12-30",
+      note: {
+        en: "The readers' answer, Lee Min-sung, was wrong; the club appointed Toda Mitsuhiro. The \"Japan\" clue fits the outcome better than the reading did.",
+        pt: "A resposta dos leitores, Lee Min-sung, estava errada; o clube contratou Toda Mitsuhiro. A pista \"Japão\" combina mais com o resultado do que com a leitura.",
+        ko: "독자들이 내놓은 답인 이민성은 틀렸다. 구단은 도다 미츠히로를 선임했다. '일본'이라는 힌트는 독자들의 풀이보다 실제 결과에 더 잘 맞는다.",
+      },
+      url: "https://v.daum.net/v/20261230121253365",
+    },
   },
   {
     id: "r26",
@@ -715,7 +760,16 @@ export const RUMOURS: Rumour[] = [
     source: "FM Korea, domestic football rumour tab (poster cites \"a friend of a friend at E-Land Sports\")",
     url: "https://www.fmkorea.com/10657864731",
     tier: "forum",
-    status: "open",
+    status: "debunked",
+    resolution: {
+      date: "2026-12-30",
+      note: {
+        en: "Toda Mitsuhiro has never been a manager, let alone won promotion; the guesses (Nam Ki-il, Lee Min-sung) were wrong.",
+        pt: "Toda Mitsuhiro nunca foi técnico principal, muito menos conquistou acesso; os palpites (Nam Ki-il, Lee Min-sung) estavam errados.",
+        ko: "도다 미츠히로는 감독 경력도 승격 경험도 없다. 독자들의 추측(남기일, 이민성)은 틀렸다.",
+      },
+      url: "https://v.daum.net/v/20261230121253365",
+    },
   },
   {
     id: "r31",
@@ -787,7 +841,16 @@ export const RUMOURS: Rumour[] = [
     source: "Seoul Economic Daily (Dec 26) and other press round-ups; Goal Korea (Dec 24) on Busan",
     url: "https://v.daum.net/v/20261226063203493",
     tier: "press",
-    status: "open",
+    status: "confirmed",
+    resolution: {
+      date: "2026-12-30",
+      note: {
+        en: "Both clubs hired foreign coaches: Busan appointed Quinta on December 29, Seoul E-Land Toda Mitsuhiro on December 30.",
+        pt: "Os dois clubes contrataram estrangeiros: o Busan anunciou Quinta em 29 de dezembro, o Seoul E-Land anunciou Toda Mitsuhiro em 30 de dezembro.",
+        ko: "두 구단 모두 외국인 감독을 뽑았다. 부산은 12월 29일 퀸타를, 서울 이랜드는 12월 30일 도다 미츠히로를 선임했다.",
+      },
+      url: "https://v.daum.net/v/20261230121253365",
+    },
   },
   {
     id: "r36",
@@ -801,7 +864,16 @@ export const RUMOURS: Rumour[] = [
     source: "Sports Chosun (Park Chan-jun, Lee Hyun-seok), exclusive, via Daum",
     url: "https://v.daum.net/v/20261228150027548",
     tier: "press",
-    status: "open",
+    status: "confirmed",
+    resolution: {
+      date: "2026-12-30",
+      note: {
+        en: "Official on December 30: Toda Mitsuhiro is the club's ninth head coach, with Sakoi Shinya as assistant.",
+        pt: "Oficial em 30 de dezembro: Toda Mitsuhiro é o nono técnico do clube, com Sakoi Shinya como auxiliar.",
+        ko: "12월 30일 공식 발표. 도다 미츠히로가 제9대 감독이 됐고 사코이 신야 코치가 함께한다.",
+      },
+      url: "https://v.daum.net/v/20261230121253365",
+    },
   },
   {
     id: "r37",
@@ -815,7 +887,16 @@ export const RUMOURS: Rumour[] = [
     source: "Sponichi (Japan), via Yahoo Japan",
     url: "https://news.yahoo.co.jp/articles/e6b7d3d95d7e2a0fd6456e7eb14dbafcaccebb9b",
     tier: "press",
-    status: "open",
+    status: "confirmed",
+    resolution: {
+      date: "2026-12-30",
+      note: {
+        en: "Official on December 30: Toda Mitsuhiro is the club's ninth head coach, with Sakoi Shinya as assistant.",
+        pt: "Oficial em 30 de dezembro: Toda Mitsuhiro é o nono técnico do clube, com Sakoi Shinya como auxiliar.",
+        ko: "12월 30일 공식 발표. 도다 미츠히로가 제9대 감독이 됐고 사코이 신야 코치가 함께한다.",
+      },
+      url: "https://v.daum.net/v/20261230121253365",
+    },
   },
   {
     id: "r38",

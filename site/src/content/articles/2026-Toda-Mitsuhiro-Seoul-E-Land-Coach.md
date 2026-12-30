@@ -1,6 +1,6 @@
 ---
-title: "Toda Mitsuhiro and the Japanese Gamble: Seoul E-Land's Coach Search Nears Its End"
-description: "Sports Chosun says Seoul E-Land are close to appointing Kyoto Sanga coach Toda Mitsuhiro, which would make him the first Japanese head coach in K League history. Who he is, how solid the reporting is, what it means for our frozen odds, and the rest of the week in K League 2."
+title: "Toda Mitsuhiro and the Japanese Gamble: Seoul E-Land Appoint the K League's First Japanese Head Coach"
+description: "Seoul E-Land have appointed Toda Mitsuhiro, the first Japanese head coach in K League history, with Sakoi Shinya as his assistant. Who they are, how the reporting held up, how our frozen odds scored, and the rest of the week in K League 2."
 date: 2026-12-30
 series: "Feature"
 order: 26
@@ -13,6 +13,21 @@ artAlt: "Kawasaki Frontale players and staff in light-blue winners' shirts and s
   <img src="/assets/articles/art/2026-toda-mitsuhiro-seoul-e-land-coach.webp" alt="Kawasaki Frontale players and staff in light-blue winners' shirts and scarves gather on the pitch after the 2023 Emperor's Cup final, one player wrapped in a Brazilian flag." width="1600" height="1067" loading="eager" />
   <figcaption>Kawasaki Frontale celebrate the 2023 Emperor's Cup at Japan's National Stadium. Toda Mitsuhiro was one of the club's coaches that season. <span class="fig-credit">Photo: RuinDig/Yuki Uchida, <a href="https://commons.wikimedia.org/wiki/File:JFA-Japan-Football-Emperorscup-Final--2023-12-09_6686.jpg">Wikimedia Commons</a>, CC BY 4.0, cropped</span></figcaption>
 </figure>
+
+## Update, December 30 (official)
+
+**It is official, and both jobs are filled.** Seoul E-Land announced on December 30 that Toda Mitsuhiro is the club's ninth head coach. He is the first Japanese head coach in K League history and Seoul's second foreign one, after Martin Rennie, the club's first coach in 2015. One assistant comes with him: **Sakoi Shinya**, a former defender who played alongside Toda at FC Tokyo ([SPOTV News via Daum](https://v.daum.net/v/20261230121253365), [Sports Chosun via Daum](https://v.daum.net/v/20261230120906260)).
+
+- **Who Sakoi is.** He was a coach, then head coach (in Japan, the chief assistant), at Sanfrecce Hiroshima from 2018 to 2025. In that time Hiroshima finished second in J1 twice and won the League Cup twice. He spent 2026 on the staff at Yokohama F. Marinos. The club presents him as the defensive specialist alongside Toda's attacking brief. Some outlets call him Yokohama's former head coach, but the club's own wording says only that he coached there.
+- **The rest of the bench.** The club says existing coaches, An Seong-nam among them, stay on. That answers one of our questions below. This is one Japanese assistant, not a whole Japanese staff, so the cost under the 2028 cap stays small.
+- **What the club stressed.** Attacking play and work with forwards. Kawasaki scored 88 league goals in Toda's first season there (2020), and Yamada Shin went from 4 J1 goals in 2023 to 19 in 2024 with Toda's individual coaching. Club staff interviewed candidates in Japan before choosing him.
+- **What Toda said.** In the club's statement he called the move an honour and an exciting new challenge, and said he would respect the club's philosophy.
+- **What is still missing.** The announcement gave no contract length, the detail we called the key signal below.
+- **Next.** Winter training camp starts in Chiang Mai, Thailand, on January 6.
+
+Our December 28 read, about 90% that Toda would get the job, was right. We have now [graded the frozen December 15 odds](/articles/2026-next-head-coach-candidates). The 65% on a foreign coach was correct. But Toda sat in our 27% "unnamed foreign coach" bucket, and none of the eleven coaches we named got the job. On the [transfer tracker](/transfers), the two Toda reports and the earlier foreign-coach reports are now marked confirmed. The Rui Quinta, Watanabe Susumu, Lee Min-sung and "promotion specialist" guesses are struck through.
+
+The article below is as published on the morning of December 30, apart from the coaching table.
 
 Two weeks after Kim Do-gyun left, Seoul E-Land's search has a name. On December 28 Sports Chosun reported that the club has settled on **Toda Mitsuhiro**, 49, a first-team coach at Kyoto Sanga, and is working through the details. "Appointment is likely," a source told the paper ([Sports Chosun via Daum](https://v.daum.net/v/20261228150027548)). The next day Japan's Sponichi went further: Toda will take the job, and Kyoto, who still had him under contract, have agreed to let him go ([Sponichi via Yahoo Japan](https://news.yahoo.co.jp/articles/e6b7d3d95d7e2a0fd6456e7eb14dbafcaccebb9b)).
 
@@ -85,7 +100,7 @@ The appointment, if it comes, deserves a critical welcome, not just an excited o
 | Jeonnam | Júnior Rocha (official, Dec 14) |
 | Chungbuk Cheongju | Arthur Diles (official, Dec 21) |
 | Busan | **Rui Quinta (official, Dec 29)**, after Jo Sung-hwan was let go ([via Daum](https://v.daum.net/v/20261229190922102)) |
-| Seoul E-Land | **Toda Mitsuhiro (reported, likely)** |
+| Seoul E-Land | **Toda Mitsuhiro (official, Dec 30)**, with assistant Sakoi Shinya |
 | Gyeongnam | Vacant; open recruitment closing, with a smaller budget |
 | Paju | Nus retained |
 
