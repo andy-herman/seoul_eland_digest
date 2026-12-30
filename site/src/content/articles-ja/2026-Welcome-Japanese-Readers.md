@@ -3,7 +3,7 @@ title: "日本の読者の皆さまへ：Seoul E-Land Digestへようこそ"
 description: "戸田光洋監督の就任で、ソウルイーランドFCを初めて知った方も多いと思います。このサイトで読めるもの、最初に読む記事、予想や移籍情報の見方、日本からの試合の見方をまとめました。"
 date: 2026-12-30
 series: "Feature"
-order: 27
+order: 25
 tags: [seoul-eland, feature, welcome, japan, how-to-read, toda-mitsuhiro]
 art: "/assets/articles/art/guide-seoul-e-land-fc-explained.webp"
 artAlt: "巨大な折りたたみ地図の前でガイド役を務めるエウレルとパク・ジェヨンのステッカー風イラスト。地図にはスタジアム、地下鉄、公園、マンション群、トロフィー、ヒョウが描かれている。"
