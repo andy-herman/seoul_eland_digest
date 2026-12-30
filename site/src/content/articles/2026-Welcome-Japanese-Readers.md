@@ -70,7 +70,7 @@ For live matches, start with [K LEAGUE TV](https://tv.kleague.com/en-int/page/ho
 
 ## What is not in Japanese yet
 
-The newsletter sign-up form is in Japanese, but the confirmation email and the newsletter itself arrive in English. The games are not available in Japanese, so those links open the English versions.
+The newsletter sign-up form and the confirmation email are in Japanese, but the newsletter itself is in English for now. The games are not available in Japanese, so those links open the English versions.
 
 ## If you find a mistake
 

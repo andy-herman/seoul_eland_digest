@@ -70,7 +70,7 @@ Para ver os jogos ao vivo, comece pela [K LEAGUE TV](https://tv.kleague.com/en-i
 
 ## O que ainda não está em japonês
 
-O formulário da newsletter está em japonês, mas o e-mail de confirmação e a própria newsletter chegam em inglês. Os jogos não têm versão em japonês, e os links abrem a versão em inglês.
+O formulário da newsletter e o e-mail de confirmação estão em japonês, mas a própria newsletter, por enquanto, chega em inglês. Os jogos não têm versão em japonês, e os links abrem a versão em inglês.
 
 ## Se você encontrar um erro
 
