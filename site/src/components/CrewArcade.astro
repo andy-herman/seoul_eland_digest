@@ -8,7 +8,9 @@ import { games, reward, stages, type Game } from "../crew/rounds";
 import squad from "../h2h/squad.json";
 
 interface Props { game: Game; locale: Locale }
-const { game, locale } = Astro.props;
+// There is no Japanese arcade (/ja/play); a Japanese caller gets the English game.
+const locale = Astro.props.locale === "ja" ? "en" : Astro.props.locale;
+const { game } = Astro.props;
 const g = entries[locale][game], shared = text(locale), t = words(locale);
 const idx = games.indexOf(game);
 const play = `${localePrefix[locale]}/play`;

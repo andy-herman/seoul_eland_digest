@@ -11,9 +11,11 @@ import type { Locale } from "../lib/i18n";
 import { allFixtures } from "../data/matches";
 import { ledgerRowForRound, wholePercents } from "../lib/forecastLedger";
 import { koTeam } from "../lib/teamNamesKo";
+import { jaTeam } from "../lib/teamNamesJa";
+import { japanesePlayerName } from "../lib/playerLocalisation";
 import { fixtures as leagueFixtures } from "../data/matches";
 import { matchRatings, ratingNamesKo } from "../data/matchRatings";
-import { matchGoals, goalNamesKo, minuteValue, type GoalRow } from "../data/matchGoals";
+import { matchGoals, goalNamesKo, goalNamesJa, minuteValue, type GoalRow } from "../data/matchGoals";
 
 interface Props {
   locale?: Locale;
@@ -141,6 +143,41 @@ const T = {
     stats: "경기 기록",
     statNames: ["점유율", "슈팅", "유효슈팅", "코너킥"],
   },
+  ja: {
+    title: "試合データ",
+    said: "試合前の予測",
+    happened: "実際の結果",
+    out: { W: "ソウルイーランドの勝利", D: "引き分け", L: "ソウルイーランドの敗戦" } as Record<O, string>,
+    letter: { W: "勝", D: "分", L: "敗" } as Record<O, string>,
+    seg: { W: "勝", D: "分", L: "敗" } as Record<O, string>,
+    wdl: (w: number, d: number, l: number) => `${w}勝${d}分${l}敗`,
+    pts: (p: number) => `勝ち点${p}`,
+    ninety: "90分間のスコアで判定",
+    ledger: "予測の全成績",
+    form: "直近5試合",
+    formAria: "直近5試合の結果（古い順）",
+    record: "リーグ戦成績",
+    finalRecord: "リーグ戦最終成績",
+    recSub: (n: number) => `${n}試合`,
+    jump: "目次",
+    goals: "得点",
+    noGoals: "得点なし",
+    seoul: "ソウルイーランド",
+    assist: "アシスト",
+    kind: { pen: "PK", fk: "FK", og: "オウンゴール" },
+    unnamed: "得点者不明",
+    nth: (n: number) => `リーグ戦今季${n}点目`,
+    scorers: "チーム内得点ランキング",
+    scorersFinal: "チーム内得点ランキング（最終）",
+    et: "延長",
+    timeAria: "得点時間",
+    ratings: "選手採点",
+    ratingsSrc: "Kリーグ公式採点（10点満点）",
+    mom: "マン・オブ・ザ・マッチ",
+    momShort: "MOM",
+    stats: "スタッツ",
+    statNames: ["ボール支配率", "シュート", "枠内シュート", "CK"],
+  },
 }[locale];
 
 const outcomeOf = (r: string | undefined): O | undefined => {
@@ -185,12 +222,21 @@ const arcs = pct
     })
   : [];
 // Graded on 90 minutes when a match went to extra time, so show that score here.
-const teamShort = (name: string) => (locale === "ko" ? koTeam(name, "short") : name.replace(/\s+(FC|IPark|Bluewings|Samsung)$/i, (m) => (/samsung|bluewings/i.test(m) ? " Samsung" : "")).trim());
+const teamShort = (name: string) => (locale === "ja" ? jaTeam(name, "short") : locale === "ko" ? koTeam(name, "short") : name.replace(/\s+(FC|IPark|Bluewings|Samsung)$/i, (m) => (/samsung|bluewings/i.test(m) ? " Samsung" : "")).trim());
 
 // Goals, from the published reports (data/matchGoals.ts), with each Seoul
 // scorer's running league count and the club's league scoring list after
 // this match. A playoff page shows the finished league list.
-const nameOf = (n: string) => (locale === "ko" ? goalNamesKo[n] ?? n : n);
+// Japanese: the glossary katakana when known, otherwise the English spelling (never Hangul).
+const jaName = (n: string) => {
+  const direct = japanesePlayerName(n);
+  if (direct !== n) return direct;
+  if (goalNamesJa[n]) return goalNamesJa[n];
+  const viaKorean = goalNamesKo[n] ?? ratingNamesKo[n];
+  const fromKorean = viaKorean ? japanesePlayerName(viaKorean) : viaKorean;
+  return fromKorean && fromKorean !== viaKorean ? fromKorean : n;
+};
+const nameOf = (n: string) => (locale === "ja" ? jaName(n) : locale === "ko" ? goalNamesKo[n] ?? n : n);
 const hasGoalData = Object.prototype.hasOwnProperty.call(matchGoals, round);
 const goals: GoalRow[] = matchGoals[round] ?? [];
 const nthHere: number[] = [];
@@ -213,7 +259,7 @@ const xOf = (min: string) => 2 + (Math.min(minuteValue(min) ?? 0, span + 1) / (s
 const ticks = extraTime ? [0, 45, 90, 105, 120] : [0, 45, 90];
 // Official ratings, man of the match and team stats (data/matchRatings.ts).
 const rt = matchRatings[round];
-const rName = (n: string) => (locale === "ko" ? ratingNamesKo[n] ?? goalNamesKo[n] ?? n : n);
+const rName = (n: string) => (locale === "ja" ? jaName(n) : locale === "ko" ? ratingNamesKo[n] ?? goalNamesKo[n] ?? n : n);
 const band = (v: number) => (v >= 8 ? "r-top" : v >= 7 ? "r-good" : v >= 6 ? "r-mid" : "r-low");
 const statRows = rt
   ? [rt.stats.possession, rt.stats.shots, rt.stats.onTarget, rt.stats.corners].map((pair, i) => ({ name: T.statNames[i], s: pair[0], o: pair[1], pct: i === 0 }))
@@ -544,7 +590,7 @@ const goalAria = goals.map((g) => `${g[1] ? `${g[1]}′ ` : ""}${goalWho(g)} (${
     color: #fff;
     font-variant-numeric: lining-nums tabular-nums;
   }
-  :global(:lang(ko)) .season-wdl { font-family: var(--font-sans); font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+  :global(:lang(ko)) .season-wdl, :global(:lang(ja)) .season-wdl { font-family: var(--font-sans); font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
   .season-sub { margin-top: 0.5rem; display: flex; gap: 0.5rem; align-items: baseline; font-size: 0.82rem; color: #a8aec9; }
   .season-sub strong { color: var(--color-gold-light); font-weight: 800; }
   /* On a phone the block is full width: figures on the left, points and
@@ -554,7 +600,7 @@ const goalAria = goals.map((g) => `${g[1] ? `${g[1]}′ ` : ""}${goalWho(g)} (${
     .season-row .season-wdl { margin-top: 0; }
     .season-sub { margin-top: 0; flex-direction: column; align-items: flex-end; gap: 0.15rem; text-align: right; }
     .season-sub strong { font-family: var(--font-news); font-size: 1.6rem; font-weight: 600; line-height: 1; }
-    :global(:lang(ko)) .season-sub strong { font-family: var(--font-sans); font-size: 1.35rem; font-weight: 800; }
+    :global(:lang(ko)) .season-sub strong, :global(:lang(ja)) .season-sub strong { font-family: var(--font-sans); font-size: 1.35rem; font-weight: 800; }
   }
 
   /* Form: five stones on a thread, each with the opponent under it; this match the big one. */

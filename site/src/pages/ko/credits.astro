@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import TranslateButton from "../../components/TranslateButton.astro";
+import JapaneseButton from "../../components/JapaneseButton.astro";
 import { withBase } from "../../lib/paths";
 
 const CONTACT_EMAIL = "hello@seoulelanddigest.com";
@@ -23,6 +24,7 @@ const UPDATED = "2026년 10월 13일";
         <div class="mt-6 flex flex-wrap gap-2">
           <TranslateButton href="/credits" code="EN" label="영어" ariaLabel="Read the credits and disclaimer in English" hreflang="en" />
           <TranslateButton href="/pt/credits" code="PT" label="포르투갈어" ariaLabel="Ler os créditos e o aviso legal em português" hreflang="pt-BR" />
+          <JapaneseButton />
         </div>
       </div>
     </header>

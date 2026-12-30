@@ -27,6 +27,13 @@ artAlt: "Kawasaki Frontale players and staff in light-blue winners' shirts and s
 
 Our December 28 read, about 90% that Toda would get the job, was right. We have now [graded the frozen December 15 odds](/articles/2026-next-head-coach-candidates). The 65% on a foreign coach was correct. But Toda sat in our 27% "unnamed foreign coach" bucket, and none of the eleven coaches we named got the job. On the [transfer tracker](/transfers), the two Toda reports and the earlier foreign-coach reports are now marked confirmed. The Rui Quinta, Watanabe Susumu, Lee Min-sung and "promotion specialist" guesses are struck through.
 
+## Update, December 30, afternoon (licensing)
+
+**Paju lose their licence; Gimpo keep theirs.** The league's club licensing committee met for about an hour from 3 p.m. KST and cancelled Paju Frontier's licence for 2027 ([Footballist via Daum](https://v.daum.net/v/20261230162906526)). Its chair, Lee Seok-myung, gave three reasons: about 840 million won in player wages and allowances unpaid from October to December; repayment plans the club did not carry out; and a 2027 budget of 6.6 billion won that relied on the city for 4.8 billion, about 73%, after the city council cut that money in full on December 18. The committee also said it wanted Paju's players free to find new clubs and the other clubs able to plan the season. Gimpo kept their licence after promising measures against a repeat of the embezzlement case, with further steps possible depending on the court and the audit.
+
+- **What it means.** K League 2 drops from 15 clubs to 14 for 2027, and the league must now rework a format it had not yet announced.
+- **For Seoul.** One fewer opponent, and a squad of Paju players who now need clubs. Paju finished 11th in 2026, so few of them are obvious upgrades, but the committee's point about players' freedom to move means they can sign elsewhere before camp.
+
 The article below is as published on the morning of December 30, apart from the coaching table.
 
 Two weeks after Kim Do-gyun left, Seoul E-Land's search has a name. On December 28 Sports Chosun reported that the club has settled on **Toda Mitsuhiro**, 49, a first-team coach at Kyoto Sanga, and is working through the details. "Appointment is likely," a source told the paper ([Sports Chosun via Daum](https://v.daum.net/v/20261228150027548)). The next day Japan's Sponichi went further: Toda will take the job, and Kyoto, who still had him under contract, have agreed to let him go ([Sponichi via Yahoo Japan](https://news.yahoo.co.jp/articles/e6b7d3d95d7e2a0fd6456e7eb14dbafcaccebb9b)).
@@ -102,7 +109,7 @@ The appointment, if it comes, deserves a critical welcome, not just an excited o
 | Busan | **Rui Quinta (official, Dec 29)**, after Jo Sung-hwan was let go ([via Daum](https://v.daum.net/v/20261229190922102)) |
 | Seoul E-Land | **Toda Mitsuhiro (official, Dec 30)**, with assistant Sakoi Shinya |
 | Gyeongnam | Vacant; open recruitment closing, with a smaller budget |
-| Paju | Nus retained |
+| Paju | Licence cancelled for 2027 (Dec 30) |
 
 - **Licensing day for Paju and Gimpo.** The league's club licensing committee meets at 3 p.m. KST today, December 30, to decide whether Paju (unpaid wages) and Gimpo (an external audit that left out an embezzlement case) can play in 2027. A club refused a licence cannot take part next season, although that is not the same as being dissolved ([News1 via Daum](https://v.daum.net/v/20261230062221629)). The rumour show says Paju applied for a league loan last week to cover wages. If either club is refused, K League 2 shrinks from 15 clubs, and the 2027 format, still undecided, changes with it.
 - **Gwangju sack the coach who beat Seoul.** Seventeen days after Gwangju beat Seoul 3-2 on aggregate to stay in K League 1, the club dismissed head coach Lee Jung-kyu and its technical director on December 29, a day after the city's mayor raised the possibility of dissolving the club. Lee was Seoul E-Land's chief assistant before joining Gwangju ([via Daum](https://v.daum.net/v/20261229191523186)).

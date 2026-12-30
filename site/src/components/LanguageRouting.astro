@@ -2,10 +2,10 @@
 // Sends first-time readers who land on the English homepage to the edition in
 // their language, decided by country (Vercel's IP geolocation, via /api/geo)
 // with the browser language as a check:
-//   - Korea -> /ko, Brazil or Portugal -> /pt; a browser whose first language
+//   - Korea -> /ko, Japan -> /ja, Brazil or Portugal -> /pt; a browser whose first language
 //     is English keeps English (an expat in Seoul), and one whose first language
 //     is the other edition's goes there (a Brazilian fan in Seoul gets /pt);
-//   - anywhere else, a browser whose first language is Korean or Portuguese
+//   - anywhere else, a browser whose first language is Korean, Japanese or Portuguese
 //     goes to that edition.
 // Guard rails, so search engines and returning readers are never bounced:
 //   - only on "/" and only when arriving from outside the site (direct, search,
@@ -16,7 +16,7 @@
 //     hreflang/x-default stay the source of truth for search engines;
 //   - the result is remembered in localStorage ("sed-lang"), so the lookup
 //     runs once; any language button (a[hreflang]) updates that choice;
-//   - after an automatic switch, /ko and /pt show a one-line notice with a
+//   - after an automatic switch, /ko, /ja and /pt show a one-line notice with a
 //     "Read in English" link that sets the choice back to English.
 import { withBase } from "../lib/paths";
 import type { Locale } from "../lib/i18n";
@@ -34,7 +34,7 @@ const config = {
   locale,
   isHome,
   geoUrl: withBase("/api/geo"),
-  homes: { en: withBase("/"), pt: withBase("/pt"), ko: withBase("/ko") },
+  homes: { en: withBase("/"), pt: withBase("/pt"), ko: withBase("/ko"), ja: withBase("/ja") },
 };
 ---
 
@@ -50,7 +50,7 @@ const config = {
       var link = event.target && event.target.closest ? event.target.closest("a[hreflang]") : null;
       if (!link) return;
       var lang = (link.getAttribute("hreflang") || "").slice(0, 2).toLowerCase();
-      if (lang === "en" || lang === "pt" || lang === "ko") {
+      if (lang === "en" || lang === "pt" || lang === "ko" || lang === "ja") {
         try { store.setItem(KEY, lang); } catch (e) {}
       }
     });
@@ -64,6 +64,8 @@ const config = {
       if (from !== config.locale) return;
       var text = config.locale === "ko"
         ? { msg: "접속 지역과 브라우저 언어에 맞춰 한국어판으로 연결했습니다.", close: "닫기" }
+        : config.locale === "ja"
+        ? { msg: "お住まいの地域とブラウザの言語設定に合わせて日本語版を表示しています。", close: "閉じる" }
         : { msg: "Abrimos a edição em português com base na sua região e no idioma do navegador.", close: "Fechar" };
       var show = function () {
         var bar = document.createElement("div");
@@ -102,7 +104,7 @@ const config = {
     if (/[?&]lang=en\b/.test(location.search)) { try { store.setItem(KEY, "en"); } catch (e) {} return; }
 
     var go = function (lang, auto) {
-      if (lang !== "ko" && lang !== "pt") return;
+      if (lang !== "ko" && lang !== "pt" && lang !== "ja") return;
       try { store.setItem(KEY, lang); } catch (e) {}
       if (auto) { try { sessionStorage.setItem(AUTO, lang); } catch (e) {} }
       location.replace(config.homes[lang] + location.hash);
@@ -115,9 +117,10 @@ const config = {
     var first = String(langs[0] || "").slice(0, 2).toLowerCase();
     var decide = function (country) {
       var pick = null;
-      if (country === "KR") pick = first === "en" ? null : first === "pt" ? "pt" : "ko";
-      else if (country === "BR" || country === "PT") pick = first === "en" ? null : first === "ko" ? "ko" : "pt";
-      else if (first === "ko" || first === "pt") pick = first;
+      if (country === "KR") pick = first === "en" ? null : first === "pt" || first === "ja" ? first : "ko";
+      else if (country === "JP") pick = first === "en" ? null : first === "pt" || first === "ko" ? first : "ja";
+      else if (country === "BR" || country === "PT") pick = first === "en" ? null : first === "ko" || first === "ja" ? first : "pt";
+      else if (first === "ko" || first === "pt" || first === "ja") pick = first;
       if (pick) go(pick, true);
       else { try { store.setItem(KEY, "en"); } catch (e) {} }
     };

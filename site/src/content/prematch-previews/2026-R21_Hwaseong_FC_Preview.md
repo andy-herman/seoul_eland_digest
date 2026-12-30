@@ -123,7 +123,7 @@ Then watch the hour mark and the substitutions. Seoul's bench has produced goals
 
 ## Forecast vs the Market
 
-The model read is honest about the venue and the opponent's form: 29% Seoul win, 27% draw, 44% Hwaseong win, with an expected-goals center around Hwaseong 1.5, Seoul 1.2. Hwaseong have won three in a row, just scored five, sit a point above Seoul, and beat this opponent earlier in the season with a system built to frustrate exactly this kind of side.
+The model read is honest about the venue and the opponent's form: 29% Seoul win, 27% draw, 44% Hwaseong win, with an expected-goals center around Hwaseong 1.5, Seoul 1.2. Hwaseong have won three in a row, just scored five, sit only two points behind Seoul, and beat this opponent earlier in the season with a system built to frustrate exactly this kind of side.
 
 The case for Seoul is momentum of a different kind. They just won at the ground where the K League 1 leaders were beaten, they have no midweek fixture while Hwaseong keep playing, and the 4-2-3-1 they used at Busan is a materially better fit against counter-attackers than the shape that lost in April. A draw would be a reasonable week's work across two away trips at second and third; a win would be genuinely significant.
 

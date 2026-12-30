@@ -5,7 +5,7 @@
 // reads each built page's own meta tags (title, description, date, language),
 // draws a 1200x630 card in the Broadsheet style and writes it to that exact
 // path. Reading the built HTML means the card always matches what the page
-// says, in English, Portuguese and Korean, with no second list of articles to
+// says, in English, Portuguese, Korean and Japanese, with no second list of articles to
 // keep in step.
 //
 // Text is turned into vector paths by satori, so the PNG does not depend on
@@ -26,11 +26,11 @@ const MUTED = "#5d5f66";
 const ACCENT = "#b4472b";
 
 const KICKERS = {
-  rounds: { en: "Match report", pt: "Relatório da partida", ko: "경기 리뷰" },
-  previews: { en: "Match preview", pt: "Prévia da partida", ko: "경기 프리뷰" },
-  articles: { en: "Analysis", pt: "Análise", ko: "분석" },
-  guides: { en: "Guide", pt: "Guia", ko: "가이드" },
-  "korean-cup": { en: "Korean Cup", pt: "Copa da Coreia", ko: "코리아컵" },
+  rounds: { en: "Match report", pt: "Relatório da partida", ko: "경기 리뷰", ja: "試合レビュー" },
+  previews: { en: "Match preview", pt: "Prévia da partida", ko: "경기 프리뷰", ja: "試合プレビュー" },
+  articles: { en: "Analysis", pt: "Análise", ko: "분석", ja: "分析" },
+  guides: { en: "Guide", pt: "Guia", ko: "가이드", ja: "ガイド" },
+  "korean-cup": { en: "Korean Cup", pt: "Copa da Coreia", ko: "코리아컵", ja: "コリアカップ" },
 };
 const MONTHS = {
   en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -59,6 +59,7 @@ function formatDate(iso, locale) {
   const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
   if (!y || !m || !d) return "";
   if (locale === "ko") return `${y}년 ${m}월 ${d}일`;
+  if (locale === "ja") return `${y}年${m}月${d}日`;
   if (locale === "pt") return `${d} ${MONTHS.pt[m - 1]} ${y}`;
   return `${MONTHS.en[m - 1]} ${d}, ${y}`;
 }
@@ -74,9 +75,13 @@ export function splitTitle(title, section) {
   return { headline, kicker: rest.join(": ") };
 }
 
+// Korean and Japanese are set with full-width glyphs and need the CJK sizes,
+// no uppercase or letter spacing, and line breaks only between words.
+const isCjk = (locale) => locale === "ko" || locale === "ja";
+
 function headlineSize(text, locale) {
   const n = [...text].length;
-  if (locale === "ko") return n <= 18 ? 76 : n <= 30 ? 64 : n <= 48 ? 54 : 46;
+  if (isCjk(locale)) return n <= 18 ? 76 : n <= 30 ? 64 : n <= 48 ? 54 : 46;
   return n <= 36 ? 80 : n <= 60 ? 68 : n <= 95 ? 56 : 48;
 }
 
@@ -93,13 +98,14 @@ const keepHyphens = (text) => text.replace(/([\p{L}\p{N}])-(?=[\p{L}\p{N}])/gu, 
 // word with an ellipsis.
 export function trimDek(dek, headline, locale = "en") {
   if (!dek) return undefined;
-  const limit = locale === "ko" ? 92 : 150;
-  const sentences = dek.match(/[^.!?]+[.!?]+(?:\s+|$)|[^.!?]+$/g) ?? [];
+  // Japanese has no spaces between words, so a line holds fewer characters.
+  const limit = locale === "ja" ? 64 : locale === "ko" ? 92 : 150;
+  const sentences = dek.match(/[^.!?。！？]+[.!?。！？]+(?:\s+|$)|[^.!?。！？]+$/g) ?? [];
   const first = sentences[0] ?? "";
   if (first.includes(headline) || /20\d\d/.test(first)) sentences.shift();
   let out = "";
   for (const sentence of sentences) {
-    const complete = /[.!?]\s*$/.test(sentence) && !/…\s*$/.test(sentence);
+    const complete = /[.!?。！？]\s*$/.test(sentence) && !/…\s*$/.test(sentence);
     if (complete && (out + sentence).length <= limit) {
       out += sentence;
       continue;
@@ -107,24 +113,24 @@ export function trimDek(dek, headline, locale = "en") {
     if (!out) {
       const words = sentence.replace(/…\s*$/, "").trim().slice(0, limit);
       const cut = words.lastIndexOf(" ");
-      out = `${(cut > 30 ? words.slice(0, cut) : words).replace(/[,;:]$/, "")}…`;
+      out = `${(cut > 30 ? words.slice(0, cut) : words).replace(/[,;:、]$/, "")}…`;
     }
     break;
   }
   out = out.trim();
-  return out.length >= 30 ? out : undefined;
+  return out.length >= (locale === "ja" ? 20 : 30) ? out : undefined;
 }
 
 export function cardTree({ headline: rawHeadline, kicker, dek: rawDek, date, locale, mark, crests }) {
   const headline = keepHyphens(rawHeadline);
   const trimmed = trimDek(rawDek, rawHeadline, locale);
   const dek = trimmed && keepHyphens(trimmed);
-  const serif = locale === "ko" ? "Gowun Batang" : "Newsreader";
+  const serif = locale === "ko" ? "Gowun Batang" : locale === "ja" ? "Noto Serif JP" : "Newsreader";
   const size = headlineSize(headline, locale);
-  const showDek = dek && [...headline].length <= (locale === "ko" ? 30 : 60);
+  const showDek = dek && [...headline].length <= (isCjk(locale) ? 30 : 60);
   // Satori sizes boxes without subtracting padding, so the margins are laid out
   // as an explicit inner frame instead.
-  return el("div", { width: W, height: H, display: "flex", background: PAPER, fontFamily: "Pretendard" }, [
+  return el("div", { width: W, height: H, display: "flex", background: PAPER, fontFamily: locale === "ja" ? "Pretendard, Noto Serif JP" : "Pretendard" }, [
     el(
     "div",
     { width: W - 140, height: H - 106, marginLeft: 70, marginTop: 56, display: "flex", flexDirection: "column" },
@@ -132,7 +138,7 @@ export function cardTree({ headline: rawHeadline, kicker, dek: rawDek, date, loc
       el("div", { display: "flex", width: "100%", alignItems: "flex-start", justifyContent: "space-between" }, [
         el(
           "div",
-          { display: "flex", color: ACCENT, fontSize: 24, letterSpacing: locale === "ko" ? 0 : 3, textTransform: locale === "ko" ? "none" : "uppercase", maxWidth: crests ? 820 : 900 },
+          { display: "flex", color: ACCENT, fontSize: 24, letterSpacing: isCjk(locale) ? 0 : 3, textTransform: isCjk(locale) ? "none" : "uppercase", maxWidth: crests ? 820 : 900 },
           kicker,
         ),
         crests
@@ -149,13 +155,13 @@ export function cardTree({ headline: rawHeadline, kicker, dek: rawDek, date, loc
       ]),
       el(
         "div",
-        { display: "flex", marginTop: 22, fontFamily: `${serif}, Gowun Batang, Pretendard`, fontWeight: 600, fontSize: size, lineHeight: 1.06, letterSpacing: locale === "ko" ? -1 : -1.5, color: INK, maxWidth: 1040, wordBreak: locale === "ko" ? "keep-all" : "normal" },
+        { display: "flex", marginTop: 22, fontFamily: `${serif}, Gowun Batang, Pretendard, Noto Serif JP`, fontWeight: 600, fontSize: size, lineHeight: 1.06, letterSpacing: isCjk(locale) ? -1 : -1.5, color: INK, maxWidth: 1040, wordBreak: isCjk(locale) ? "keep-all" : "normal" },
         headline,
       ),
       showDek
         ? el(
             "div",
-            { display: "block", marginTop: 22, fontFamily: `${serif}, Gowun Batang, Pretendard`, fontWeight: 600, fontSize: 30, lineHeight: 1.35, color: "#33353c", maxWidth: 1000, lineClamp: 2, wordBreak: locale === "ko" ? "keep-all" : "normal" },
+            { display: "block", marginTop: 22, fontFamily: `${serif}, Gowun Batang, Pretendard, Noto Serif JP`, fontWeight: 600, fontSize: 30, lineHeight: 1.35, color: "#33353c", maxWidth: 1000, lineClamp: 2, wordBreak: isCjk(locale) ? "keep-all" : "normal" },
             dek,
           )
         : el("div", { display: "flex" }, ""),
@@ -178,6 +184,7 @@ async function loadAssets(root) {
     { name: "Newsreader", data: await font("Newsreader-Bold.ttf"), weight: 700, style: "normal" },
     { name: "Gowun Batang", data: await font("GowunBatang-Bold.ttf"), weight: 600, style: "normal" },
     { name: "Pretendard", data: await font("Pretendard-Bold.ttf"), weight: 400, style: "normal" },
+    { name: "Noto Serif JP", data: await font("NotoSerifJP-Bold.ttf"), weight: 600, style: "normal", lang: "ja-JP" },
   ];
   const markPng = await sharp(join(root, "../brand/leopard-stencil-navy-1024.png")).resize(128, 128).png().toBuffer();
   return { fonts, mark: `data:image/png;base64,${markPng.toString("base64")}` };
@@ -239,7 +246,7 @@ export default function shareCards({ base = "/" } = {}) {
           if (!relative) continue;
           const locale = (html.match(/<html lang="([a-z]{2})/)?.[1] ?? "en").replace(/[^a-z]/g, "");
           const pagePath = relative.replace(/^\/og/, "").replace(/\.png$/, "");
-          const section = pagePath.replace(/^\/(pt|ko)\//, "/").split("/")[1];
+          const section = pagePath.replace(/^\/(pt|ko|ja)\//, "/").split("/")[1];
           const { headline, kicker } = splitTitle(meta(html, "property", "og:title") ?? "", section);
           const crestPaths = meta(html, "name", "share-crests")?.split("|");
           const crests = crestPaths?.length === 2 ? await Promise.all(crestPaths.map((p) => crestData(root, p))) : undefined;

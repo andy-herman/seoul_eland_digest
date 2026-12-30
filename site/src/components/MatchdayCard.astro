@@ -16,6 +16,8 @@ import { getTeamInitials, getTeamLogo } from "../lib/teamLogos";
 import { withBase } from "../lib/paths";
 import { type Locale } from "../lib/i18n";
 import { koTeam, stadiumKo } from "../lib/teamNamesKo";
+import { jaTeam, stadiumJa } from "../lib/teamNamesJa";
+import { localizedHref } from "../lib/localizedRoutes";
 import { enTeam, matchDate, roundText, scoreLine, digestLede } from "../lib/matchMeta";
 import { getPreMatchPreviewForRound } from "../lib/prematchPreviews";
 import { ledgerRowForRound, wholePercents, BRIER_BASELINE } from "../lib/forecastLedger";
@@ -93,18 +95,47 @@ const T = {
     home: "홈",
     away: "원정",
   },
+  ja: {
+    next: "次の試合",
+    result: "試合終了",
+    kickoff: "キックオフ",
+    kst: "",
+    yourTime: "",
+    watch: "中継",
+    watchGuide: "海外からの視聴方法",
+    forecast: "予測モデルの見立て（90分間）",
+    win: "ソウルイーランド",
+    draw: "引き分け",
+    preview: "プレビューを読む",
+    report: "試合レビューを読む",
+    reportSoon: "試合レビューは近日公開",
+    started: "試合開始。結果は試合終了後に反映する。",
+    graded: (b: string) => `予測スコア ${b}（低いほど正確。3つの結果に3分の1ずつ賭けると${BRIER_BASELINE.toFixed(2)}）`,
+    ledger: "予測の成績",
+    home: "ホーム",
+    away: "アウェー",
+  },
 }[locale];
 
-const teamLabel = (name: string) => (locale === "ko" ? koTeam(name, "short") : enTeam(name));
-const stadiumLabel = (name: string) => (locale === "ko" ? stadiumKo(name) : name);
+const teamLabel = (name: string) =>
+  locale === "ja" ? (name.startsWith("Seoul E-Land") ? "ソウルイーランド" : jaTeam(name, "short")) : locale === "ko" ? koTeam(name, "short") : enTeam(name);
+const stadiumLabel = (name: string) => (locale === "ja" ? stadiumJa(name) : locale === "ko" ? stadiumKo(name) : name);
 const koDate = (date: string, time: string) => {
   const d = new Date(`${date}T12:00:00Z`);
   const wd = d.toLocaleDateString("ko-KR", { weekday: "short", timeZone: "UTC" });
   return `${date.replaceAll("-", ".")} (${wd}) ${time}`;
 };
+// Korea and Japan share UTC+9, so the Japanese card states the one kickoff time for both.
 const dateLine = (date: string, time: string) =>
-  locale === "ko" ? koDate(date, time) : `${matchDate(date, locale, true)} · ${time} ${T.kst}`.trim();
-const watchHref = withBase(locale === "ko" ? "/ko/guides/how-to-watch-k-league-2-abroad" : "/guides/how-to-watch-k-league-2-abroad");
+  locale === "ja"
+    ? `${matchDate(date, "ja", true)} ${time}（日本時間・韓国時間）`
+    : locale === "ko" ? koDate(date, time) : `${matchDate(date, locale, true)} · ${time} ${T.kst}`.trim();
+const WATCH_GUIDE = "/guides/how-to-watch-k-league-2-abroad";
+const jaWatchHref = locale === "ja" ? await localizedHref(WATCH_GUIDE, "ja") : undefined;
+const watchHref = withBase(
+  locale === "ja" ? jaWatchHref ?? WATCH_GUIDE : locale === "ko" ? "/ko/guides/how-to-watch-k-league-2-abroad" : WATCH_GUIDE,
+);
+const watchGuideLabel = locale === "ja" && !jaWatchHref ? `${T.watchGuide}（英語）` : T.watchGuide;
 
 // Pre-match state.
 const nextPreview = next ? getPreMatchPreviewForRound(next.round, locale) : undefined;
@@ -113,7 +144,7 @@ const nextPercents = nextLedger ? wholePercents(nextLedger.probs) : undefined;
 const nextBroadcast = next ? BROADCASTS[next.round]?.[locale] : undefined;
 
 // Post-match state.
-const digestCollection = locale === "en" ? "digests" : locale === "pt" ? "digestsPt" : "digestsKo";
+const digestCollection = locale === "en" ? "digests" : locale === "pt" ? "digestsPt" : locale === "ja" ? "digestsJa" : "digestsKo";
 const digests = await safeGetCollection(digestCollection);
 const lastDigest = last ? digests.find((d) => d.data.round === last.round) : undefined;
 const lastHref = lastDigest ? withBase(`${prefix}/rounds/${lastDigest.id.replace(/\.md$/, "")}`) : undefined;
@@ -150,8 +181,8 @@ const homeAway = (venue: string, opponent: string) =>
       </div>
       <dl class="md-facts">
         <div><dt>{T.kickoff}</dt><dd>{dateLine(next.date, next.time)}<span class="md-local" data-local-time={nextKick} data-label={T.yourTime}></span></dd></div>
-        <div><dt>{locale === "ko" ? "경기장" : locale === "pt" ? "Estádio" : "Venue"}</dt><dd>{stadiumLabel(next.stadium)}</dd></div>
-        <div><dt>{T.watch}</dt><dd>{nextBroadcast && <span>{nextBroadcast}. </span>}<a href={watchHref}>{T.watchGuide}</a></dd></div>
+        <div><dt>{locale === "ja" ? "会場" : locale === "ko" ? "경기장" : locale === "pt" ? "Estádio" : "Venue"}</dt><dd>{stadiumLabel(next.stadium)}</dd></div>
+        <div><dt>{T.watch}</dt><dd>{nextBroadcast && <span>{nextBroadcast}. </span>}<a href={watchHref}>{watchGuideLabel}</a></dd></div>
       </dl>
       <p class="md-started" hidden>{T.started}</p>
       {nextPercents && (
@@ -201,7 +232,7 @@ const homeAway = (venue: string, opponent: string) =>
     }
     const locale = card.dataset.locale;
     const local = card.querySelector<HTMLElement>("[data-local-time]");
-    if (local && Number.isFinite(nextKick) && locale !== "ko") {
+    if (local && Number.isFinite(nextKick) && locale !== "ko" && locale !== "ja") {
       const when = new Date(nextKick);
       const opts: Intl.DateTimeFormatOptions =
         locale === "pt"
@@ -227,7 +258,7 @@ const homeAway = (venue: string, opponent: string) =>
   }
   @media (min-width: 640px) { .matchday-card { padding: 1.5rem; } }
   .md-kicker { color: var(--color-gold-light); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-  :global(:lang(ko)) .md-kicker { letter-spacing: normal; }
+  :global(:lang(ko)) .md-kicker, :global(:lang(ja)) .md-kicker { letter-spacing: normal; }
   .md-teams { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; margin: 1rem 0; }
   .md-team { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; flex: 1; text-align: center; font-weight: 800; font-size: 0.95rem; }
   .md-team img, .md-initials { width: 56px; height: 56px; border-radius: 999px; background: #fff; padding: 6px; object-fit: contain; }

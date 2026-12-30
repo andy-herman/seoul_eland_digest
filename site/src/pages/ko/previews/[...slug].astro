@@ -3,6 +3,7 @@ import { matchCrests } from "../../../lib/teamLogos";
 import { showDek } from "../../../lib/articleDek";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
+import JapaneseButton from "../../../components/JapaneseButton.astro";
 import { withBase } from "../../../lib/paths";
 import MatchLinks from "../../../components/MatchLinks.astro";
 import ArticleEnd from "../../../components/ArticleEnd.astro";
@@ -78,6 +79,7 @@ const pageDescription = matchPreview ? previewDescription(preview.data, preview.
         {hasPortuguese && (
           <TranslateButton href={`/pt/previews/${preview.slug}`} code="PT" label="포르투갈어" ariaLabel="포르투갈어로 읽기" />
         )}
+        <JapaneseButton ariaLabel="일본어판 보기" />
       </div>
     </header>
 

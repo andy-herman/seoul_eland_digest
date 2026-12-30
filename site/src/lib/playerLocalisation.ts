@@ -178,3 +178,81 @@ const KOREAN_PLAYER_NAME_ALIASES: Record<string, string> = {
 export function koreanPlayerName(englishName: string) {
   return KOREAN_PLAYER_NAME_ALIASES[englishName] ?? KOREAN_PLAYER_NAMES_BY_ENGLISH[englishName] ?? englishName;
 }
+
+// Japanese edition: Korean players in katakana with a middle dot, foreign
+// players by the short name Korean and Japanese media use. Keep in step with
+// prompts/japanese_glossary.json.
+const JAPANESE_PLAYER_NAMES_BY_KOREAN: Record<string, string> = {
+  민성준: "ミン・ソンジュン",
+  박재환: "パク・ジェファン",
+  강민재: "カン・ミンジェ",
+  박진영: "パク・ジニョン",
+  오스마르: "オスマル",
+  백지웅: "ペク・ジウン",
+  에울레르: "エウレル",
+  김현: "キム・ヒョン",
+  아이데일: "アイルデール",
+  까리우스: "カリウス",
+  변경준: "ピョン・ギョンジュン",
+  오인표: "オ・インピョ",
+  강현제: "カン・ヒョンジェ",
+  강영석: "カン・ヨンソク",
+  박재용: "パク・ジェヨン",
+  최랑: "チェ・ラン",
+  엄예훈: "オム・イェフン",
+  김주환: "キム・ジュファン",
+  김오규: "キム・オギュ",
+  서진석: "ソ・ジンソク",
+  조준현: "チョ・ジュンヒョン",
+  배서준: "ペ・ソジュン",
+  윤석주: "ユン・ソクジュ",
+  양승민: "ヤン・スンミン",
+  박선우: "パク・ソヌ",
+  정연원: "チョン・ヨンウォン",
+  김현우: "キム・ヒョヌ",
+  박창환: "パク・チャンファン",
+  황재윤: "ファン・ジェユン",
+  손혁찬: "ソン・ヒョクチャン",
+  이주혁: "イ・ジュヒョク",
+  안주완: "アン・ジュワン",
+  김태산: "キム・テサン",
+  배진우: "ペ・ジヌ",
+  제랄데스: "ジェラウデス",
+  가브리엘: "ガブリエウ",
+  김우빈: "キム・ウビン",
+  카이오: "カイオ",
+  홍석준: "ホン・ソクジュン",
+  김민규: "キム・ミンギュ",
+};
+
+/** Japanese display name for a player, from the English or the Korean name. */
+export function japanesePlayerName(name: string) {
+  return JAPANESE_PLAYER_NAMES_BY_KOREAN[koreanPlayerName(name)] ?? JAPANESE_PLAYER_NAMES_BY_KOREAN[name] ?? name;
+}
+
+const JAPANESE_POSITIONS: Record<string, string> = {
+  GK: "GK",
+  DF: "DF",
+  MF: "MF",
+  FW: "FW",
+  AM: "FW",
+  OT: "コーチングスタッフ",
+};
+
+const JAPANESE_NATIONALITIES: Record<string, string> = {
+  대한민국: "韓国",
+  스페인: "スペイン",
+  브라질: "ブラジル",
+  호주: "オーストラリア",
+  포르투갈: "ポルトガル",
+};
+
+export function getJapaneseNationality(nationality: string | null) {
+  if (!nationality) return "-";
+  return JAPANESE_NATIONALITIES[nationality] ?? nationality;
+}
+
+export function getJapanesePosition(position: string | null) {
+  if (!position) return "選手";
+  return JAPANESE_POSITIONS[position] ?? position;
+}

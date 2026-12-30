@@ -1,13 +1,15 @@
 ---
 import { withBase } from "../lib/paths";
 import { koTeam } from "../lib/teamNamesKo";
+import { jaTeam } from "../lib/teamNamesJa";
 
 interface Props {
-  locale?: "en" | "pt" | "ko";
+  locale?: "en" | "pt" | "ko" | "ja";
 }
 const { locale = "en" } = Astro.props;
 const isPt = locale === "pt";
 const isKo = locale === "ko";
+const isJa = locale === "ja";
 
 type Tier = "K1" | "K2" | "K3" | "K4";
 interface Club {
@@ -79,7 +81,26 @@ const giants: Club[] = [
   { name: "Gangwon FC", tier: "K1", kcode: "K21" },
 ];
 
-const t = isKo
+const t = isJa
+  ? {
+      r2: "2回戦 全組み合わせ",
+      r2date: "2026年7月15日、32チーム、16試合",
+      our: "ソウルイーランド 延長2-4で敗退",
+      r3: "3回戦、Kリーグ1勢が登場",
+      r3date: "2026年7月29日、Kリーグ1の8クラブが参戦",
+      r3note: "7月29日に開催。釜山アイパークは九徳でFCソウルを2-0で破り、ベスト16に進んだ。ソウルイーランドはすでに2回戦でK3の蔚山市民に敗れ、姿を消していた。",
+      r16: "ラウンド16、強豪が登場",
+      r16date: "2026年8月19日、AFCチャンピオンズリーグエリート出場の4クラブがシード",
+      qf: "準々決勝",
+      qfdate: "2027年5月19日、組み合わせを再抽選",
+      sf: "準決勝",
+      sfdate: "2027年5月26日",
+      fn: "決勝",
+      fndate: "2027年6月5日、一発勝負",
+      reward: "優勝クラブにはAFCチャンピオンズリーグ2の出場権が与えられる",
+      caption: "2026-27 ハナ銀行コリアカップのトーナメント表。16試合のうち6試合は下部リーグのクラブが、残る10試合はKリーグ2のクラブがホームで戦う。",
+    }
+  : isKo
   ? {
       r2: "2라운드 전체 대진",
       r2date: "2026년 7월 15일 · 32팀, 16경기",
@@ -141,8 +162,9 @@ function tierLabel(tier: Tier) {
 }
 
 function clubName(club: Club) {
-  return isKo ? koTeam(club.name) : club.name;
+  return isJa ? jaTeam(club.name) : isKo ? koTeam(club.name) : club.name;
 }
+const crestAlt = (name: string) => (isJa ? `${name}のエンブレム` : `${name} crest`);
 ---
 
 <section class="kc-bracket not-prose" aria-label={t.caption}>
@@ -164,7 +186,7 @@ function clubName(club: Club) {
             return (
               <div class={`kc-team${club.seoul ? " kc-team-seoul" : ""}`}>
                 {src ? (
-                  <img class="kc-logo" src={src} alt={`${name} crest`} loading="lazy" width="28" height="28" />
+                  <img class="kc-logo" src={src} alt={crestAlt(name)} loading="lazy" width="28" height="28" />
                 ) : (
                   <span class="kc-logo kc-initials" aria-hidden="true">{initials(club.name)}</span>
                 )}
@@ -185,7 +207,7 @@ function clubName(club: Club) {
   <ul class="kc-crest-row">
     {r3Entrants.map((club) => (
       <li class="kc-crest-chip">
-        <img class="kc-logo" src={crest(club)} alt={`${clubName(club)} crest`} loading="lazy" width="24" height="24" />
+        <img class="kc-logo" src={crest(club)} alt={crestAlt(clubName(club))} loading="lazy" width="24" height="24" />
         <span>{clubName(club)}</span>
       </li>
     ))}
@@ -199,7 +221,7 @@ function clubName(club: Club) {
   <ul class="kc-crest-row">
     {giants.map((club) => (
       <li class="kc-crest-chip kc-crest-giant">
-        <img class="kc-logo" src={crest(club)} alt={`${clubName(club)} crest`} loading="lazy" width="24" height="24" />
+        <img class="kc-logo" src={crest(club)} alt={crestAlt(clubName(club))} loading="lazy" width="24" height="24" />
         <span>{clubName(club)}</span>
       </li>
     ))}

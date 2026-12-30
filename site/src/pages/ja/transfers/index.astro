@@ -1,0 +1,47 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import TransferTracker from "../../../components/TransferTracker.astro";
+import { withBase } from "../../../lib/paths";
+import { localizedHref } from "../../../lib/localizedRoutes";
+
+const trackerIntro = "/articles/2026-offseason-transfer-tracker";
+const trackerIntroJa = await localizedHref(trackerIntro, "ja");
+---
+
+<BaseLayout
+  title="移籍トラッカー: ソウルイーランドの移籍情報を出典と判定付きで"
+  description="ソウルイーランドの全選手と、クラブの公式発表からサポーター掲示板の匿名投稿まで見つけた移籍情報をすべて記録。出典の信頼度と、2027シーズン開幕前に退団する確率を固定して公開する。"
+  lang="ja"
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">移籍トラッカー・2026-27 冬</p>
+      <h1 class="mt-3 text-[2.2rem] font-black leading-none tracking-tight sm:text-6xl">誰が残り、誰が去るのか</h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        この冬ソウルイーランドをめぐる移籍情報を出典とともにすべて記録し、事実でないと分かれば取り消し線を引く。各選手の横には、2027シーズン第1節までにチームを離れる確率を載せた。
+      </p>
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/transfers" code="EN" label="英語" ariaLabel="移籍トラッカーの英語版を読む" hreflang="en" />
+        <TranslateButton href="/pt/transfers" code="PT" label="ポルトガル語" ariaLabel="移籍トラッカーのポルトガル語版を読む" hreflang="pt" />
+        <TranslateButton href="/ko/transfers" code="KO" label="韓国語" ariaLabel="移籍トラッカーの韓国語版を読む" hreflang="ko" />
+      </div>
+    </div>
+  </section>
+
+  <article class="editorial-shell preview-article mx-auto">
+    <TransferTracker locale="ja" />
+    <div class="ledger-method">
+      <h2>運用方法</h2>
+      <p>誰の発言であれ、見つけた日に記録する。サポーター掲示板の匿名投稿もクラブの公式発表と並べて載せるが、出典の信頼度を付けて区別する。記録したからといって信じているわけではない。真偽が明らかになれば「事実」か「事実ではない」と判定し、事実でなかった情報には取り消し線を引く。削除する項目はない。</p>
+      <p>確率は個々の移籍情報ではなく、契約状況、外国籍選手4人の出場枠、年齢、出場時間、監督の発言をもとに出した独自の推定値だ。根拠は<a href={withBase(trackerIntroJa ?? trackerIntro)}>トラッカー紹介記事</a>{trackerIntroJa ? "" : "(英語)"}にある。公開した日に固定し、2027シーズン第1節の後に採点する。試合予測を採点する<a href={withBase("/ja/forecasts")}>予測モデルの記録</a>と同じやり方だ。</p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .ledger-method { margin-top: 2rem; }
+  .ledger-method h2 { font-size: 1.25rem; font-weight: 800; color: var(--color-navy); margin-bottom: 0.5rem; }
+  .ledger-method p { margin: 0 0 0.85rem; font-size: 0.92rem; line-height: 1.65; color: var(--color-editorial-muted); }
+  .ledger-method a { color: var(--color-blue); font-weight: 650; }
+</style>

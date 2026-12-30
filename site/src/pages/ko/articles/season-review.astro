@@ -3,6 +3,7 @@ import PageArt from "../../../components/PageArt.astro";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SeasonReviewHub from "../../../components/SeasonReviewHub.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
+import JapaneseButton from "../../../components/JapaneseButton.astro";
 import { withBase } from "../../../lib/paths";
 ---
 
@@ -22,6 +23,7 @@ import { withBase } from "../../../lib/paths";
         <span class="metadata-chip">준플레이오프까지의 평가</span>
         <TranslateButton href="/articles/season-review" code="EN" label="영어" ariaLabel="영어판 보기" />
         <TranslateButton href="/pt/articles/season-review" code="PT" label="포르투갈어" ariaLabel="포르투갈어판 보기" />
+        <JapaneseButton ariaLabel="일본어판 보기" />
       </div>
     </div>
   </section>

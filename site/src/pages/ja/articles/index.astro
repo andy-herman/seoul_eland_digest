@@ -1,0 +1,76 @@
+---
+import { safeGetCollection } from "../../../lib/safeContent";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import { withBase } from "../../../lib/paths";
+import { partJa, seriesJa } from "../../../lib/i18n";
+
+const articles = (await safeGetCollection("articlesJa")).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime() || b.data.order - a.data.order,
+);
+
+const dateFormatter = new Intl.DateTimeFormat("ja-JP", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<BaseLayout
+  title="ソウルイーランド特集・コラム"
+  description="ソウルイーランドの選手別シーズン総括、昇格レースの分析、長めの特集記事をまとめた。"
+  lang="ja"
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">Seoul E-Land FC</p>
+      <h1 class="mt-3 text-[2.35rem] font-black uppercase leading-none tracking-tight sm:text-6xl">
+        特集・コラム
+      </h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        ソウルイーランドをじっくり読むためのページ。選手別の2026シーズン総括、昇格争いを追う「K1への道」、もっと広く掘り下げたい話をまとめた。
+      </p>
+      <p class="hero-meta-line mt-4 text-sm font-black uppercase tracking-[0.14em]" style="color: var(--color-gold-light);">
+        記事{articles.length}本
+      </p>
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/articles" code="EN" label="英語" ariaLabel="特集・コラムの英語版を読む" hreflang="en" />
+        <TranslateButton href="/pt/articles" code="PT" label="ポルトガル語" ariaLabel="特集・コラムのポルトガル語版を読む" hreflang="pt" />
+        <TranslateButton href="/ko/articles" code="KO" label="韓国語" ariaLabel="特集・コラムの韓国語版を読む" hreflang="ko" />
+      </div>
+    </div>
+  </section>
+
+  <a href={withBase("/ja/articles/season-review")} class="group mb-6 block rounded-2xl border p-5 no-underline transition duration-200 hover:-translate-y-0.5 sm:p-6" style="background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-blue) 100%); border-color: color-mix(in srgb, var(--color-gold) 40%, var(--color-rule));">
+    <p class="eyebrow">シーズン総括・2026</p>
+    <h2 class="mt-2 text-2xl font-black uppercase tracking-tight sm:text-3xl">採点で振り返る全選手</h2>
+    <p class="mt-2 max-w-2xl text-sm leading-6" style="color: var(--color-link);">リーグ戦10試合以上に出場した選手を1ページにまとめた。写真、背番号、公式のシーズン記録、総括の採点を一緒に見られる。</p>
+    <span class="mt-3 inline-block text-xs font-black uppercase tracking-[0.14em]" style="color: var(--color-gold-light);">全カードを見る →</span>
+  </a>
+
+  <section aria-label="特集・コラム" class="grid gap-4">
+    {articles.map((article) => (
+      <a
+        href={withBase(`/ja/articles/${article.id.replace(/\.md$/, "")}`)}
+        class="group block rounded-2xl border p-5 no-underline transition duration-200 hover:-translate-y-0.5 sm:p-6"
+        style="background: color-mix(in srgb, white 6%, transparent); border-color: color-mix(in srgb, var(--color-gold) 16%, var(--color-rule));"
+      >
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="metadata-chip">{seriesJa(article.data.series)}</span>
+          {article.data.part && <span class="metadata-chip">{partJa(article.data.part)}</span>}
+          <span class="metadata-chip">{dateFormatter.format(article.data.date)}</span>
+        </div>
+        <h2 class="mt-3 text-2xl font-black leading-tight tracking-tight transition-colors group-hover:text-white sm:text-3xl">
+          {article.data.title}
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm font-bold leading-6" style="color: var(--color-link);">
+          {article.data.description}
+        </p>
+        <p class="mt-4 text-sm font-black uppercase tracking-[0.14em]" style="color: var(--color-gold-light);">
+          読む →
+        </p>
+      </a>
+    ))}
+  </section>
+</BaseLayout>

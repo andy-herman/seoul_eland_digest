@@ -4,11 +4,11 @@ import { withBase } from "../lib/paths";
 interface Props {
   src: string;
   alt: string;
-  lang?: "en" | "pt" | "ko";
+  lang?: "en" | "pt" | "ko" | "ja";
 }
 
 const { src, alt, lang = "en" } = Astro.props;
-const credit = { en: "Illustration: Seoul E-Land Digest", pt: "Ilustração: Seoul E-Land Digest", ko: "일러스트: 서울 이랜드 다이제스트" }[lang];
+const credit = { en: "Illustration: Seoul E-Land Digest", pt: "Ilustração: Seoul E-Land Digest", ko: "일러스트: 서울 이랜드 다이제스트", ja: "イラスト：Seoul E-Land Digest" }[lang];
 ---
 
 <figure class="page-art mb-8 overflow-hidden rounded-2xl border sm:mb-10" style="border-color: var(--color-rule); background-color: var(--color-surface);">

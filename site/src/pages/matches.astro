@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import ResultBadge from "../components/ResultBadge.astro";
 import TranslateButton from "../components/TranslateButton.astro";
+import JapaneseButton from "../components/JapaneseButton.astro";
 import KoreanButton from "../components/KoreanButton.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { allFixtures, byeRounds, fixtures, scheduleSections, season, sourceUrl, team, type MatchFixture } from "../data/matches";
@@ -104,6 +105,7 @@ function getScore(score?: number) {
         <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
           <TranslateButton href="/pt/matches" code="PT" label="Português" ariaLabel="Ler a página de partidas em português" />
           <KoreanButton />
+          <JapaneseButton />
         </div>
       </div>
 

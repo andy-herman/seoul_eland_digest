@@ -6,18 +6,37 @@ import { getCollection } from "astro:content";
 import { getOfficialRosterWithPhotos } from "../lib/officialRoster";
 import { withBase } from "../lib/paths";
 import { safeGetCollection } from "../lib/safeContent";
-import { partKo } from "../lib/i18n";
+import { partJa, partKo } from "../lib/i18n";
+import { japanesePlayerName } from "../lib/playerLocalisation";
 
 interface Props {
-  lang?: "en" | "pt" | "ko";
+  lang?: "en" | "pt" | "ko" | "ja";
 }
 
 const { lang = "en" } = Astro.props;
 const pt = lang === "pt";
 const ko = lang === "ko";
-const base = ko ? "/ko/articles" : pt ? "/pt/articles" : "/articles";
+const ja = lang === "ja";
+const base = ja ? "/ja/articles" : ko ? "/ko/articles" : pt ? "/pt/articles" : "/articles";
 
-const t = ko
+const t = ja
+  ? {
+      groups: { GK: "GK", DF: "DF", MF: "MF", FW: "FW", ST: "監督" },
+      apps: "出場",
+      goals: "得点",
+      assists: "アシスト",
+      minutes: "出場時間",
+      read: "採点を読む",
+      grade: "評価",
+      players: "人",
+      average: "評価の分布",
+      trendUp: "上昇",
+      trendDown: "下降",
+      trendSame: "変わらず",
+      since: "第27節時点",
+      legend: "第27節時点との比較",
+    }
+  : ko
   ? {
       groups: { GK: "골키퍼", DF: "수비수", MF: "미드필더", FW: "공격수", ST: "감독" },
       apps: "경기",
@@ -69,7 +88,7 @@ const t = ko
     };
 
 const [articles, roster] = await Promise.all([
-  ko ? safeGetCollection("articlesKo") : getCollection(pt ? "articlesPt" : "articles"),
+  ja ? safeGetCollection("articlesJa") : ko ? safeGetCollection("articlesKo") : getCollection(pt ? "articlesPt" : "articles"),
   getOfficialRosterWithPhotos(),
 ]);
 
@@ -77,10 +96,11 @@ const [articles, roster] = await Promise.all([
 // of each review). The original verdict is labelled "Grade at Round 27" and
 // is used for the trend arrow. The Korean files write the modifier as a sign
 // ("B+"), so accept that form too.
-const MOD = ko ? "(?:\\s+(플러스|마이너스)|([+-]))?" : pt ? "(?:\\s+(mais|menos))?" : "(?:\\s+(plus|minus))?";
-const gradeRe = (label: string) => new RegExp(`\\*\\*${label}:\\s*([A-D])${MOD}\\.?\\*\\*`);
-const GRADE_RE = gradeRe(ko ? "현재 평점" : pt ? "Nota até aqui" : "Grade so far");
-const PREV_RE = gradeRe(ko ? "27라운드 평점" : pt ? "Nota na 27ª rodada" : "Grade at Round 27");
+const MOD = ko || ja ? "(?:\\s+(플러스|마이너스)|([+-]))?" : pt ? "(?:\\s+(mais|menos))?" : "(?:\\s+(plus|minus))?";
+// The Japanese files may use a full-width colon and either label wording.
+const gradeRe = (label: string) => new RegExp(`\\*\\*${label}${ja ? "[:：]" : ":"}\\s*([A-D])${MOD}${ja ? "[.。]?" : "\\.?"}\\*\\*`);
+const GRADE_RE = gradeRe(ja ? "(?:現時点の評価|現在の評価|Grade so far)" : ko ? "현재 평점" : pt ? "Nota até aqui" : "Grade so far");
+const PREV_RE = gradeRe(ja ? "(?:第27節時点の評価|第27節の評価|Grade at Round 27)" : ko ? "27라운드 평점" : pt ? "Nota na 27ª rodada" : "Grade at Round 27");
 
 // Best to worst; used for the spread and to compare grades for the trend.
 const GRADE_ORDER = ["A+", "A", "A-", "B+", "B", "B-", "C+", "C", "C-", "D"];
@@ -109,8 +129,11 @@ const reviews = articles
     const delta = previous && grade ? GRADE_ORDER.indexOf(previous) - GRADE_ORDER.indexOf(grade) : undefined;
     const trend: "up" | "down" | "same" | undefined =
       delta === undefined ? undefined : delta > 0 ? "up" : delta < 0 ? "down" : "same";
-    const name = a.data.title.replace(/^[^:]*:\s*/, "").split(/,\s*/)[0];
-    const subtitle = a.data.title.replace(/^[^:]*:\s*/, "").split(/,\s*/).slice(1).join(", ");
+    const titleParts = ja
+      ? a.data.title.replace(/^[^:：]*[:：]\s*/, "").split(/[、,]\s*/)
+      : a.data.title.replace(/^[^:]*:\s*/, "").split(/,\s*/);
+    const name = titleParts[0];
+    const subtitle = titleParts.slice(1).join(ja ? "、" : ", ");
     const sub = subtitle ? subtitle.charAt(0).toUpperCase() + subtitle.slice(1) : "";
     return { entry: a, player, name, grade, previous, trend, letter: m?.[1], subtitle: sub, slug: a.id.replace(/\.md$/, "") };
   })
@@ -127,7 +150,8 @@ const groups = (Object.keys(t.groups) as (keyof typeof t.groups)[])
 
 const PT_POS: Record<string, string> = { Goalkeeper: "Goleiro", Defender: "Defensor", Midfielder: "Meio-campista", Forward: "Atacante", Attacker: "Atacante" };
 const KO_POS: Record<string, string> = { Goalkeeper: "골키퍼", Defender: "수비수", Midfielder: "미드필더", Forward: "공격수", Attacker: "공격수" };
-const posLabel = (pos: string) => (ko ? KO_POS[pos] ?? pos : pt ? PT_POS[pos] ?? pos : pos);
+const JA_POS: Record<string, string> = { Goalkeeper: "GK", Defender: "DF", Midfielder: "MF", Forward: "FW", Attacker: "FW" };
+const posLabel = (pos: string) => (ja ? JA_POS[pos] ?? pos : ko ? KO_POS[pos] ?? pos : pt ? PT_POS[pos] ?? pos : pos);
 
 const spread = GRADE_ORDER
   .map((g) => ({ g, n: reviews.filter((r) => r.grade === g).length }))
@@ -179,7 +203,7 @@ const gradeStyle = (letter?: string) =>
           const s = p?.stats ?? {};
           const photo = p?.photoUrl ?? withBase("/assets/crest.png");
           const number = p?.backNumber ?? "";
-          const role = p ? posLabel(p.englishPosition) : ko ? "감독" : pt ? "Treinador" : "Manager";
+          const role = p ? posLabel(p.englishPosition) : ja ? "監督" : ko ? "감독" : pt ? "Treinador" : "Manager";
           return (
             <a
               href={withBase(`${base}/${r.slug}`)}
@@ -206,11 +230,11 @@ const gradeStyle = (letter?: string) =>
                   </div>
                 )}
                 {r.entry.data.part && (
-                  <span class="metadata-chip absolute bottom-3 left-3" style="background: var(--color-navy-deep); color: #fff;">{ko ? partKo(r.entry.data.part) : r.entry.data.part}</span>
+                  <span class="metadata-chip absolute bottom-3 left-3" style="background: var(--color-navy-deep); color: #fff;">{ja ? partJa(r.entry.data.part) : ko ? partKo(r.entry.data.part) : r.entry.data.part}</span>
                 )}
               </div>
               <div class="flex flex-1 flex-col p-5">
-                <h3 class="text-xl font-black tracking-tight">{ko && p ? p.korName : p?.englishName ?? r.name}</h3>
+                <h3 class="text-xl font-black tracking-tight">{ja && p ? japanesePlayerName(p.korName) : ko && p ? p.korName : ja ? r.name : p?.englishName ?? r.name}</h3>
                 <p class="mt-0.5 text-sm" style="color: var(--color-muted);">
                   {p ? (ko ? `${p.englishName} · #${p.backNumber} · ${role}` : `${p.korName} · #${p.backNumber} · ${role}`) : role}
                 </p>

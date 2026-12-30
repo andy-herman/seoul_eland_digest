@@ -14,30 +14,78 @@ import {
 } from "../data/playoffPredictor";
 import { PLAYOFF_MODEL, PLAYOFF_MODEL_PUBLISHED_ON } from "../data/seasonTracker";
 import { koTeam } from "../lib/teamNamesKo";
+import { jaTeam } from "../lib/teamNamesJa";
 import { withBase } from "../lib/paths";
 
 interface Props {
-  locale?: "en" | "pt" | "ko";
+  locale?: "en" | "pt" | "ko" | "ja";
 }
 const { locale = "en" } = Astro.props;
 const isPt = locale === "pt";
 const isKo = locale === "ko";
-const prefix = isKo ? "/ko" : isPt ? "/pt" : "";
+const isJa = locale === "ja";
+const prefix = isJa ? "/ja" : isKo ? "/ko" : isPt ? "/pt" : "";
+const numberLocale = isJa ? "ja-JP" : isKo ? "ko-KR" : isPt ? "pt-BR" : "en-US";
 
 const odds = bracketOdds();
 const seoul = odds.clubs["Seoul E-Land"];
 const frozenSeoul = PLAYOFF_MODEL.find((c) => c.slug === "seoul-e-land")!;
 const k2Default = Math.round(K1_TIE.defaultK2Chance * 100);
 
-const name = (club: string) => (isKo ? koTeam(club, "short") : club);
+const name = (club: string) => (isJa ? jaTeam(club, "short") : isKo ? koTeam(club, "short") : club);
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const day = (iso: string) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString(isKo ? "ko-KR" : isPt ? "pt-BR" : "en-US", {
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString(numberLocale, {
     weekday: "long", month: "long", day: "numeric", timeZone: "UTC",
   });
-const ord = (n: number) => (isKo ? `${n}위` : isPt ? `${n}º` : `${n}${n === 3 ? "rd" : "th"}`);
+const ord = (n: number) => (isJa ? `${n}位` : isKo ? `${n}위` : isPt ? `${n}º` : `${n}${n === 3 ? "rd" : "th"}`);
 
-const t = isKo
+const t = isJa
+  ? {
+      eyebrow: "プレーオフ予測",
+      intro: `レギュラーシーズンが終わり、ソウルイーランドは勝ち点61の3位で終えた。下の確率は、終盤戦を通して使ってきた終盤戦予測モデルを第34節までの全結果で計算し直したもの。準決勝の結果を自分で設定すると、組み合わせと確率がすぐに更新される。`,
+      rules: [
+        `準決勝、${day(SEMI_DATE)} ${SEMI_KICKOFF}: 3位が6位を、4位が5位をホームに迎える。90分の一発勝負で、引き分けならレギュラーシーズンの順位が上のチームが勝ち上がる。`,
+        `決勝、${day(FINAL_DATE)} ${FINAL_KICKOFF}: 順位が上の勝者のホームで一発勝負。引き分けならやはり順位が上のチームが勝ち上がる。勝者はそのまま昇格する。`,
+        `決勝の敗者は、Kリーグ1で12位の${name(K1_TIE.opponent)}と昇降格プレーオフを戦う。Kリーグ2のプレーオフには延長戦もPK戦もない。`,
+      ],
+      cardFinal: "決勝進出",
+      cardPromoted: "決勝に勝って昇格",
+      cardTotal: "昇降格POを含めた昇格",
+      cardOut: "準決勝敗退",
+      cardFrozen: (x: string) => `第34節前の公開値は${x}`,
+      cardTotalSub: (k: string) => `昇降格POの勝率を${k}とした場合`,
+      semisTitle: "準決勝",
+      semiSet: "結果を仮定",
+      optModel: "モデル",
+      optHome: (c: string) => `${c}が勝ち上がり`,
+      optAway: (c: string) => `${c}が勝ち上がり`,
+      win: "勝", draw: "分", loss: "敗",
+      homeThrough: (c: string) => `${c}が勝ち上がり（勝ちか引き分け）`,
+      xg: "期待得点",
+      likeliest: "可能性の高いスコア",
+      played: "試合終了",
+      finalTitle: "決勝",
+      finalIntro: "決勝で起こりうる組み合わせとその確率。ホームチームは引き分けでも昇格する。",
+      thFinal: "組み合わせ（ホームが先）", thChance: "確率", thHost: "ホームが昇格",
+      clubsTitle: "クラブ別の確率",
+      thClub: "クラブ", thSeed: "順位", thReach: "決勝進出", thUp: "POで昇格", thTie: "昇降格PO", thTotal: "昇格（合計）",
+      tieTitle: `昇降格プレーオフ：${name(K1_TIE.opponent)}`,
+      tieIntro: `第1戦は12月9日にKリーグ2のクラブのホームで、第2戦は12月12日に光州ワールドカップ競技場で行う。2試合合計のスコアで決め、同点なら第2戦の後に延長戦とPK戦を行う。アウェーゴールはない。初期値の${k2Default}%はデータから求めた。2013年以降、Kリーグ2のクラブは昇降格プレーオフ${K1_TIE.historicalTies}回のうち${K1_TIE.historicalK2Wins}回勝っている。その32試合に当てはめたモデルをこの勝率に合わせ、2つのリーグの差を測った。光州はシーズン全体ではKリーグ1で最も弱かったが、選手登録禁止が解けた7月以降に限ると、対戦相手の強さを補正した1試合あたりの得失点差は${K1_TIE.gwangjuAfter}で、過去の昇降格プレーオフに出たKリーグ1クラブの平均（${K1_TIE.pastK1Average}）と同じ。ソウルイーランドは例年この段階に来るKリーグ2のクラブより少し強く、過去の勝率より数ポイント高くなる。妥当な範囲は${Math.round(K1_TIE.rangeLow * 100)}から${Math.round(K1_TIE.rangeHigh * 100)}%。11月29日までの初期値は過去の勝率そのままの${Math.round(K1_TIE.previousDefault * 100)}%だった。12月5日に光州のリーグ最終戦を加えてモデルを当てはめ直し、初期値は47%から49%（四捨五入前は48.6%）に上がった。自分で動かしてみてほしい。`,
+      tieLabel: "昇降格POでのKリーグ2クラブの勝率",
+      limitsTitle: "モデルが見ていないもの",
+      limits: [
+        "第34節の警告と退場はまだデータに入っていない。警告4枚だったペク・ジウンが慶南戦で警告を受けていれば、準決勝に出場できない。そのケースを別に計算すると、ソウルイーランドの決勝進出確率は77%から76%に下がる。",
+        "準決勝の警告はシミュレーションしていないため、決勝に新たな出場停止はないと仮定している。天候、モチベーション、メンバー選考も反映していない。",
+        "一発勝負のノックアウトは、どんなモデルにとっても最も当てにならない部分だ。数字は確定した結果ではなく、勢力図として読んでほしい。",
+      ],
+      method: (s: string, d: string) =>
+        `終盤戦予測モデル（2024年以降のKリーグ2全試合から推定した攻撃力と守備力、半減期240日、ホームアドバンテージ、直接対決、引き分けの補正）を第34節終了後に当てはめ直し、${s}回シミュレーションした。更新日は${d}。決勝の確率はシミュレーションではなく厳密な計算による。`,
+      links: "予想の採点はシーズントラッカーに、モデルのシーズン評価は特集記事にある。",
+      trackerLink: "シーズントラッカー",
+      articleLink: "モデルの成績表",
+    }
+  : isKo
   ? {
       eyebrow: "플레이오프 예측기",
       intro: `정규리그가 끝났다. 서울 이랜드는 승점 61점, 3위로 마쳤다. 아래 확률은 시즌 내내 써 온 막판 레이스 예측 모델이 34라운드까지의 모든 결과로 다시 계산한 값이다. 준플레이오프 결과를 직접 정하면 대진과 확률이 바로 바뀐다.`,
@@ -252,7 +300,7 @@ const generatedDay = MODEL.generated.slice(0, 10);
   </div>
 
   <h3 class="pp-h3">{t.finalTitle}</h3>
-  <p class="pp-note">{t.finalIntro} {day(FINAL_DATE)}, {FINAL_KICKOFF}.</p>
+  <p class="pp-note">{t.finalIntro} {isJa ? `${day(FINAL_DATE)} ${FINAL_KICKOFF}。` : `${day(FINAL_DATE)}, ${FINAL_KICKOFF}.`}</p>
   <div class="pp-table-wrap">
     <table class="pp-table">
       <thead><tr><th>{t.thFinal}</th><th>{t.thChance}</th><th>{t.thHost}</th></tr></thead>
@@ -304,13 +352,13 @@ const generatedDay = MODEL.generated.slice(0, 10);
   <ul class="pp-limits">
     {t.limits.map((l) => <li>{l}</li>)}
   </ul>
-  <p class="pp-note">{t.method(MODEL.sims.toLocaleString(isKo ? "ko-KR" : isPt ? "pt-BR" : "en-US"), generatedDay)}</p>
+  <p class="pp-note">{t.method(MODEL.sims.toLocaleString(numberLocale), generatedDay)}</p>
   <p class="pp-note">
     {t.links}
     <a href={withBase(`${prefix}/tracker`)}>{t.trackerLink}</a> ·
     <a href={withBase(`${prefix}/articles/2026-grading-the-season-model`)}>{t.articleLink}</a>
   </p>
-  <p class="pp-note pp-muted">{isKo ? `34라운드 전 공개 수치는 ${PLAYOFF_MODEL_PUBLISHED_ON} 기준이며 트래커에 그대로 남아 있다.` : isPt ? `Os números publicados antes da 34ª rodada (${PLAYOFF_MODEL_PUBLISHED_ON}) seguem congelados no Rastreador.` : `The numbers published before Round 34 (${PLAYOFF_MODEL_PUBLISHED_ON}) stay frozen in the Tracker.`}</p>
+  <p class="pp-note pp-muted">{isJa ? `第34節前に公開した数字（${PLAYOFF_MODEL_PUBLISHED_ON}時点）は、トラッカーにそのまま残している。` : isKo ? `34라운드 전 공개 수치는 ${PLAYOFF_MODEL_PUBLISHED_ON} 기준이며 트래커에 그대로 남아 있다.` : isPt ? `Os números publicados antes da 34ª rodada (${PLAYOFF_MODEL_PUBLISHED_ON}) seguem congelados no Rastreador.` : `The numbers published before Round 34 (${PLAYOFF_MODEL_PUBLISHED_ON}) stay frozen in the Tracker.`}</p>
 </section>
 
 <script>

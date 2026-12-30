@@ -1,5 +1,5 @@
 ---
-// The Support page in all three languages (/support, /pt/support, /ko/support).
+// The Support page in every language (/support, /pt/support, /ko/support, /ja/support).
 // The tip jar link comes from src/lib/monetization.ts.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SubscribeBox from "./SubscribeBox.astro";
@@ -50,6 +50,7 @@ const T = {
     alt: [
       { href: "/pt/support", code: "PT", label: "Português", aria: "Ler a página de apoio em português", lang: "pt-BR" },
       { href: "/ko/support", code: "KO", label: "한국어", aria: "후원 안내를 한국어로 보기", lang: "ko" },
+      { href: "/ja/support", code: "JA", label: "日本語", aria: "支援のお願いを日本語で読む", lang: "ja" },
     ],
   },
   pt: {
@@ -86,6 +87,7 @@ const T = {
     alt: [
       { href: "/support", code: "EN", label: "English", aria: "Read the Support page in English", lang: "en" },
       { href: "/ko/support", code: "KO", label: "한국어", aria: "후원 안내를 한국어로 보기", lang: "ko" },
+      { href: "/ja/support", code: "JA", label: "日本語", aria: "支援のお願いを日本語で読む", lang: "ja" },
     ],
   },
   ko: {
@@ -122,6 +124,44 @@ const T = {
     alt: [
       { href: "/support", code: "EN", label: "영어", aria: "Read the Support page in English", lang: "en" },
       { href: "/pt/support", code: "PT", label: "포르투갈어", aria: "Ler a página de apoio em português", lang: "pt-BR" },
+      { href: "/ja/support", code: "JA", label: "일본어", aria: "支援のお願いを日本語で読む", lang: "ja" },
+    ],
+  },
+  ja: {
+    title: "サイトを支援する - Seoul E-Land Digest",
+    description: "Seoul E-Land Digestは、ソウルイーランドFCを英語、ポルトガル語、韓国語、日本語で伝える無料のファンメディアで、読者の支援で運営している。お金をかけずにできる応援も含め、支援の方法をまとめた。",
+    eyebrow: "サイトを支援する",
+    h1: "ソウルイーランドの記録を続けるために",
+    lead: "Seoul E-Land Digestは1人で運営し、読者の支援で成り立っているサイトだ。ソウルイーランドFCを1試合ずつ、英語、ポルトガル語、韓国語、日本語で追いかけている。",
+    tip: "コーヒー1杯分を支援する",
+    email: "試合レビューをメールで受け取る",
+    asideKicker: "支援が必要な理由",
+    asideHead: "クラブについての記事は、ほとんどが韓国語でしか出ない。当サイトはそれを複数の言語で読めるようにしている。",
+    asideBody: "支援は記事の裏側にある地道な作業に使う。韓国メディアの記事を読み、事実と名前を確かめ、翻訳し、予測を正直に記録し、サイトとアーカイブを管理する仕事だ。",
+    fundsH: "支援の使い道",
+    funds: [
+      "サーバー、ドメイン、試合レビューごとの調査と翻訳に使うツールの費用。",
+      "時間。全節を追いかけ、韓国メディアの記事を読み、海外のサポーターが使える記録にまとめる作業。",
+      "アーカイブを長く役立つものにする作業。選手ページ、予測の成績表、移籍トラッカーなど。",
+    ],
+    freeH: "無料のまま続けるもの",
+    free: adsOn
+      ? "すべて。記事、プレビュー、各ページ、ゲームは、どの言語でもこれからも無料で読めて遊べる。支援は任意のお礼で、有料会員制ではない。"
+      : "すべて。記事、プレビュー、各ページ、ゲームは、どの言語でもこれからも無料で読めて遊べる。サイトに広告もない。支援は任意のお礼で、有料会員制ではない。",
+    noMoneyH: "お金をかけずにできる応援",
+    noMoney: [
+      "下のフォームからメール配信に登録する。登録者が増えるほど、より多くのサポーターに届く。",
+      "試合レビューをほかのファンとグループチャット、Reddit、SNSで共有する。",
+    ],
+    noMoneyCorrection: "誤りを見つけたら",
+    noMoneyCorrectionLink: "お問い合わせフォームから知らせてほしい",
+    independentH: "独立したサポーターのメディア",
+    independent: "当サイトはソウルイーランドFCやKリーグとは関係がなく、クラブから報酬も受け取っていない。もっと多くの人にクラブを知ってもらい、どこにいてもレオパーズを応援してほしいと願うサポーターが書いている。",
+    closing: "Buy Me a CoffeeでSeoul E-Land Digestを支援する",
+    alt: [
+      { href: "/support", code: "EN", label: "English", aria: "Read the Support page in English", lang: "en" },
+      { href: "/pt/support", code: "PT", label: "Português", aria: "Ler a página de apoio em português", lang: "pt-BR" },
+      { href: "/ko/support", code: "KO", label: "한국어", aria: "후원 안내를 한국어로 보기", lang: "ko" },
     ],
   },
 }[locale];
@@ -133,7 +173,7 @@ const T = {
       <div class="relative grid gap-8 p-6 sm:p-8 lg:grid-cols-[1.1fr_0.9fr] lg:p-10">
         <div>
           <p class="eyebrow">{T.eyebrow}</p>
-          <h1 class:list={["mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl", { uppercase: locale !== "ko" }]}>
+          <h1 class:list={["mt-4 text-4xl font-black leading-tight tracking-tight sm:text-5xl", { uppercase: locale !== "ko" && locale !== "ja" }]}>
             {T.h1}
           </h1>
           <p class="mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8" style="color: var(--color-link);">
@@ -186,7 +226,7 @@ const T = {
         <h2 id="free-ways">{T.noMoneyH}</h2>
         <ul>
           {T.noMoney.map((item) => <li>{item}</li>)}
-          <li>{T.noMoneyCorrection} <a href={aboutContact}>{T.noMoneyCorrectionLink}</a>.</li>
+          <li>{T.noMoneyCorrection} <a href={aboutContact}>{T.noMoneyCorrectionLink}</a>{locale === "ja" ? "。" : "."}</li>
         </ul>
       </div>
     </section>

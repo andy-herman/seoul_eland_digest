@@ -2,6 +2,7 @@
 import { safeGetCollection } from "../../../lib/safeContent";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
+import JapaneseButton from "../../../components/JapaneseButton.astro";
 import { withBase } from "../../../lib/paths";
 
 const guides = (await safeGetCollection("guidesKo")).sort(
@@ -44,6 +45,7 @@ const categoryKo = (category: string) =>
       <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
         <TranslateButton href="/guides" code="EN" label="영어" ariaLabel="가이드 영어판 보기" />
         <TranslateButton href="/pt/guides" code="PT" label="포르투갈어" ariaLabel="가이드 포르투갈어판 보기" />
+        <JapaneseButton ariaLabel="일본어판 보기" />
       </div>
     </div>
   </section>

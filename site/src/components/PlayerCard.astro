@@ -6,16 +6,33 @@
 import type { OfficialPlayerWithPhoto } from "../lib/officialRoster";
 import { withBase } from "../lib/paths";
 import { fixtures, type MatchFixture } from "../data/matches";
-import { getKoreanNationality, getKoreanPosition } from "../lib/playerLocalisation";
+import { getJapaneseNationality, getJapanesePosition, getKoreanNationality, getKoreanPosition, japanesePlayerName } from "../lib/playerLocalisation";
+import { localizedHref } from "../lib/localizedRoutes";
 
 interface Props {
   player: OfficialPlayerWithPhoto;
-  lang?: "en" | "pt" | "ko";
+  lang?: "en" | "pt" | "ko" | "ja";
 }
 
 const { player, lang = "en" } = Astro.props;
 const t =
-  lang === "ko"
+  lang === "ja"
+    ? {
+        eyebrow: "選手カード",
+        season: "シーズン",
+        apps: "出場",
+        of: "全",
+        goals: "得点",
+        assists: "アシスト",
+        minutes: "出場時間",
+        yellows: "警告",
+        height: "身長",
+        weight: "体重",
+        born: "生年月日",
+        squad: "選手プロフィール",
+        official: "Kリーグ2・クラブ公式記録",
+      }
+    : lang === "ko"
     ? {
         eyebrow: "선수 카드",
         season: "시즌",
@@ -66,7 +83,7 @@ const t =
 const stats = player.stats ?? {};
 const teamMatches = fixtures.filter((m: MatchFixture) => m.result && m.result !== "TBD").length;
 const birthday = player.birthday
-  ? new Date(player.birthday).toLocaleDateString(lang === "ko" ? "ko-KR" : lang === "pt" ? "pt-BR" : "en-US", {
+  ? new Date(player.birthday).toLocaleDateString(lang === "ja" ? "ja-JP" : lang === "ko" ? "ko-KR" : lang === "pt" ? "pt-BR" : "en-US", {
       year: "numeric",
       month: "short",
       day: "numeric",
@@ -75,17 +92,20 @@ const birthday = player.birthday
   : undefined;
 
 const line = [
-  { label: t.apps, value: stats.appearances, sub: teamMatches ? (lang === "ko" ? `${teamMatches}경기 중` : `${t.of} ${teamMatches}`) : undefined },
+  { label: t.apps, value: stats.appearances, sub: teamMatches ? (lang === "ja" ? `全${teamMatches}試合中` : lang === "ko" ? `${teamMatches}경기 중` : `${t.of} ${teamMatches}`) : undefined },
   { label: t.goals, value: stats.goals },
   { label: t.assists, value: stats.assists },
   { label: t.minutes, value: stats.minutes },
   { label: t.yellows, value: stats.yellowCards },
 ].filter((c) => c.value != null);
-const displayName = lang === "ko" ? player.korName : player.englishName;
-const secondaryName = lang === "ko" ? player.englishName : player.korName;
-const position = lang === "ko" ? getKoreanPosition(player.position) : player.englishPosition;
-const nationality = lang === "ko" ? getKoreanNationality(player.nationality) : player.englishNationality;
-const profileHref = lang === "ko" ? `/ko/players/${player.slug}` : `${lang === "pt" ? "/pt" : ""}/players/${player.slug}`;
+const displayName = lang === "ja" ? japanesePlayerName(player.korName) : lang === "ko" ? player.korName : player.englishName;
+const secondaryName = lang === "ja" ? player.korName : lang === "ko" ? player.englishName : player.korName;
+const position = lang === "ja" ? getJapanesePosition(player.position) : lang === "ko" ? getKoreanPosition(player.position) : player.englishPosition;
+const nationality = lang === "ja" ? getJapaneseNationality(player.nationality) : lang === "ko" ? getKoreanNationality(player.nationality) : player.englishNationality;
+const profileHref =
+  lang === "ja"
+    ? (await localizedHref(`/players/${player.slug}`, "ja")) ?? `/players/${player.slug}`
+    : lang === "ko" ? `/ko/players/${player.slug}` : `${lang === "pt" ? "/pt" : ""}/players/${player.slug}`;
 ---
 
 <aside class="player-card supporter-panel overflow-hidden rounded-[1.5rem]" aria-label={`${displayName} ${t.eyebrow}`}>

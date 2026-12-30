@@ -10,7 +10,28 @@ const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
 const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
 
 const copy =
-  locale === "ko"
+  locale === "ja"
+    ? {
+        heading: "お問い合わせ",
+        sub: "記事や翻訳の訂正、ご意見、ゲームの不具合、権利やプライバシーに関するご連絡は、このフォームから管理者に直接届きます。",
+        name: "お名前またはニックネーム",
+        email: "返信先のメールアドレス",
+        category: "お問い合わせの種類",
+        cats: [
+          ["general", "ご意見・一般的な質問"],
+          ["correction", "記事・翻訳の訂正"],
+          ["bug", "ゲームの不具合"],
+          ["rights", "著作権・クレジット"],
+          ["privacy", "プライバシー・アカウント"],
+          ["partnership", "取材・協力のご相談"],
+        ],
+        message: "内容（5文字以上）",
+        submit: "送信する",
+        sending: "送信中...",
+        ok: "お問い合わせを受け付けました。確認のうえ、メールで返信します。返信は英語になる場合があります。",
+        err: "送信できませんでした。しばらくしてから再度お試しいただくか、hello@seoulelanddigest.com までメールでご連絡ください。",
+      }
+    : locale === "ko"
     ? {
         heading: "문의 보내기",
         sub: "정정 요청, 제보, 게임 버그, 개인정보 문의 등을 남겨 주시면 관리자 대시보드로 바로 전달됩니다.",

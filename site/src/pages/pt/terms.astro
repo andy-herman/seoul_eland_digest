@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { TIP_JAR } from "../../lib/monetization";
 import TranslateButton from "../../components/TranslateButton.astro";
+import JapaneseButton from "../../components/JapaneseButton.astro";
 import { withBase } from "../../lib/paths";
 
 const CONTACT_EMAIL = "hello@seoulelanddigest.com";
@@ -25,6 +26,7 @@ const year = new Date().getFullYear();
         <div class="mt-6 flex flex-wrap gap-2">
           <TranslateButton href="/terms" code="EN" label="Inglês" ariaLabel="Read the terms of use in English" hreflang="en" />
           <TranslateButton href="/ko/terms" code="KO" label="한국어" ariaLabel="이용약관 한국어로 보기" hreflang="ko" />
+          <JapaneseButton />
         </div>
       </div>
     </header>

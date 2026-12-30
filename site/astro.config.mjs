@@ -195,6 +195,30 @@ function rehypeKoreanEditionLinks() {
   };
 }
 
+// Japanese content (digests-ja, articles-ja, ...) links to the Japanese edition
+// the same way as Korean: players always, rounds and previews once their
+// Japanese version exists.
+function rehypeJapaneseEditionLinks() {
+  const jaRounds = readEditionSlugs("digests-ja");
+  const jaPreviews = readEditionSlugs("prematch-previews-ja");
+  return (tree, file) => {
+    const source = String(file.path ?? file.history?.[0] ?? "");
+    if (!/[\\/]content[\\/][^\\/]+-ja[\\/]/.test(source)) return;
+    visit(tree, "element", (node) => {
+      if (node.tagName !== "a" || typeof node.properties?.href !== "string") return;
+      const href = node.properties.href;
+      if (!href.startsWith(`${linkBase}/`)) return;
+      const path = href.slice(linkBase.length);
+      const match = path.match(/^\/(players|rounds|previews)\/([^/?#]+)\/?([?#].*)?$/);
+      if (!match) return;
+      const [, section, slug, rest = ""] = match;
+      const hasJapanese =
+        section === "players" || (section === "rounds" ? jaRounds.has(slug) : jaPreviews.has(slug));
+      if (hasJapanese) node.properties.href = `${linkBase}/ja/${section}/${slug}${rest}`;
+    });
+  };
+}
+
 // Portuguese content (digests-pt, articles-pt, guides-pt, ...) links to the
 // Portuguese edition the same way: players always (every roster player has a
 // page under /pt/players), rounds and previews once their Portuguese version
@@ -234,7 +258,7 @@ function hastText(node) {
   return (node.children ?? []).map(hastText).join("");
 }
 
-const TABLE_LABEL = { en: "Table, scrolls sideways", pt: "Tabela, role para o lado", ko: "표, 옆으로 넘겨 보기" };
+const TABLE_LABEL = { en: "Table, scrolls sideways", pt: "Tabela, role para o lado", ko: "표, 옆으로 넘겨 보기", ja: "表、横にスクロールできます" };
 
 function keepTogether(node) {
   node.children = (node.children ?? []).flatMap((child) => {
@@ -258,7 +282,13 @@ function keepTogether(node) {
 function rehypeTableFrames() {
   return (tree, file) => {
     const source = String(file.path ?? file.history?.[0] ?? "");
-    const lang = /[\\/]content[\\/][^\\/]+-ko[\\/]/.test(source) ? "ko" : /[\\/]content[\\/][^\\/]+-pt[\\/]/.test(source) ? "pt" : "en";
+    const lang = /[\\/]content[\\/][^\\/]+-ko[\\/]/.test(source)
+      ? "ko"
+      : /[\\/]content[\\/][^\\/]+-ja[\\/]/.test(source)
+        ? "ja"
+        : /[\\/]content[\\/][^\\/]+-pt[\\/]/.test(source)
+          ? "pt"
+          : "en";
     visit(tree, "element", (node, index, parent) => {
       if (node.tagName !== "table" || !parent || index === undefined) return;
       if (parent.properties?.className?.includes?.("table-scroll")) return;
@@ -314,10 +344,11 @@ export default defineConfig({
     rehypePlugins: [
       rehypeDropLeadingH1,
       rehypeKoreanEditionLinks,
+      rehypeJapaneseEditionLinks,
       [rehypePortugueseEditionLinks, { sections: ["players", "rounds", "previews"] }],
       // Bump rules when src/lib/tableLayout.mjs changes: Astro's content cache
       // only re-renders markdown when this config visibly changes.
-      [rehypeTableFrames, { rules: 4 }],
+      [rehypeTableFrames, { rules: 5 }],
     ],
   },
 });

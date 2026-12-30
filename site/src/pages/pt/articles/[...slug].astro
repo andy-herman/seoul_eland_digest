@@ -3,6 +3,7 @@ import { getCollection, render } from "astro:content";
 import { showDek } from "../../../lib/articleDek";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
+import JapaneseButton from "../../../components/JapaneseButton.astro";
 import KoreanButton from "../../../components/KoreanButton.astro";
 import PlayerCard from "../../../components/PlayerCard.astro";
 import { withBase } from "../../../lib/paths";
@@ -85,6 +86,7 @@ const updatedStr = updated?.toLocaleDateString("pt-BR", {
           />
         )}
         <KoreanButton />
+        <JapaneseButton />
       </div>
     </header>
 

@@ -7,6 +7,10 @@ const KO_CONTENT_DIRS: Record<string, string> = {
   guidesKo: "guides-ko",
   articlesKo: "articles-ko",
   koreanCupKo: "korean-cup-ko",
+  digestsJa: "digests-ja",
+  guidesJa: "guides-ja",
+  articlesJa: "articles-ja",
+  koreanCupJa: "korean-cup-ja",
 };
 
 export async function safeGetCollection(name: string): Promise<any[]> {

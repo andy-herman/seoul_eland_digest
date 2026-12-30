@@ -1,0 +1,75 @@
+---
+import { safeGetCollection } from "../../../lib/safeContent";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import { withBase } from "../../../lib/paths";
+
+const guides = (await safeGetCollection("guidesJa")).sort(
+  (a, b) => a.data.order - b.data.order || b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const dateFormatter = new Intl.DateTimeFormat("ja-JP", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const categoryJa = (category: string) =>
+  ({
+    "The Club": "クラブ",
+    Watching: "観戦・視聴",
+    Matchday: "試合日",
+    "The League": "リーグ",
+    Players: "選手",
+  })[category] ?? category;
+---
+
+<BaseLayout
+  title="ソウルイーランド観戦ガイド"
+  description="ソウルイーランドを応援する人のためのガイド。クラブ紹介、海外からの視聴方法、木洞での試合日、昇格の仕組みをまとめた。"
+  lang="ja"
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">Seoul E-Land FC</p>
+      <h1 class="mt-3 text-[2.35rem] font-black uppercase leading-none tracking-tight sm:text-6xl">
+        ガイド
+      </h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        ソウルイーランドや韓国サッカーが初めてなら、ここから読んでほしい。クラブ紹介、海外からの視聴方法、木洞での試合日、昇格争いの仕組みを順番にまとめた。
+      </p>
+      <p class="hero-meta-line mt-4 text-sm font-black uppercase tracking-[0.14em]" style="color: var(--color-gold-light);">
+        ガイド{guides.length}本
+      </p>
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/guides" code="EN" label="英語" ariaLabel="ガイドの英語版を読む" hreflang="en" />
+        <TranslateButton href="/pt/guides" code="PT" label="ポルトガル語" ariaLabel="ガイドのポルトガル語版を読む" hreflang="pt" />
+        <TranslateButton href="/ko/guides" code="KO" label="韓国語" ariaLabel="ガイドの韓国語版を読む" hreflang="ko" />
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="ガイド" class="grid gap-4">
+    {guides.map((guide) => (
+      <a
+        href={withBase(`/ja/guides/${guide.id.replace(/\.md$/, "")}`)}
+        class="group block rounded-2xl border p-5 no-underline transition duration-200 hover:-translate-y-0.5 sm:p-6"
+        style="background: color-mix(in srgb, white 6%, transparent); border-color: color-mix(in srgb, var(--color-gold) 16%, var(--color-rule));"
+      >
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="metadata-chip">{categoryJa(guide.data.category)}</span>
+          <span class="metadata-chip">{dateFormatter.format(guide.data.date)}更新</span>
+        </div>
+        <h2 class="mt-3 text-2xl font-black leading-tight tracking-tight transition-colors group-hover:text-white sm:text-3xl">
+          {guide.data.title}
+        </h2>
+        <p class="mt-2 max-w-3xl text-sm font-bold leading-6" style="color: var(--color-link);">
+          {guide.data.description}
+        </p>
+        <p class="mt-4 text-sm font-black uppercase tracking-[0.14em]" style="color: var(--color-gold-light);">
+          ガイドを読む →
+        </p>
+      </a>
+    ))}
+  </section>
+</BaseLayout>

@@ -32,6 +32,12 @@ const T = {
     body: `평균 브라이어 점수 ${fmt(s.meanBrier)}. 세 결과에 3분의 1씩 거는 기준선은 ${fmt(s.baseline)}이고 낮을수록 정확하다. ${better ? "지금까지 모델이 기준선보다 낫다." : "지금까지 모델이 기준선을 넘지 못했다."} 가장 유력하다고 본 결과가 ${s.graded}경기 중 ${s.favouriteHits}경기에서 나왔다.`,
     link: "모든 예측과 점수 보기",
   },
+  ja: {
+    kicker: "予測の成績",
+    head: `試合予測${s.graded}件を採点`,
+    body: `平均ブライアスコアは${fmt(s.meanBrier)}。3つの結果に3分の1ずつ振る基準値は${fmt(s.baseline)}で、低いほど正確だ。${better ? "ここまでは予測モデルが基準値を上回っている。" : "ここまでは予測モデルが基準値を上回れていない。"}最も可能性が高いと見た結果は${s.graded}試合中${s.favouriteHits}試合で的中した。`,
+    link: "すべての予測とスコアを見る",
+  },
 }[locale];
 ---
 
@@ -47,7 +53,7 @@ const T = {
 <style>
   .forecast-slot { min-width: 0; border: 1px solid var(--color-rule); border-radius: 1.25rem; padding: 1.25rem; background: color-mix(in srgb, white 5%, transparent); }
   .fs-kicker { color: var(--color-gold-light); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-  :global(:lang(ko)) .fs-kicker { letter-spacing: normal; }
+  :global(:lang(ko)) .fs-kicker, :global(:lang(ja)) .fs-kicker { letter-spacing: normal; }
   .fs-head { margin-top: 0.5rem; font-size: 1.35rem; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; }
   .fs-body { margin-top: 0.5rem; font-size: 0.92rem; line-height: 1.6; color: var(--color-link); }
   .fs-link { display: inline-block; margin-top: 0.75rem; color: var(--color-gold-light); font-weight: 700; font-size: 0.9rem; }

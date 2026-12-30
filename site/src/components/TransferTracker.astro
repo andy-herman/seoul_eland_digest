@@ -26,7 +26,7 @@ const { locale = "en" } = Astro.props;
 const prefix = locale === "en" ? "" : `/${locale}`;
 const nameOf = (slug: string) => {
   const p = PEOPLE.find((x) => x.slug === slug);
-  if (p) return locale === "ko" ? p.name.ko : p.name.en;
+  if (p) return locale === "ko" || locale === "ja" ? p.name[locale] : p.name.en;
   const n = RUMOURS.find((r) => r.subject === slug && r.subjectName)?.subjectName;
   return n ? n[locale] : slug;
 };
@@ -34,7 +34,7 @@ const inSquad = (slug: string) => PEOPLE.some((x) => x.slug === slug);
 const playerHref = (slug: string) => (slug in PLAYER_PROFILES ? withBase(`${prefix}/players/${slug}`) : undefined);
 const shortDate = (date: string) => {
   const [y, m, d] = date.split("-");
-  return locale === "ko" ? `${y}.${m}.${d}` : locale === "pt" ? `${d}/${m}/${y}` : new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+  return locale === "ko" ? `${y}.${m}.${d}` : locale === "ja" ? `${y}年${Number(m)}月${Number(d)}日` : locale === "pt" ? `${d}/${m}/${y}` : new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 };
 const num = (n: number) => (locale === "pt" ? n.toFixed(1).replace(".", ",") : n.toFixed(1));
 
@@ -113,6 +113,31 @@ const T = {
     summary: (open: number, conf: number, deb: number) => `기록한 주장 ${RUMOURS.length}건 가운데 미확인 ${open}건, 사실 ${conf}건, 사실 아님 ${deb}건이다. 마지막 확인 ${shortDate(LAST_CHECKED)}.`,
     expected: `고정 예측을 선수단 전체로 더하면 2027시즌 1라운드까지 ${num(expectedDepartures())}명이 떠난다는 계산이다.`,
     frozenNote: `"고정"으로 표시한 확률은 ${shortDate(FROZEN_ON)}에 공개했고 바꾸지 않는다. 판단이 달라지면 날짜를 붙인 두 번째 숫자를 옆에 적는다. 고정 확률은 2027시즌 1라운드 뒤에 채점한다.`,
+      },
+  ja: {
+    groups: { staff: "監督", gk: "GK", df: "DF", mf: "MF", fw: "FW", away: "兵役中" } as Record<Group, string>,
+    tiers: { official: "公式", press: "報道", insider: "関係者", database: "データサイト", forum: "ファン掲示板", unknown: "不明" } as Record<Tier | "unknown", string>,
+    tierHelp: [
+      ["official", "クラブやリーグの発表、またはそれを伝えた記事"],
+      ["press", "主要メディアの独自取材"],
+      ["insider", "名前を明かした記者や代理人のSNS"],
+      ["database", "Transfermarkt、Flashscoreなど。韓国の選手は情報の抜けが多い"],
+      ["forum", "ファン掲示板の匿名投稿。可能性が高いからではなく、検証のために記録している"],
+    ] as [Tier, string][],
+    status: { open: "未確定", confirmed: "事実", debunked: "誤り" } as Record<RumourStatus, string>,
+    squadCols: ["名前", "契約", "退団確率", "移籍の噂"],
+    ledgerCols: ["確認日", "対象", "内容", "出典", "判定"],
+    frozen: "凍結値",
+    now: "現在",
+    none: "なし",
+    na: "対象外",
+    left: "退団",
+    stayed: "残留",
+    squadTitle: "選手・スタッフ",
+    ledgerTitle: "移籍の噂一覧",
+    summary: (open: number, conf: number, deb: number) => `記録した噂は${RUMOURS.length}件。未確定${open}件、事実${conf}件、誤り${deb}件。最終確認は${shortDate(LAST_CHECKED)}。`,
+    expected: `凍結した予測をチーム全体で合計すると、2027年シーズン開幕節までに${num(expectedDepartures())}人が退団する計算になる。`,
+    frozenNote: `「凍結値」の確率は${shortDate(FROZEN_ON)}に公開したもので、今後も変えない。見方が変われば、日付を付けた2つ目の数字を横に記す。凍結値は2027年シーズン開幕節の後に答え合わせをする。`,
   },
 }[locale];
 

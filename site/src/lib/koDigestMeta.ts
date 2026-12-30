@@ -15,3 +15,10 @@ export function koDigestMeta(entry: DigestLike) {
   const description = reviewDescription(entry.data, entry.body, "ko");
   return { title, feedTitle: title, description };
 }
+
+/** Japanese counterpart for the /ja/rounds pages and /ja/rss.xml. */
+export function jaDigestMeta(entry: DigestLike) {
+  const title = reviewTitle(entry.data.round, entry.data.opponent, entry.data.venue, entry.data.result, "ja", entry.data.stage);
+  const description = reviewDescription(entry.data, entry.body, "ja");
+  return { title, feedTitle: title, description };
+}

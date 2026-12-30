@@ -16,7 +16,8 @@ function create(game: string, index: number): Round {
 
 export function mount(root: HTMLElement) {
   const game = games.find(id => id === root.dataset.crew)!;
-  const lang = asLocale(root.dataset.locale);
+  const asked = asLocale(root.dataset.locale);
+  const lang = asked === "ja" ? "en" : asked;
   const t = words(lang), shared = text(lang);
   const button = (name: string) => root.querySelector<HTMLButtonElement>(`[data-${name}]`)!;
   const el = (name: string) => root.querySelector<HTMLElement>(`[data-${name}]`)!;

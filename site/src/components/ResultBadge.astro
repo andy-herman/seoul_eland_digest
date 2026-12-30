@@ -2,12 +2,13 @@
 interface Props {
   result: string; // e.g. "W 2-1", "D 0-0", "L 1-3"
   size?: "sm" | "md";
-  locale?: "en" | "pt" | "ko";
+  locale?: "en" | "pt" | "ko" | "ja";
 }
 
 const { result, size = "md", locale = "en" } = Astro.props;
 const isPortuguese = locale === "pt";
 const isKorean = locale === "ko";
+const isJapanese = locale === "ja";
 const letter = result.trim().charAt(0).toUpperCase();
 const score = result.trim().slice(1).trim();
 
@@ -20,7 +21,15 @@ const colorVar =
         ? "var(--color-result-loss)"
         : "var(--color-muted)";
 
-const displayLetter = isKorean
+const displayLetter = isJapanese
+  ? letter === "W"
+    ? "勝"
+    : letter === "D"
+      ? "分"
+      : letter === "L"
+        ? "敗"
+        : letter
+  : isKorean
   ? letter === "W"
     ? "승"
     : letter === "D"
@@ -37,7 +46,15 @@ const displayLetter = isKorean
         ? "D"
         : letter
   : letter;
-const label = isKorean
+const label = isJapanese
+  ? letter === "W"
+    ? "勝利"
+    : letter === "D"
+      ? "引き分け"
+      : letter === "L"
+        ? "敗戦"
+        : "結果"
+  : isKorean
   ? letter === "W"
     ? "승리"
     : letter === "D"

@@ -2,10 +2,11 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { withBase } from "./paths";
 import { keepFiguresTogether, plainText, tableLayout } from "./tableLayout.mjs";
-import { koreanPlayerName } from "./playerLocalisation";
+import { japanesePlayerName, koreanPlayerName } from "./playerLocalisation";
 import { koTeam } from "./teamNamesKo";
+import { jaTeam } from "./teamNamesJa";
 
-type PreviewLocale = "en" | "pt" | "ko";
+type PreviewLocale = "en" | "pt" | "ko" | "ja";
 
 export interface PreMatchPreview {
   slug: string;
@@ -51,6 +52,8 @@ const DEFAULT_PREVIEW_DIR = path.resolve(process.cwd(), "src", "content", "prema
 const DEFAULT_PREVIEW_PT_DIR = path.resolve(process.cwd(), "src", "content", "prematch-previews-pt");
 const DEFAULT_PREVIEW_KO_DIR = path.resolve(process.cwd(), "src", "content", "prematch-previews-ko");
 const DEFAULT_DIGEST_KO_DIR = path.resolve(process.cwd(), "src", "content", "digests-ko");
+const DEFAULT_PREVIEW_JA_DIR = path.resolve(process.cwd(), "src", "content", "prematch-previews-ja");
+const DEFAULT_DIGEST_JA_DIR = path.resolve(process.cwd(), "src", "content", "digests-ja");
 const PLAYER_ALIASES = new Map([
   ["carius", "alan-carius"],
   ["gabriel", "gabriel-santos"],
@@ -77,6 +80,9 @@ function previewDir(locale: PreviewLocale = "en") {
   if (locale === "ko") {
     return String(import.meta.env.PREMATCH_PREVIEW_KO_DIR || process.env.PREMATCH_PREVIEW_KO_DIR || DEFAULT_PREVIEW_KO_DIR);
   }
+  if (locale === "ja") {
+    return String(import.meta.env.PREMATCH_PREVIEW_JA_DIR || process.env.PREMATCH_PREVIEW_JA_DIR || DEFAULT_PREVIEW_JA_DIR);
+  }
   return String(import.meta.env.PREMATCH_PREVIEW_DIR || process.env.PREMATCH_PREVIEW_DIR || DEFAULT_PREVIEW_DIR);
 }
 
@@ -92,17 +98,20 @@ function markdownFileExists(dir: string, fileName: string) {
   return existsSync(path.join(dir, fileName.replace(/\.md$/i, "") + ".md"));
 }
 
-function resolveKoreanWikiHref(name: string) {
+// Wikilinks in Korean and Japanese previews point at that edition's page
+// wherever it exists, otherwise at the English one.
+function resolveEditionWikiHref(name: string, edition: "ko" | "ja") {
   const clean = name.replace(/\.md$/i, "");
   const slug = slugify(clean);
   if (/^2026-r\d+-seoul-e-land-digest$/.test(slug)) {
     const id = clean.replace(/ /g, "-").toLowerCase();
-    return markdownFileExists(DEFAULT_DIGEST_KO_DIR, clean) ? `/ko/rounds/${id}` : `/rounds/${id}`;
+    const digestDir = edition === "ja" ? DEFAULT_DIGEST_JA_DIR : DEFAULT_DIGEST_KO_DIR;
+    return markdownFileExists(digestDir, clean) ? `/${edition}/rounds/${id}` : `/rounds/${id}`;
   }
-  if (getPreMatchPreviews("ko").some((preview) => preview.slug === slug)) return `/ko/previews/${slug}`;
+  if (getPreMatchPreviews(edition).some((preview) => preview.slug === slug)) return `/${edition}/previews/${slug}`;
   if (getPreMatchPreviews("en").some((preview) => preview.slug === slug)) return `/previews/${slug}`;
-  if (PLAYER_ALIASES.has(slug)) return `/ko/players/${PLAYER_ALIASES.get(slug)}`;
-  if (PLAYER_SLUGS.has(slug)) return `/ko/players/${slug}`;
+  if (PLAYER_ALIASES.has(slug)) return `/${edition}/players/${PLAYER_ALIASES.get(slug)}`;
+  if (PLAYER_SLUGS.has(slug)) return `/${edition}/players/${slug}`;
   if (PLACE_SLUGS.has(slug)) return `/places/${slug}`;
   if (TEAM_SLUGS.has(slug)) return `/teams/${slug === "yongin-fc" ? "yongin" : slug}`;
   return undefined;
@@ -164,6 +173,12 @@ function descriptionFromBody(body: string, locale: PreviewLocale = "en") {
     const end = plain.lastIndexOf("다.", 178);
     return end > 40 ? plain.slice(0, end + 2) : `${plain.slice(0, 179)}…`;
   }
+  if (locale === "ja") {
+    if (!plain) return "試合前の相手分析、予想スタメン、見どころ。";
+    if (plain.length <= 120) return plain;
+    const end = plain.lastIndexOf("。", 118);
+    return end > 30 ? plain.slice(0, end + 1) : `${plain.slice(0, 119)}…`;
+  }
   if (!plain) return "Pre-match notes, matchup keys, and what to watch before kickoff.";
   if (plain.length <= 180) return plain;
   // End on a whole sentence where one fits, otherwise on a whole word, so the
@@ -214,7 +229,13 @@ function parseForecast(data: Record<string, string>, locale: PreviewLocale): For
     },
     {
       key: "opponent" as const,
-      label: labels.opponent_win || (locale === "ko" ? `${koTeam(data.opponent || "상대", "short")} 승` : `${data.opponent || "Opponent"} win`),
+      label:
+        labels.opponent_win ||
+        (locale === "ko"
+          ? `${koTeam(data.opponent || "상대", "short")} 승`
+          : locale === "ja"
+            ? `${jaTeam(data.opponent || "相手", "short")}勝利`
+            : `${data.opponent || "Opponent"} win`),
       value: normalizedPercent(probabilities.opponent_win),
     },
   ].filter((option): option is ForecastProbability => typeof option.value === "number");
@@ -249,18 +270,26 @@ function parsePredictedLineup(data: Record<string, string>, locale: PreviewLocal
       ? data.predicted_lineup_label && !/^Predicted Seoul XI$/i.test(data.predicted_lineup_label)
         ? data.predicted_lineup_label
         : "서울 이랜드 예상 XI"
+      : locale === "ja"
+        ? data.predicted_lineup_label && !/^Predicted Seoul XI$/i.test(data.predicted_lineup_label)
+          ? data.predicted_lineup_label
+          : "ソウルイーランド予想スタメン"
       : data.predicted_lineup_label || "Predicted Seoul XI";
   const statusLabel =
     locale === "ko"
       ? data.predicted_lineup_status && !/^Predicted$/i.test(data.predicted_lineup_status)
         ? data.predicted_lineup_status
         : "예상"
+      : locale === "ja"
+        ? data.predicted_lineup_status && !/^Predicted$/i.test(data.predicted_lineup_status)
+          ? data.predicted_lineup_status
+          : "予想"
       : data.predicted_lineup_status || "Predicted";
 
   return {
     label,
     statusLabel,
-    teamName: data.predicted_lineup_team || (locale === "ko" ? "서울 이랜드" : "Seoul E-Land"),
+    teamName: data.predicted_lineup_team || (locale === "ko" ? "서울 이랜드" : locale === "ja" ? "ソウルイーランド" : "Seoul E-Land"),
     formation: data.predicted_formation || "Predicted shape",
     note: data.predicted_lineup_note,
     players: cleanPlayers,
@@ -339,6 +368,8 @@ const GLANCE_HEADINGS = new Set([
   "visão geral",
   "visao geral",
   "한눈에 보기",
+  "ひと目でわかる",
+  "試合の概要",
 ]);
 
 function inlineMarkdown(value: string, locale: PreviewLocale = "en") {
@@ -358,13 +389,13 @@ function inlineMarkdown(value: string, locale: PreviewLocale = "en") {
     /\[([^\]]+)\]\((\/[A-Za-z0-9\-._~/]*)\)/g,
     (_match, text: string, href: string) => `<a href="${escapeHtml(withBase(href))}">${text}</a>`,
   );
-  if (locale === "ko") {
+  if (locale === "ko" || locale === "ja") {
     html = html.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, (_match, target: string, label: string) => {
-      const href = resolveKoreanWikiHref(target);
+      const href = resolveEditionWikiHref(target, locale);
       return href ? `<a href="${escapeHtml(withBase(href))}">${label}</a>` : `<span>${label}</span>`;
     });
     html = html.replace(/\[\[([^\]]+)\]\]/g, (_match, target: string) => {
-      const href = resolveKoreanWikiHref(target);
+      const href = resolveEditionWikiHref(target, locale);
       return href ? `<a href="${escapeHtml(withBase(href))}">${target}</a>` : `<span>${target}</span>`;
     });
   } else {
@@ -400,9 +431,9 @@ function renderForecastBar(forecast: ForecastRead, locale: PreviewLocale = "en")
     )
     .join("");
 
-  const ariaLabel = locale === "ko" ? "예측 확률" : locale === "pt" ? "Probabilidades da previsão" : "Forecast probabilities";
-  const defaultHeading = locale === "ko" ? "모델 전망" : locale === "pt" ? "Leitura do modelo" : "Forecast read";
-  const defaultSubheading = locale === "ko" ? "승·무 확률" : locale === "pt" ? "Probabilidades de vitória/empate" : "Win/draw probabilities";
+  const ariaLabel = locale === "ko" ? "예측 확률" : locale === "ja" ? "予測確率" : locale === "pt" ? "Probabilidades da previsão" : "Forecast probabilities";
+  const defaultHeading = locale === "ko" ? "모델 전망" : locale === "ja" ? "予測モデルの見立て" : locale === "pt" ? "Leitura do modelo" : "Forecast read";
+  const defaultSubheading = locale === "ko" ? "승·무 확률" : locale === "ja" ? "勝敗の確率" : locale === "pt" ? "Probabilidades de vitória/empate" : "Win/draw probabilities";
 
   return `<section class="preview-forecast-card" aria-label="${ariaLabel}">
     <div class="preview-forecast-heading">
@@ -424,6 +455,13 @@ function renderLineupPitch(lineup: PredictedLineup, locale: PreviewLocale = "en"
           defense: "수비 라인",
           goalkeeper: "골키퍼",
         }
+      : locale === "ja"
+      ? {
+          attack: "前線",
+          midfield: "中盤",
+          defense: "最終ライン",
+          goalkeeper: "GK",
+        }
       : locale === "pt"
       ? {
           attack: "Linha de frente",
@@ -443,7 +481,7 @@ function renderLineupPitch(lineup: PredictedLineup, locale: PreviewLocale = "en"
     { id: "defense", label: labels.defense },
     { id: "goalkeeper", label: labels.goalkeeper },
   ] as const;
-  const displayName = (name: string) => (locale === "ko" ? koreanPlayerName(name) : name);
+  const displayName = (name: string) => (locale === "ko" ? koreanPlayerName(name) : locale === "ja" ? japanesePlayerName(name) : name);
   const aria = lineup.players.map((player) => `${player.role} ${displayName(player.name)}`).join(", ");
   const playerRows = rows
     .map((row) => {
@@ -506,7 +544,7 @@ function renderTable(lines: string[], options?: { hideForecastRead?: boolean; lo
     : body;
   const { cols, sticky } = tableLayout(head.map(plainText), filteredBody.map((row) => row.map(plainText)));
   const cls = (i: number) => (cols[i] ? ` class="${cols[i]}"` : "");
-  return `<div class="table-scroll preview-table-wrap${cols.length >= 5 ? " is-wide" : ""}" tabindex="0" role="region" aria-label="${options?.locale === "ko" ? "표, 옆으로 넘겨 보기" : options?.locale === "pt" ? "Tabela, role para o lado" : "Table, scrolls sideways"}"><table class="data-table${sticky ? " sticky-first" : ""}"><thead><tr>${head
+  return `<div class="table-scroll preview-table-wrap${cols.length >= 5 ? " is-wide" : ""}" tabindex="0" role="region" aria-label="${options?.locale === "ko" ? "표, 옆으로 넘겨 보기" : options?.locale === "ja" ? "表、横にスクロールできます" : options?.locale === "pt" ? "Tabela, role para o lado" : "Table, scrolls sideways"}"><table class="data-table${sticky ? " sticky-first" : ""}"><thead><tr>${head
     .map((cell, i) => `<th${cls(i)}>${cell}</th>`)
     .join("")}</tr></thead><tbody>${filteredBody
     .map((row) => `<tr>${row.map((cell, i) => `<td${cls(i)}>${cols[i]?.startsWith("wrap") ? keepFiguresTogether(cell) : cell}</td>`).join("")}</tr>`)

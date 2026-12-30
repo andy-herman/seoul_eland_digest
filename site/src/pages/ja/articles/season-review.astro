@@ -1,0 +1,37 @@
+---
+import PageArt from "../../../components/PageArt.astro";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SeasonReviewHub from "../../../components/SeasonReviewHub.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import { withBase } from "../../../lib/paths";
+---
+
+<BaseLayout
+  lang="ja"
+  title="2026シーズン総括: 全選手"
+  description="2026シーズンにリーグ戦10試合以上出場したソウルイーランドの全選手のカード、公式記録、採点、総合評価をまとめた。"
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">シーズン総括・2026</p>
+      <h1 class="mt-3 text-[2.35rem] font-black uppercase leading-none tracking-tight sm:text-6xl">採点で振り返る全選手</h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        リーグ戦10試合以上に出場した選手を1人ずつ評価し、準プレーオフの後に採点を更新した。各カードにはクラブの公式記録と最新の採点を載せている。第27節時点の評価は、各記事の更新部分の上にそのまま残した。カードを押すと、良かった点、繰り返した課題、終盤戦での意味を読める。
+      </p>
+      <div class="mt-5 flex flex-wrap items-center gap-2">
+        <span class="metadata-chip">準プレーオフまでの評価</span>
+        <TranslateButton href="/articles/season-review" code="EN" label="英語" ariaLabel="英語版を読む" hreflang="en" />
+        <TranslateButton href="/pt/articles/season-review" code="PT" label="ポルトガル語" ariaLabel="ポルトガル語版を読む" hreflang="pt" />
+        <TranslateButton href="/ko/articles/season-review" code="KO" label="韓国語" ariaLabel="韓国語版を読む" hreflang="ko" />
+      </div>
+    </div>
+  </section>
+
+  <PageArt src="/assets/articles/art/page-season-review.webp" lang="ja" alt="「The 2026 Squad, Graded」と書かれた黒板の前で成績表をそっとのぞき込む、ソウルイーランドの選手6人(チョ・ジュンヒョン、ソン・ヒョクチャン、ペ・ソジュン、イ・ジュヒョク、カン・ヒョンジェ、ガブリエル)の似顔絵。" />
+
+  <SeasonReviewHub lang="ja" />
+
+  <nav class="mx-auto mt-4 max-w-5xl border-t pt-6" style="border-color: var(--color-rule);">
+    <a href={withBase("/ja/articles")} class="text-sm font-black no-underline transition-colors hover:text-white" style="color: var(--color-gold-light);">← 記事一覧</a>
+  </nav>
+</BaseLayout>

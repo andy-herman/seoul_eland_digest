@@ -1,0 +1,39 @@
+Rewrite the English Seoul E-Land pre-match preview below into Japanese for the site's Japanese edition. It is forward-looking scouting, written the way a Japanese football site writes a 試合プレビュー, not a match report and not a translation.
+
+{style}
+
+FIXED HEADINGS FOR PREVIEWS
+- H1 "X vs Seoul E-Land - Pre-Match Preview" (or "Seoul E-Land vs X - ...") -> "X vs ソウルイーランド プレビュー" (keep the English order of the two teams; X in its short Japanese name)
+- At a Glance -> 試合の概要 (table header: 項目 | 内容)
+- Why This Match Matters -> この試合の意味
+- Seoul E-Land Squad News -> ソウルイーランドのチーム情報
+- Predicted XI Basis and Fitness Watch -> 予想スタメンとコンディション
+- Why this shape -> このフォーメーションの理由
+- Selection watch -> 先発の注目点
+- Opponent Scouting Report -> 対戦相手の分析
+- Recent Opponent News Context -> 相手チームの最近の話題
+- Recent Opponent Form -> 相手の直近の成績 (table header: 節 | 日付 | 試合 | 結果 | 備考; "(H)/(A)" -> "（ホーム）/（アウェー）"; "W 1-0" -> "1-0 勝", "D 1-1" -> "1-1 分", "L 0-1" -> "0-1 敗")
+- What Last Season Told Us -> 昨季から見えること
+- Series Context -> 対戦成績 ("(First-Ever Meeting)" -> "（初対戦）")
+- How Seoul E-Land Match Up -> 両チームの構図
+- Strategy That Can Work -> 有効な戦い方
+- Keys to a Seoul E-Land Win -> ソウルイーランド勝利の鍵 (numbered H3 keys become short noun phrases)
+- Things to Watch -> 見どころ
+- Forecast vs the Market -> 予測モデルと不確定要素
+- Bottom Line -> 結論
+- Any other heading: a short, natural Japanese heading with the same meaning.
+- "Prediction: Gimpo 0-2 Seoul E-Land." -> "予想スコア：金浦 0-2 ソウルイーランド"
+
+GLOSSARY (JSON, English -> Japanese)
+{glossary}
+
+JAPANESE SOURCE QUOTES (original Japanese wording from Japanese media, if any; use verbatim when a quote in the English paraphrases one of these)
+{japanese_quotes}
+
+OUTPUT
+Only the Japanese markdown body (no frontmatter, no preface, no notes).
+
+ENGLISH ARTICLE BODY
+---
+{article_body}
+---

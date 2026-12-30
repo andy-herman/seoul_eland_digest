@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
+import JapaneseButton from "../../../components/JapaneseButton.astro";
 import KoreanButton from "../../../components/KoreanButton.astro";
 import { getOfficialRosterWithPhotos, type OfficialPlayerWithPhoto } from "../../../lib/officialRoster";
 import { getPortugueseNationality, getPortuguesePosition } from "../../../lib/playerLocalisation";
@@ -154,6 +155,7 @@ const num = (value: number | undefined) => (value == null ? "-" : value.toLocale
           <div class="mt-6 flex flex-wrap items-center gap-2">
             <TranslateButton href={`/players/${player.slug}`} code="EN" label="English" ariaLabel={`View ${player.englishName}'s profile in English`} />
             <KoreanButton />
+            <JapaneseButton />
           </div>
         </div>
       </div>

@@ -4,6 +4,7 @@ import { safeGetCollection } from "../../../lib/safeContent";
 import { showDek } from "../../../lib/articleDek";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
+import JapaneseButton from "../../../components/JapaneseButton.astro";
 import PlayerCard from "../../../components/PlayerCard.astro";
 import { withBase } from "../../../lib/paths";
 import { getOfficialRosterWithPhotos } from "../../../lib/officialRoster";
@@ -96,6 +97,7 @@ const updatedStr = updated?.toLocaleDateString("ko-KR", {
             ariaLabel="포르투갈어로 읽기"
           />
         )}
+        <JapaneseButton ariaLabel="일본어판 보기" />
       </div>
     </header>
 

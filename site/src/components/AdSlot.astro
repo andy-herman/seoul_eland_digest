@@ -10,7 +10,7 @@ interface Props {
   locale?: Locale;
 }
 const { slot, locale = "en" } = Astro.props;
-const label = { en: "Advertisement", pt: "Publicidade", ko: "광고" }[locale];
+const label = { en: "Advertisement", pt: "Publicidade", ko: "광고", ja: "広告" }[locale];
 const show = adsOn && /^\d+$/.test(slot);
 ---
 
@@ -32,5 +32,5 @@ const show = adsOn && /^\d+$/.test(slot);
 <style>
   .ad-slot { border-top: 1px solid var(--color-rule); padding-top: 0.75rem; min-height: 120px; }
   .ad-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.4rem; }
-  :global(:lang(ko)) .ad-label { letter-spacing: normal; }
+  :global(:lang(ko)) .ad-label, :global(:lang(ja)) .ad-label { letter-spacing: normal; }
 </style>
