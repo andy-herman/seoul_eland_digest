@@ -108,6 +108,24 @@ const STATIC_PATHS = [
   "/ko/play/k-league-clash",
   "/ko/play/bank-shot",
   "/ko/play/squad-drop",
+  "/ja",
+  "/ja/rounds",
+  "/ja/matches",
+  "/ja/previews",
+  "/ja/tracker",
+  "/ja/forecasts",
+  "/ja/transfers",
+  "/ja/playoffs",
+  "/ja/korean-cup",
+  "/ja/guides",
+  "/ja/articles",
+  "/ja/articles/season-review",
+  "/ja/players",
+  "/ja/support",
+  "/ja/about",
+  "/ja/privacy",
+  "/ja/terms",
+  "/ja/credits",
 ];
 
 export async function GET(context: APIContext) {
@@ -138,6 +156,10 @@ export async function GET(context: APIContext) {
   for (const digest of digestsKo) {
     add(`/ko/rounds/${digest.id.replace(/\.md$/, "")}`, digest.data.date);
   }
+  const digestsJa = await safeGetCollection("digestsJa");
+  for (const digest of digestsJa) {
+    add(`/ja/rounds/${digest.id.replace(/\.md$/, "")}`, digest.data.date);
+  }
 
   for (const preview of getPreMatchPreviews("en")) {
     add(`/previews/${preview.slug}`, preview.data.date);
@@ -147,6 +169,9 @@ export async function GET(context: APIContext) {
   }
   for (const preview of getPreMatchPreviews("ko")) {
     add(`/ko/previews/${preview.slug}`, preview.data.date);
+  }
+  for (const preview of getPreMatchPreviews("ja")) {
+    add(`/ja/previews/${preview.slug}`, preview.data.date);
   }
 
   const guides = await getCollection("guides");
@@ -161,6 +186,10 @@ export async function GET(context: APIContext) {
   for (const guide of guidesKo) {
     add(`/ko/guides/${guide.id.replace(/\.md$/, "")}`, guide.data.updated ?? guide.data.date);
   }
+  const guidesJa = await safeGetCollection("guidesJa");
+  for (const guide of guidesJa) {
+    add(`/ja/guides/${guide.id.replace(/\.md$/, "")}`, guide.data.updated ?? guide.data.date);
+  }
   const articles = await getCollection("articles");
   for (const article of articles) {
     add(`/articles/${article.id.replace(/\.md$/, "")}`, article.data.updated ?? article.data.date);
@@ -172,6 +201,10 @@ export async function GET(context: APIContext) {
   const articlesKo = await safeGetCollection("articlesKo");
   for (const article of articlesKo) {
     add(`/ko/articles/${article.id.replace(/\.md$/, "")}`, article.data.updated ?? article.data.date);
+  }
+  const articlesJa = await safeGetCollection("articlesJa");
+  for (const article of articlesJa) {
+    add(`/ja/articles/${article.id.replace(/\.md$/, "")}`, article.data.updated ?? article.data.date);
   }
 
   const koreanCup = await getCollection("koreanCup");
@@ -186,6 +219,10 @@ export async function GET(context: APIContext) {
   for (const article of koreanCupKo) {
     add(`/ko/korean-cup/${article.id.replace(/\.md$/, "")}`, article.data.date);
   }
+  const koreanCupJa = await safeGetCollection("koreanCupJa");
+  for (const article of koreanCupJa) {
+    add(`/ja/korean-cup/${article.id.replace(/\.md$/, "")}`, article.data.date);
+  }
 
   const places = await getCollection("places");
   for (const place of places) {
@@ -198,7 +235,7 @@ export async function GET(context: APIContext) {
 
   try {
     const roster = await getOfficialRosterWithPhotos();
-    for (const prefix of ["", "/pt", "/ko"]) {
+    for (const prefix of ["", "/pt", "/ko", "/ja"]) {
       // A player with no English name mapping slugifies to "", which would
       // emit the squad index with a trailing slash. Skip those.
       for (const player of roster) if (player.slug) paths.push(`${prefix}/players/${player.slug}`);

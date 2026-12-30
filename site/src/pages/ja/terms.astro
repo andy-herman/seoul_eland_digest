@@ -1,0 +1,122 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { TIP_JAR } from "../../lib/monetization";
+import TranslateButton from "../../components/TranslateButton.astro";
+import { withBase } from "../../lib/paths";
+
+const CONTACT_EMAIL = "hello@seoulelanddigest.com";
+const UPDATED = "2026年11月29日";
+const year = new Date().getFullYear();
+---
+
+<BaseLayout
+  title="利用規約: Seoul E-Land Digest"
+  description="Seoul E-Land Digestの利用規約。14歳以上を対象とした任意のサポーターアカウント、コメントとコミュニティのルール、K League Clash TCGの無料の仮想カード、情報の正確性、支援、権利と削除の依頼について定めます。"
+  lang="ja"
+>
+  <article class="mx-auto max-w-4xl">
+    <header class="supporter-panel rounded-[2rem]">
+      <div class="relative p-6 sm:p-8 lg:p-10">
+        <p class="eyebrow">規約・ポリシー</p>
+        <h1 class="mt-4 text-4xl font-black tracking-tight sm:text-5xl">利用規約</h1>
+        <p class="mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+          最終更新日: {UPDATED}
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <TranslateButton href="/terms" code="EN" label="英語" ariaLabel="Read the terms of use in English" hreflang="en" />
+          <TranslateButton href="/pt/terms" code="PT" label="ポルトガル語" ariaLabel="Ler os termos de uso em português" hreflang="pt-BR" />
+          <TranslateButton href="/ko/terms" code="KO" label="韓国語" ariaLabel="이용약관 한국어로 보기" hreflang="ko" />
+        </div>
+      </div>
+    </header>
+
+    <section class="editorial-shell mx-auto mt-8">
+      <div class="prose-eland digest-body mx-auto">
+        <p><em>この翻訳は読みやすさのために提供しています。内容に食い違いがある場合は<a href={withBase("/terms")} hreflang="en">英語版</a>が優先します。</em></p>
+        <p>
+          Seoul E-Land Digest(seoulelanddigest.comとそのミラー)は、アンディ・ハーマン(Andy Herman)が運営する独立したファンサイトです。当サイトを利用することで、この規約に同意したものとみなします。規約は短く読みやすくなるよう書いています。分かりにくい点があれば<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>までメールでお問い合わせください。
+        </p>
+
+        <h2 id="unofficial">非公式のサイト</h2>
+        <p>
+          当サイトはソウルイーランドFC、イーランドグループ、Kリーグとは提携しておらず、承認も受けておらず、関係もありません。ここにある内容は、いかなるクラブやリーグの公式見解でもありません。クラブ名、エンブレム、マスコット、その他の標章はそれぞれの権利者に帰属し、それらを識別する目的でのみ使用しています。詳しくは<a href={withBase("/ja/credits")}>クレジットと免責事項</a>をご覧ください。
+        </p>
+
+        <h2 id="content">コンテンツの利用</h2>
+        <p>
+          当サイトのオリジナルの文章、翻訳、グラフィック、データの可視化、ゲームの著作権は© {year} Andy Herman(Seoul E-Land Digest)に帰属します。ただし、クレジットのページに記載しているとおり、ほかの権利者に帰属するものは除きます。
+        </p>
+        <ul>
+          <li>Seoul E-Land Digestの名前を明記し、元のページにリンクすることを条件に、どのページへのリンクも自由に共有でき、短い文章を引用することもできます。</li>
+          <li>書面による許可なく、記事や翻訳の全文を転載したり、サイトを大量に収集(スクレイピング)したり、コンテンツを商業目的で利用したりしないでください。</li>
+          <li>選手の写真、エンブレム、ほかの媒体からの引用など、当サイトに表示している第三者の素材はそれぞれの権利者に帰属し、この許可の対象外です。</li>
+        </ul>
+
+        <h2 id="accuracy">情報の正確性、予測モデル、ベッティング</h2>
+        <p>
+          当サイトは名前を挙げられる情報源と照らし合わせて丁寧に書いていますが、「現状のまま」提供しています。情報には誤り、漏れ、古いものが含まれる可能性があり、意見はあくまで意見です。サイト上の見通しや昇格確率は簡単なモデルによるもので、推定であって予言や保証ではありません。
+        </p>
+        <p>
+          <strong>当サイトのいかなる内容も、ベッティング、金融その他の専門的な助言ではありません。</strong>ベッティングやその他の金銭に関わる判断の根拠にしないでください。
+        </p>
+
+        <h2 id="ai">AIを活用したコンテンツ</h2>
+        <p>
+          調べもの、下書き、翻訳にAIツールを使っています。すべてのコンテンツは公開前に人が確認、編集しており、当サイトは掲載する内容に責任を持ちます。詳しくは<a href={withBase("/ja/about#sources")}>情報源、AI、予測モデル</a>をご覧ください。
+        </p>
+
+        <h2 id="games">ゲームと仮想アイテム</h2>
+        <ul>
+          <li>K League Clash TCGを含むすべてのゲームは<strong>完全に無料で、楽しむためだけのもの</strong>です。仮想のMatchday Coin、ミステリーパック、コレクション用のカードには<strong>現実の金銭的価値は一切なく</strong>、購入、売却、換金、ゲーム外での取引はできません。また、ギャンブルや有料のガチャ(ルートボックス)でもありません。</li>
+          <li>ゲストの進行状況はブラウザに保存されるため、ブラウザのデータを消去したり端末を変えたりすると失われることがあります。ログインしたサポーター(14歳以上)は任意でクラウド同期を利用できます。</li>
+          <li>ゲーム、カードの能力値、パックの排出確率、ランキングは、いつでも調整、リセット、変更、削除されることがあり、運営者はそれについて責任を負いません。</li>
+          <li>Clap for Seoulは利用者が許可した場合にのみマイクを使用します。適度な音量で、周りの人に配慮して遊んでください。</li>
+        </ul>
+
+        <h2 id="accounts-comments">サポーターアカウントとコメント(14歳以上)</h2>
+        <ul>
+          <li><strong>利用資格(14歳以上):</strong> サポーターアカウントの作成と公開コメントの投稿は14歳以上の方に限ります。パスワードは他人に知られないよう管理し、選手、クラブ関係者、ほかのファンになりすまさないでください。</li>
+          <li><strong>コミュニティのルール:</strong> コメントは礼儀を守り、試合に関する話題にしてください。ヘイトスピーチ、嫌がらせ、脅迫、スパム、広告、違法な内容、悪意のあるリンク、他人の個人情報を投稿しないでください。</li>
+          <li><strong>管理と利用許諾:</strong> 公開コメントを投稿することで、利用者はSeoul E-Land Digestに対し、そのコメントをページ上に表示するための無償かつ非独占的な利用を許諾するものとします。自分のコメントやアカウント全体はいつでも削除できます。運営者は、これらのルールに違反した場合や投稿制限を悪用した場合に、事前の通知なくコメントを非表示にしたり削除したりし、不正に操作されたランキングのスコアをリセットし、アカウントを停止または削除する権利を留保します。</li>
+          <li><strong>不正の報告:</strong> 悪質なコメントやなりすましは<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>までメールでお知らせください。速やかに確認します。</li>
+        </ul>
+
+        <h2 id="tips">支援</h2>
+        <ul>
+          <li>Buy Me a Coffeeを通じた支援は完全に任意です。支援は感謝の気持ちであって購入ではなく、商品、サービス、特典、アクセス権、報道内容への影響力を得るものではありません。</li>
+          <li>Seoul E-Land Digestは慈善団体ではないため、支援は税控除の対象になりません。</li>
+          <li>支援はBuy Me a Coffeeが同社の<a href={TIP_JAR.termsUrl} target="_blank" rel="noopener noreferrer">規約</a>に基づいて処理します。誤って支援した場合や二重に請求された場合はメールでご連絡いただければ返金します。それ以外の場合、法律で求められる場合を除き、支援は返金できません。</li>
+        </ul>
+
+        <h2 id="links">ほかのサイトへのリンク</h2>
+        <p>
+          当サイトはニュース記事、クラブやリーグの公式ページ、動画チャンネル、その他のサービスにリンクしています。これらはほかの事業者が運営しており、当サイトはその内容やプライバシーの取り扱いについて責任を負いません。
+        </p>
+
+        <h2 id="rights">権利と削除の依頼</h2>
+        <p>
+          当サイトに掲載されている素材の権利をお持ちで、許可なく使用されていると考える場合や、クレジット表記の変更を希望される場合は、次の内容を添えて<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>までメールでご連絡ください。
+        </p>
+        <ul>
+          <li>対象の素材と、それが掲載されているページ</li>
+          <li>依頼者の氏名と、権利を有する根拠</li>
+          <li>希望する対応(削除、クレジット表記の変更、リンクの追加)</li>
+        </ul>
+        <p>依頼は速やかに確認し、正当な依頼であれば素材を削除または修正します。</p>
+
+        <h2 id="liability">責任の制限</h2>
+        <p>
+          法律で認められる範囲において、Seoul E-Land Digestは、当サイト、そのコンテンツ、ゲームの利用によって生じたいかなる損失や損害についても責任を負いません。この規約のいかなる条項も、法律上制限できない利用者の権利を制限するものではありません。
+        </p>
+
+        <h2 id="changes">変更</h2>
+        <p>
+          この規約は随時更新することがあります。冒頭の日付が最終更新日です。
+        </p>
+        <p>
+          関連ページ: <a href={withBase("/ja/privacy")}>プライバシーポリシー</a>・<a href={withBase("/ja/credits")}>クレジットと免責事項</a>・<a href={withBase("/ja/about")}>当サイトについて</a>
+        </p>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

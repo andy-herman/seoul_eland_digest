@@ -1,0 +1,33 @@
+Rewrite the English Seoul E-Land round review below into Japanese for the site's Japanese edition. Write it the way ゲキサカ or サッカーキング would write a match report and analysis piece, not as a translation.
+
+{style}
+
+FIXED HEADINGS FOR ROUND REVIEWS
+- H1 "Round N Digest: Seoul E-Land FC vs X" -> "第N節レビュー：ソウルイーランドFC vs X" (X in its full Japanese name from the glossary)
+- The Round in One Paragraph -> この節のまとめ
+- Match Report -> 試合レポート
+- Player Performances -> 選手評価
+- Fan Reaction -> サポーターの反応
+- News and Transfers -> チーム情報
+- Tactical and Strategic Watch -> 戦術ポイント
+- Standings Snapshot -> 順位表
+- Looking Ahead -> 次節に向けて
+- My Honest Read -> 総評
+- Any other heading: a short, natural Japanese heading with the same meaning.
+- Standings table header -> 順位 | チーム | 試合 | 勝 | 分 | 敗 | 得点 | 失点 | 勝ち点 (short Japanese club names in the rows; keep every number)
+- Player lines: "**[[Park Jae-yong]] (박재용):**" -> "**[[Park Jae-yong|パク・ジェヨン]]：**"; "**Euller (에울레르):**" -> "**エウレル：**"; "**Han Tae-hee (한태희, Daegu):**" -> "**ハン・テヒ（大邱）：**"
+- The italic one-line lede under the H1 ("> *...*") stays a single italic blockquote line: a result-first Japanese lede of one to three sentences.
+
+GLOSSARY (JSON, English -> Japanese)
+{glossary}
+
+JAPANESE SOURCE QUOTES (original Japanese wording from Japanese media, if any; use verbatim when a quote in the English paraphrases one of these)
+{japanese_quotes}
+
+OUTPUT
+Only the Japanese markdown body (no frontmatter, no preface, no notes).
+
+ENGLISH ARTICLE BODY
+---
+{article_body}
+---

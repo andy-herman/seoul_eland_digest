@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
+import JapaneseButton from "../../../components/JapaneseButton.astro";
 import ForecastLedger from "../../../components/ForecastLedger.astro";
 import { withBase } from "../../../lib/paths";
 ---
@@ -20,6 +21,7 @@ import { withBase } from "../../../lib/paths";
       <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
         <TranslateButton href="/forecasts" code="EN" label="영어" ariaLabel="예측 기록 영어판 보기" />
         <TranslateButton href="/pt/forecasts" code="PT" label="포르투갈어" ariaLabel="예측 기록 포르투갈어판 보기" />
+        <JapaneseButton ariaLabel="일본어판 보기" />
       </div>
     </div>
   </section>

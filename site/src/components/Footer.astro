@@ -1,6 +1,7 @@
 ---
 import { withBase } from "../lib/paths";
 import type { Locale } from "../lib/i18n";
+import { localizedHref } from "../lib/localizedRoutes";
 
 interface Props {
   locale?: Locale;
@@ -9,7 +10,16 @@ interface Props {
 const { locale = "en" } = Astro.props;
 const isPortuguese = locale === "pt";
 const isKorean = locale === "ko";
+const isJapanese = locale === "ja";
 const year = new Date().getFullYear();
+
+// Japanese links fall back to the English page until its /ja twin exists.
+const jaHref = async (path: string) => (await localizedHref(path, "ja")) ?? path;
+const pageHref = async (path: string) =>
+  isJapanese ? jaHref(path) : isKorean ? `/ko${path}` : isPortuguese ? `/pt${path}` : path;
+const [supportHref, aboutHref, privacyHref, termsHref, creditsHref] = await Promise.all(
+  ["/support", "/about", "/privacy", "/terms", "/credits"].map(pageHref),
+);
 ---
 
 <footer class="mt-16 border-t" style="border-color: color-mix(in srgb, var(--color-gold) 22%, var(--color-rule)); color: var(--color-muted);">
@@ -19,7 +29,9 @@ const year = new Date().getFullYear();
       <div>
         <p class="font-black uppercase tracking-[0.18em]" style="color: var(--color-ink);">Seoul E-Land Digest</p>
         <p class="mt-2 max-w-xl leading-relaxed">
-          {isKorean
+          {isJapanese
+            ? "ソウルイーランドFCを1試合ずつ追いかける、サポーターによる独立メディアです。"
+            : isKorean
             ? "서울 이랜드 FC를 경기마다 따라가는 팬이 만드는 독립 매체입니다."
             : isPortuguese
             ? "Cobertura independente em português para torcedores que acompanham o Seoul E-Land FC, partida a partida."
@@ -29,17 +41,17 @@ const year = new Date().getFullYear();
     </div>
     <div class="flex flex-col gap-2 sm:items-end">
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1 sm:justify-end">
-        <a href={withBase(isKorean ? "/ko/support" : isPortuguese ? "/pt/support" : "/support")} class="inline-flex min-h-11 items-center font-black no-underline transition-colors hover:text-white sm:min-h-0" style="color: var(--color-gold-light);">{isKorean ? "후원" : isPortuguese ? "Apoie" : "Support me"}</a>
-        <a href={withBase(isKorean ? "/ko/about" : isPortuguese ? "/pt/about" : "/about")} class="inline-flex min-h-11 items-center font-black no-underline transition-colors hover:text-white sm:min-h-0" style="color: var(--color-gold-light);">{isKorean ? "소개" : isPortuguese ? "Sobre" : "About"}</a>
+        <a href={withBase(supportHref)} class="inline-flex min-h-11 items-center font-black no-underline transition-colors hover:text-white sm:min-h-0" style="color: var(--color-gold-light);">{isJapanese ? "サポートする" : isKorean ? "후원" : isPortuguese ? "Apoie" : "Support me"}</a>
+        <a href={withBase(aboutHref)} class="inline-flex min-h-11 items-center font-black no-underline transition-colors hover:text-white sm:min-h-0" style="color: var(--color-gold-light);">{isJapanese ? "当サイトについて" : isKorean ? "소개" : isPortuguese ? "Sobre" : "About"}</a>
       </div>
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:justify-end">
-        <a href={withBase(isKorean ? "/ko/privacy" : isPortuguese ? "/pt/privacy" : "/privacy")} class="inline-flex min-h-11 items-center no-underline transition-colors hover:text-white sm:min-h-0" style="color: var(--color-muted);">{isKorean ? "개인정보 처리방침" : isPortuguese ? "Privacidade" : "Privacy"}</a>
-        <a href={withBase(isKorean ? "/ko/terms" : isPortuguese ? "/pt/terms" : "/terms")} class="inline-flex min-h-11 items-center no-underline transition-colors hover:text-white sm:min-h-0" style="color: var(--color-muted);">{isKorean ? "이용약관" : isPortuguese ? "Termos de uso" : "Terms"}</a>
-        <a href={withBase(isKorean ? "/ko/credits" : isPortuguese ? "/pt/credits" : "/credits")} class="inline-flex min-h-11 items-center no-underline transition-colors hover:text-white sm:min-h-0" style="color: var(--color-muted);">{isKorean ? "출처 및 고지" : isPortuguese ? "Créditos" : "Credits"}</a>
+        <a href={withBase(privacyHref)} class="inline-flex min-h-11 items-center no-underline transition-colors hover:text-white sm:min-h-0" style="color: var(--color-muted);">{isJapanese ? "プライバシーポリシー" : isKorean ? "개인정보 처리방침" : isPortuguese ? "Privacidade" : "Privacy"}</a>
+        <a href={withBase(termsHref)} class="inline-flex min-h-11 items-center no-underline transition-colors hover:text-white sm:min-h-0" style="color: var(--color-muted);">{isJapanese ? "利用規約" : isKorean ? "이용약관" : isPortuguese ? "Termos de uso" : "Terms"}</a>
+        <a href={withBase(creditsHref)} class="inline-flex min-h-11 items-center no-underline transition-colors hover:text-white sm:min-h-0" style="color: var(--color-muted);">{isJapanese ? "出典・クレジット" : isKorean ? "출처 및 고지" : isPortuguese ? "Créditos" : "Credits"}</a>
       </div>
-      <span>{isKorean ? "비공식 팬 사이트이며 서울 이랜드 FC 및 K리그와 관련이 없습니다." : isPortuguese ? "Site de torcedor, não oficial, sem vínculo com o Seoul E-Land FC ou a K League." : "Unofficial fan site, not affiliated with Seoul E-Land FC or the K League."}</span>
+      <span>{isJapanese ? "非公式のファンサイトです。ソウルイーランドFCおよびKリーグとは関係ありません。" : isKorean ? "비공식 팬 사이트이며 서울 이랜드 FC 및 K리그와 관련이 없습니다." : isPortuguese ? "Site de torcedor, não oficial, sem vínculo com o Seoul E-Land FC ou a K League." : "Unofficial fan site, not affiliated with Seoul E-Land FC or the K League."}</span>
       <span>© {year} Seoul E-Land Digest</span>
-      <span>{isKorean ? "레오파드 팬을 위해 만들었습니다." : isPortuguese ? "Feito para torcedores dos Leopards." : "Made for fans of the Leopards."}</span>
+      <span>{isJapanese ? "レパーズを応援するすべてのファンへ。" : isKorean ? "레오파드 팬을 위해 만들었습니다." : isPortuguese ? "Feito para torcedores dos Leopards." : "Made for fans of the Leopards."}</span>
     </div>
   </div>
 </footer>

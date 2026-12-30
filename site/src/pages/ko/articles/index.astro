@@ -2,6 +2,7 @@
 import { safeGetCollection } from "../../../lib/safeContent";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import TranslateButton from "../../../components/TranslateButton.astro";
+import JapaneseButton from "../../../components/JapaneseButton.astro";
 import { withBase } from "../../../lib/paths";
 import { partKo, seriesKo } from "../../../lib/i18n";
 
@@ -37,6 +38,7 @@ const dateFormatter = new Intl.DateTimeFormat("ko-KR", {
       <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
         <TranslateButton href="/articles" code="EN" label="영어" ariaLabel="기획·칼럼 영어판 보기" />
         <TranslateButton href="/pt/articles" code="PT" label="포르투갈어" ariaLabel="기획·칼럼 포르투갈어판 보기" />
+        <JapaneseButton ariaLabel="일본어판 보기" />
       </div>
     </div>
   </section>

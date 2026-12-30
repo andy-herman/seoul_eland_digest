@@ -1,10 +1,12 @@
 ---
 import TranslateButton from "./TranslateButton.astro";
 import KoreanButton from "./KoreanButton.astro";
+import JapaneseButton from "./JapaneseButton.astro";
 import { getTeamInitials, getTeamLogo } from "../lib/teamLogos";
 import { withBase } from "../lib/paths";
 import { dateLocale, type Locale } from "../lib/i18n";
 import { koTeam, stadiumKo } from "../lib/teamNamesKo";
+import { jaTeam, stadiumJa } from "../lib/teamNamesJa";
 import { allFixtures } from "../data/matches";
 import { roundText } from "../lib/matchMeta";
 
@@ -25,16 +27,17 @@ const { slug, season, round, stage, date, opponent, venue, result, locale = "en"
 const roundLabel = roundText(round, stage, locale);
 const isPortuguese = locale === "pt";
 const isKorean = locale === "ko";
+const isJapanese = locale === "ja";
 const fixtureStadium = allFixtures.find((f) => f.round === round)?.stadium;
-const stadium = fixtureStadium ? (isKorean ? stadiumKo(fixtureStadium) : fixtureStadium) : undefined;
+const stadium = fixtureStadium ? (isJapanese ? stadiumJa(fixtureStadium) : isKorean ? stadiumKo(fixtureStadium) : fixtureStadium) : undefined;
 const opponentLogo = getTeamLogo(opponent);
 const opponentInitials = getTeamInitials(opponent);
-const displayOpponent = isKorean ? koTeam(opponent, "short") : opponent;
+const displayOpponent = isJapanese ? jaTeam(opponent, "short") : isKorean ? koTeam(opponent, "short") : opponent;
 const resultLetter = result.trim().charAt(0).toUpperCase();
 const scorePart = result.trim().slice(1).trim();
 const aet = /\baet\b/i.test(scorePart);
 const [elandScore = "-", opponentScore = "-"] = scorePart.replace(/\s*aet\b/i, "").split("-").map((part) => part.trim());
-const aetLabel = isKorean ? "연장" : isPortuguese ? "prorrogação" : "aet";
+const aetLabel = isJapanese ? "延長" : isKorean ? "연장" : isPortuguese ? "prorrogação" : "aet";
 const shortDateLabel = date.toLocaleDateString(dateLocale[locale], {
   weekday: "short",
   month: "short",
@@ -43,7 +46,23 @@ const shortDateLabel = date.toLocaleDateString(dateLocale[locale], {
   timeZone: "UTC",
 });
 
-const labels = isKorean
+const labels = isJapanese
+  ? {
+      season: "シーズン",
+      round: "節",
+      venue: venue === "home" ? "ホーム" : venue === "away" ? "アウェー" : "中立地",
+      resultText: resultLetter === "W" ? "勝利" : resultLetter === "D" ? "引き分け" : resultLetter === "L" ? "敗戦" : "試合終了",
+      matchup: venue === "away" ? `アウェー${displayOpponent}戦` : venue === "home" ? `ホーム${displayOpponent}戦` : `${displayOpponent}戦（中立地）`,
+      toggleHref: `/rounds/${slug}`,
+      toggleCode: "EN",
+      toggleLabel: "英語",
+      toggleAria: "英語版を読む",
+      crestAlt: "ソウルイーランドFCのエンブレム",
+      opponentAlt: `${displayOpponent}のエンブレム`,
+      fullTime: "試合終了",
+      homeName: "ソウルイーランド",
+    }
+  : isKorean
   ? {
       season: "시즌",
       round: "라운드",
@@ -94,9 +113,9 @@ const labels = isKorean
 
 <header class="article-head match-head">
   <p class="article-kicker">
-    {isKorean ? `경기 리뷰 · K리그2 ${season}시즌` : isPortuguese ? `Relato da partida · K League 2, ${season}` : `Match report · K League 2, ${season}`}
+    {isJapanese ? `試合レビュー・Kリーグ2 ${season}シーズン` : isKorean ? `경기 리뷰 · K리그2 ${season}시즌` : isPortuguese ? `Relato da partida · K League 2, ${season}` : `Match report · K League 2, ${season}`}
   </p>
-  <h1 class="article-title">{roundLabel}: {labels.matchup}</h1>
+  <h1 class="article-title">{roundLabel}{isJapanese ? "　" : ": "}{labels.matchup}</h1>
 
   <div class="match-score" aria-label={`${labels.homeName} ${elandScore}, ${displayOpponent} ${opponentScore}`}>
     <div class="ms-team">
@@ -115,14 +134,18 @@ const labels = isKorean
   </div>
 
   <div class="article-byline">
-    <span class="byline-item byline-result" data-result={resultLetter}>{labels.resultText}, {labels.fullTime.toLowerCase()}</span>
-    <span class="byline-item">{stadium ? `${labels.venue}, ${stadium}` : labels.venue}</span>
+    <span class="byline-item byline-result" data-result={resultLetter}>{isJapanese ? `${labels.fullTime}・${labels.resultText}` : `${labels.resultText}, ${labels.fullTime.toLowerCase()}`}</span>
+    <span class="byline-item">{stadium ? `${labels.venue}${isJapanese ? "・" : ", "}${stadium}` : labels.venue}</span>
     <time class="byline-item" datetime={date.toISOString()}>{shortDateLabel}</time>
     <TranslateButton href={labels.toggleHref} code={labels.toggleCode} label={labels.toggleLabel} ariaLabel={labels.toggleAria} />
     {isKorean && (
       <TranslateButton href={`/pt/rounds/${slug}`} code="PT" label="포르투갈어" ariaLabel="포르투갈어로 보기" />
     )}
-    {!isKorean && <KoreanButton />}
+    {isJapanese && (
+      <TranslateButton href={`/pt/rounds/${slug}`} code="PT" label="ポルトガル語" ariaLabel="ポルトガル語版を読む" />
+    )}
+    {!isKorean && <KoreanButton ariaLabel={isJapanese ? "韓国語版を読む" : undefined} />}
+    {!isJapanese && <JapaneseButton />}
   </div>
 </header>
 

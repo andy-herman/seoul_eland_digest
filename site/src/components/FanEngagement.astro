@@ -11,12 +11,31 @@ interface Props {
 const { locale, isArticle, pagePath } = Astro.props;
 const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
 const supabaseAnonKey = import.meta.env.PUBLIC_SUPABASE_ANON_KEY ?? "";
+// The Japanese edition has no /ja/play section, so ja links to the English game.
 const clashHref = withBase(locale === "ko" ? "/ko/play/k-league-clash" : locale === "pt" ? "/pt/play/k-league-clash" : "/play/k-league-clash");
-const privacyHref = withBase(locale === "ko" ? "/ko/privacy" : locale === "pt" ? "/pt/privacy" : "/privacy");
-const termsHref = withBase(locale === "ko" ? "/ko/terms" : locale === "pt" ? "/pt/terms" : "/terms");
+const privacyHref = withBase(locale === "ja" ? "/ja/privacy" : locale === "ko" ? "/ko/privacy" : locale === "pt" ? "/pt/privacy" : "/privacy");
+const termsHref = withBase(locale === "ja" ? "/ja/terms" : locale === "ko" ? "/ko/terms" : locale === "pt" ? "/pt/terms" : "/terms");
 
 const copy =
-  locale === "ko"
+  locale === "ja"
+    ? {
+        heading: "サポーターのコメントとパック報酬",
+        sub: "記事を読むと15ポイント（3本ごとにミステリーパック1つ）、コメントを書くと25ポイント（2件ごとにミステリーパック1つ）。K League Clash TCGのポイントと無料パックがたまる。",
+        namePlaceholder: "サポーターのニックネーム",
+        bodyPlaceholder: "試合の感想や応援メッセージをどうぞ...",
+        postBtn: "コメントする (+25 🪙)",
+        ripCta: "K League Clashでパックを開ける →",
+        empty: "最初のコメントを書いてみよう。",
+        deleteLabel: "削除",
+        legalNote: "コメントを全読者に公開するには、K League Clashで無料のサポーターアカウント（14歳以上）にログインしてください。ログインしない場合、コメントはこのブラウザにのみ保存されます。",
+        privacyLabel: "プライバシーポリシー",
+        termsLabel: "利用規約",
+        readToast: "📖 記事を読了！ +15 🪙 （無料ミステリーパックまで {n}/3本）",
+        readPackToast: "🎁 記事3本を読了！ 無料ミステリーパック+1と+15 🪙 をK League Clashに追加！",
+        commentToast: "💬 コメントを投稿！ +25 🪙 （無料ミステリーパックまで {n}/2件）",
+        commentPackToast: "🎁 コメントボーナス！ 無料ミステリーパック+1と+25 🪙 をK League Clashに追加！",
+      }
+    : locale === "ko"
     ? {
         heading: "서포터즈 댓글 & 팩 리워드",
         sub: "기사를 읽고(+15pt, 3편당 미스터리 팩 1개) 댓글을 남기면(+25pt, 2개당 미스터리 팩 1개) K League Clash TCG 포인트와 무료 팩이 적립됩니다.",

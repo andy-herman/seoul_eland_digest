@@ -31,12 +31,18 @@ const T = {
     tip: "커피 한 잔으로 응원해 달라",
     more: "후원 안내",
   },
+  ja: {
+    lead: adsOn ? "Seoul E-Land Digestは無料で読めるサイトで、読者の支援で運営している。" : "Seoul E-Land Digestは無料で読めるサイトで、広告も載せていない。運営は読者の支援で成り立っている。",
+    ask: "この記事が役に立ったら、",
+    tip: "コーヒー1杯分の応援をお願いしたい",
+    more: "支援について",
+  },
 }[locale];
 ---
 
 <p class="support-note">
   {T.lead} {T.ask}
-  <a href={TIP_JAR.url} target="_blank" rel="noopener noreferrer" data-support-source="article-end">{T.tip}</a>.
+  <a href={TIP_JAR.url} target="_blank" rel="noopener noreferrer" data-support-source="article-end">{T.tip}</a>{locale === "ja" ? "。" : "."}
   <a class="support-note-more" href={supportHref}>{T.more} →</a>
 </p>
 

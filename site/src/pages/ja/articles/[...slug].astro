@@ -1,0 +1,164 @@
+---
+import { getCollection, render } from "astro:content";
+import { safeGetCollection } from "../../../lib/safeContent";
+import { showDek } from "../../../lib/articleDek";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import PlayerCard from "../../../components/PlayerCard.astro";
+import { withBase } from "../../../lib/paths";
+import { getOfficialRosterWithPhotos } from "../../../lib/officialRoster";
+import { partJa, seriesJa } from "../../../lib/i18n";
+
+export async function getStaticPaths() {
+  const [articles, enArticles, ptArticles, koArticles, roster] = await Promise.all([
+    safeGetCollection("articlesJa"),
+    getCollection("articles"),
+    getCollection("articlesPt"),
+    safeGetCollection("articlesKo"),
+    getOfficialRosterWithPhotos(),
+  ]);
+  const enIds = new Set(enArticles.map((a) => a.id));
+  const ptIds = new Set(ptArticles.map((a) => a.id));
+  const koIds = new Set(koArticles.map((a) => a.id));
+
+  return articles.map((entry) => ({
+    params: { slug: entry.id.replace(/\.md$/, "") },
+    props: {
+      entry,
+      hasEnglish: enIds.has(entry.id),
+      hasPortuguese: ptIds.has(entry.id),
+      hasKorean: koIds.has(entry.id),
+      player: entry.data.player ? roster.find((p) => p.slug === entry.data.player) : undefined,
+      series: articles
+        .filter((a) => a.data.series === entry.data.series)
+        .sort((a, b) => a.data.order - b.data.order || a.data.date.getTime() - b.data.date.getTime())
+        .map((a) => ({ slug: a.id.replace(/\.md$/, ""), title: a.data.title, part: a.data.part, player: a.data.player })),
+    },
+  }));
+}
+
+const { entry, hasEnglish, hasPortuguese, hasKorean, player, series } = Astro.props;
+const { Content } = await render(entry);
+const slug = entry.id.replace(/\.md$/, "");
+const seriesIndex = series.findIndex((s) => s.slug === slug);
+const prevPart = seriesIndex > 0 ? series[seriesIndex - 1] : undefined;
+const nextPart = seriesIndex >= 0 && seriesIndex < series.length - 1 ? series[seriesIndex + 1] : undefined;
+const shortTitle = (t: string) => t.replace(/^[^:]*:\s*/, "");
+
+const dateStr = entry.data.date.toLocaleDateString("ja-JP", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+const updated = entry.data.updated;
+const updatedStr = updated?.toLocaleDateString("ja-JP", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  ogType="article"
+  ogImage={entry.data.ogImage}
+  publishedDate={entry.data.date.toISOString()}
+  modifiedDate={updated?.toISOString()}
+  lang="ja"
+>
+  <article class="editorial-shell preview-article mx-auto">
+    <header class="article-head">
+      <p class="article-kicker">
+        {seriesJa(entry.data.series)}{entry.data.part ? `・${partJa(entry.data.part)}` : ""}
+      </p>
+      <h1 class="article-title">
+        {entry.data.title}
+      </h1>
+      {showDek(entry.data.description, entry.body) && <p class="article-dek">{entry.data.description}</p>}
+      <div class="article-byline">
+        <span class="byline-item">{dateStr}</span>
+        {updated && (
+          <span class="byline-item byline-updated">{updatedStr}更新</span>
+        )}
+        {hasEnglish && (
+          <TranslateButton
+            href={`/articles/${slug}`}
+            code="EN"
+            label="英語"
+            ariaLabel="英語で読む"
+            hreflang="en"
+          />
+        )}
+        {hasPortuguese && (
+          <TranslateButton
+            href={`/pt/articles/${slug}`}
+            code="PT"
+            label="ポルトガル語"
+            ariaLabel="ポルトガル語で読む"
+            hreflang="pt"
+          />
+        )}
+        {hasKorean && (
+          <TranslateButton
+            href={`/ko/articles/${slug}`}
+            code="KO"
+            label="韓国語"
+            ariaLabel="韓国語で読む"
+            hreflang="ko"
+          />
+        )}
+      </div>
+    </header>
+
+    {player && (
+      <div class="mb-8">
+        <PlayerCard player={player} lang="ja" />
+      </div>
+    )}
+
+    <div class="prose-eland digest-body preview-body">
+      <Content />
+    </div>
+    {entry.data.part && series.length > 1 && (
+      <nav class="series-nav" aria-label="このシリーズ">
+        <div class="series-pair">
+          {prevPart ? (
+            <a href={withBase(`/ja/articles/${prevPart.slug}`)} class="series-link">
+              <span class="series-label">前の記事{prevPart.part ? `・${partJa(prevPart.part)}` : ""}</span>
+              <span class="series-title">{shortTitle(prevPart.title)}</span>
+            </a>
+          ) : <span />}
+          {nextPart && (
+            <a href={withBase(`/ja/articles/${nextPart.slug}`)} class="series-link series-next">
+              <span class="series-label">次の記事{nextPart.part ? `・${partJa(nextPart.part)}` : ""}</span>
+              <span class="series-title">{shortTitle(nextPart.title)}</span>
+            </a>
+          )}
+        </div>
+        {(entry.data.player || entry.data.series === "Season Review") && (
+          <a href={withBase("/ja/articles/season-review")} class="series-all">全カードを見る</a>
+        )}
+        <details class="series-list">
+          <summary>このシリーズ: 全{series.length}回</summary>
+          <ol>
+            {series.map((s) => (
+              <li>
+                {s.slug === slug
+                  ? <strong>{s.part ? `${partJa(s.part)} ` : ""}{shortTitle(s.title).split(",")[0]}</strong>
+                  : <a href={withBase(`/ja/articles/${s.slug}`)}>{s.part ? `${partJa(s.part)} ` : ""}{shortTitle(s.title).split(",")[0]}</a>}
+              </li>
+            ))}
+          </ol>
+        </details>
+      </nav>
+    )}
+  </article>
+
+  <nav class="article-back">
+    <a href={withBase("/ja/articles")}>記事一覧
+    </a>
+  </nav>
+</BaseLayout>

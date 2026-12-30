@@ -4,6 +4,7 @@ import { getTeamInitials, getTeamLogo } from "../lib/teamLogos";
 import { withBase } from "../lib/paths";
 import { dateLocale, type Locale } from "../lib/i18n";
 import { koTeam } from "../lib/teamNamesKo";
+import { jaTeam } from "../lib/teamNamesJa";
 import { roundText } from "../lib/matchMeta";
 
 interface Props {
@@ -21,9 +22,10 @@ interface Props {
 const { href, round, stage, date, opponent, venue, result, description, locale = "en" } = Astro.props;
 const isPortuguese = locale === "pt";
 const isKorean = locale === "ko";
+const isJapanese = locale === "ja";
 const opponentLogo = getTeamLogo(opponent);
 const opponentInitials = getTeamInitials(opponent);
-const displayOpponent = isKorean ? koTeam(opponent, "short") : opponent;
+const displayOpponent = isJapanese ? jaTeam(opponent, "short") : isKorean ? koTeam(opponent, "short") : opponent;
 const dateStr = date.toLocaleDateString(dateLocale[locale], {
   year: "numeric",
   month: "short",
@@ -32,7 +34,15 @@ const dateStr = date.toLocaleDateString(dateLocale[locale], {
 });
 const resultLetter = result.trim().charAt(0).toUpperCase();
 const score = result.trim().slice(1).trim();
-const outcomeLabel = isKorean
+const outcomeLabel = isJapanese
+  ? resultLetter === "W"
+    ? "勝利"
+    : resultLetter === "D"
+      ? "引き分け"
+      : resultLetter === "L"
+        ? "敗戦"
+        : "結果"
+  : isKorean
   ? resultLetter === "W"
     ? "승리"
     : resultLetter === "D"
@@ -55,7 +65,13 @@ const outcomeLabel = isKorean
       : resultLetter === "L"
         ? "Seoul loss"
         : "Result";
-const venuePrefix = isKorean
+const venuePrefix = isJapanese
+  ? venue === "away"
+    ? "アウェー"
+    : venue === "home"
+      ? "ホーム"
+      : "中立地"
+  : isKorean
   ? venue === "away"
     ? "원정"
     : venue === "home"
@@ -72,7 +88,13 @@ const venuePrefix = isKorean
     : venue === "away"
       ? "at"
       : "v";
-const venueLabel = isKorean
+const venueLabel = isJapanese
+  ? venue === "home"
+    ? "ホーム"
+    : venue === "away"
+      ? "アウェー"
+      : "中立地"
+  : isKorean
   ? venue === "home"
     ? "홈"
     : venue === "away"
@@ -89,9 +111,9 @@ const venueLabel = isKorean
     : venue === "away"
       ? "Away"
       : "Neutral";
-const reportLabel = isKorean ? "경기 리뷰" : isPortuguese ? "Relato da partida" : "Full-time report";
-const scoreLabel = isKorean ? "서울 이랜드 스코어" : isPortuguese ? "Placar do Seoul E-Land" : "Seoul E-Land score";
-const readLabel = isKorean ? "더 보기" : isPortuguese ? "Ler" : "Read";
+const reportLabel = isJapanese ? "試合レビュー" : isKorean ? "경기 리뷰" : isPortuguese ? "Relato da partida" : "Full-time report";
+const scoreLabel = isJapanese ? "ソウルイーランドのスコア" : isKorean ? "서울 이랜드 스코어" : isPortuguese ? "Placar do Seoul E-Land" : "Seoul E-Land score";
+const readLabel = isJapanese ? "読む" : isKorean ? "더 보기" : isPortuguese ? "Ler" : "Read";
 ---
 
 <a
@@ -112,7 +134,7 @@ const readLabel = isKorean ? "더 보기" : isPortuguese ? "Ler" : "Read";
   <div class="digest-card-match mt-5 flex items-center gap-4">
     <span class="digest-card-logo flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border bg-white p-2 shadow-inner" style="border-color: color-mix(in srgb, var(--color-gold) 26%, transparent);">
       {opponentLogo ? (
-        <img src={opponentLogo} alt={isKorean ? `${displayOpponent} 엠블럼` : `${opponent} logo`} class="h-full w-full object-contain" loading="lazy" />
+        <img src={opponentLogo} alt={isJapanese ? `${displayOpponent}のエンブレム` : isKorean ? `${displayOpponent} 엠블럼` : `${opponent} logo`} class="h-full w-full object-contain" loading="lazy" />
       ) : (
         <span class="text-sm font-black" style="color: var(--color-navy);">{opponentInitials}</span>
       )}

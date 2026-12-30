@@ -8,6 +8,7 @@ import { getPreMatchPreviews } from "../lib/prematchPreviews";
 import { withBase } from "../lib/paths";
 import { enTeam, fixtureLine, roundText, scoreLine, stageLabel, teamKey, type MatchLocale } from "../lib/matchMeta";
 import { koTeam } from "../lib/teamNamesKo";
+import { jaTeam } from "../lib/teamNamesJa";
 
 interface Props {
   locale: MatchLocale;
@@ -19,7 +20,7 @@ interface Props {
 const { locale, opponent, current } = Astro.props;
 const round = Number(Astro.props.round);
 const prefix = locale === "en" ? "" : `/${locale}`;
-const collection = locale === "en" ? "digests" : locale === "pt" ? "digestsPt" : "digestsKo";
+const collection = locale === "en" ? "digests" : locale === "pt" ? "digestsPt" : locale === "ja" ? "digestsJa" : "digestsKo";
 
 type Item = { round: number; kind: "review" | "preview"; href: string; label: string; key: string };
 
@@ -32,7 +33,7 @@ const reviews: Item[] = (await safeGetCollection(collection)).map((entry) => {
     kind: "review" as const,
     href: withBase(`${prefix}/rounds/${id}`),
     key: teamKey(entry.data.opponent),
-    label: locale === "ko" ? `${r}라운드 리뷰: ${line}` : locale === "pt" ? `Rodada ${r}: ${line}` : `Round ${r} report: ${line}`,
+    label: locale === "ja" ? `第${r}節レビュー：${line}` : locale === "ko" ? `${r}라운드 리뷰: ${line}` : locale === "pt" ? `Rodada ${r}: ${line}` : `Round ${r} report: ${line}`,
   };
 });
 
@@ -47,12 +48,14 @@ const previews: Item[] = getPreMatchPreviews(locale)
       href: withBase(`${prefix}/previews/${preview.slug}`),
       key: teamKey(preview.data.opponent),
       label: preview.data.stage
-        ? locale === "ko"
+        ? locale === "ja"
+          ? `${roundText(r, preview.data.stage, "ja")} プレビュー：${line}`
+          : locale === "ko"
           ? `${roundText(r, preview.data.stage, "ko")} 프리뷰: ${line}`
           : locale === "pt"
             ? `Prévia da ${stageLabel(preview.data.stage, "pt")}: ${line}`
             : `${roundText(r, preview.data.stage, "en")} preview: ${line}`
-        : locale === "ko" ? `${r}라운드 프리뷰: ${line}` : locale === "pt" ? `Prévia da rodada ${r}: ${line}` : `Round ${r} preview: ${line}`,
+        : locale === "ja" ? `第${r}節プレビュー：${line}` : locale === "ko" ? `${r}라운드 프리뷰: ${line}` : locale === "pt" ? `Prévia da rodada ${r}: ${line}` : `Round ${r} preview: ${line}`,
     };
   });
 
@@ -73,11 +76,12 @@ const meetings = [...reviews, ...previews]
   .filter((item) => item.key === key && item.round !== round && !shown.has(item.href))
   .sort((a, b) => a.round - b.round || (a.kind === "preview" ? -1 : 1));
 
-const opponentName = locale === "ko" ? koTeam(opponent, "full") : enTeam(opponent);
+const opponentName = locale === "ja" ? jaTeam(opponent, "full") : locale === "ko" ? koTeam(opponent, "full") : enTeam(opponent);
 const headings = {
   en: { match: "More on this match", meetings: `Other meetings with ${opponentName}` },
   pt: { match: "Mais sobre esta rodada", meetings: `Outros jogos contra o ${opponentName}` },
   ko: { match: "이 경기 더 보기", meetings: `${opponentName}전 다른 경기` },
+  ja: { match: "この試合の関連記事", meetings: `${opponentName}とのその他の対戦` },
 }[locale];
 ---
 

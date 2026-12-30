@@ -11,13 +11,15 @@ import ForecastSlot from "./ForecastSlot.astro";
 import SubscribeBox from "./SubscribeBox.astro";
 import RoundArchive from "./RoundArchive.astro";
 import { withBase } from "../lib/paths";
-import { formatDate, seriesKo, type Locale } from "../lib/i18n";
+import { formatDate, seriesJa, seriesKo, type Locale } from "../lib/i18n";
+import { localizedHref } from "../lib/localizedRoutes";
 import { safeGetCollection } from "../lib/safeContent";
 import { SITE_MODE } from "../data/siteMode";
 import { allFixtures, season } from "../data/matches";
 import { RUMOURS, LAST_CHECKED, expectedDepartures } from "../data/transferTracker";
 import { CLUB_RECORDS, RACE_STATUS, STANDINGS_AS_OF } from "../data/seasonRivals";
 import { koTeam } from "../lib/teamNamesKo";
+import { jaTeam } from "../lib/teamNamesJa";
 
 interface Props {
   locale?: Locale;
@@ -26,12 +28,20 @@ interface Props {
 const { locale = "en" } = Astro.props;
 const inSeason = SITE_MODE === "inseason";
 const p = locale === "en" ? "" : `/${locale}`;
-const href = (path: string) => withBase(`${p}${path}`);
+// The Japanese edition is still being built, so a section it lacks links to the
+// English page instead of a 404. There is no Japanese arcade at all.
+const JA_PATHS = ["/support", "/articles", "/articles/season-review", "/players", "/transfers", "/matches", "/rounds", "/tracker", "/forecasts"];
+const jaMissing = new Set<string>();
+if (locale === "ja") {
+  for (const path of JA_PATHS) if (!(await localizedHref(path, "ja"))) jaMissing.add(path);
+}
+const href = (path: string) =>
+  locale === "ja" && (path === "/play" || jaMissing.has(path)) ? withBase(path) : withBase(`${p}${path}`);
 
 const [articles, guides, digests] = await Promise.all([
-  locale === "ko" ? safeGetCollection("articlesKo") : getCollection(locale === "pt" ? "articlesPt" : "articles"),
-  locale === "ko" ? safeGetCollection("guidesKo") : getCollection(locale === "pt" ? "guidesPt" : "guides"),
-  locale === "ko" ? safeGetCollection("digestsKo") : getCollection(locale === "pt" ? "digestsPt" : "digests"),
+  locale === "ja" ? safeGetCollection("articlesJa") : locale === "ko" ? safeGetCollection("articlesKo") : getCollection(locale === "pt" ? "articlesPt" : "articles"),
+  locale === "ja" ? safeGetCollection("guidesJa") : locale === "ko" ? safeGetCollection("guidesKo") : getCollection(locale === "pt" ? "guidesPt" : "guides"),
+  locale === "ja" ? safeGetCollection("digestsJa") : locale === "ko" ? safeGetCollection("digestsKo") : getCollection(locale === "pt" ? "digestsPt" : "digests"),
 ]);
 
 // Newest first. Same-day pieces fall back to the `order` field, as on /articles.
@@ -49,6 +59,7 @@ const guideLink = (id: string) =>
 
 const series = (value: string) => {
   if (locale === "ko") return seriesKo(value);
+  if (locale === "ja") return seriesJa(value);
   if (locale === "pt") {
     const pt: Record<string, string> = {
       Feature: "Reportagem",
@@ -85,7 +96,11 @@ const SHORT: Record<string, string> = {
 };
 const table = CLUB_RECORDS.map((c) => ({
   ...c,
-  label: locale === "ko" ? (c.slug === "seoul-e-land" ? "서울 이랜드" : koTeam(c.name, "short")) : (SHORT[c.slug] ?? c.name),
+  label: locale === "ko"
+    ? (c.slug === "seoul-e-land" ? "서울 이랜드" : koTeam(c.name, "short"))
+    : locale === "ja"
+      ? (c.slug === "seoul-e-land" ? "ソウルイーランド" : jaTeam(c.name, "short"))
+      : (SHORT[c.slug] ?? c.name),
   points: c.won * 3 + c.drawn,
   gd: c.goalsFor - c.goalsAgainst,
   status: RACE_STATUS[c.slug],
@@ -94,9 +109,10 @@ const finalTable = /final/i.test(STANDINGS_AS_OF);
 
 const today = new Date();
 const edition = formatDate(today, locale, { weekday: "long" });
+const metaSep = locale === "ja" ? "・" : ", ";
 const leadArt = lead?.data.art ? withBase(lead.data.art) : undefined;
 const art = (entry: any) => (entry?.data.art ? withBase(entry.data.art) : undefined);
-const defaultCredit = { en: "Illustration: Seoul E-Land Digest", pt: "Ilustração: Seoul E-Land Digest", ko: "일러스트: 서울 이랜드 다이제스트" }[locale];
+const defaultCredit = { en: "Illustration: Seoul E-Land Digest", pt: "Ilustração: Seoul E-Land Digest", ko: "일러스트: 서울 이랜드 다이제스트", ja: "イラスト：Seoul E-Land Digest" }[locale];
 
 const T = {
   en: {
@@ -105,6 +121,7 @@ const T = {
     other: [
       { href: "/pt", label: "Em português", lang: "pt" },
       { href: "/ko", label: "한국어로 보기", lang: "ko" },
+      { href: "/ja", label: "日本語で読む", lang: "ja" },
     ],
     support: "Support the paper",
     readLead: "Read the piece",
@@ -148,6 +165,7 @@ const T = {
     other: [
       { href: "/", label: "In English", lang: "en" },
       { href: "/ko", label: "한국어로 보기", lang: "ko" },
+      { href: "/ja", label: "日本語で読む", lang: "ja" },
     ],
     support: "Apoie o jornal",
     readLead: "Ler a matéria",
@@ -191,6 +209,7 @@ const T = {
     other: [
       { href: "/", label: "In English", lang: "en" },
       { href: "/pt", label: "Em português", lang: "pt" },
+      { href: "/ja", label: "日本語で読む", lang: "ja" },
     ],
     support: "후원하기",
     readLead: "기사 읽기",
@@ -228,13 +247,58 @@ const T = {
     recentAll: "모든 경기 리뷰",
     stickerAlt: "목동 쌍포 스티커: 에울레르(7)와 박재용(16)",
   },
+  ja: {
+    edition: inSeason ? `節ごとの最新号、${edition}` : `オフシーズン号、${edition}`,
+    strap: "ソウルイーランドのサポーターがひとりで作る独立メディア。",
+    other: [
+      { href: "/", label: "In English", lang: "en" },
+      { href: "/pt", label: "Em português", lang: "pt" },
+      { href: "/ko", label: "한국어로 보기", lang: "ko" },
+    ],
+    support: "サポートする",
+    readLead: "記事を読む",
+    recently: "最新記事",
+    allArticles: "記事一覧",
+    playHead: inSeason ? "キックオフまで待ちきれない？ レウルとレニャンも同じです。" : "シーズンは終わっても、レウルとレニャンはまだまだ元気です。",
+    playBody: `クラブのマスコットが活躍するブラウザゲーム${gameCount}本に、カードゲームとクイズも。インストールも登録も不要です（英語版）。`,
+    playCta: "ゲームで遊ぶ",
+    readHead: "ソウルイーランドを初めて知った方へ。この順番でどうぞ。",
+    readLede: "クラブの基本から選手、スタジアム、そして2026年シーズンがなぜ悔しい結末だったのかまで。",
+    inEnglish: "英語",
+    windowHead: "移籍市場",
+    windowBody: `出典付きで記録している移籍の噂のうち、${openRumours}件がまだ決着していません。予測モデルでは、2027年シーズン開幕までに約${expected}人がチームを去る見込みです。最終確認は${longDate(new Date(`${LAST_CHECKED}T00:00:00Z`))}。`,
+    windowCta: "移籍トラッカーを見る",
+    groundHead: "木洞への行き方",
+    groundLinks: [
+      { id: "mokdong-stadium-matchday-guide", label: "木洞総合運動場 観戦ガイド" },
+      { id: "how-to-watch-k-league-2-abroad", label: "海外からKリーグ2を観る方法" },
+    ],
+    fixtures: "日程とキックオフ時間",
+    seasonHead: inSeason ? `${season}シーズンここまで` : `${season}シーズンを振り返る`,
+    seasonBody: inSeason
+      ? `${played.length}試合で${w}勝${d}分${l}敗。`
+      : `${played.length}試合で${w}勝${d}分${l}敗。光州との昇格プレーオフでは、あと1点が届かなかった。`,
+    seasonLinks: [
+      { path: "/rounds", label: "全試合の試合レビュー" },
+      { path: "/tracker", label: "節ごとの昇格レース" },
+      { path: "/forecasts", label: "予測モデルの成績" },
+    ],
+    tableCaption: finalTable ? "Kリーグ2 最終順位" : `Kリーグ2 順位表（${STANDINGS_AS_OF}）`,
+    cols: { club: "クラブ", w: "勝", d: "分", l: "敗", gf: "得", ga: "失", gd: "差", pts: "勝点" },
+    colTitles: { w: "勝利", d: "引き分け", l: "敗戦", gf: "得点", ga: "失点", gd: "得失点差", pts: "勝ち点" },
+    tableKey: "金色のバーは昇格、青色のバーはプレーオフ進出。",
+    recentHead: "最新の結果",
+    recentAll: "試合レビュー一覧",
+    stickerAlt: "木洞ツインキャノンのステッカー：エウレル（7）とパク・ジェヨン（16）",
+  },
 }[locale];
 
 // The reading order for newcomers. Titles come from the content files where one
 // exists, so a retitled guide or article updates here too.
-function clip(text: string, max = locale === "ko" ? 70 : 120) {
+function clip(text: string, max = locale === "ko" ? 70 : locale === "ja" ? 60 : 120) {
   if (text.length <= max) return text;
   const cut = text.slice(0, max);
+  if (locale === "ja") return `${cut.replace(/[、。,.]$/, "")}…`;
   const space = cut.lastIndexOf(" ");
   return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[,.;:]$/, "")}...`;
 }
@@ -242,10 +306,10 @@ const find = (list: any[], id: string) => list.find((e) => slug(e) === id);
 const enGuides = locale === "en" ? guides : await getCollection("guides");
 const readingOrder = [
   { kind: "guide", id: "seoul-e-land-fc-explained" },
-  { kind: "page", path: "/players", art: "/assets/articles/art/page-players.webp", artAlt: {"en": "Caricature of Seoul E-Land's starting eleven posed like a team photo under the Mokdong floodlights: goalkeeper Min Sung-jun, Osmar, Caio, Baek Ji-woong, Park Jae-yong and Park Chang-hwan standing, with Oh In-pyo, Cho Jun-hyun, Son Hyuk-chan, Carius and Euller crouching in front, under the title Meet the Squad.", "pt": "Caricatura do time titular do Seoul E-Land posando como numa foto oficial sob os refletores de Mokdong: o goleiro Min Sung-jun, Osmar, Caio, Baek Ji-woong, Park Jae-yong e Park Chang-hwan em pé, com Oh In-pyo, Cho Jun-hyun, Son Hyuk-chan, Carius e Euller agachados à frente, com o título Meet the Squad.", "ko": "목동 조명 아래 단체 사진처럼 선 서울 이랜드 베스트 11의 캐리커처. 뒷줄에 골키퍼 민성준, 오스마르, 카이오, 백지웅, 박재용, 박창환이 서고 앞줄에 오인표, 조준현, 손혁찬, 까리우스, 에울레르가 앉았으며 Meet the Squad라는 제목이 붙었다."}[locale], label: { en: "Meet the squad", pt: "Conheça o elenco", ko: "선수단 소개" }[locale], dek: { en: "Every player with a photo, a shirt number and his season numbers.", pt: "Todos os jogadores, com foto, número da camisa e números da temporada.", ko: "선수 전원의 사진과 등번호, 시즌 기록." }[locale] },
+  { kind: "page", path: "/players", art: "/assets/articles/art/page-players.webp", artAlt: {"en": "Caricature of Seoul E-Land's starting eleven posed like a team photo under the Mokdong floodlights: goalkeeper Min Sung-jun, Osmar, Caio, Baek Ji-woong, Park Jae-yong and Park Chang-hwan standing, with Oh In-pyo, Cho Jun-hyun, Son Hyuk-chan, Carius and Euller crouching in front, under the title Meet the Squad.", "pt": "Caricatura do time titular do Seoul E-Land posando como numa foto oficial sob os refletores de Mokdong: o goleiro Min Sung-jun, Osmar, Caio, Baek Ji-woong, Park Jae-yong e Park Chang-hwan em pé, com Oh In-pyo, Cho Jun-hyun, Son Hyuk-chan, Carius e Euller agachados à frente, com o título Meet the Squad.", "ko": "목동 조명 아래 단체 사진처럼 선 서울 이랜드 베스트 11의 캐리커처. 뒷줄에 골키퍼 민성준, 오스마르, 카이오, 백지웅, 박재용, 박창환이 서고 앞줄에 오인표, 조준현, 손혁찬, 까리우스, 에울레르가 앉았으며 Meet the Squad라는 제목이 붙었다.", "ja": "木洞の照明の下、集合写真のように並んだソウルイーランドの先発11人の似顔絵。後列にGKミン・ソンジュン、オスマル、カイオ、ペク・ジウン、パク・ジェヨン、パク・チャンファン、前列にオ・インピョ、チョ・ジュニョン、ソン・ヒョクチャン、カリウス、エウレルがしゃがみ、Meet the Squadのタイトルが入っている。"}[locale], label: { en: "Meet the squad", pt: "Conheça o elenco", ko: "선수단 소개", ja: "選手名鑑" }[locale], dek: { en: "Every player with a photo, a shirt number and his season numbers.", pt: "Todos os jogadores, com foto, número da camisa e números da temporada.", ko: "선수 전원의 사진과 등번호, 시즌 기록.", ja: "全選手の写真、背番号、今季の成績。" }[locale] },
   { kind: "article", id: "2026-mokdongs-twin-cannons", stickers: true },
   { kind: "guide", id: "euller-the-left-foot-of-mokdong" },
-  { kind: "page", path: "/articles/season-review", art: "/assets/articles/art/page-season-review.webp", artAlt: {"en": "Caricature of six Seoul E-Land players, Cho Jun-hyun, Son Hyuk-chan, Bae Seo-jun, Lee Ju-hyeok, Kang Hyeon-je and Gabriel, peeking at their report cards in front of a chalkboard reading The 2026 Squad, Graded.", "pt": "Caricatura de seis jogadores do Seoul E-Land, Cho Jun-hyun, Son Hyuk-chan, Bae Seo-jun, Lee Ju-hyeok, Kang Hyeon-je e Gabriel, espiando os boletins diante de um quadro-negro com o título The 2026 Squad, Graded.", "ko": "The 2026 Squad, Graded라고 적힌 칠판 앞에서 성적표를 살짝 들여다보는 서울 이랜드 선수 여섯 명(조준현, 손혁찬, 배서준, 이주혁, 강현제, 가브리엘)의 캐리커처."}[locale], label: { en: "The 2026 squad, graded", pt: "O elenco de 2026, com nota", ko: "2026시즌 선수단 평가" }[locale], dek: { en: "A grade and a short review for everyone with ten or more league games.", pt: "Nota e avaliação curta para quem fez dez ou mais jogos na liga.", ko: "리그 10경기 이상 뛴 선수 모두에게 평점과 짧은 평을 붙였다." }[locale] },
+  { kind: "page", path: "/articles/season-review", art: "/assets/articles/art/page-season-review.webp", artAlt: {"en": "Caricature of six Seoul E-Land players, Cho Jun-hyun, Son Hyuk-chan, Bae Seo-jun, Lee Ju-hyeok, Kang Hyeon-je and Gabriel, peeking at their report cards in front of a chalkboard reading The 2026 Squad, Graded.", "pt": "Caricatura de seis jogadores do Seoul E-Land, Cho Jun-hyun, Son Hyuk-chan, Bae Seo-jun, Lee Ju-hyeok, Kang Hyeon-je e Gabriel, espiando os boletins diante de um quadro-negro com o título The 2026 Squad, Graded.", "ko": "The 2026 Squad, Graded라고 적힌 칠판 앞에서 성적표를 살짝 들여다보는 서울 이랜드 선수 여섯 명(조준현, 손혁찬, 배서준, 이주혁, 강현제, 가브리엘)의 캐리커처.", "ja": "The 2026 Squad, Gradedと書かれた黒板の前で、通知表をのぞき込むソウルイーランドの6選手（チョ・ジュニョン、ソン・ヒョクチャン、ペ・ソジュン、イ・ジュヒョク、カン・ヒョンジェ、ガブリエル）の似顔絵。"}[locale], label: { en: "The 2026 squad, graded", pt: "O elenco de 2026, com nota", ko: "2026시즌 선수단 평가", ja: "2026年シーズン 全選手採点" }[locale], dek: { en: "A grade and a short review for everyone with ten or more league games.", pt: "Nota e avaliação curta para quem fez dez ou mais jogos na liga.", ko: "리그 10경기 이상 뛴 선수 모두에게 평점과 짧은 평을 붙였다.", ja: "リーグ戦10試合以上に出場した全選手に、評価と短い寸評を付けた。" }[locale] },
   { kind: "article", id: "2026-awards-winners" },
 ].map((t: any) => {
   if (t.kind === "page") return { href: href(t.path), title: t.label, dek: t.dek, fallback: false, stickers: false, art: t.art ? withBase(t.art) : undefined, artAlt: t.artAlt };
@@ -263,7 +327,7 @@ const readingOrder = [
   <header class="fp-mast">
     <h1 class="fp-name">Seoul E-Land Digest</h1>
     <div class="fp-mast-rule">
-      <p class="fp-edition"><span>{T.edition}.</span> <span class="fp-strap">{T.strap}</span></p>
+      <p class="fp-edition"><span>{T.edition}{locale === "ja" ? "" : "."}</span> <span class="fp-strap">{T.strap}</span></p>
       <p class="fp-mast-links">
         {T.other.map((o) => <a href={withBase(o.href)} hreflang={o.lang} lang={o.lang}>{o.label}</a>)}
         <a href={href("/support")}>{T.support}</a>
@@ -287,7 +351,7 @@ const readingOrder = [
             <figcaption>{lead.data.artCredit ?? defaultCredit}</figcaption>
           </figure>
         )}
-        <p class="fp-meta">{series(lead.data.series)}, {shortDate(lead.data.date)}</p>
+        <p class="fp-meta">{series(lead.data.series)}{metaSep}{shortDate(lead.data.date)}</p>
         <h2 class="fp-lead-title" class:list={[leadArt && "fp-lead-title-pic"]}><a href={href(`/articles/${slug(lead)}`)}>{lead.data.title}</a></h2>
         <p class="fp-lead-dek">{lead.data.description}</p>
         <a class="fp-link" href={href(`/articles/${slug(lead)}`)}>{T.readLead}</a>
@@ -299,7 +363,7 @@ const readingOrder = [
             <li class:list={[i === 0 && "fp-river-first", art(a) && "fp-has-thumb"]}>
               <div>
                 <a href={href(`/articles/${slug(a)}`)}>{a.data.title}</a>
-                <span class="fp-meta">{series(a.data.series)}, {shortDate(a.data.date)}</span>
+                <span class="fp-meta">{series(a.data.series)}{metaSep}{shortDate(a.data.date)}</span>
               </div>
               {art(a) && <img class="fp-thumb" src={art(a)} alt={a.data.artAlt ?? ""} loading="lazy" decoding="async" />}
             </li>

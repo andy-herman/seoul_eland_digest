@@ -1,0 +1,190 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AdsPrivacySection from "../../components/AdsPrivacySection.astro";
+import { TIP_JAR, adsOn } from "../../lib/monetization";
+import { withBase } from "../../lib/paths";
+import PrivacyControls from "../../components/PrivacyControls.astro";
+import TranslateButton from "../../components/TranslateButton.astro";
+
+const CONTACT_EMAIL = "hello@seoulelanddigest.com";
+const UPDATED = "2026年11月29日";
+---
+
+<BaseLayout
+  title="プライバシーポリシー: Seoul E-Land Digest"
+  description="Seoul E-Land Digestが収集する情報、14歳以上を対象とした任意のサポーターアカウントとコメント(Supabaseで管理)、Cookieを使わないアクセス解析、ブラウザに保存されるゲームデータ、米国、韓国の個人情報保護法、EU・英国のGDPR、ブラジルのLGPDに基づく権利について説明します。"
+  lang="ja"
+>
+  <article class="mx-auto max-w-4xl">
+    <header class="supporter-panel rounded-[2rem]">
+      <div class="relative p-6 sm:p-8 lg:p-10">
+        <p class="eyebrow">規約・ポリシー</p>
+        <h1 class="mt-4 text-4xl font-black tracking-tight sm:text-5xl">プライバシーポリシー</h1>
+        <p class="mt-5 max-w-2xl text-base leading-7 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+          最終更新日: {UPDATED}
+        </p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <TranslateButton href="/privacy" code="EN" label="英語" ariaLabel="Read the privacy policy in English" hreflang="en" />
+          <TranslateButton href="/pt/privacy" code="PT" label="ポルトガル語" ariaLabel="Ler a política de privacidade em português" hreflang="pt-BR" />
+          <TranslateButton href="/ko/privacy" code="KO" label="韓国語" ariaLabel="개인정보 처리방침 한국어로 보기" hreflang="ko" />
+        </div>
+      </div>
+    </header>
+
+    <section class="editorial-shell mx-auto mt-8">
+      <div class="prose-eland digest-body mx-auto">
+        <p>
+          このページは英語版のプライバシーポリシーを翻訳したものです。内容に食い違いがある場合は<a href={withBase("/privacy")} hreflang="en">英語版</a>が優先します。
+        </p>
+
+        <h2 id="summary">要点</h2>
+        <ul>
+          <li>すべての記事を読み、すべてのゲームを遊ぶのは無料で、アカウントは必要ありません。{adsOn ? <>試合レビューとプレビューにはGoogle広告が1つ表示され、GoogleがそのためにCookieを使用することがあります。詳しくは<a href="#advertising">広告</a>の項目をご覧ください。当サイト自体はトラッキングCookieを設定しません。</> : "広告、広告トラッカー、トラッキングCookieはありません。"}</li>
+          <li><strong>任意のサポーターアカウント(14歳以上のみ):</strong> K League Clash TCGのクラウドセーブ、Mokdong Top Goalscorersのランキング、オンライン対戦ルーム、公開コメント、新着記事のメール通知(任意)を利用するためにアカウントを作成した場合に限り、メールアドレス(非公開で厳重に管理し、公開されることはありません)、表示用のニックネーム、居住国、希望する言語(英語、韓国語、ポルトガル語)のみを収集します。</li>
+          <li><strong>希望者のみの記事メール:</strong> 新着記事の通知は希望した方にだけ送り、すべてのメールにワンクリックで<a href="/unsubscribe">配信を停止</a>できるリンクを入れています(アカウントメニューからもいつでも切り替えられます)。</li>
+          <li>K League Clashのアカウントメニューにあるボタン1つで、いつでも<strong>データをダウンロード(JSON)</strong>したり、<strong>アカウント、クラウドセーブ、対戦ルーム、コメントを完全に削除</strong>したりできます。</li>
+          <li>アクセス数はVercel Web Analyticsで集計しています。Cookieを使用せず、個人を特定することもできません。<a href="#analytics">無効にする</a>こともできます。</li>
+          <li>ゲストとして遊んだゲームのセーブデータ、記事やコメントパックの進行状況は、<a href="#browser-storage">消去する</a>まで利用者のブラウザ内にだけ残ります。</li>
+          <li>{adsOn ? "当サイトに提供された情報(メールアドレス、アカウント、コメント)を販売、貸与したり、広告主と共有したりすることは一切ありません。" : "利用者に関する情報を販売、貸与したり、広告のために共有したりすることは一切ありません。"}</li>
+        </ul>
+
+        <h2 id="who">管理責任者</h2>
+        <p>
+          Seoul E-Land Digestは米国ワシントン州シアトルのアンディ・ハーマン(Andy Herman)が運営しており、ここに記載する個人データについて責任を負います(GDPRとブラジルのLGPDにおける「管理者」、韓国の個人情報保護法における個人情報保護責任者)。プライバシーに関する質問や依頼は<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>までメールでご連絡ください。
+        </p>
+
+        <h2 id="collected">収集する情報とその目的</h2>
+        <h3>ページを閲覧したとき</h3>
+        <p>
+          当サイトはVercelでホスティングしています。一般的なウェブサーバーと同じく、Vercelはページを配信し、不正利用からサイトを守るために、リクエストごとにIPアドレス、ブラウザの種類、要求されたページなどの技術情報を受け取ります。Vercelはこれらの情報を同社の<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>に基づいて取り扱います。
+        </p>
+
+        <h3 id="analytics">アクセス統計</h3>
+        <p>
+          どのページが読まれているかを把握するため、当サイトは<a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer">Vercel Web Analytics</a>を使用しています。記録するのは閲覧したページ、参照元のサイト、国、ブラウザ、OS、端末の種類です。Cookieを設定せず、端末には何も保存しません。ユニークビジターを数えるためにリクエストのハッシュ値を使いますが、Vercelはこれを24時間後に破棄し、運営者が確認できるのは集計値だけです。そこから個人を特定することはできず、ほかのデータと組み合わせることもありません。
+        </p>
+        <p>
+          ブラウザがGlobal Privacy Control信号を送っている場合、アクセス解析は自動的に行われません。また、このブラウザでは次のスイッチで無効にできます。
+        </p>
+        <PrivacyControls kind="analytics" locale="ja" />
+
+        <h3 id="accounts">任意のサポーターアカウント、オンライン対戦、公開コメント(14歳以上のみ)</h3>
+        <p>
+          当サイトの記事を読んだりゲームを遊んだりするのに、アカウントは一切必要ありません。<strong>14歳以上</strong>の方がK League Clash TCG内で無料のサポーターアカウントを作成した場合に限り、機能の提供に必要な最小限の情報を<strong>Supabase Inc.(AWS us-east-1、米国)</strong>に保存します。
+        </p>
+        <ul>
+          <li><strong>認証とメール設定(非公開):</strong> メールアドレス、ソルト付きのパスワードハッシュ、居住国、希望する言語(英語、韓国語、ポルトガル語)、新着記事メールの受信設定(任意)をSupabaseに保存します。メールアドレスが公開されたり第三者と共有されたりすることはなく、<a href="/unsubscribe">/unsubscribe</a>またはアカウントメニューからワンクリックで配信を停止できます。</li>
+          <li><strong>メールマガジン(アカウント不要):</strong> サイト内の登録欄にメールアドレスを入力すると、そのアドレスは当サイトのメールマガジンを運用するKit(ConvertKit LLC、米国)に送られます。Kitから確認用のリンクがメールで届き、そのリンクをクリックした時点で登録が完了します。Kitはメールアドレス、登録した言語別のリスト、メールを開封またはクリックしたかどうかを、同社の<a href="https://kit.com/privacy" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>に基づいて保存します。このリストはメールマガジンの送信にのみ使い、送信は多くても月に数通です。すべてのメールにワンクリックの配信停止リンクがあり、アドレスの削除もいつでも依頼できます。</li>
+          <li><strong>お問い合わせ:</strong> <a href={withBase("/ja/about#contact")}>当サイトについて</a>のページにあるフォームからメッセージを送った場合、名前、メールアドレス、件名、メッセージはサイト管理者が読んで返信するためだけにSupabaseで非公開に保存し、対応が終わった時点、または依頼を受けた時点で削除します。</li>
+          <li><strong>Cookieを使わないページビューカウンター:</strong> Vercel Web Analyticsとは別に、各ページはCookieを使わない軽量な日別の閲覧数(ページのパスと言語のみ。IPアドレス、Cookie、個人識別子は含みません)を送信します。上のアクセス統計を無効にするか、Global Privacy Controlを送ると、両方のカウンターが自動的に止まります。</li>
+          <li><strong>ゲームのプロフィールと公開ランキング:</strong> 選んだサポーターニックネーム、K League Clash TCGのカードコレクションとデッキのセーブデータ(行レベルセキュリティによりアカウント本人だけが利用可能)、Mokdong Top Goalscorersのランキングに表示される得点と勝利の合計(公開されるのはニックネームと成績だけで、メールアドレスやセーブデータは公開されません)。</li>
+          <li><strong>オンライン対戦ルーム:</strong> 自分が作成または参加したルームの2人の参加者の間でのみ共有される、一時的な試合の状態とデッキコード。</li>
+          <li><strong>サポーターのコメント:</strong> ログインした状態で特集・コラム、試合レビュー、プレビュー、ガイドに公開コメントを投稿すると、表示用のニックネーム、コメント本文、ページのURL、投稿日時が保存され、そのページで公開されます。スパム防止のため投稿回数には制限があり、自分のコメントはいつでも削除できます。ログインせずに書いたゲストのコメントは利用者のブラウザ内にだけ残り、送信されません。</li>
+        </ul>
+        <p>
+          <strong>データの書き出しと完全な削除:</strong> K League Clash TCG内のサポーターアカウントメニューから、いつでもデータ一式をJSONでダウンロードしたり、アカウント、プロフィール、対戦ルーム、コメントを即座に完全に削除したりできます。<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>にメールで削除を依頼することもできます。
+        </p>
+
+        <h3 id="browser-storage">ゲームが使用するブラウザのストレージ</h3>
+        <p>
+          ゲームとLenyang's Paw Huntは、スコア、獲得したカード、設定、進行状況をブラウザのローカルストレージに保存します。上のアクセス解析のスイッチも、選択内容を同じ方法で保存します。これらのデータは端末の中にとどまり、当サイトにもほかの誰にも送られません。利用者が自ら選んだ機能にのみ使用するためCookieバナーは必要なく、消去するまで残ります。次のボタンで、このサイトのデータをすべて削除できます(アクセス解析の設定は残ります)。
+        </p>
+        <PrivacyControls kind="clear" locale="ja" />
+        <p>ブラウザのこのサイト向けの設定から、いつでも消去することもできます。</p>
+        <p>言語版の選択: サイトの外から初めて英語版のトップページを開いたとき、当サイトのサーバーに接続元の国を問い合わせ(ホスティング事業者のVercelがIPアドレスから判定し、記録も保存もしません)、ブラウザの言語設定も確認したうえで、より適していれば韓国語版またはポルトガル語版を開きます。こうして表示された版、または言語ボタンで選んだ版はローカルストレージに保存されるため、この処理は1回だけです。変更するには「Read in English」または各言語ボタンを使ってください。</p>
+
+        <h3>マイク(Clap for Seoul)</h3>
+        <p>
+          Clap for Seoulは、手拍子やチャントに合わせて遊べるよう、マイクの使用許可を求めます。マイクは試合が進んでいる間だけ使用し、音は端末の中で解析され、録音、保存、送信は一切されません。許可しない場合は、タップ操作で遊べます。
+        </p>
+
+        <h3>共有</h3>
+        <p>
+          一部のゲームには共有ボタンがあります。端末自体の共有メニューやクリップボードを使うため、当サイトを経由する情報はありません。
+        </p>
+
+        <h3>メールで連絡した場合</h3>
+        <p>
+          {CONTACT_EMAIL}にメールを送ると、運営者はメールアドレスとメッセージに書かれた内容を受け取ります。これらは返信と、訂正や依頼の記録のためだけに使い、依頼を受けた時点、または不要になった時点で削除します。
+        </p>
+
+        <h3>支援をした場合</h3>
+        <p>
+          支援は<a href={TIP_JAR.url} target="_blank" rel="noopener noreferrer">{TIP_JAR.platform}</a>を通じて行われ、支払いは同社の<a href={TIP_JAR.privacyUrl} target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>に基づいて処理されます。運営者がカード情報を見ることはありません。Buy Me a Coffeeからは、入力された名前、メッセージ、金額、場合によってはメールアドレスなどが運営者に共有されますが、これらはお礼を伝えるためだけに使います。
+        </p>
+
+        <h2 id="third-party">ほかのサイトから読み込むコンテンツ</h2>
+        <p>
+          選手の写真はソウルイーランドFCのウェブサイト(cdn.seoulelandfc.com)から、コリアカップのトーナメント表のエンブレムはKリーグのウェブサイト(kleague.com)から直接表示しています。ブラウザがこれらの画像を読み込むと、それぞれのサイトを訪れた場合と同じように、各サイトはIPアドレスとブラウザの情報を受け取り、各自のポリシーに基づいて取り扱います。ニュース記事、YouTube、Buy Me a Coffeeなど、ほかのサイトへのリンク先は、それぞれ独自のプライバシーポリシーを持つサービスです。
+        </p>
+
+        <AdsPrivacySection locale="ja" />
+
+        <h2 id="not-done">行わないこと</h2>
+        <p>
+          {adsOn ? "当サイトに提供された個人データを販売、貸与したり、広告主と共有したりすることはありません。上で説明したGoogle広告を除き、広告やソーシャルメディアのトラッカーはなく、当サイトが独自にプロフィールを作ることもありません。" : "個人データを販売、貸与したり、広告のために共有したりすることはありません。広告、広告やソーシャルメディアのトラッカー、プロフィールの作成、サイトをまたいだ追跡はありません。"}フォントは外部のフォントサービスではなく、当サイトから配信しています。
+        </p>
+
+        <h2 id="legal-bases">法的根拠(EU、英国、ブラジル)</h2>
+        <ul>
+          <li><strong>ホスティングとセキュリティ:</strong> 安全に機能するウェブサイトを運営するという正当な利益。</li>
+          <li><strong>任意のサポーターアカウント、オンライン対戦、公開コメント:</strong> 利用者が求めたサービスの提供(GDPR第6条1項(b)、LGPD第7条V)と、登録時の明示的な同意(14歳以上であることの確認)。</li>
+          <li><strong>アクセス統計:</strong> Cookieを使わない集計ツールで、どのページが役立っているかを把握するという正当な利益。上のスイッチでいつでも異議を申し立てられます。</li>
+          <li><strong>ゲームのためのブラウザストレージ:</strong> 利用者が選んだ機能の提供に厳密に必要なもの。</li>
+          <li><strong>メールと支援:</strong> 利用者への返信と依頼への対応。</li>
+          {adsOn && <li><strong>パーソナライズ広告:</strong> 法律で求められる地域では、Googleの同意メッセージで取得する利用者の同意。パーソナライズされていない広告は、サイトの運営資金を得るという正当な利益に基づきます。</li>}
+        </ul>
+
+        <h2 id="providers">サービス提供者と国外移転</h2>
+        <p>
+          当サイトは、Vercel Inc.(ホスティングとCookieを使わないアクセス解析、米国)、Supabase Inc.(任意のサポーター認証、暗号化されたPostgresデータベース、ランキング、対戦ルーム、公開コメント。AWS米国東部 / us-east-1、米国)、Kit(ConvertKit LLC、メールマガジン、米国)、Buy Me a Coffee(任意の支援)を利用しています。サイトのミラーはGitHub Pages(GitHub, Inc.、米国)からも配信しており、ミラーを訪れた場合はVercelと同じ技術情報をGitHubが受け取ります。これらの事業者は米国でデータを処理し、必要に応じて標準契約条項(SCC)やEU-米国データプライバシーフレームワークなど、国際的に認められたデータ移転の保護措置に基づいています。
+        </p>
+
+        <h2 id="retention">データの保存期間</h2>
+        <ul>
+          <li>任意のサポーターアカウント、ゲームのクラウドセーブ、公開コメント: K League Clash TCGのアカウント削除ボタン(ワンクリック)で削除するか、{CONTACT_EMAIL}に依頼するまで保存し、削除の時点で遅滞なく完全に消去します。</li>
+          <li>アクセス解析: 訪問者のハッシュ値は24時間後に破棄し、集計値だけを残します。</li>
+          <li>サーバーログ: Vercelが同社の保存規定に基づき短期間保存します。</li>
+          <li>メール: 依頼への対応が終わって不要になるまで、または削除を求められるまで。</li>
+          <li>ゲームのローカルセーブ: 利用者が消去するまでブラウザ内に残ります。</li>
+        </ul>
+
+        <h2 id="rights">利用者の権利</h2>
+        <p>
+          お住まいの地域によっては、運営者が保有する自分の個人データを知る権利、持ち運び可能な形式で写しを受け取る権利、訂正や完全な削除を求める権利、利用に異議を申し立てたり制限を求めたりする権利、同意を撤回する権利があります。サポーターアカウントを作成した場合は、K League Clash TCG内で自らJSON形式のデータを書き出したり、アカウントとコメントを完全に削除したりできます。そのほかの依頼は<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>までメールでご連絡ください。遅くとも30日以内に、現地の法律でより短い期限が定められている場合はその期限内(韓国の個人情報保護法では10日、ブラジルのLGPDでは15日)に返信します。また、各地のデータ保護機関(EU各国の監督機関、英国ICO、ブラジルANPD、韓国個人情報保護委員会)に苦情を申し立てる権利もあります。
+        </p>
+
+        <h2 id="korea">韓国の読者の方へ</h2>
+        <p>韓国の個人情報保護法(PIPA)に基づき、次のとおり定めます。</p>
+        <ul>
+          <li><strong>処理する項目:</strong> ホスティングとアクセス解析による技術的な接続情報(IPアドレス、ブラウザと端末の情報、閲覧したページ)。14歳以上の任意のサポーターアカウントを作成した場合は、メールアドレス(非公開)、選んだニックネーム、ゲームのセーブデータと成績、対戦ルームの状態、投稿したコメント。メールを送った場合はメールアドレスとメッセージ。支援をした場合はBuy Me a Coffeeから共有されるサポーター情報。</li>
+          <li><strong>目的:</strong> サイトの配信と保護、アクセス数の集計、任意のサポーターアカウントの認証、K League Clash TCGの進行状況とランキングの同期、公開コメントの表示とスパム防止、メッセージへの返信、支援者へのお礼。</li>
+          <li><strong>保存と破棄:</strong> 上記のとおり。アカウントデータとコメントは、利用者自身による削除または依頼を受けた時点で、復元できない電子的な方法によって即座に完全に削除します。</li>
+          <li><strong>第三者への提供:</strong> ありません。</li>
+          <li><strong>処理の委託と国外移転:</strong> (1)ホスティングとアクセス統計は<strong>Vercel Inc.(米国)</strong>に委託しています。(2)任意のサポーターアカウント、ゲームのセーブデータ、対戦ルーム、公開コメントは<strong>Supabase Inc.(AWS us-east-1、米国)</strong>に委託しており、登録、同期、コメント投稿の際にTLSで暗号化されたHTTPSで移転され、アカウントの削除まで保存されます(<a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabaseのプライバシーポリシー</a>)。(3)任意の支援はBuy Me a Coffeeが処理します。アカウントを作成しないことでSupabaseへの移転を拒否でき(アカウントがなくてもすべての記事とゲームを利用できます)、上のスイッチでアクセス解析を拒否できます。</li>
+          <li><strong>自動収集ツール:</strong> 広告用やトラッキング用のCookieは使用しません。ブラウザのローカルストレージをゲームのセーブデータと任意のログインセッションのトークンに使用しており、上のボタンまたはブラウザの設定から削除できます。</li>
+          <li><strong>個人情報保護責任者:</strong> アンディ・ハーマン(Andy Herman)、<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>。</li>
+          <li><strong>救済手段:</strong> 個人情報紛争調停委員会(www.kopico.go.kr、1833-6972)、KISA個人情報侵害申告センター(privacy.kisa.or.kr、電話118)、大検察庁(1301)、警察庁(182)。</li>
+        </ul>
+
+        <h2 id="brazil">ブラジルの読者の方へ</h2>
+        <p>
+          LGPDに基づき、第18条に定める権利があります。処理の有無の確認、アクセス、訂正、データポータビリティ、削除、共有に関する情報を得る権利などです。小規模な処理事業者である当サイトはデータ保護責任者(encarregado)を置いていませんが、ANPD決議CD/ANPD No. 2/2022に基づき、権利を行使するための窓口として<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>(およびK League Clash TCG内でのデータの書き出しと削除)を用意しています。ブラジル国家データ保護機関(ANPD)に苦情を申し立てることもできます。
+        </p>
+
+        <h2 id="children">子どもと年齢制限(14歳以上)</h2>
+        <p>
+          ゲストとして記事を読んだりゲームを遊んだりすることは一般の利用者向けで、個人情報は収集しません。ただし、<strong>サポーターアカウントの作成と公開コメントの投稿は14歳以上の方に厳しく限定しています</strong>(韓国の個人情報保護法の14歳以上の規定、米国COPPAの13歳未満の規定、ブラジルのLGPDに準拠)。14歳未満の子どもの個人データを故意に収集することはありません。14歳未満の子どもがアカウントを作成した、またはメールを送ったと思われる場合は、<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>までご連絡ください。そのアカウントと関連するすべてのデータを即座に完全に削除します。
+        </p>
+
+        <h2 id="changes">このポリシーの変更</h2>
+        <p>
+          このポリシーを変更した場合は冒頭の日付も更新し、重要な変更についてはこのページで説明します。
+        </p>
+        <p>
+          関連ページ: <a href={withBase("/ja/terms")}>利用規約</a>・<a href={withBase("/ja/credits")}>クレジットと免責事項</a>・<a href={withBase("/ja/about")}>当サイトについて</a>
+        </p>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

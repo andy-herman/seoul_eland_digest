@@ -19,15 +19,18 @@ import {
 } from "../data/seasonTracker";
 import { CLUB_RECORDS, RACE_STATUS, RIVAL_FIXTURES, STANDINGS_AS_OF } from "../data/seasonRivals";
 import { koTeam } from "../lib/teamNamesKo";
+import { jaTeam } from "../lib/teamNamesJa";
 import { withBase } from "../lib/paths";
 
 interface Props {
-  locale?: "en" | "pt" | "ko";
+  locale?: "en" | "pt" | "ko" | "ja";
 }
 const { locale = "en" } = Astro.props;
 const isPt = locale === "pt";
 const isKo = locale === "ko";
-const prefix = isKo ? "/ko" : isPt ? "/pt" : "";
+const isJa = locale === "ja";
+const prefix = isJa ? "/ja" : isKo ? "/ko" : isPt ? "/pt" : "";
+const stop = isJa ? "。" : ".";
 
 const rounds = buildTrackedRounds();
 const played = rounds.filter((r) => r.actual);
@@ -60,7 +63,11 @@ const hasRivals = CLUB_RECORDS.length > 0;
 const seasonOver = remainingCount === 0;
 const projections = hasRivals ? projectSeason(CLUB_RECORDS, RIVAL_FIXTURES) : [];
 const seoulProjection = projections.find((p) => p.slug === "seoul-e-land");
-const standingsAsOf = isKo ? STANDINGS_AS_OF.replace(/^Round\s+(\d+)/, "$1라운드") : STANDINGS_AS_OF;
+const standingsAsOf = isKo
+  ? STANDINGS_AS_OF.replace(/^Round\s+(\d+)/, "$1라운드")
+  : isJa
+    ? STANDINGS_AS_OF.replace(/^Round\s+(\d+)/, "第$1節").replace(/,\s*final table$/, "、最終順位")
+    : STANDINGS_AS_OF;
 
 // Points-per-game the model currently implies for Seoul's remaining games.
 const modelPpg =
@@ -71,7 +78,7 @@ const modelPpg =
 // Rival projections excluding Seoul, for the client-side position calculation.
 const rivalsForClient = projections
   .filter((p) => p.slug !== "seoul-e-land")
-  .map((p) => ({ name: isKo ? koTeam(p.name, "short") : p.name, projected: Number(p.projectedFinal.toFixed(2)) }));
+  .map((p) => ({ name: clubName(p.name), projected: Number(p.projectedFinal.toFixed(2)) }));
 
 // ---- chart geometry (static, computed at build time) ----
 const chartW = 720;
@@ -117,7 +124,75 @@ const revisedPath =
 const yTicks: number[] = [];
 for (let v = yMin; v <= yMax; v += 5) yTicks.push(v);
 
-const t = isKo
+const t = isJa
+  ? {
+      eyebrow: "ライブツール",
+      title: "シーズントラッカー",
+      intro: "7月12日に公開した後半戦の節ごとの予想と、9月7日に公開した修正予想を実際の結果と照らし合わせ、残りシーズンの昇格レースを計算する。どちらの予想も公開後に書き換えることはない。",
+      cardPredicted: "公開した予想",
+      cardPredictedSub: "7月12日時点の予想最終勝ち点",
+      cardNow: "現在の勝ち点",
+      cardNowSub: "この時点の予想との差",
+      cardAccuracy: "予想的中率",
+      cardAccuracySub: "結果を的中",
+      cardProjection: "モデルの見通し",
+      cardProjectionSub: "現時点の予想最終勝ち点",
+      chartTitle: "予想と実際",
+      chartNote: "2本の線は、プレビュー執筆時点のソウルイーランドの勝ち点29から始まる。実線が実際の結果。",
+      legendPredicted: "予想（7月12日）",
+      legendActual: "実際",
+      legendRevised: "修正（9月7日）",
+      cardRevised: "修正予想",
+      cardRevisedSub: "9月7日にシミュレーションで出した4勝3分1敗",
+      revisedAccuracy: "修正予想が的中",
+      tableTitle: "節ごとの記録",
+      thRound: "節",
+      thMatch: "試合",
+      thPredicted: "7月予想",
+      thRevised: "9月修正",
+      thActual: "実際",
+      thCall: "判定",
+      thRunning: "累計",
+      pending: "未消化",
+      hit: "的中",
+      miss: "外れ",
+      whatIfTitle: "もしも計算",
+      whatIfIntro: "ソウルイーランドの最終勝ち点を1点刻みで設定すると、残り試合に必要なペースと予想順位を表示する。",
+      whatIfTotal: "最終勝ち点",
+      whatIfPpg: "残り試合の平均勝ち点",
+      whatIfPosition: "予想順位",
+      whatIfNeededFrom: "pt / 残り",
+      whatIfRemaining: "試合",
+      raceTitle: "上位6チーム",
+      raceIntro: "上位6チームの残り日程を1試合ずつ計算したモデルの見通し。水原三星が優勝、水原FCが昇格を決め、3位から6位がプレーオフに進む。",
+      thClub: "クラブ",
+      thPlayed: "試合",
+      thPoints: "勝ち点",
+      thRemaining: "残り",
+      thProjected: "見通し",
+      methodTitle: "計算方法",
+      soon: "ライバルクラブのデータは確認でき次第、ここに反映する。",
+      asOf: "順位表の基準:",
+      thStatus: "状況",
+      status: { champions: "優勝", promoted: "昇格決定", playoffs: "プレーオフ" },
+      playoffTitle: "プレーオフ",
+      playoffIntro:
+        "12月2日に準決勝（3位対6位、4位対5位）、12月5日に決勝を行う。90分で引き分けの場合は順位が上のチームが勝ち上がる。決勝の勝者は昇格し、敗者はKリーグ1の12位と昇降格プレーオフを戦う。下の確率は第34節の前に公開したモデルの数字で、変更しない。",
+      thFinalP: "決勝進出",
+      thPromotedP: "プレーオフで昇格",
+      thK1TieP: "決勝敗退、K1の12位と対戦",
+      thSemiOutP: "準決勝敗退",
+      callsTitle: "当サイトのプレーオフ予想",
+      callsIntro:
+        "最も可能性が高い組み合わせ（大邱3位、ソウルイーランド4位、釜山5位、華城6位）を前提にした予想。第34節で組み合わせが変わっても予想は公開時のまま残し、実際に対戦したクラブで採点する。",
+      thStage: "ラウンド",
+      thOurCall: "予想",
+      thResult: "結果",
+      stageNames: { semi: "準決勝", final: "決勝", k1: "昇降格プレーオフ" },
+      through: "勝ち上がり",
+      publishedOn: "公開日:"
+    }
+  : isKo
   ? {
       eyebrow: "라이브 도구",
       title: "시즌 트래커",
@@ -329,7 +404,24 @@ const t = isKo
       publishedOn: "Published"
     };
 
-const g = isKo
+const recordJa = (r: string) => {
+  const [w, d, l] = r.split("-");
+  return `${w}勝${d}分${l}敗`;
+};
+
+const g = isJa
+  ? {
+      title: "シーズンの最終成績表",
+      intro: `ソウルイーランドはレギュラーシーズンを勝ち点${SEASON_FINAL.points}の${SEASON_FINAL.position}位で終えた（${recordJa(SEASON_FINAL.record)}、後半戦は${recordJa(SEASON_FINAL.secondHalf)}）。シーズン中に公開した予想を、すべて同じ基準で採点した。ブライアスコアは0が完璧で、無作為な予想は0.67。低いほど良い。`,
+      thForecast: "予想", thPts: "予想勝ち点", thHits: "的中", thBrier: "ブライアスコア（基準値）", thThird: "3位の確率",
+      names: { july: "7月の後半戦予想", august: "8月のトラッカーモデル", september: "9月の修正予想", october: "10月の終盤戦予測モデル", november: "11月の最終節予想" },
+      more: "詳しい評価は",
+      article: "モデルの成績表の記事",
+      next: "プレーオフの確率は",
+      playoffs: "プレーオフ予測",
+      bracketNote: "第34節の結果、実際の組み合わせはソウルイーランド3位、大邱4位、華城5位、釜山6位となった。公開時点では6%と見ていた、4通りの中で最も可能性の低い組み合わせだった。予想は公開時のまま残し、実際に対戦するクラブで採点する。",
+    }
+  : isKo
   ? {
       title: "시즌 최종 성적표",
       intro: `서울 이랜드는 승점 ${SEASON_FINAL.points}점, ${SEASON_FINAL.position}위로 정규리그를 마쳤다(${SEASON_FINAL.record}, 후반기 ${SEASON_FINAL.secondHalf}). 시즌 중 공개한 예측을 모두 같은 기준으로 채점했다. 브라이어 점수는 0이 완벽, 무작위 추측이 0.67이며 낮을수록 좋다.`,
@@ -366,24 +458,27 @@ const g = isKo
     };
 
 function outcomeLabel(o: Outcome) {
+  if (isJa) return o === "W" ? "勝" : o === "D" ? "分" : "敗";
   if (isKo) return o === "W" ? "승" : o === "D" ? "무" : "패";
   if (isPt) return o === "W" ? "V" : o === "D" ? "E" : "D";
   return o;
 }
 function clubName(name: string) {
+  if (isJa) return jaTeam(name, "short");
   return isKo ? koTeam(name, "short") : name;
 }
 function pct(x: number) {
   return `${Math.round(x * 100)}%`;
 }
 function formatDay(iso: string) {
-  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(isKo ? "ko-KR" : isPt ? "pt-BR" : "en-US", {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString(isJa ? "ja-JP" : isKo ? "ko-KR" : isPt ? "pt-BR" : "en-US", {
     month: "long",
     day: "numeric",
     timeZone: "UTC",
   });
 }
 function ordinal(n: number) {
+  if (isJa) return `${n}位`;
   if (isKo) return `${n}위`;
   if (isPt) return `${n}º`;
   const s = ["th", "st", "nd", "rd"];
@@ -488,7 +583,7 @@ function ordinal(n: number) {
           <tr class={r.actual ? "" : "st-row-pending"}>
             <td class="st-num">{r.round}</td>
             <td>
-              <span class="st-venue">{r.venue === "home" ? "H" : "A"}</span> {isKo ? koTeam(r.opponent, "short") : r.opponent}
+              <span class="st-venue">{r.venue === "home" ? "H" : "A"}</span> {clubName(r.opponent)}
             </td>
             <td><span class={`st-pill st-pill-${r.predicted}`}>{outcomeLabel(r.predicted)}</span></td>
             <td>
@@ -535,7 +630,7 @@ function ordinal(n: number) {
   {!seasonOver && (<>
   <h3 class="st-h3">{t.whatIfTitle}</h3>
   <div class="st-whatif" data-points-now={pointsNow} data-remaining={remainingCount}
-       data-rivals={JSON.stringify(rivalsForClient)} data-ordinal-style={isKo ? "ko" : isPt ? "pt" : "en"}>
+       data-rivals={JSON.stringify(rivalsForClient)} data-ordinal-style={isJa ? "ja" : isKo ? "ko" : isPt ? "pt" : "en"}>
     <p class="st-note">{t.whatIfIntro}</p>
     <div class="st-slider-row">
       <label for="st-total">{t.whatIfTotal}</label>
@@ -582,7 +677,7 @@ function ordinal(n: number) {
             {projections.map((p, i) => (
               <tr class={p.slug === "seoul-e-land" ? "st-row-seoul" : ""}>
                 <td class="st-num">{i + 1}</td>
-                <td>{isKo ? koTeam(p.name, "short") : p.name}</td>
+                <td>{clubName(p.name)}</td>
                 <td>{RACE_STATUS[p.slug] ? t.status[RACE_STATUS[p.slug] as RaceStatus] : ""}</td>
                 <td class="st-num">{p.played}</td>
                 <td class="st-num">{p.points}</td>
@@ -593,7 +688,7 @@ function ordinal(n: number) {
           </tbody>
         </table>
       </div>
-      <p class="st-note">{t.asOf} {standingsAsOf}.</p>
+      <p class="st-note">{t.asOf} {standingsAsOf}{stop}</p>
     </>
   ) : (
     <p class="st-note">{t.soon}</p>
@@ -625,7 +720,7 @@ function ordinal(n: number) {
       </tbody>
     </table>
   </div>
-  <p class="st-note">{t.publishedOn} {formatDay(PLAYOFF_MODEL_PUBLISHED_ON)}.</p>
+  <p class="st-note">{t.publishedOn} {formatDay(PLAYOFF_MODEL_PUBLISHED_ON)}{stop}</p>
 
   <h3 class="st-h3">{g.title}</h3>
   <p class="st-note">{g.intro}</p>
@@ -648,8 +743,8 @@ function ordinal(n: number) {
     </table>
   </div>
   <p class="st-note">
-    {g.more} <a href={withBase(`${prefix}/articles/2026-grading-the-season-model`)}>{g.article}</a>.
-    {g.next} <a href={withBase(`${prefix}/playoffs`)}>{g.playoffs}</a>.
+    {g.more} <a href={withBase(`${prefix}/articles/2026-grading-the-season-model`)}>{g.article}</a>{isJa ? "を参照。" : "."}
+    {g.next} <a href={withBase(`${prefix}/playoffs`)}>{g.playoffs}</a>{isJa ? "を参照。" : "."}
   </p>
 
   <h3 class="st-h3">{t.callsTitle}</h3>
@@ -697,6 +792,7 @@ function ordinal(n: number) {
     const remaining = Number(root.dataset.remaining ?? 0);
     const isPt = root.dataset.ordinalStyle === "pt";
     const isKo = root.dataset.ordinalStyle === "ko";
+    const isJa = root.dataset.ordinalStyle === "ja";
     let rivals: { name: string; projected: number }[] = [];
     try {
       rivals = JSON.parse(root.dataset.rivals || "[]");
@@ -705,6 +801,7 @@ function ordinal(n: number) {
     }
 
     const ordinal = (n: number) => {
+      if (isJa) return `${n}位`;
       if (isKo) return `${n}위`;
       if (isPt) return `${n}º`;
       const s = ["th", "st", "nd", "rd"];

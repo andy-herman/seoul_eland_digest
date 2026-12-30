@@ -10,7 +10,7 @@ Weekly pipeline that gathers Korean news about Seoul E-Land FC (K League 2), tra
    - Deduplicate: `stage_deduplicate`, clusters same-story articles into JSON (has a one-cluster-per-article fallback if JSON parsing fails)
    - Synthesize: `stage_synthesize`, analyst-voice digest grounded in `data/fixtures.yaml` match facts and season record
    - Write: `modules/obsidian_writer.py`
-2. **Brief-based weekly flow**, what `run_weekly.bat` actually runs today. It bypasses the live Naver scrape: `scripts/fetch_kleague_fixtures.py`, `scripts/fetch_kleagueunited_preview.py`, `scripts/compile_brief.py` (rebuilds `Recent_News_Research_Brief.md` from `research_dump/`), `scripts/regenerate_from_brief.py` (regenerates the round digest from the brief), `scripts/sweep_us_english.py`, `scripts/translate_digest_pt.py`, `scripts/translate_digest_ko.py` (non-fatal), `scripts/dedupe_player_notes.py`, `scripts/vault_audit.py`, then `scripts/publish_site_vercel.ps1`.
+2. **Brief-based weekly flow**, what `run_weekly.bat` actually runs today. It bypasses the live Naver scrape: `scripts/fetch_kleague_fixtures.py`, `scripts/fetch_kleagueunited_preview.py`, `scripts/compile_brief.py` (rebuilds `Recent_News_Research_Brief.md` from `research_dump/`), `scripts/regenerate_from_brief.py` (regenerates the round digest from the brief), `scripts/sweep_us_english.py`, `scripts/translate_digest_pt.py`, `scripts/translate_digest_ko.py` (non-fatal), `scripts/translate_digest_ja.py` (non-fatal), `scripts/dedupe_player_notes.py`, `scripts/vault_audit.py`, then `scripts/publish_site_vercel.ps1`.
 
 All LLM calls go through `modules/llm_client.py`: Claude through the Anthropic API (`claude-opus-5-5` at high effort by default, streaming, adaptive thinking, server-side refusal fallback). Auth is `ANTHROPIC_API_KEY` in `.env` or an `ant auth login` profile. The README's architecture section (Hermes via Nous Portal plus Claude Sonnet) is stale; trust the code and `.env.example`.
 
@@ -26,14 +26,14 @@ All LLM calls go through `modules/llm_client.py`: Claude through the Anthropic A
 
 Target: `C:/Andy Herman/Luna Master/Sports/Seoul_E-Land` (set in `config.yaml`).
 
-- Digests go to `Digests/` named `2026-R{NN}_Seoul_E-Land_Digest.md`; Portuguese companions to `Digests-PT/`; Korean companions to `Digests-KO/` (previews to `Scouting Report/K League 2 2026/Pre-Match Previews-KO/`); player notes to `Players/`; match reports to `Matches/`
+- Digests go to `Digests/` named `2026-R{NN}_Seoul_E-Land_Digest.md`; Portuguese companions to `Digests-PT/`; Korean companions to `Digests-KO/` (previews to `Scouting Report/K League 2 2026/Pre-Match Previews-KO/`); Japanese companions to `Digests-JA/` (previews to `Pre-Match Previews-JA/`); player notes to `Players/`; match reports to `Matches/`
 - Player notes are auto-created for every `[[wikilink]]` in the digest that matches a person-name heuristic and is not excluded. New notes get YAML frontmatter (`type: player`, `team`, `created`, `tags`) and a `## Mentions` section; existing notes get a backlink line appended
 - Master index `Seoul_E-Land_Index.md` gets a new entry prepended under `## Round Digests` (skipped if the digest filename is already listed)
 - Output must be US English with no em-dashes; `scripts/sweep_us_english.py` enforces this after generation
 
 ## Prompts are first-class artifacts
 
-Everything the models are told lives in `prompts/*.txt`: `translate`, `deduplicate`, `analyst_voice` (the single file controlling the digest voice), `match_report`, `portuguese_digest`, `portuguese_preview`, and the Korean set (`korean_style`, `korean_digest`, `korean_preview`, `korean_editor`, `korean_fields`, plus `korean_glossary.json`). Tune the voice by editing `analyst_voice.txt`, not code. Placeholders like `{match_info}` are substituted by literal string replacement (`_format_prompt`), so raw braces in JSON examples are safe.
+Everything the models are told lives in `prompts/*.txt`: `translate`, `deduplicate`, `analyst_voice` (the single file controlling the digest voice), `match_report`, `portuguese_digest`, `portuguese_preview`, the Korean set (`korean_style`, `korean_digest`, `korean_preview`, `korean_editor`, `korean_fields`, plus `korean_glossary.json`), and the matching Japanese set (`japanese_*`, `japanese_glossary.json`). Tune the voice by editing `analyst_voice.txt`, not code. Placeholders like `{match_info}` are substituted by literal string replacement (`_format_prompt`), so raw braces in JSON examples are safe.
 
 ## Korean edition
 
@@ -45,6 +45,16 @@ The site has a Korean edition under `/ko/` (hreflang `ko-KR`, `/ko/rss.xml`). Ko
 - Manual checks: `python scripts/ko_lint.py <file-or-dir> --glossary prompts/korean_glossary.json` and `python scripts/ko_parity.py <english.md> <korean.md>` (or `--pairs EN_DIR KO_DIR`).
 - Links and SEO: `site/src/lib/localizedRoutes.ts` knows which pages exist in each language. hreflang tags and the "KO 한국어" buttons on English and Portuguese pages only point at real Korean pages, and wikilinks inside Korean content are rewritten to `/ko/` at build time (`rehypeKoreanEditionLinks` in `site/astro.config.mjs`). Search-engine verification tokens go in `site/src/lib/siteVerification.ts`.
 - Names: add new players, coaches and opponents to `prompts/korean_glossary.json` with the form Korean media use; `site/src/lib/playerLocalisation.ts` and `site/src/lib/teamNamesKo.ts` hold the site's display names.
+
+## Japanese edition
+
+Added in December 2026 when Seoul E-Land appointed Japanese head coach Toda Mitsuhiro (戸田光洋) and coach Sakoi Shinya (迫井深也). It mirrors the Korean edition under `/ja/` (hreflang `ja`, `/ja/rss.xml`, content dirs `*-ja`, collections `digestsJa`, `articlesJa`, `guidesJa`, `koreanCupJa`, previews in `prematch-previews-ja`). Same frontmatter contract as Korean: same filename and keys, only display text in Japanese. There is no `/ja/play`; game links on Japanese pages go to the English games.
+
+- House style: `prompts/japanese_style.txt` (Japanese football-press register as in ゲキサカ, サッカーキング, スポニチ: 常体 narration, result-first leads, ソウルイーランド without a dot, Korean names in katakana with ・, Korean clubs as kanji city plus suffix like 水原FC, 監督 vs ヘッドコーチ kept distinct, half-width digits, no em dashes or semicolons). Fixed section headings for digests and previews are in `prompts/japanese_digest.txt` and `prompts/japanese_preview.txt`; the preview "at a glance" heading 試合の概要 is parsed by `site/src/lib/prematchPreviews.ts`.
+- Names: `prompts/japanese_glossary.json` (with `wrong_forms`); the site's display names are in `site/src/lib/teamNamesJa.ts` and `japanesePlayerName()` in `site/src/lib/playerLocalisation.ts`. Keep the three in step when a player or club is added.
+- Weekly: `scripts/translate_digest_ja.py` runs after the Korean step in `run_weekly.bat`, with the same transcreate, desk-edit and keep-hand-edits behaviour, and is non-fatal. Japanese speakers are quoted verbatim only from `research_dump/japanese_quotes.txt`.
+- Manual checks: `python scripts/ja_lint.py <file-or-dir> --glossary prompts/japanese_glossary.json` and `python scripts/ja_parity.py <english.md> <japanese.md>` (or `--pairs EN_DIR JA_DIR`).
+- Routing: readers in Japan, or with a Japanese browser, are sent to `/ja` on first visit (`site/src/components/LanguageRouting.astro`); `JapaneseButton.astro` shows "JA 日本語" only where the Japanese page exists.
 
 ## Skills
 

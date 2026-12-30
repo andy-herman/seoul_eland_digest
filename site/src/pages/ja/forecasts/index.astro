@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import ForecastLedger from "../../../components/ForecastLedger.astro";
+import { withBase } from "../../../lib/paths";
+---
+
+<BaseLayout
+  title="予測モデルの記録: ソウルイーランドの全試合予測と採点結果"
+  description="Seoul E-Land Digestが試合前に公開した勝ち・引き分け・負けの予測をすべて、実際の結果と試合ごとのブライアースコア、比較の基準線と一緒にまとめた。"
+  lang="ja"
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">予測モデルの記録</p>
+      <h1 class="mt-3 text-[2.2rem] font-black leading-none tracking-tight sm:text-6xl">すべての予測を採点する</h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        試合のプレビューごとに、キックオフ前に勝ち・引き分け・負けの予測を公開している。このページはその予測すべてと実際の結果、そして予測がどれだけ当たったかをまとめたものだ。
+      </p>
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/forecasts" code="EN" label="英語" ariaLabel="予測モデルの記録の英語版を読む" hreflang="en" />
+        <TranslateButton href="/pt/forecasts" code="PT" label="ポルトガル語" ariaLabel="予測モデルの記録のポルトガル語版を読む" hreflang="pt" />
+        <TranslateButton href="/ko/forecasts" code="KO" label="韓国語" ariaLabel="予測モデルの記録の韓国語版を読む" hreflang="ko" />
+      </div>
+    </div>
+  </section>
+
+  <article class="editorial-shell preview-article mx-auto">
+    <ForecastLedger locale="ja" />
+    <div class="ledger-method">
+      <h2>採点方法</h2>
+      <p>予測はブライアースコアで採点する。勝ち、引き分け、負けそれぞれの予測確率から、実際に起きた結果は1を、残り2つの結果は0を引き、その差を2乗して足す。完璧な予測は0点、最も外れた予測は2点。3つの結果に3分の1ずつ賭ければどの結果でも0.67点になるので、この線を下回って初めて意味がある。各行で太字に下線を引いた数字が、予測で最も可能性が高いとした結果だ。</p>
+      <p>予測は90分間の結果が対象で、延長戦とPK戦は採点しない。数字はプレビューで公開したものをそのまま使い、後から直すことはない。結果はサイト全体で使う日程ファイルから読み込んでいる。</p>
+      <p>シーズン全体を見通した予測は<a href={withBase("/ja/tracker")}>昇格レース</a>のページで別に採点する。</p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style is:global>
+  .ledger-method { margin-top: 2rem; }
+  .ledger-method h2 { font-size: 1.25rem; font-weight: 800; color: var(--color-navy); margin-bottom: 0.5rem; }
+  .ledger-method p { margin: 0 0 0.85rem; font-size: 0.92rem; line-height: 1.65; color: var(--color-editorial-muted); }
+  .ledger-method a { color: var(--color-blue); font-weight: 650; }
+</style>

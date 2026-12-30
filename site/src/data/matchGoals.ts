@@ -72,6 +72,26 @@ export const goalNamesKo: Record<string, string> = {
   "Yoo Dong-gyu": "유동규", "Yoo Jae-jun": "유재준", "Yoon Min-ho": "윤민호", "Yoon Seok-ju": "윤석주",
 };
 
+/** Japanese display names for everyone in the table above (prompts/japanese_glossary.json forms). */
+export const goalNamesJa: Record<string, string> = {
+  "Ahn Hyun-beom": "アン・ヒョンボム", "Ahn Joo-wan": "アン・ジュワン", "Alan Carius": "カリウス", "Bae Seo-jun": "ペ・ソジュン", "Baek Ga-on": "ペク・ガオン",
+  "Baek Ji-woong": "ペク・ジウン", "Bah Loua": "バ・ルア", Bandeira: "バンデイラ", "Bruno Lamas": "ブルーノ・ラマス", "Byun Kyung-jun": "ピョン・ギョンジュン",
+  Caio: "カイオ", Cesinha: "セシーニャ", "Cho Jun-hyun": "チョ・ジュンヒョン", "Choi Chi-woong": "チェ・チウン", "Cristian Renato": "クリスティアン・レナト",
+  Deckers: "デッカース", Demetrius: "デメトリウス", Djauma: "ジザウマ", Dubickas: "ドゥビツカス", Euller: "エウレル",
+  Frizzo: "フリッゾ", Gabriel: "ガブリエウ", Ilyuchenko: "イリュチェンコ", "Im Ji-min": "イム・ジミン", "Jeon Min-gyu": "チョン・ミンギュ",
+  "Jeong Ji-yong": "チョン・ジヨン", "John Iredale": "アイルデール", "João Pedro": "ジョアン・ペドロ", "Kang Hyeon-je": "カン・ヒョンジェ", "Kang Hyun-muk": "カン・ヒョンムク",
+  "Kim Bo-seop": "キム・ボソプ", "Kim Chan": "キム・チャン", "Kim Dae-woo": "キム・デウ", "Kim Han-gil": "キム・ハンギル", "Kim Hyun": "キム・ヒョン",
+  "Kim Jin-hyuk": "キム・ジンヒョク", "Kim Jong-min": "キム・ジョンミン", "Kim Joo-gong": "キム・ジュゴン", "Kim Ju-sung": "キム・ジュソン", "Kim Min-hyuk": "キム・ミンヒョク",
+  "Kim Min-jae": "キム・ミンジェ", "Kim Min-woo": "キム・ミヌ", "Kim Oh-kyu": "キム・オギュ", "Ko Jae-hyun": "コ・ジェヒョン", "Lee Chan-dong": "イ・チャンドン",
+  "Lee Geon-hee": "イ・ゴニ", "Lee Je-ho": "イ・ジェホ", "Lee Ji-hoon": "イ・ジフン", "Lee Jong-eon": "イ・ジョンオン", "Lee Ju-hyeok": "イ・ジュヒョク",
+  "Lee Kyu-dong": "イ・ギュドン", "Lee Sang-jun": "イ・サンジュン", "Lee Seung-jae": "イ・スンジェ", Lima: "リマ", Luan: "ルアン",
+  "Machop Chol": "マチョプ・チョル", "Ménder García": "メンデル・ガルシア", "Oh In-pyo": "オ・インピョ", Osmar: "オスマル", "Park Chang-hwan": "パク・チャンファン",
+  "Park Chang-woo": "パク・チャンウ", "Park Hyun-bin": "パク・ヒョンビン", "Park Jae-yong": "パク・ジェヨン", Plana: "プラナ", Ronan: "ホナン",
+  "Seo Jin-seok": "ソ・ジンソク", "Seok Hyun-jun": "ソク・ヒョンジュン", "Seong Ho-young": "ソン・ホヨン", Seraphim: "セラフィン", "Son Hyuk-chan": "ソン・ヒョクチャン",
+  "Son Jun-ho": "ソン・ジュンホ", Toungara: "トゥンガラ", Valdivia: "バルディビア", "Van Grunsven": "ファン・フルンスフェン", Vitinho: "ヴィチーニョ",
+  "Woo Je-uk": "ウ・ジェウク", "Yoo Dong-gyu": "ユ・ドンギュ", "Yoo Jae-jun": "ユ・ジェジュン", "Yoon Min-ho": "ユン・ミノ", "Yoon Seok-ju": "ユン・ソクジュ",
+};
+
 /** Minute as a number for ordering and plotting ("45+2" -> 45.2, "90+" -> 90.5). */
 export function minuteValue(min: string): number | undefined {
   const m = /^(\d+)(?:\+(\d*))?$/.exec(min);

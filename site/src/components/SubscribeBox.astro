@@ -19,7 +19,8 @@ interface Props {
 const { locale = "en", source = "site", compact = false } = Astro.props;
 
 /** Kit form per language (Kit dashboard, Grow > Landing Pages & Forms). */
-const KIT_FORMS: Record<Locale, string> = { en: "10342705", pt: "10342708", ko: "10342711" };
+// No Japanese Kit form exists yet, so Japanese sign-ups use the English list.
+const KIT_FORMS: Record<Locale, string> = { en: "10342705", pt: "10342708", ko: "10342711", ja: "10342705" };
 const kitAction = `https://app.kit.com/forms/${KIT_FORMS[locale]}/subscriptions`;
 const privacyHref = withBase(locale === "en" ? "/privacy" : `/${locale}/privacy`);
 
@@ -59,6 +60,18 @@ const T = {
     err: "지금은 신청을 처리하지 못했습니다. 잠시 뒤 다시 시도하시거나 hello@seoulelanddigest.com으로 메일을 보내 주십시오.",
     invalid: "올바른 이메일 주소를 입력해 주십시오.",
     privacy: "이메일 처리 방침",
+  },
+  ja: {
+    kicker: "メール配信",
+    head: "試合レビューをメールで受け取る",
+    promise: "新しい試合レビューとプレビューを公開するたびにお届けします。多くても月に数通です。配信停止はワンクリックでできます。",
+    label: "メールアドレス",
+    button: "登録する",
+    sending: "登録しています...",
+    ok: "あと少しです。受信トレイに届くKitからの確認メールを開き、リンクをクリックしてください。確認メールは英語で届きます。",
+    err: "現在登録できませんでした。時間をおいて再度お試しいただくか、hello@seoulelanddigest.com までご連絡ください。",
+    invalid: "正しいメールアドレスを入力してください。",
+    privacy: "メールアドレスの取り扱い",
   },
 }[locale];
 ---
@@ -135,7 +148,7 @@ const T = {
 <style>
   .subscribe-box { min-width: 0; border: 1px solid color-mix(in srgb, var(--color-gold) 35%, var(--color-rule)); border-radius: 1.25rem; padding: 1.25rem; background: color-mix(in srgb, var(--color-navy) 70%, black); color: var(--color-ink); }
   .sb-kicker { color: var(--color-gold-light); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-  :global(:lang(ko)) .sb-kicker { letter-spacing: normal; }
+  :global(:lang(ko)) .sb-kicker, :global(:lang(ja)) .sb-kicker { letter-spacing: normal; }
   .sb-head { margin-top: 0.5rem; font-size: 1.35rem; font-weight: 900; line-height: 1.2; color: #fff; }
   .sb-promise { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.55; color: var(--color-link); }
   .sb-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }

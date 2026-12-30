@@ -3,6 +3,7 @@
 // carries the facts they are after: club, position, number, height, age and
 // the season's numbers.
 import type { OfficialPlayerStats } from "./officialRoster";
+import { japanesePlayerName } from "./playerLocalisation";
 
 type PlayerLike = {
   korName: string;
@@ -13,8 +14,8 @@ type PlayerLike = {
   stats?: OfficialPlayerStats;
 };
 
-export function playerMeta(player: PlayerLike, position: string, locale: "en" | "pt" | "ko") {
-  const name = locale === "ko" ? player.korName : player.englishName ?? player.korName;
+export function playerMeta(player: PlayerLike, position: string, locale: "en" | "pt" | "ko" | "ja") {
+  const name = locale === "ko" ? player.korName : locale === "ja" ? japanesePlayerName(player.korName) : player.englishName ?? player.korName;
   const number = player.backNumber != null && String(player.backNumber).trim() !== "" ? String(player.backNumber).trim() : undefined;
   const height = player.height != null && String(player.height).trim() !== "" ? String(player.height).trim() : undefined;
   const born = player.birthday ? new Date(player.birthday).getUTCFullYear() : undefined;
@@ -36,6 +37,19 @@ export function playerMeta(player: PlayerLike, position: string, locale: "en" | 
         ? `${name} ${season} 기록 ${stats.appearances}경기 ${stats.goals ?? 0}골 ${stats.assists ?? 0}도움 | 서울 이랜드 FC ${position}`
         : `${name} | 서울 이랜드 FC ${position} 프로필·기록`,
       description: `서울 이랜드 FC ${position} ${name}${facts ? `(${facts})` : ""}.${line} 시즌 기록, 경력, 출전 경기 리뷰를 모았다.`,
+    };
+  }
+
+  if (locale === "ja") {
+    const facts = [number && `背番号${number}`, height && `身長${height}cm`, born && `${born}年生まれ`].filter(Boolean).join("、");
+    const line = hasStats
+      ? `${season}年のKリーグ2で${stats.appearances}試合${stats.goals ?? 0}得点${stats.assists ?? 0}アシスト${stats.minutes ? `、出場${stats.minutes}分` : ""}。`
+      : "";
+    return {
+      title: hasStats
+        ? `${name} ${season}年成績 ${stats.appearances}試合${stats.goals ?? 0}得点${stats.assists ?? 0}アシスト｜ソウルイーランドFC ${position}`
+        : `${name}｜ソウルイーランドFC ${position} プロフィール・成績`,
+      description: `ソウルイーランドFCの${position}、${name}${facts ? `（${facts}）` : ""}。${line}今季の成績、経歴、出場試合のレビューをまとめた。`,
     };
   }
 

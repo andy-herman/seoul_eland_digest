@@ -6,17 +6,17 @@ import { getOfficialRosterWithPhotos } from "./officialRoster";
 import { getPreMatchPreviews } from "./prematchPreviews";
 import { safeGetCollection } from "./safeContent";
 
-const LOCALES: Locale[] = ["en", "pt", "ko"];
+const LOCALES: Locale[] = ["en", "pt", "ko", "ja"];
 
 // Static pages come straight from the file system.
 const PAGE_FILES = Object.keys(import.meta.glob("/src/pages/**/*.astro"));
 
 // Dynamic routes whose slugs are content-collection ids.
 const COLLECTION_ROUTES: { section: string; collections: Record<Locale, string> }[] = [
-  { section: "rounds", collections: { en: "digests", pt: "digestsPt", ko: "digestsKo" } },
-  { section: "articles", collections: { en: "articles", pt: "articlesPt", ko: "articlesKo" } },
-  { section: "guides", collections: { en: "guides", pt: "guidesPt", ko: "guidesKo" } },
-  { section: "korean-cup", collections: { en: "koreanCup", pt: "koreanCupPt", ko: "koreanCupKo" } },
+  { section: "rounds", collections: { en: "digests", pt: "digestsPt", ko: "digestsKo", ja: "digestsJa" } },
+  { section: "articles", collections: { en: "articles", pt: "articlesPt", ko: "articlesKo", ja: "articlesJa" } },
+  { section: "guides", collections: { en: "guides", pt: "guidesPt", ko: "guidesKo", ja: "guidesJa" } },
+  { section: "korean-cup", collections: { en: "koreanCup", pt: "koreanCupPt", ko: "koreanCupKo", ja: "koreanCupJa" } },
 ];
 
 export function normalizeRoute(path: string) {
@@ -27,7 +27,7 @@ export function normalizeRoute(path: string) {
 /** Route of the same page in another language: "/pt/rounds/x/" -> "/ko/rounds/x/". */
 export function swapLocale(path: string, locale: Locale) {
   const route = normalizeRoute(path);
-  const bare = route.replace(/^\/(pt|ko)(?=\/)/, "") || "/";
+  const bare = route.replace(/^\/(pt|ko|ja)(?=\/)/, "") || "/";
   return normalizeRoute(`${localePrefix[locale]}${bare}`);
 }
 

@@ -12,7 +12,9 @@ interface Props {
   game: Game;
 }
 
-const { locale, game } = Astro.props;
+// There is no Japanese arcade (/ja/play); a Japanese caller gets the English game.
+const locale = Astro.props.locale === "ja" ? "en" : Astro.props.locale;
+const { game } = Astro.props;
 const bank = game === "bank-shot";
 const t = text(locale);
 const g = catalog[locale][game];

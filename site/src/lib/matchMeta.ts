@@ -3,8 +3,9 @@
 // "gimpo fc vs sefc"), so every match page title names both clubs in home-away
 // order, with the score once there is one, and the round.
 import { koTeam } from "./teamNamesKo";
+import { jaTeam } from "./teamNamesJa";
 
-export type MatchLocale = "en" | "pt" | "ko";
+export type MatchLocale = "en" | "pt" | "ko" | "ja";
 
 // Full English club names as K League 2 lists them; digests and previews use a
 // mix of short and long forms in their frontmatter.
@@ -36,6 +37,7 @@ export function teamKey(name: string) {
 
 function teamName(name: string, locale: MatchLocale) {
   if (locale === "ko") return name.startsWith("Seoul E-Land") ? "서울 이랜드" : koTeam(name, "full");
+  if (locale === "ja") return name.startsWith("Seoul E-Land") ? "ソウルイーランド" : jaTeam(name, "full");
   return enTeam(name);
 }
 
@@ -54,7 +56,7 @@ export function scoreLine(opponent: string, venue: string | undefined, result: s
   const homeFirst = away ? `${otherGoals}-${seoulGoals}` : `${seoulGoals}-${otherGoals}`;
   // "L 1-2 aet": a playoff match decided in extra time.
   const aet = /\baet\b/i.test(String(result ?? "").split(" ").slice(2).join(" "));
-  const suffix = aet ? (locale === "ko" ? " (연장)" : locale === "pt" ? " (na prorrogação)" : " (a.e.t.)") : "";
+  const suffix = aet ? (locale === "ko" ? " (연장)" : locale === "ja" ? "（延長戦）" : locale === "pt" ? " (na prorrogação)" : " (a.e.t.)") : "";
   return `${home} ${homeFirst} ${visitor}${suffix}`;
 }
 
@@ -67,10 +69,12 @@ export function reviewTitle(round: number, opponent: string, venue: string | und
   const label = stageLabel(stage, locale);
   if (label) {
     if (locale === "ko") return `${line} | ${leagueOf(stage, "ko")} ${label} 리뷰`;
+    if (locale === "ja") return `${line}｜${leagueOf(stage, "ja")}${label}レビュー`;
     if (locale === "pt") return `${line}: ${label} da ${leagueOf(stage, "en")}`;
     return `${line}: ${leagueOf(stage, "en")} ${label} Report`;
   }
   if (locale === "ko") return `${line} | K리그2 ${round}라운드 리뷰`;
+  if (locale === "ja") return `${line}｜Kリーグ2第${round}節レビュー`;
   if (locale === "pt") return `${line}: rodada ${round} da K League 2`;
   return `${line}: K League 2 Round ${round} Report`;
 }
@@ -79,16 +83,17 @@ export function reviewTitle(round: number, opponent: string, venue: string | und
 // `round` stays numeric (35 for the semi-final, 36 for the final) so sorting and
 // related-match links keep working.
 const STAGE_LABEL: Record<string, Record<MatchLocale, string>> = {
-  "playoff-semi-final": { en: "Playoff Semi-Final", pt: "semifinal dos playoffs", ko: "준플레이오프" },
-  "playoff-final": { en: "Playoff Final", pt: "final dos playoffs", ko: "플레이오프" },
-  "promotion-playoff-leg-1": { en: "Promotion-Relegation Playoff, Leg 1", pt: "partida de ida do playoff de acesso", ko: "승강 플레이오프 1차전" },
-  "promotion-playoff-leg-2": { en: "Promotion-Relegation Playoff, Leg 2", pt: "partida de volta do playoff de acesso", ko: "승강 플레이오프 2차전" },
+  "playoff-semi-final": { en: "Playoff Semi-Final", pt: "semifinal dos playoffs", ko: "준플레이오프", ja: "準プレーオフ" },
+  "playoff-final": { en: "Playoff Final", pt: "final dos playoffs", ko: "플레이오프", ja: "プレーオフ" },
+  "promotion-playoff-leg-1": { en: "Promotion-Relegation Playoff, Leg 1", pt: "partida de ida do playoff de acesso", ko: "승강 플레이오프 1차전", ja: "昇降格プレーオフ第1戦" },
+  "promotion-playoff-leg-2": { en: "Promotion-Relegation Playoff, Leg 2", pt: "partida de volta do playoff de acesso", ko: "승강 플레이오프 2차전", ja: "昇降格プレーオフ第2戦" },
 };
 
 /** The tie against K League 1's bottom club is a K League match, not a K League 2 one. */
 export function leagueOf(stage: string | undefined, locale: MatchLocale) {
   const k1k2 = stage?.startsWith("promotion-playoff");
   if (locale === "ko") return k1k2 ? "K리그" : "K리그2";
+  if (locale === "ja") return k1k2 ? "Kリーグ" : "Kリーグ2";
   return k1k2 ? "K League" : "K League 2";
 }
 
@@ -101,6 +106,7 @@ export function roundText(round: number | string | undefined, stage: string | un
   const label = stageLabel(stage, locale);
   if (label) return locale === "pt" ? label.charAt(0).toUpperCase() + label.slice(1) : label;
   if (locale === "ko") return round ? `${round}라운드` : "라운드 미정";
+  if (locale === "ja") return round ? `第${round}節` : "節未定";
   if (locale === "pt") return `Rodada ${round || "TBD"}`;
   return `Round ${round || "TBD"}`;
 }
@@ -110,15 +116,17 @@ export function previewTitle(round: number | string, opponent: string, venue: st
   const label = stageLabel(stage, locale);
   if (label) {
     if (locale === "ko") return `${line} 프리뷰·예상 라인업 | ${leagueOf(stage, "ko")} ${label}`;
+    if (locale === "ja") return `${line} プレビュー・予想スタメン｜${leagueOf(stage, "ja")}${label}`;
     if (locale === "pt") return `${line}: prévia da ${label} da ${leagueOf(stage, "en")}`;
     return `${line}: ${leagueOf(stage, "en")} ${label} Preview`;
   }
   if (locale === "ko") return `${line} 프리뷰·예상 라인업 | K리그2 ${round}라운드`;
+  if (locale === "ja") return `${line} プレビュー・予想スタメン｜Kリーグ2第${round}節`;
   if (locale === "pt") return `${line}: prévia da rodada ${round} da K League 2`;
   return `${line}: K League 2 Round ${round} Preview`;
 }
 
-const DATE_LOCALE: Record<MatchLocale, string> = { en: "en-US", pt: "pt-BR", ko: "ko-KR" };
+const DATE_LOCALE: Record<MatchLocale, string> = { en: "en-US", pt: "pt-BR", ko: "ko-KR", ja: "ja-JP" };
 
 export function matchDate(date: Date | string, locale: MatchLocale, withWeekday = false) {
   const value = typeof date === "string" ? new Date(`${date.slice(0, 10)}T12:00:00Z`) : date;
@@ -151,6 +159,10 @@ export function clip(text: string, max = 155) {
   // (Korean sentences end "다. ").
   const end = head.lastIndexOf(". ");
   if (end > max * 0.55) return head.slice(0, end + 1);
+  // Japanese sentences end in "。" with no space after it.
+  const jaEnd = head.lastIndexOf("。");
+  if (jaEnd > max * 0.55) return head.slice(0, jaEnd + 1);
+  if (!head.includes(" ")) return `${head.slice(0, max - 1)}…`;
   const space = head.lastIndexOf(" ");
   return `${head.slice(0, space > max * 0.6 ? space : max - 1).trimEnd()}…`;
 }
@@ -167,9 +179,12 @@ export function reviewDescription(
   const lead =
     locale === "ko"
       ? `${when} ${leagueOf(data.stage, "ko")} ${stage ?? `${data.round}라운드`}, ${line}.`
+      : locale === "ja"
+        ? `${when}、${leagueOf(data.stage, "ja")}${stage ?? `第${data.round}節`}、${line}。`
       : locale === "pt"
         ? `${line}, ${stage ?? `rodada ${data.round}`} da ${leagueOf(data.stage, "en")}, ${when}.`
         : `${line}, ${leagueOf(data.stage, "en")} ${stage ?? `Round ${data.round}`}, ${when}.`;
+  if (locale === "ja") return clip(lede ? `${lead}${lede}` : lead, 120);
   return clip(lede ? `${lead} ${lede}` : lead, locale === "ko" ? 150 : 160);
 }
 
@@ -185,8 +200,11 @@ export function previewDescription(
   const lead =
     locale === "ko"
       ? `${when ? `${when} ` : ""}${leagueOf(data.stage, "ko")} ${stage ?? `${data.round}라운드`} ${line}.`
+      : locale === "ja"
+        ? `${when ? `${when}、` : ""}${leagueOf(data.stage, "ja")}${stage ?? `第${data.round}節`}、${line}。`
       : locale === "pt"
         ? `${line}, ${stage ?? `rodada ${data.round}`} da ${leagueOf(data.stage, "en")}${when ? `, ${when}` : ""}.`
         : `${line}, ${leagueOf(data.stage, "en")} ${stage ?? `Round ${data.round}`}${when ? `, ${when}` : ""}.`;
+  if (locale === "ja") return clip(`${lead}${summary}`, 120);
   return clip(`${lead} ${summary}`, locale === "ko" ? 150 : 160);
 }

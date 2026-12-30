@@ -129,4 +129,4 @@ const labels = {
   },
 };
 
-export const words = (locale: Locale) => labels[locale];
+export const words = (locale: Locale) => labels[locale === "ja" ? "en" : locale];

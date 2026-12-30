@@ -3,7 +3,7 @@
 // Strings come in through data attributes so one script serves every language.
 interface Props {
   kind: "analytics" | "clear";
-  locale?: "en" | "pt" | "ko";
+  locale?: "en" | "pt" | "ko" | "ja";
 }
 
 const { kind, locale = "en" } = Astro.props;
@@ -44,6 +44,18 @@ const STRINGS = {
     clear: "게임 진행 상황과 설정 지우기",
     cleared: "완료했습니다. 이 브라우저에 저장된 이 사이트의 게임 진행 상황, 점수, 설정을 모두 지웠습니다.",
     clearBlocked: "이 브라우저가 사이트 저장소를 차단하고 있어 지울 데이터가 없습니다.",
+  },
+  ja: {
+    checking: "このブラウザでアクセス解析が有効になっているか確認しています…",
+    gpc: "アクセス解析はオフです。お使いのブラウザがGlobal Privacy Control（GPC）の信号を送信しています。",
+    on: "このブラウザではアクセス解析がオンになっています。",
+    off: "このブラウザではアクセス解析がオフになっています。",
+    turnOff: "アクセス解析をオフにする",
+    turnOn: "アクセス解析をオンに戻す",
+    blocked: "このブラウザはサイトのデータ保存をブロックしているため、設定を保存できません。",
+    clear: "ゲームの進行状況と設定を消去",
+    cleared: "完了しました。このブラウザに保存されていた当サイトのゲームの進行状況、スコア、設定を消去しました。",
+    clearBlocked: "このブラウザはサイトのデータ保存をブロックしているため、消去するデータはありません。",
   },
 } as const;
 

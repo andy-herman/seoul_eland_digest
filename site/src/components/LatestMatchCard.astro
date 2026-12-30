@@ -4,6 +4,7 @@ import { getTeamInitials, getTeamLogo } from "../lib/teamLogos";
 import { withBase } from "../lib/paths";
 import { dateLocale, type Locale } from "../lib/i18n";
 import { koTeam } from "../lib/teamNamesKo";
+import { jaTeam } from "../lib/teamNamesJa";
 import { roundText } from "../lib/matchMeta";
 
 interface Props {
@@ -23,9 +24,10 @@ const { href, round, stage, date, opponent, venue, result, deck, locale = "en" }
 const roundLabel = roundText(round, stage, locale);
 const isPortuguese = locale === "pt";
 const isKorean = locale === "ko";
+const isJapanese = locale === "ja";
 const opponentLogo = getTeamLogo(opponent);
 const opponentInitials = getTeamInitials(opponent);
-const displayOpponent = isKorean ? koTeam(opponent, "short") : opponent;
+const displayOpponent = isJapanese ? jaTeam(opponent, "short") : isKorean ? koTeam(opponent, "short") : opponent;
 const dateLabel = date.toLocaleDateString(dateLocale[locale], {
   weekday: "short",
   month: "short",
@@ -34,7 +36,13 @@ const dateLabel = date.toLocaleDateString(dateLocale[locale], {
   timeZone: "UTC",
 });
 const score = result.trim().slice(1).trim();
-const venueLabel = isKorean
+const venueLabel = isJapanese
+  ? venue === "home"
+    ? "ホーム"
+    : venue === "away"
+      ? "アウェー"
+      : "中立地"
+  : isKorean
   ? venue === "home"
     ? "홈"
     : venue === "away"
@@ -51,7 +59,15 @@ const venueLabel = isKorean
     : venue === "away"
       ? "Away"
       : "Neutral";
-const labels = isKorean
+const labels = isJapanese
+  ? {
+      eyebrow: "直近の試合",
+      round: "節",
+      read: "最新の試合レビューを読む",
+      homeAlt: "ソウルイーランドFCのエンブレム",
+      opponentAlt: `${displayOpponent}のエンブレム`,
+    }
+  : isKorean
   ? {
       eyebrow: "최근 경기",
       round: "라운드",
@@ -96,7 +112,7 @@ const labels = isKorean
       <span class="latest-team-logo flex h-12 w-12 items-center justify-center rounded-2xl bg-white p-2 min-[380px]:h-14 min-[380px]:w-14 sm:h-16 sm:w-16">
         <img src={withBase("/assets/crest.png")} alt={labels.homeAlt} class="h-full w-full object-contain" loading="lazy" />
       </span>
-      <span class="latest-team-name text-xs font-black" style="color: var(--color-link);">{isKorean ? "서울 이랜드" : "Seoul E-Land"}</span>
+      <span class="latest-team-name text-xs font-black" style="color: var(--color-link);">{isJapanese ? "ソウルイーランド" : isKorean ? "서울 이랜드" : "Seoul E-Land"}</span>
     </div>
     <div>
       <p class="latest-score text-3xl font-black tabular-nums leading-none min-[380px]:text-[2.15rem] sm:text-4xl" style="color: var(--color-ink);">{score}</p>
@@ -117,7 +133,7 @@ const labels = isKorean
   <div class="latest-mobile-summary mt-4 sm:hidden">
     <div class="latest-mobile-team">
       <img src={withBase("/assets/crest.png")} alt={labels.homeAlt} class="latest-mobile-logo" loading="lazy" />
-      <span>{isKorean ? "서울 이랜드" : "Seoul E-Land"}</span>
+      <span>{isJapanese ? "ソウルイーランド" : isKorean ? "서울 이랜드" : "Seoul E-Land"}</span>
     </div>
     <p class="latest-mobile-score">{score}</p>
     <div class="latest-mobile-team latest-mobile-team-right">

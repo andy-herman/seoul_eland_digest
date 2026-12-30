@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import TranslateButton from "../../../components/TranslateButton.astro";
+import PlayoffPredictor from "../../../components/PlayoffPredictor.astro";
+---
+
+<BaseLayout
+  title="プレーオフ予測"
+  description="2026年Kリーグ2プレーオフを1試合ずつ計算した。第34節の後に調整し直した終盤戦の予測モデルで、ソウルイーランドの昇降格プレーオフ進出と昇格の確率を示し、準プレーオフの結果を仮定して試せる。"
+  lang="ja"
+>
+  <section class="supporter-panel mb-8 rounded-[1.5rem] sm:mb-10 sm:rounded-[2rem]">
+    <div class="relative p-5 sm:p-8 lg:p-10">
+      <p class="eyebrow">Seoul E-Land FC</p>
+      <h1 class="mt-3 text-[2.35rem] font-black uppercase leading-none tracking-tight sm:text-6xl">
+        プレーオフ
+      </h1>
+      <p class="mt-4 max-w-2xl text-[0.95rem] leading-6 sm:text-lg sm:leading-8" style="color: var(--color-link);">
+        ホームで2試合、どちらも引き分けで勝ち上がれる。ソウルイーランドが突破する確率と、準プレーオフの結果が変わったときに何が動くのかを計算した。
+      </p>
+      <div class="hero-cta-row mt-4 flex flex-wrap items-center gap-3 sm:mt-7">
+        <TranslateButton href="/playoffs" code="EN" label="英語" ariaLabel="プレーオフ予測の英語版を読む" hreflang="en" />
+        <TranslateButton href="/pt/playoffs" code="PT" label="ポルトガル語" ariaLabel="プレーオフ予測のポルトガル語版を読む" hreflang="pt" />
+        <TranslateButton href="/ko/playoffs" code="KO" label="韓国語" ariaLabel="プレーオフ予測の韓国語版を読む" hreflang="ko" />
+      </div>
+    </div>
+  </section>
+
+  <article class="editorial-shell preview-article mx-auto">
+    <PlayoffPredictor locale="ja" />
+  </article>
+</BaseLayout>

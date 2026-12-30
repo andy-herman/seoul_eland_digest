@@ -2,13 +2,25 @@
 import { withBase } from "../lib/paths";
 
 interface Props {
-  locale?: "en" | "pt" | "ko";
+  locale?: "en" | "pt" | "ko" | "ja";
 }
 
 const { locale = "en" } = Astro.props;
 const isPortuguese = locale === "pt";
 const isKorean = locale === "ko";
-const copy = isKorean
+const isJapanese = locale === "ja";
+// There is no Japanese arcade (/ja/play), so the Japanese teaser links to the English games.
+const copy = isJapanese
+  ? {
+      href: "/play/k-league-clash",
+      allHref: "/play",
+      eyebrow: "★ 看板ゲーム・全112枚のTCG・記事を読んでコメントするとパックを獲得",
+      title: "K League Clash TCG",
+      desc: "ミステリーパックを開けて、2026年のホーム・アウェーの選手、時代を彩ったレジェンド10人、キム・ドギュン、ソウルイーランドのリポーター、サポーターの太鼓、キャプテンマーク、レウルショップ、クラシックユニフォームなど112枚のカードを集め、90分のPvP対戦に挑戦しよう。ゲームは英語版。",
+      cta: "K League Clashで遊ぶ（英語）",
+      allLabel: "木洞アーケードのゲーム一覧（英語）",
+    }
+  : isKorean
   ? {
       href: "/ko/play/k-league-clash",
       allHref: "/ko/play",
